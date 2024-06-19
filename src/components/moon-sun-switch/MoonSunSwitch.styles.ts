@@ -16,6 +16,8 @@ export const Btn = styled(Button)`
     height: 1.875rem;
     width: 1.875rem;
   }
+
+  background: ${(props) => props.theme.background};
 `;
 
 export const ButtonGroup = styled.div<BtnProps>`

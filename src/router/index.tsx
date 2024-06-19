@@ -1,10 +1,11 @@
-import { useRoutes, Navigate } from 'react-router-dom';
-import { lazy } from 'react';
-import DashboardLayout from 'components/layout/dashboard-layout/DashboardLayout';
-import DashboardLayoutWithBlendMode from 'components/layout/DashboardLayoutWithBlendMode';
-import useAuth from 'hooks/helpers/useAuth';
+import DashboardLayout from 'components/layout/DashboardLayout';
+import PageSpinner from 'components/page-spinner/PageSpinner';
+import { Suspense, lazy } from 'react';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import IsAuth from 'services/auth/IsAuth';
+import IsGuest from 'services/auth/IsGuest';
 
-// NOTE monitoring pages
+// Monitoring pages
 const DashboardPage = lazy(() => import('pages/monitoring/dashboard/DashboardPage'));
 const ProblemsPage = lazy(() => import('pages/monitoring/problems/ProblemsPage'));
 const HostsPage = lazy(() => import('pages/monitoring/hosts/HostsPage'));
@@ -12,80 +13,44 @@ const DiscoveryRulePage = lazy(
   () => import('pages/monitoring/discovery/discovery-rule/DiscoveryRulePage')
 );
 
-// NOTE login page
+// Login page
 const LoginPage = lazy(() => import('pages/login/LoginPage'));
 
-// NOTE not found page
+const ComponentsPage = lazy(() => import('pages/ComponentsPage'));
+
+// Not found page
 const NotFoundPage = lazy(() => import('pages/not-found/NotFoundPage'));
 
-// NOTE Private route
-const PrivateRoute = ({ children }: { children: React.ReactNode }) => {
-  const isAuth = useAuth();
+const Router = () => {
+  return (
+    <BrowserRouter>
+      <Suspense fallback={<PageSpinner />}>
+        <IsAuth>
+          <Routes>
+            <Route path={'/'} element={<DashboardLayout />}>
+              <Route path={'monitoring'}>
+                <Route index element={<Navigate to="/monitoring/dashboard" replace />} />
+                <Route path={'dashboard'} index element={<DashboardPage />} />
+                <Route path={'problems'} element={<ProblemsPage />} />
+                <Route path={'hosts'} element={<HostsPage />} />
+              </Route>
+              <Route path={'/'} element={<Navigate to={'/monitoring'} replace />} />
+              <Route path={'*'} element={<NotFoundPage />} />
+            </Route>
+          </Routes>
+        </IsAuth>
 
-  if (!isAuth) {
-    return <Navigate to="/login" />;
-  }
-
-  return <>{children}</>;
+        <IsGuest>
+          <Routes>
+            <Route path={'/auth'}>
+              <Route index path={'login'} element={<LoginPage />} />
+            </Route>
+            <Route path={'*'} element={<Navigate to={'/auth/login'} replace />} />
+          </Routes>
+        </IsGuest>
+      </Suspense>
+    </BrowserRouter>
+  );
 };
-
-function Router() {
-  const routes = [
-    {
-      path: '/',
-      element: <Navigate to="/monitoring/dashboard" />
-    },
-    {
-      path: '/login',
-      element: <LoginPage />
-    },
-    {
-      path: '/monitoring',
-      element: (
-        <PrivateRoute>
-          <DashboardLayout />
-        </PrivateRoute>
-      ),
-      children: [
-        {
-          path: 'dashboard',
-          element: <DashboardPage />
-        },
-        {
-          path: 'problems',
-          element: <ProblemsPage />
-        },
-        {
-          path: 'hosts',
-          element: <HostsPage />
-        },
-        {
-          path: 'discovery',
-          element: <DashboardLayoutWithBlendMode />,
-          children: [
-            {
-              path: 'discovery-rule',
-              element: <DiscoveryRulePage />
-            }
-          ]
-        },
-        {
-          path: '*',
-          element: <NotFoundPage />
-        }
-      ]
-    },
-    {
-      path: '*',
-      element: (
-        <DashboardLayout>
-          <NotFoundPage />
-        </DashboardLayout>
-      )
-    }
-  ];
-
-  return useRoutes(routes);
-}
 
 export default Router;

@@ -1,11 +1,9 @@
-import React from 'react';
+import { Trans, useTranslation } from 'react-i18next';
 
 const DashboardPage = () => {
-  return (
-    <div>
-      DashboardPage
-    </div>
-  );
+  const { t } = useTranslation();
+
+  return <div>{t('Dashboard page', { ns: 'monitoring' })}</div>;
 };
 
 export default DashboardPage;

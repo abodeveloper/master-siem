@@ -1,0 +1,114 @@
+import type { MenuProps } from 'antd';
+import React from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import * as S from '../DashboardLayout.styles';
+
+import {
+  RiAdminFill,
+  RiDashboard3Fill,
+  RiDashboardFill,
+  RiFileChartFill,
+  RiServerFill,
+  RiSettings6Fill
+} from '@remixicon/react';
+
+type SidebarProps = {};
+
+type MenuItem = Required<MenuProps>['items'][number];
+
+const ITEMS: MenuItem[] = [
+  {
+    key: 'monitoring',
+    label: 'Monitoring',
+    icon: <RiDashboard3Fill size={20} />,
+    children: [
+      { key: '/monitoring/dashboard', label: 'Dashboard' },
+      { key: '/monitoring/problems', label: 'Problems' },
+      { key: '/monitoring/hosts', label: 'Hosts' },
+      { key: '/monitoring/latest-data', label: 'Latest Data' },
+      { key: '/monitoring/maps', label: 'Maps' },
+      { key: '/monitoring/discovery', label: 'Discovery' }
+    ]
+  },
+  {
+    key: 'services',
+    label: 'Services',
+    icon: <RiServerFill size={20} />,
+    children: [
+      { key: '/services/services', label: 'Services' },
+      { key: '/services/service-actions', label: 'Service actions' },
+      { key: '/services/sla', label: 'SLA' },
+      { key: '/services/sla-report', label: 'SLA report' }
+    ]
+  },
+  {
+    key: 'inventory',
+    label: 'Inventory',
+    icon: <RiDashboardFill size={20} />,
+    children: [
+      { key: '/inventory/overview', label: 'Overview' },
+      { key: '/inventory/hosts', label: 'Hosts' }
+    ]
+  },
+  {
+    key: 'reports',
+    label: 'Reports',
+    icon: <RiFileChartFill size={20} />,
+    children: [
+      { key: '/reports/system-information', label: 'System information' },
+      { key: '/reports/scheduled-reports', label: 'Scheduled reports' },
+      { key: '/reports/availability-report', label: 'Availability report' },
+      { key: '/reports/triggers-top-100', label: 'Triggers top 100' },
+      { key: '/reports/audit', label: 'Audit' },
+      { key: '/reports/action-log', label: 'Action log' },
+      { key: '/reports/notifications', label: 'Notifications' }
+    ]
+  },
+  {
+    key: 'configuration',
+    label: 'Configuration',
+    icon: <RiSettings6Fill size={20} />,
+    children: [
+      { key: '/configuration/host-groups', label: 'Host groups' },
+      { key: '/configuration/templates', label: 'Templates' },
+      { key: '/configuration/maintenance', label: 'Maintenance' },
+      {
+        key: 'actions',
+        label: 'Actions',
+        children: [
+          { key: '/configuration/actions/trigger-actions', label: 'Trigger actions' },
+          { key: '/configuration/actions/discovery-actions', label: 'Discovery actions' },
+          {
+            key: '/configuration/actions/autoregistration-actions',
+            label: 'Autoregistration actions'
+          },
+          { key: '/configuration/actions/internal-actions', label: 'Internal actions' }
+        ]
+      }
+    ]
+  },
+  {
+    key: 'administration',
+    label: 'Administration',
+    icon: <RiAdminFill size={20} />,
+    children: [{ key: '/administration/proxies', label: 'Proxies' }]
+  }
+];
+
+const NavMenu: React.FC<SidebarProps> = () => {
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  return (
+    <S.Menu
+      onSelect={({ key }) => {
+        navigate(key);
+      }}
+      selectedKeys={[location.pathname]}
+      mode="horizontal"
+      items={ITEMS}
+    />
+  );
+};
+
+export default NavMenu;
