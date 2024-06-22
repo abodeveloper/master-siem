@@ -13,9 +13,14 @@ export const Header = styled(AntdHeader)`
   display: flex;
   background-color: ${(props) => props.theme.colors.backgroundSurfaceDefault};
   padding: ${(props) => props.theme.spacing.spacing16} ${(props) => props.theme.spacing.spacing32};
+  box-shadow: 1px 1px 5px ${(props) => props.theme.colors.borderActionNormal};
   justify-content: space-between;
   align-items: center;
   padding: 16px 32px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
 `;
 
 export const Menu = styled(AntdMenu)`

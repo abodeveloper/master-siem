@@ -52,6 +52,10 @@ const darkTheme = {
     radius3xl: '24px',
     radiusfull: '360px'
   },
+  globalColors: {
+    backgroundBaseColor: '#1F2228',
+    textBaseColor: 'rgba(255, 255, 255, 0.60)'
+  },
   colors: {
     textBasePrimary: '#FFF',
     textBaseSecondary: 'rgba(255, 255, 255, 0.60)',
@@ -65,6 +69,8 @@ const darkTheme = {
     backgroundOverlayHover: 'rgba(255, 255, 255, 0.08)',
     backgroundButtonGhostHover: '#2D2E30',
     backgroundMoonAndSoon: '#efbe3a',
+
+    backgroundInputNormal: '#000',
 
     iconBaseSecondary: '#ABABAC',
 

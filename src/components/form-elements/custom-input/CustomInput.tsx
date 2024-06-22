@@ -34,7 +34,6 @@ const CustomInput: React.FC<CustomInputProps> = ({
       wrapperCol={rest.wrapperCol}
       validateStatus={rest.errors[rest.name] ? 'error' : ''}
       help={rest.errors[rest.name]?.message}
-      // style={{ margin: 0 }}
       required={required}>
       <Controller
         name={rest.name}

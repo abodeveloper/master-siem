@@ -52,6 +52,10 @@ const lightTheme = {
     radius3xl: '24px',
     radiusfull: '360px'
   },
+  globalColors: {
+    backgroundBaseColor: '#fff',
+    textBaseColor: 'rgba(15, 19, 36, 0.60)'
+  },
   colors: {
     textBasePrimary: '#14151A',
     textBaseSecondary: 'rgba(15, 19, 36, 0.60)',
@@ -65,6 +69,8 @@ const lightTheme = {
     backgroundOverlayHover: 'rgba(10, 15, 41, 0.04)',
     backgroundButtonGhostHover: '#F5F6F7',
     backgroundMoonAndSoon: '#7C7E87',
+
+    backgroundInputNormal: '#fff',
 
     iconBaseSecondary: '#7C7E87',
 

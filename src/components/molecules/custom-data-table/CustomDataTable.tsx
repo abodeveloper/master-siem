@@ -1,7 +1,7 @@
-import React, { useEffect, useState, ReactNode } from 'react';
-import { Table, Pagination, Space, Card } from 'antd';
 import type { GetProp, TableProps } from 'antd';
-
+import { Space } from 'antd';
+import React, { useEffect, useState } from 'react';
+import { StyledCustomDataTable } from './CustomDataTable.styles';
 
 type ColumnsType = TableProps['columns'];
 type TablePaginationConfig = Exclude<GetProp<TableProps, 'pagination'>, boolean>;
@@ -60,8 +60,9 @@ const CustomDataTable: React.FC<CustomDataTableProps> = ({
   return (
     <Space direction="vertical" size="large" style={{ width: '100%' }}>
       <>
-        <Table
+        <StyledCustomDataTable
           columns={columns}
+          className="bbbbbbbbbbb"
           rowKey={rowKey}
           rowSelection={rowSelection}
           style={{ maxWidth: '100%' }}
@@ -75,7 +76,7 @@ const CustomDataTable: React.FC<CustomDataTableProps> = ({
           loading={loading}
           size={size}
           onChange={handleTableChange}
-          footer={() => <span>{`Selected ${selectedRowKeys.length} items`}</span>}
+          footer={() => <span>{`${selectedRowKeys.length} selected`}</span>}
         />
       </>
     </Space>

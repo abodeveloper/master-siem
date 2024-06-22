@@ -3,6 +3,10 @@ enum AuthMethods {
   checkAuthentication = 'user.checkAuthentication'
 }
 
+enum ProblemMethods {
+  problemGet = 'problem.get'
+}
+
 enum HostMethods {
   hostGet = 'host.get',
   hostCreate = 'host.create',
@@ -17,4 +21,4 @@ enum HostGroupMethods {
   hostGroupDelete = 'hostgroup.delete'
 }
 
-export { AuthMethods, HostMethods, HostGroupMethods };
+export { AuthMethods, HostMethods, HostGroupMethods, ProblemMethods };

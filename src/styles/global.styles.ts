@@ -118,31 +118,36 @@ export default createGlobalStyle`
 
   .ant-form-item {
     margin-bottom: 0;
-
     .ant-form-item-label{
       padding: 0;
       margin-bottom: 8px;
       label {
         height: inherit !important;
-        color: var(--text-base-primary, #14151A);
         font-size: 14px;
-        font-weight: 500;
+        font-weight: 600;
         line-height: 20px; 
         letter-spacing: -0.07px;
       }
     }
-
     .ant-form-item-control-input{
       .ant-form-item-control-input-content{
         .ant-input-affix-wrapper{
-          padding: 6px;
-          border-radius: var(--radius-lg, 10px);
-          border: 1px solid var(--border-action-normal, #DEE0E3);
-          background: var(--background-input-normal, #FFF);
-
+          padding: ${(props) => props.theme.spacing.spacing10} ${(props) => props.theme.spacing.spacing12};
+          border-radius: ${(props) => props.theme.radius.radiuslg};
+          .ant-input-prefix{
+            svg{
+              font-size: 15px;
+              margin-right: 8px;
+            }
+          }
+          .ant-input-suffix{
+            svg{
+              font-size: 15px;
+              margin-left: 8px;
+            }
+          }
           input{
-            color: var(--text-base-tertiary, rgba(13, 17, 38, 0.40));
-            font-size: 14px;
+            font-size: 16px;
             font-weight: 400;
             line-height: 20px;
             letter-spacing: -0.07px;
@@ -151,19 +156,17 @@ export default createGlobalStyle`
       }
     }
   }
-
-  body {
-     font-family: 'Inter';
-  }
   
-
-
    @font-face {
     font-family: 'Inter';
     font-weight: normal;
     font-style: normal;
     font-display: swap;
     src: url(${InterRegularTtf}) format('truetype');
+  }
+
+  body {
+     font-family: 'Inter', sans-serif;
   }
 
 

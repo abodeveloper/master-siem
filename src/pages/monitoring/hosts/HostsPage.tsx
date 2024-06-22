@@ -2,20 +2,19 @@ import type { TableProps } from 'antd';
 import { Button, Card, Col, Flex, Form, Row, Space, Tag } from 'antd';
 import ApiService from 'api/ApiService';
 import { HostMethods } from 'api/Methods';
-import CustomDataTable from 'components/custom-data-table/CustomDataTable';
 import CustomAutoComplete from 'components/form-elements/CustomAutoComplete';
 import CustomCheckboxGroup from 'components/form-elements/CustomCheckboxGroup';
-import CustomInput from 'components/form-elements/CustomInput';
 import CustomRadioButtons from 'components/form-elements/CustomRadioButtons';
-import CustomSelect from 'components/form-elements/CustomSelect';
 import CustomTags from 'components/form-elements/CustomTags';
+import CustomInput from 'components/form-elements/custom-input/CustomInput';
+import CustomDataTable from 'components/molecules/custom-data-table/CustomDataTable';
 import { HostInterfaceAvailableEnum } from 'enums/host-interface-available.enum';
 import { HostInterfaceTypeEnum } from 'enums/host-interface-type.enum';
 import useHostGroups from 'hooks/api/useHostGroups';
 import useSeverity from 'hooks/useSeverity';
 import { get, isEmpty } from 'lodash';
 import React, { useEffect } from 'react';
-import { useForm, useFieldArray, Controller } from 'react-hook-form';
+import { useForm } from 'react-hook-form';
 import { useQuery } from 'react-query';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { paramsStrToObj } from 'utils/helper';
@@ -200,7 +199,7 @@ const HostsPage: React.FC = () => {
         data: response
       };
     }
-  }); 
+  });
 
   useEffect(() => {
     refetch();

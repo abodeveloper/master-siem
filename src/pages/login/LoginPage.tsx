@@ -1,12 +1,13 @@
-import { LockOutlined, UserOutlined } from '@ant-design/icons';
+import { LockFilled, UserOutlined } from '@ant-design/icons';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { Col, Form, Row, Typography } from 'antd';
 import ApiService from 'api/ApiService';
-import MyButton from 'components/Atoms/custom-button/MyButton';
-import CustomInput from 'components/form-elements/CustomInput';
+import CustomButton from 'components/Atoms/custom-button/CustomButton';
+import CustomInput from 'components/form-elements/custom-input/CustomInput';
 import { get } from 'lodash';
 import React from 'react';
 import { useForm } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
 import { useMutation } from 'react-query';
 import { useNavigate } from 'react-router-dom';
 import toast from 'services/toast.service';
@@ -15,7 +16,7 @@ import useUserStore from 'store/useUserStore';
 import { object, string } from 'yup';
 import Logo from '../../assets/images/Logo.svg';
 import * as S from './LoginPage.styles';
-import { useTranslation } from 'react-i18next';
+import CustomTitle from 'components/molecules/custom-title/CustomTitle';
 
 const { Title, Text } = Typography;
 
@@ -109,18 +110,18 @@ const LoginPage: React.FC = () => {
                     errors={errors}
                     placeholder="Enter your password"
                     type="password"
-                    prefix={<LockOutlined />}
+                    prefix={<LockFilled />}
                     required={true}
                   />
                 </Col>
                 <Col span={24}>
-                  <MyButton
+                  <CustomButton
                     type="primary"
                     style={{ width: '100%' }}
                     htmlType="submit"
                     loading={isLoading}>
-                    Kirish
-                  </MyButton>
+                    SIGN IN
+                  </CustomButton>
                 </Col>
               </Row>
             </Form>

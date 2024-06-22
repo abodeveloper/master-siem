@@ -1,6 +1,6 @@
 import { Button, Form, Space } from 'antd';
 import { Controller, useFieldArray } from 'react-hook-form';
-import CustomInput from './CustomInput';
+import CustomInput from './custom-input/CustomInput';
 import { useTransition } from 'react';
 import { useTranslation } from 'react-i18next';
 import CustomSelect from './CustomSelect';
@@ -26,11 +26,7 @@ const CustomTags: React.FC<CustomTagsProps> = ({
 }) => {
   const { t } = useTranslation();
 
-  const {
-    fields,
-    append,
-    remove
-  } = useFieldArray({
+  const { fields, append, remove } = useFieldArray({
     control,
     name: rest.name
   });
