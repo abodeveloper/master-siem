@@ -161,6 +161,8 @@ const HostsPage = () => {
   const BREADCRUMB_ITEMS = useListBreadcrumbItems();
   const TOTAL_COUNT = get(data, 'pagination.total_count', 1);
 
+  //
+
   return (
     <StyledPage>
       <Row gutter={[14, 14]}>
