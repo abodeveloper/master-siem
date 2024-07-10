@@ -1,8 +1,8 @@
 import { RiDashboard3Fill } from '@remixicon/react';
 import { Card, Col, Flex, Form, Image, Row, Typography } from 'antd';
 import ApiService from 'api/ApiService';
-import CustomBreadCrumb from 'components/Atoms/custom-breadcrumb/CustomBreadCrumb';
-import CustomButton from 'components/Atoms/custom-button/CustomButton';
+import CustomBreadCrumb from 'components/atoms/custom-breadcrumb/CustomBreadCrumb';
+import CustomButton from 'components/atoms/custom-button/CustomButton';
 import CustomSelect from 'components/form-elements/custom-select/CustomSelect';
 import CustomFilterDrawer from 'components/molecules/custom-filter-drawer/CustomFilterDrawer';
 import CustomTitle from 'components/molecules/custom-title/CustomTitle';
@@ -135,7 +135,7 @@ const ImagesPage = () => {
                 console.log(`current index: ${current}, prev index: ${prev}`)
             }}>
             <Row gutter={[20, 20]}>
-              {get(data, 'data', [])?.map((item: any, index: number) => (
+              {/* {get(data, 'data', [])?.map((item: any, index: number) => (
                 <Col span={4}>
                   <Card
                     loading={isLoading}
@@ -150,7 +150,7 @@ const ImagesPage = () => {
                     <Title level={5}>{item.name}</Title>
                   </Card>
                 </Col>
-              ))}
+              ))} */}
             </Row>
           </Image.PreviewGroup>
           <CustomFilterDrawer

@@ -60,6 +60,7 @@ export function getValidationStatus(
   if (errors && errors[fieldName]) {
     return {
       validateStatus: 'error',
+      //@ts-ignore
       help: errors[fieldName]?.message || ''
     };
   }

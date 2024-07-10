@@ -14,25 +14,3 @@ const CustomBreadCrumb: React.FC<MyButtonProps> = ({ children, ...rest }) => {
 
 export default CustomBreadCrumb;
 
-// const BREADCRUMB_ITEMS = [
-//   {
-//     title: (
-//       <>
-//         <RiDashboard3Fill />
-//         <span>Dashboard</span>
-//       </>
-//     )
-//   },
-//   {
-//     title: (
-//       <NavLink to={'/monitoring/hosts'}>
-//         <span>Hosts</span>
-//       </NavLink>
-//     )
-//   },
-//   {
-//     title: <>Hosts detail</>
-//   }
-// ];
-
-// <CustomBreadCrumb items={BREADCRUMB_ITEMS} />;

@@ -2,7 +2,7 @@ import { UserOutlined } from '@ant-design/icons';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { Col, Form, Row, Typography } from 'antd';
 import ApiService from 'api/ApiService';
-import CustomButton from 'components/Atoms/custom-button/CustomButton';
+import CustomButton from 'components/atoms/custom-button/CustomButton';
 import CustomInput from 'components/form-elements/custom-input/CustomInput';
 import CustomPasswordInput from 'components/form-elements/custom-password-input/CustomPasswordInput';
 import { get } from 'lodash';
