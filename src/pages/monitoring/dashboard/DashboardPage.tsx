@@ -2,11 +2,11 @@ import CustomTitle from 'components/molecules/custom-title/CustomTitle';
 import { useTranslation } from 'react-i18next';
 
 const DashboardPage = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('monitoring');
 
   return (
     <div>
-      <CustomTitle>Dashboard Page</CustomTitle>
+      <CustomTitle>{t('Dashboard Page')}</CustomTitle>
     </div>
   );
 };

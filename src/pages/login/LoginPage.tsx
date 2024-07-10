@@ -1,22 +1,24 @@
-import { LockFilled, UserOutlined } from '@ant-design/icons';
+import { UserOutlined } from '@ant-design/icons';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { Col, Form, Row, Typography } from 'antd';
 import ApiService from 'api/ApiService';
 import CustomButton from 'components/Atoms/custom-button/CustomButton';
 import CustomInput from 'components/form-elements/custom-input/CustomInput';
+import CustomPasswordInput from 'components/form-elements/custom-password-input/CustomPasswordInput';
 import { get } from 'lodash';
 import React from 'react';
-import { useForm } from 'react-hook-form';
+import { Controller, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { useMutation } from 'react-query';
 import { useNavigate } from 'react-router-dom';
 import toast from 'services/toast.service';
 import useAuthStore from 'store/useAuthStore';
+import useSettingsStore from 'store/useSettingsStore';
 import useUserStore from 'store/useUserStore';
+import { getValidationStatus } from 'utils/helper';
 import { object, string } from 'yup';
 import Logo from '../../assets/images/Logo.svg';
 import * as S from './LoginPage.styles';
-import CustomTitle from 'components/molecules/custom-title/CustomTitle';
 
 const { Title, Text } = Typography;
 
@@ -31,25 +33,31 @@ const LoginPage: React.FC = () => {
 
   const { setAccessToken } = useAuthStore();
   const { setMe } = useUserStore();
+  const { setSettings } = useSettingsStore();
 
   const schema = object().shape({
-    user: string().required('Username is required !!!'),
-    password: string().required('Password is required !!!')
+    user: string().required(String(t('Username is required !!!', { ns: 'auth' }))),
+    password: string().required(String(t('Password is required !!!', { ns: 'auth' })))
   });
 
   const { mutate, isLoading } = useMutation({
     mutationFn: ApiService.Login,
     mutationKey: ['login'],
-    onSuccess: (data: string) => {
-      ApiService.GetMe(data)
-        .then(async (response) => {
-          setAccessToken(data);
-          setMe(response);
-          navigate('/');
-        })
-        .catch((error) => {
-          toast.setMessage(get(error, 'message')).setDesc(get(error, 'data')).error();
-        });
+    onSuccess: async (data: string) => {
+      try {
+        const responseMe = await ApiService.GetMe(data);
+        setAccessToken(data);
+        setMe(responseMe);
+        navigate('/');
+
+        const responseSettings = await ApiService.GetSettings();
+        setSettings(responseSettings);
+      } catch (error) {
+        toast
+          .setMessage(get(error, 'message', ''))
+          .setDesc(get(error, 'data', ''))
+          .error();
+      }
     }
   });
 
@@ -91,28 +99,39 @@ const LoginPage: React.FC = () => {
               onFinish={handleSubmit(onSubmit)}>
               <Row gutter={[0, 16]}>
                 <Col span={24}>
-                  <CustomInput
-                    label="Username"
-                    name="user"
-                    control={control}
-                    errors={errors}
-                    placeholder="Enter your user name"
-                    type="text"
-                    prefix={<UserOutlined />}
-                    required={true}
-                  />
+                  <Form.Item
+                    label={t('Username', { ns: 'auth' })}
+                    {...getValidationStatus(errors, 'user')}
+                    required={true}>
+                    <Controller
+                      name="user"
+                      control={control}
+                      render={({ field }) => (
+                        <CustomInput
+                          {...field}
+                          placeholder={t('Enter your username', { ns: 'auth' })}
+                          prefix={<UserOutlined />}
+                        />
+                      )}
+                    />
+                  </Form.Item>
                 </Col>
                 <Col span={24}>
-                  <CustomInput
-                    label="Password"
-                    name="password"
-                    control={control}
-                    errors={errors}
-                    placeholder="Enter your password"
-                    type="password"
-                    prefix={<LockFilled />}
-                    required={true}
-                  />
+                  <Form.Item
+                    label={t('Password', { ns: 'auth' })}
+                    {...getValidationStatus(errors, 'password')}
+                    required={true}>
+                    <Controller
+                      name="password"
+                      control={control}
+                      render={({ field }) => (
+                        <CustomPasswordInput
+                          {...field}
+                          placeholder={t('Enter your password', { ns: 'auth' })}
+                        />
+                      )}
+                    />
+                  </Form.Item>
                 </Col>
                 <Col span={24}>
                   <CustomButton
@@ -120,7 +139,7 @@ const LoginPage: React.FC = () => {
                     style={{ width: '100%' }}
                     htmlType="submit"
                     loading={isLoading}>
-                    SIGN IN
+                    {t('SIGN IN', { ns: 'auth' })}
                   </CustomButton>
                 </Col>
               </Row>
@@ -128,7 +147,9 @@ const LoginPage: React.FC = () => {
           </Col>
         </Row>
       </S.Card>
-      <S.FooterText>Copright 2024 Updive SIEM - Developed by ООО «UPDIVE»</S.FooterText>
+      <S.FooterText>
+        {t('Copright 2024 Updive SIEM - Developed by ООО «UPDIVE»', { ns: 'auth' })}
+      </S.FooterText>
     </S.LoginPage>
   );
 };

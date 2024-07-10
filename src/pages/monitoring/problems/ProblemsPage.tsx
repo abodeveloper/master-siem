@@ -1,56 +1,47 @@
-import { RiDashboard3Fill } from '@remixicon/react';
-import { Col, Flex, Form, Row } from 'antd';
+import { Col, Flex, Row } from 'antd';
 import ApiService from 'api/ApiService';
 import { ProblemMethods } from 'api/Methods';
-import CustomBreadCrumb from 'components/Atoms/custom-breadcrumb/CustomBreadCrumb';
-import CustomButton from 'components/Atoms/custom-button/CustomButton';
-import CustomAutoComplete from 'components/form-elements/CustomAutoComplete';
-import CustomCheckboxGroup from 'components/form-elements/CustomCheckboxGroup';
-import CustomRadioButtons from 'components/form-elements/CustomRadioButtons';
+import CustomBreadCrumb from 'components/atoms/custom-breadcrumb/CustomBreadCrumb';
+import CreateButton from 'components/molecules/create-button/CreateButton';
 import CustomDataTable from 'components/molecules/custom-data-table/CustomDataTable';
 import CustomFilterDrawer from 'components/molecules/custom-filter-drawer/CustomFilterDrawer';
 import CustomTitle from 'components/molecules/custom-title/CustomTitle';
-import useHostGroups from 'hooks/api/useHostGroups';
-import useSeverity from 'hooks/useSeverity';
+import FilterButton from 'components/molecules/filter-button/FilterButton';
 import { get, isEmpty } from 'lodash';
 import { useEffect, useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { FormProvider, useForm } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
 import { useQuery } from 'react-query';
 import { useLocation, useSearchParams } from 'react-router-dom';
+import styled from 'styled-components';
 import { paramsStrToObj } from 'utils/helper';
-import { StyledPage } from './page.styles';
-import { PROBLEMS_COLUMNS } from './problems.columns';
-import { useTranslation } from 'react-i18next';
+import FilterForm from './_components/FilterForm';
+import { useListBreadcrumbItems } from './breadcrumbs/useListBreadcrumbItems';
+import { useProblemsColumns } from './useProblemsColumns';
+import config from 'utils/config';
+
+const StyledPage = styled.div``;
+
+type FilterFormData = {
+  severities: string[];
+  groupids: string[];
+  recent: boolean;
+  name: string;
+};
 
 const ProblemsPage = () => {
   const { t } = useTranslation();
-
   const [filterOpen, setFilterOpen] = useState(false);
-
-  const BREADCRUMB_ITEMS = [
-    {
-      title: (
-        <>
-          <RiDashboard3Fill />
-          <span>Dashboard</span>
-        </>
-      )
-    },
-    {
-      title: <>Problems</>
-    }
-  ];
-
   const { search } = useLocation();
-
   const [searchParams, setSearchParams] = useSearchParams();
 
   const filterFields = {
+    name: searchParams.get('name') || '',
+    recent: searchParams.get('recent') || false,
     severities: searchParams.get('severities')
       ? JSON.parse(String(searchParams.get('severities')))
-      : [],
-    groupids: searchParams.get('groupids') ? JSON.parse(String(searchParams.get('groupids'))) : [],
-    tags: searchParams.get('tags') ? JSON.parse(String(searchParams.get('tags'))) : []
+      : null,
+    groupids: searchParams.get('groupids') ? JSON.parse(String(searchParams.get('groupids'))) : null
   };
 
   const defaultFilters = {
@@ -58,27 +49,42 @@ const ProblemsPage = () => {
     selectTags: 'extend',
     selectInheritedTags: 'extend',
 
-    // filters
-
+    ...(get(filterFields, 'recent') && {
+      recent: get(filterFields, 'recent')
+    }),
     ...(get(filterFields, 'severities') && {
       severities: isEmpty(get(filterFields, 'severities')) ? null : get(filterFields, 'severities')
     }),
-
     ...(get(filterFields, 'groupids') && {
       groupids: isEmpty(get(filterFields, 'groupids')) ? null : get(filterFields, 'groupids')
     }),
 
-    ...(get(filterFields, 'tags') && {
-      tags: isEmpty(get(filterFields, 'tags')) ? null : get(filterFields, 'tags')
-    })
+    search: {
+      ...(get(filterFields, 'name') && {
+        name: get(filterFields, 'name')
+      })
+    },
+
+    //pagination
+    page: searchParams.get('page') ? searchParams.get('page') : 1,
+    limit: searchParams.get('limit') ? searchParams.get('limit') : config.DEFAULT_PAGE_SIZE,
+
+    // sort
+    sortfield: searchParams.get('sortfield')
+      ? JSON.parse(String(searchParams.get('sortfield')))
+      : ['clock'],
+    sortorder: searchParams.get('sortorder')
+      ? JSON.parse(String(searchParams.get('sortorder')))
+      : ['DESC']
   };
 
   const { data, isLoading, isError, isFetching, refetch, isRefetching, ...rest } = useQuery({
     queryKey: ['problems', paramsStrToObj(search)],
-    queryFn: () => ApiService.AnyRequest(ProblemMethods.problemGet, defaultFilters),
+    queryFn: () => ApiService.AnyRequest(ProblemMethods.problemGetWithPagination, defaultFilters),
     select: (response) => {
       return {
-        data: response
+        data: get(response, 'data', {}),
+        pagination: get(response, 'pagination', {})
       };
     }
   });
@@ -87,116 +93,75 @@ const ProblemsPage = () => {
     refetch();
   }, [search]);
 
-  // filters
-
-  const {
-    handleSubmit,
-    control,
-    watch,
-    reset,
-    formState: { errors }
-  } = useForm<FormData>({
-    defaultValues: filterFields as Partial<FormData>
+  const methods = useForm<FilterFormData>({
+    defaultValues: filterFields as Partial<FilterFormData>
   });
+
+  const { handleSubmit, reset } = methods;
 
   const onReset = () => {
     setSearchParams((params) => {
-      params.forEach((value, key) => {
-        params.set(key, '');
-      });
-      return params;
+      // Create a new URLSearchParams object to preserve only necessary parameters
+      const preservedParams = new URLSearchParams();
+
+      // Preserve the 'page' parameter if it exists
+      if (params.has('page')) {
+        preservedParams.set('page', String(params.get('page')));
+      }
+
+      // Preserve the 'limit' parameter or set it to the default value
+      preservedParams.set('limit', params.get('limit') || String(config.DEFAULT_PAGE_SIZE));
+
+      return preservedParams;
     });
     reset();
   };
 
-  const onSubmit = async (values: FormData): Promise<void> => {
+  const onSubmit = async (values: FilterFormData): Promise<void> => {
     for (const [key, value] of Object.entries(values)) {
       if (value !== undefined && value !== null) {
         if (Array.isArray(value)) {
           searchParams.set(key, JSON.stringify(value));
         } else {
-          searchParams.set(key, value);
+          searchParams.set(key, String(value));
         }
       }
     }
+    searchParams.set('page', '1');
     setSearchParams(searchParams);
   };
 
-  const { hostGroupsOptions } = useHostGroups();
-
-  const SEVERITY_OPTIONS = useSeverity();
-
-  useEffect(() => {}, [JSON.stringify(watch)]);
+  const DATA_COLUMNS = useProblemsColumns({ defaultFilters });
+  const BREADCRUMB_ITEMS = useListBreadcrumbItems();
+  const TOTAL_COUNT = get(data, 'pagination.total_count', 1);
 
   return (
     <StyledPage>
       <Row gutter={[14, 14]}>
         <Col span={24}>
-          <CustomTitle>{t('Problems', { ns: 'common' })}</CustomTitle>
+          <Flex align="center" justify="space-between" style={{ height: '100%' }}>
+            <CustomTitle>{t('Problems', { ns: 'common' })}</CustomTitle>
+            <Flex gap="middle">
+              <FilterButton onClick={() => setFilterOpen(true)} />
+              <CreateButton label={t('Create', { ns: 'common' })} />
+            </Flex>
+          </Flex>
         </Col>
         <Col span={24}>
           <CustomBreadCrumb items={BREADCRUMB_ITEMS} />
         </Col>
         <Col span={24} style={{ marginTop: '34px' }}>
-          <Row gutter={[24, 24]}>
-            <Col span={24}>
-              <Form
-                layout="vertical"
-                name="login-form"
-                size="small"
-                onFinish={handleSubmit(onSubmit)}>
-                <Row gutter={[16, 16]}>
-                  <Col span={4}>
-                    <CustomAutoComplete
-                      mode={'multiple'}
-                      options={hostGroupsOptions}
-                      label="Host groups"
-                      name="groupids"
-                      control={control}
-                      errors={errors}
-                      required={false}
-                      onChange={(value: any) => {
-                        searchParams.set('groupids', JSON.stringify(value));
-                        setSearchParams(searchParams);
-                      }}
-                    />
-                  </Col>
-                  <Col span={6}>
-                    <CustomCheckboxGroup
-                      options={SEVERITY_OPTIONS}
-                      label="Severity"
-                      name="severities"
-                      control={control}
-                      errors={errors}
-                      required={false}
-                      onChange={(value: any) => {
-                        searchParams.set('severities', JSON.stringify(value));
-                        setSearchParams(searchParams);
-                      }}
-                    />
-                  </Col>
-                  <Col span={4} offset={10}>
-                    <Flex align="end" justify="end" style={{ height: '100%' }}>
-                      <CustomButton
-                        type="primary"
-                        size="middle"
-                        onClick={() => setFilterOpen(true)}>
-                        ADVANCED FILTER
-                      </CustomButton>
-                    </Flex>
-                  </Col>
-                </Row>
-              </Form>
-            </Col>
-            <Col span={24}>
-              <CustomDataTable
-                rowKey={'eventid'}
-                columns={PROBLEMS_COLUMNS}
-                data={get(data, 'data', [])}
-                loading={isLoading || isRefetching}
-              />
-            </Col>
-          </Row>
+          <CustomDataTable
+            rowKey={'eventid'}
+            columns={DATA_COLUMNS}
+            dataSource={get(data, 'data', [])}
+            loading={isLoading || isRefetching}
+            pagination={{
+              current: defaultFilters.page,
+              pageSize: defaultFilters.limit,
+              total: TOTAL_COUNT
+            }}
+          />
           <CustomFilterDrawer
             open={filterOpen}
             onClose={() => setFilterOpen(false)}
@@ -204,52 +169,9 @@ const ProblemsPage = () => {
             onReset={onReset}
             loading={isLoading}
             disabled={isLoading || isRefetching}>
-            <Row gutter={[16, 16]}>
-              <Col span={24}>
-                <CustomRadioButtons
-                  options={[
-                    {
-                      label: 'Recent problems',
-                      value: -1
-                    },
-                    {
-                      label: 'Problems',
-                      value: 0
-                    },
-                    {
-                      label: 'History',
-                      value: 1
-                    }
-                  ]}
-                  label="Show"
-                  name="status"
-                  control={control}
-                  errors={errors}
-                  required={false}
-                />
-              </Col>
-              <Col span={24}>
-                <CustomAutoComplete
-                  mode={'multiple'}
-                  options={hostGroupsOptions}
-                  label="Host groups"
-                  name="groupids"
-                  control={control}
-                  errors={errors}
-                  required={false}
-                />
-              </Col>
-              <Col span={24}>
-                <CustomCheckboxGroup
-                  options={SEVERITY_OPTIONS}
-                  label="Severity"
-                  name="severities"
-                  control={control}
-                  errors={errors}
-                  required={false}
-                />
-              </Col>
-            </Row>
+            <FormProvider {...methods}>
+              <FilterForm />
+            </FormProvider>
           </CustomFilterDrawer>
         </Col>
       </Row>

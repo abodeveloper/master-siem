@@ -4,11 +4,13 @@ enum AuthMethods {
 }
 
 enum ProblemMethods {
-  problemGet = 'problem.get'
+  problemGet = 'problem.get',
+  problemGetWithPagination = 'problem.get_with_pagination'
 }
 
 enum HostMethods {
   hostGet = 'host.get',
+  hostGetWithPagination = 'host.get_with_pagination',
   hostCreate = 'host.create',
   hostUpdate = 'host.update',
   hostDelete = 'host.delete'
@@ -21,4 +23,9 @@ enum HostGroupMethods {
   hostGroupDelete = 'hostgroup.delete'
 }
 
-export { AuthMethods, HostMethods, HostGroupMethods, ProblemMethods };
+enum SettingsMethods {
+  settingsGet = 'settings.get',
+  settingsUpdate = 'settings.update'
+}
+
+export { AuthMethods, HostMethods, HostGroupMethods, ProblemMethods, SettingsMethods };

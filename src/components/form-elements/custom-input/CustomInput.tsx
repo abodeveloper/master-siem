@@ -1,77 +1,18 @@
-import { Form, Input } from 'antd';
-import { ReactNode } from 'react';
-import { Controller } from 'react-hook-form';
+import { Input, InputProps, InputRef } from 'antd';
+import styled from 'styled-components';
+import React from 'react';
 
-export interface CustomInputProps {
-  size?: 'small' | 'middle' | 'large';
-  label?: string;
-  control?: any;
-  errors?: any;
-  name: string;
-  placeholder?: string;
-  type?: string;
-  wrapperCol?: object;
-  labelCol?: object;
-  suffix?: ReactNode;
-  prefix?: ReactNode;
-  required?: boolean;
-  onChange?: (value: string) => void;
+export interface CustomInputProps extends InputProps {
+  placeholder?: string | undefined | any;
 }
 
-const CustomInput: React.FC<CustomInputProps> = ({
-  label = '',
-  type = 'text',
-  size = 'large',
-  placeholder = '',
-  required = false,
-  onChange,
-  ...rest
-}) => {
-  return (
-    <Form.Item
-      label={label}
-      labelCol={rest.labelCol}
-      wrapperCol={rest.wrapperCol}
-      validateStatus={rest.errors[rest.name] ? 'error' : ''}
-      help={rest.errors[rest.name]?.message}
-      required={required}>
-      <Controller
-        name={rest.name}
-        control={rest.control}
-        render={({ field }) => (
-          <>
-            {type === 'password' ? (
-              <Input.Password
-                {...field}
-                {...rest}
-                size={size}
-                type={type}
-                placeholder={placeholder}
-                className={rest.errors[rest.name] ? 'error' : ''}
-                onChange={(e) => {
-                  field.onChange(e.target.value);
-                  if (onChange) onChange(e.target.value);
-                }}
-              />
-            ) : (
-              <Input
-                {...field}
-                {...rest}
-                size={size}
-                type={type}
-                placeholder={placeholder}
-                className={rest.errors[rest.name] ? 'error' : ''}
-                onChange={(e) => {
-                  field.onChange(e.target.value);
-                  if (onChange) onChange(e.target.value);
-                }}
-              />
-            )}
-          </>
-        )}
-      />
-    </Form.Item>
-  );
-};
+const StyledElement = styled(Input)`
+  // Stil qoshishingiz mumkin, hozircha bo'sh qoldirilgan
+`;
+
+const CustomInput = React.forwardRef<InputRef, CustomInputProps>(({ size = 'large', ...rest }, ref) => {
+    return <StyledElement size={size} {...rest} ref={ref} />;
+  }
+);
 
 export default CustomInput;

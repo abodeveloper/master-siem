@@ -1,5 +1,5 @@
 import { request } from './request';
-import { AuthMethods } from './Methods';
+import { AuthMethods, SettingsMethods } from './Methods';
 
 class ApiService {
   static Login = (data: {}): any => {
@@ -8,6 +8,10 @@ class ApiService {
 
   static GetMe = (token: string) => {
     return request.post(AuthMethods.checkAuthentication, { sessionid: token });
+  };
+
+  static GetSettings = () => {
+    return request.post(SettingsMethods.settingsGet, { output: 'extend' });
   };
 
   static AnyRequest = (method: string, params: object) => {

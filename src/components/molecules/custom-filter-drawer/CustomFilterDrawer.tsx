@@ -2,8 +2,8 @@ import React from 'react';
 import styled from 'styled-components';
 import { Col, Divider, Drawer, Flex, Form, Row } from 'antd';
 import { useTranslation } from 'react-i18next';
-import CustomButton from 'components/Atoms/custom-button/CustomButton';
-import CustomDivider from 'components/Atoms/custom-divider/CustomDivider';
+import CustomButton from 'components/atoms/custom-button/CustomButton';
+import CustomDivider from 'components/atoms/custom-divider/CustomDivider';
 
 const StyledCustomFilterDrawer = styled(Drawer)`
   position: relative;

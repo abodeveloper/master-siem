@@ -91,7 +91,30 @@ const ITEMS: MenuItem[] = [
     key: 'administration',
     label: 'Administration',
     icon: <RiAdminFill size={20} />,
-    children: [{ key: '/administration/proxies', label: 'Proxies' }]
+    children: [
+      {
+        key: 'general',
+        label: 'General',
+        children: [
+          { key: '/administration/general/gui', label: 'GUI' },
+          { key: '/administration/general/autoregistration', label: 'Autoregistration' },
+          { key: '/administration/general/housekeeping', label: 'Housekeeping' },
+          { key: '/administration/general/audit-log', label: 'Audit log' },
+          { key: '/administration/general/images', label: 'Images' },
+          { key: '/administration/general/icon-mapping', label: 'Icon mapping' },
+          { key: '/administration/general/regular-expressions', label: 'Regular expressions' },
+          { key: '/administration/general/macros', label: 'Macros' },
+          {
+            key: '/administration/general/trigger-displaying-options',
+            label: 'Trigger-displaying-options'
+          },
+          { key: '/administration/general/geographical-maps', label: 'Geographical maps' },
+          { key: '/administration/general/modules', label: 'Modules' },
+          { key: '/administration/general/api-tokens', label: 'API tokens' },
+          { key: '/administration/general/other', label: 'Other' }
+        ]
+      }
+    ]
   }
 ];
 

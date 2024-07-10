@@ -1,135 +1,42 @@
-import type { TableProps } from 'antd';
-import { Button, Card, Col, Flex, Form, Row, Space, Tag } from 'antd';
+import { Col, Flex, Row } from 'antd';
 import ApiService from 'api/ApiService';
 import { HostMethods } from 'api/Methods';
-import CustomAutoComplete from 'components/form-elements/CustomAutoComplete';
-import CustomCheckboxGroup from 'components/form-elements/CustomCheckboxGroup';
-import CustomRadioButtons from 'components/form-elements/CustomRadioButtons';
-import CustomTags from 'components/form-elements/CustomTags';
-import CustomInput from 'components/form-elements/custom-input/CustomInput';
+import CustomBreadCrumb from 'components/atoms/custom-breadcrumb/CustomBreadCrumb';
+import CreateButton from 'components/molecules/create-button/CreateButton';
 import CustomDataTable from 'components/molecules/custom-data-table/CustomDataTable';
-import { HostInterfaceAvailableEnum } from 'enums/host-interface-available.enum';
-import { HostInterfaceTypeEnum } from 'enums/host-interface-type.enum';
-import useHostGroups from 'hooks/api/useHostGroups';
-import useSeverity from 'hooks/useSeverity';
+import CustomFilterDrawer from 'components/molecules/custom-filter-drawer/CustomFilterDrawer';
+import CustomTitle from 'components/molecules/custom-title/CustomTitle';
+import FilterButton from 'components/molecules/filter-button/FilterButton';
 import { get, isEmpty } from 'lodash';
-import React, { useEffect } from 'react';
-import { useForm } from 'react-hook-form';
+import { useEffect, useState } from 'react';
+import { FormProvider, useForm } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
 import { useQuery } from 'react-query';
-import { Link, useLocation, useSearchParams } from 'react-router-dom';
+import { useLocation, useSearchParams } from 'react-router-dom';
+import styled from 'styled-components';
+import config from 'utils/config';
 import { paramsStrToObj } from 'utils/helper';
+import FilterForm from './_components/FilterForm';
+import { useListBreadcrumbItems } from './breadcrumbs/useListBreadcrumbItems';
+import { useHostsColumns } from './useHostsColumns';
 
-type ColumnsType = TableProps['columns'];
+const StyledPage = styled.div``;
 
-const columns: ColumnsType = [
-  {
-    title: 'Name',
-    dataIndex: 'host',
-    // sorter: (a, b) => a.name.length - b.name.length,
-    sorter: (a, b) => a.host.localeCompare(b.host),
-    width: '10%'
-  },
-  {
-    title: 'Interfaces',
-    dataIndex: 'interfaces',
-    render: (interfaces) => `${get(interfaces[0], 'ip', '')}: ${get(interfaces[0], 'port', '')}`
-  },
-  {
-    title: 'Availability',
-    dataIndex: 'interfaces',
-    render: (interfaces) => {
-      const type = get(interfaces[0], 'type', '');
-      const available = get(interfaces[0], 'available', false);
-      let color = '';
-      let typeText = '';
-      switch (type) {
-        case HostInterfaceTypeEnum.Agent:
-          typeText = 'Agent';
-          break;
-        case HostInterfaceTypeEnum.SNMP:
-          typeText = 'SNMP';
-          break;
-        case HostInterfaceTypeEnum.JMX:
-          typeText = 'JMX';
-          break;
-        case HostInterfaceTypeEnum.IPMI:
-          typeText = 'IPMI';
-          break;
-      }
-      switch (available) {
-        case HostInterfaceAvailableEnum.available:
-          color = 'green';
-          break;
-        case HostInterfaceAvailableEnum.unavailable:
-          color = 'red';
-          break;
-        case HostInterfaceAvailableEnum.unknown:
-          color = 'black';
-          break;
-      }
-      return <Tag color={color}>{typeText}</Tag>;
-    }
-  },
-  {
-    title: 'Status',
-    dataIndex: 'status',
-    // filters: [
-    //   { text: 'Enabled', value: '0' },
-    //   { text: 'Disabled', value: '1' }
-    // ],
-    render: (status) => {
-      switch (status) {
-        case '0':
-          return <span style={{ color: 'green' }}>Enabled</span>;
-        case '1':
-          return <span style={{ color: 'red' }}>Disabled</span>;
-      }
-    }
-  },
-  {
-    title: 'Tags',
-    dataIndex: 'inheritedTags',
-    render: (inheritedTags) => (
-      <>
-        {inheritedTags.map((item: any, index: number) => (
-          <Tag key={index} style={{ marginBottom: '5px' }}>
-            {item.tag}: {item.value}
-          </Tag>
-        ))}
-      </>
-    )
-  },
-  {
-    title: 'Latest data',
-    dataIndex: 'items',
-    render: (items, item) => (
-      <Link
-        to={{
-          pathname: '/monitoring/latest-data',
-          search: `?hostids=${item.hostid}`
-        }}>
-        Latest data {items?.length}
-      </Link>
-    ),
-    sorter: (a, b) => a.items.length - b.items.length
-  },
-  {
-    title: 'Dashboards',
-    dataIndex: 'dashboards',
-    render: (dashboards, item) => (
-      <Link to={`${item.hostid}/dashboards`}>Dashboards {dashboards?.length}</Link>
-    )
-  },
-  {
-    title: 'Graphs',
-    dataIndex: 'graphs',
-    render: (graphs, item) => <Link to={`${item.hostid}/graphs`}>Graphs {graphs?.length}</Link>
-  }
-];
+type FilterFormData = {
+  severities: string[];
+  groupids: string[];
+  recent: boolean;
+  name: string;
+  ip: string;
+  dns: string;
+  port: string;
+  status: string | number;
+};
 
-const HostsPage: React.FC = () => {
+const HostsPage = () => {
+  const { t } = useTranslation();
+  const [filterOpen, setFilterOpen] = useState(false);
   const { search } = useLocation();
-
   const [searchParams, setSearchParams] = useSearchParams();
 
   const filterFields = {
@@ -140,9 +47,8 @@ const HostsPage: React.FC = () => {
     status: searchParams.get('status') ? JSON.parse(String(searchParams.get('status'))) : -1,
     severities: searchParams.get('severities')
       ? JSON.parse(String(searchParams.get('severities')))
-      : [],
-    groupids: searchParams.get('groupids') ? JSON.parse(String(searchParams.get('groupids'))) : [],
-    tags: searchParams.get('tags') ? JSON.parse(String(searchParams.get('tags'))) : []
+      : null,
+    groupids: searchParams.get('groupids') ? JSON.parse(String(searchParams.get('groupids'))) : null
   };
 
   const defaultFilters = {
@@ -155,18 +61,12 @@ const HostsPage: React.FC = () => {
     selectDashboards: 'extend',
     selectProblems: 'extend',
 
-    // filters
-
+    //filters
     ...(get(filterFields, 'severities') && {
       severities: isEmpty(get(filterFields, 'severities')) ? null : get(filterFields, 'severities')
     }),
-
     ...(get(filterFields, 'groupids') && {
       groupids: isEmpty(get(filterFields, 'groupids')) ? null : get(filterFields, 'groupids')
-    }),
-
-    ...(get(filterFields, 'tags') && {
-      tags: isEmpty(get(filterFields, 'tags')) ? null : get(filterFields, 'tags')
     }),
 
     search: {
@@ -180,6 +80,7 @@ const HostsPage: React.FC = () => {
         dns: get(filterFields, 'dns')
       })
     },
+
     filter: {
       ...(get(filterFields, 'port') && {
         port: get(filterFields, 'port')
@@ -188,15 +89,28 @@ const HostsPage: React.FC = () => {
         get(filterFields, 'status') != -1 && {
           status: get(filterFields, 'status')
         })
-    }
+    },
+
+    //pagination
+    page: searchParams.get('page') ? searchParams.get('page') : 1,
+    limit: searchParams.get('limit') ? searchParams.get('limit') : config.DEFAULT_PAGE_SIZE,
+
+    // sort
+    sortfield: searchParams.get('sortfield')
+      ? JSON.parse(String(searchParams.get('sortfield')))
+      : ['name'],
+    sortorder: searchParams.get('sortorder')
+      ? JSON.parse(String(searchParams.get('sortorder')))
+      : ['DESC']
   };
 
   const { data, isLoading, isError, isFetching, refetch, isRefetching, ...rest } = useQuery({
     queryKey: ['hosts', paramsStrToObj(search)],
-    queryFn: () => ApiService.AnyRequest(HostMethods.hostGet, defaultFilters),
+    queryFn: () => ApiService.AnyRequest(HostMethods.hostGetWithPagination, defaultFilters),
     select: (response) => {
       return {
-        data: response
+        data: get(response, 'data', {}),
+        pagination: get(response, 'pagination', {})
       };
     }
   });
@@ -205,190 +119,89 @@ const HostsPage: React.FC = () => {
     refetch();
   }, [search]);
 
-  // filters
-
-  const {
-    handleSubmit,
-    control,
-    watch,
-    reset,
-    formState: { errors }
-  } = useForm<FormData>({
-    defaultValues: filterFields as Partial<FormData>
+  const methods = useForm<FilterFormData>({
+    defaultValues: filterFields as Partial<FilterFormData>
   });
+
+  const { handleSubmit, reset } = methods;
 
   const onReset = () => {
     setSearchParams((params) => {
-      params.forEach((value, key) => {
-        params.set(key, '');
-      });
-      return params;
+      // Create a new URLSearchParams object to preserve only necessary parameters
+      const preservedParams = new URLSearchParams();
+
+      // Preserve the 'page' parameter if it exists
+      if (params.has('page')) {
+        preservedParams.set('page', String(params.get('page')));
+      }
+
+      // Preserve the 'limit' parameter or set it to the default value
+      preservedParams.set('limit', params.get('limit') || String(config.DEFAULT_PAGE_SIZE));
+
+      return preservedParams;
     });
     reset();
   };
 
-  const onSubmit = async (values: FormData): Promise<void> => {
+  const onSubmit = async (values: FilterFormData): Promise<void> => {
     for (const [key, value] of Object.entries(values)) {
       if (value !== undefined && value !== null) {
         if (Array.isArray(value)) {
           searchParams.set(key, JSON.stringify(value));
         } else {
-          searchParams.set(key, value);
+          searchParams.set(key, String(value));
         }
       }
     }
+    searchParams.set('page', '1');
     setSearchParams(searchParams);
   };
 
-  const { hostGroupsOptions } = useHostGroups();
-
-  const SEVERITY_OPTIONS = useSeverity();
-
-  useEffect(() => {}, [JSON.stringify(watch)]);
+  const DATA_COLUMNS = useHostsColumns({ defaultFilters });
+  const BREADCRUMB_ITEMS = useListBreadcrumbItems();
+  const TOTAL_COUNT = get(data, 'pagination.total_count', 1);
 
   return (
-    <Space direction="vertical" size="middle" style={{ width: '100%' }}>
-      <Card>
-        <Form
-          layout="vertical"
-          className="login-form"
-          name="login-form"
-          size="small"
-          onFinish={handleSubmit(onSubmit)}>
-          <Row gutter={[20, 10]}>
-            <Col span={8}>
-              <Row gutter={[0, 0]}>
-                <Col span={24}>
-                  <CustomInput
-                    label="Name"
-                    name="name"
-                    control={control}
-                    errors={errors}
-                    placeholder=""
-                    type="text"
-                    required={false}
-                  />
-                </Col>
-                <Col span={24}>
-                  <CustomAutoComplete
-                    mode={'multiple'}
-                    options={hostGroupsOptions}
-                    label="Host groups"
-                    name="groupids"
-                    control={control}
-                    errors={errors}
-                    required={false}
-                  />
-                </Col>
-                <Col span={24}>
-                  <CustomInput
-                    label="IP"
-                    name="ip"
-                    control={control}
-                    errors={errors}
-                    placeholder=""
-                    type="text"
-                    required={false}
-                  />
-                </Col>
-                <Col span={24}>
-                  <CustomInput
-                    label="DNS"
-                    name="dns"
-                    control={control}
-                    errors={errors}
-                    placeholder=""
-                    type="text"
-                    required={false}
-                  />
-                </Col>
-                <Col span={24}>
-                  <CustomInput
-                    label="Port"
-                    name="port"
-                    control={control}
-                    errors={errors}
-                    placeholder=""
-                    type="text"
-                    required={false}
-                  />
-                </Col>
-                <Col span={24}>
-                  <CustomCheckboxGroup
-                    options={SEVERITY_OPTIONS}
-                    label="Severity"
-                    name="severities"
-                    control={control}
-                    errors={errors}
-                    required={false}
-                  />
-                </Col>
-              </Row>
-            </Col>
-
-            <Col span={8}>
-              <Row gutter={[0, 0]}>
-                <Col span={24}>
-                  <CustomRadioButtons
-                    options={[
-                      {
-                        label: 'Any',
-                        value: -1
-                      },
-                      {
-                        label: 'Enabled',
-                        value: 0
-                      },
-                      {
-                        label: 'Disabled',
-                        value: 1
-                      }
-                    ]}
-                    label="Status"
-                    name="status"
-                    control={control}
-                    errors={errors}
-                    required={false}
-                  />
-                </Col>
-                <Col span={24}>
-                  <CustomTags
-                    label="Tags"
-                    name="tags"
-                    control={control}
-                    errors={errors}
-                    required={false}
-                  />
-                </Col>
-              </Row>
-            </Col>
-
-            <Col span={8}>
-              <Flex justify="end">
-                <Button onClick={() => onReset()} size="large" htmlType="button">
-                  Reset
-                </Button>
-                <Button
-                  size="large"
-                  type="primary"
-                  style={{ marginLeft: '20px' }}
-                  htmlType="submit"
-                  disabled={isLoading || isRefetching}
-                  loading={isRefetching}>
-                  Apply
-                </Button>
-              </Flex>
-            </Col>
-          </Row>
-        </Form>
-      </Card>
-      <CustomDataTable
-        rowKey={'hostid'}
-        columns={columns}
-        data={get(data, 'data', [])}
-        loading={isLoading || isRefetching}
-      />
-    </Space>
+    <StyledPage>
+      <Row gutter={[14, 14]}>
+        <Col span={24}>
+          <Flex align="center" justify="space-between" style={{ height: '100%' }}>
+            <CustomTitle>{t('Hosts', { ns: 'common' })}</CustomTitle>
+            <Flex gap="middle">
+              <FilterButton onClick={() => setFilterOpen(true)} />
+              <CreateButton label={t('Create host', { ns: 'common' })} />
+            </Flex>
+          </Flex>
+        </Col>
+        <Col span={24}>
+          <CustomBreadCrumb items={BREADCRUMB_ITEMS} />
+        </Col>
+        <Col span={24} style={{ marginTop: '34px' }}>
+          <CustomDataTable
+            rowKey={'eventid'}
+            columns={DATA_COLUMNS}
+            dataSource={get(data, 'data', [])}
+            loading={isLoading || isRefetching}
+            pagination={{
+              current: defaultFilters.page,
+              pageSize: defaultFilters.limit,
+              total: TOTAL_COUNT
+            }}
+          />
+          <CustomFilterDrawer
+            open={filterOpen}
+            onClose={() => setFilterOpen(false)}
+            onFinish={handleSubmit(onSubmit)}
+            onReset={onReset}
+            loading={isLoading}
+            disabled={isLoading || isRefetching}>
+            <FormProvider {...methods}>
+              <FilterForm />
+            </FormProvider>
+          </CustomFilterDrawer>
+        </Col>
+      </Row>
+    </StyledPage>
   );
 };
 

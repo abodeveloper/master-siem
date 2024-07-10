@@ -13,6 +13,10 @@ const DiscoveryRulePage = lazy(
   () => import('pages/monitoring/discovery/discovery-rule/DiscoveryRulePage')
 );
 
+// Administration pages
+const GuiPage = lazy(() => import('pages/administration/general/gui/GuiPage'));
+const ImagesPage = lazy(() => import('pages/administration/general/images/ImagesPage'));
+
 // Login page
 const LoginPage = lazy(() => import('pages/login/LoginPage'));
 
@@ -34,6 +38,21 @@ const Router = () => {
                 <Route path={'problems'} element={<ProblemsPage />} />
                 <Route path={'hosts'} element={<HostsPage />} />
               </Route>
+
+              <Route path={'administration'}>
+                <Route index element={<Navigate to="/administration/general" replace />} />
+
+                <Route path={'general'}>
+                  <Route index element={<Navigate to="/administration/general/gui" replace />} />
+                  <Route path={'gui'} index element={<GuiPage />} />
+                  <Route path={'images'} index element={<ImagesPage />} />
+                </Route>
+
+                <Route path={'dashboard'} index element={<DashboardPage />} />
+                <Route path={'problems'} element={<ProblemsPage />} />
+                <Route path={'hosts'} element={<HostsPage />} />
+              </Route>
+
               <Route path={'/'} element={<Navigate to={'/monitoring'} replace />} />
               <Route path={'*'} element={<NotFoundPage />} />
             </Route>

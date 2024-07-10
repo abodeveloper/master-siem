@@ -1,6 +1,7 @@
 import { get, set } from 'lodash';
+import { FieldErrors } from 'react-hook-form';
 
-const paramsStrToObj = (paramsStr: string = '') => {
+export const paramsStrToObj = (paramsStr: string = '') => {
   const params = {};
   paramsStr = paramsStr.slice(1);
   const paramsArr = paramsStr.split('&');
@@ -22,4 +23,46 @@ const paramsStrToObj = (paramsStr: string = '') => {
   return params;
 };
 
-export { paramsStrToObj, getValueOrNull };
+export function getSortOrderLabel(order: string): string {
+  if (order.toUpperCase() === 'ASC') {
+    return 'ascend';
+  } else if (order.toUpperCase() === 'DESC') {
+    return 'descend';
+  }
+  return '';
+}
+
+export function findSortOrderIndex(key: string, filters: any): any {
+  if (Array.isArray(filters?.sortfield)) {
+    const index = filters?.sortfield?.findIndex((field: any) => field === key);
+    if (index !== -1) {
+      return getSortOrderLabel(filters?.sortorder[index]);
+    }
+  } else {
+    return undefined;
+  }
+}
+
+interface ValidationStatus {
+  validateStatus: 'error' | undefined;
+  help: string;
+}
+
+export function getValidationStatus(
+  errors: FieldErrors<any> | undefined,
+  fieldName: string
+): ValidationStatus {
+  const defaultValidationStatus: ValidationStatus = {
+    validateStatus: undefined,
+    help: ''
+  };
+
+  if (errors && errors[fieldName]) {
+    return {
+      validateStatus: 'error',
+      help: errors[fieldName]?.message || ''
+    };
+  }
+
+  return defaultValidationStatus;
+}

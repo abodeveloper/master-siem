@@ -24,6 +24,10 @@ export const Header = styled(AntdHeader)`
 `;
 
 export const Menu = styled(AntdMenu)`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
   border: none;
   background-color: transparent;
 
@@ -43,8 +47,7 @@ export const Menu = styled(AntdMenu)`
       letter-spacing: -0.16px;
       color: ${(props) => props.theme.colors.textBaseSecondary};
       margin-inline-start: 6px;
-      padding: ${(props) => props.theme.spacing.spacing8}
-        ${(props) => props.theme.spacing.spacing12};
+      padding: 8px 12px;
       border-radius: ${(props) => props.theme.radius.radiusxl};
       border: 1px solid transparent;
       &:hover {
