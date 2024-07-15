@@ -14,8 +14,8 @@ class ApiService {
     return request.post(SettingsMethods.settingsGet, { output: 'extend' });
   };
 
-  static AnyRequest = (method: string, params: object) => {
-    return request.post(method, { ...params });
+  static AnyRequest = (method: string, params: object | []) => {
+    return request.post(method, params);
   };
 }
 

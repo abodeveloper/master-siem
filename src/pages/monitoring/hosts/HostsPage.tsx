@@ -19,13 +19,14 @@ import { paramsStrToObj } from 'utils/helper';
 import FilterForm from './_components/FilterForm';
 import { useListBreadcrumbItems } from './breadcrumbs/useListBreadcrumbItems';
 import { useHostsColumns } from './useHostsColumns';
+import CustomButton from 'components/atoms/custom-button/CustomButton';
+import useFooterElements from './useFooterElements';
 
 const StyledPage = styled.div``;
 
 type FilterFormData = {
   severities: string[];
   groupids: string[];
-  recent: boolean;
   name: string;
   ip: string;
   dns: string;
@@ -161,7 +162,8 @@ const HostsPage = () => {
   const BREADCRUMB_ITEMS = useListBreadcrumbItems();
   const TOTAL_COUNT = get(data, 'pagination.total_count', 1);
 
-  //asasas
+  const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
+  const footerElements = useFooterElements(selectedRowKeys, setSelectedRowKeys, refetch);
 
   return (
     <StyledPage>
@@ -178,9 +180,9 @@ const HostsPage = () => {
         <Col span={24}>
           <CustomBreadCrumb items={BREADCRUMB_ITEMS} />
         </Col>
-        <Col span={24} style={{ marginTop: '34px' }}>
+        <Col span={24} style={{ marginTop: '20px' }}>
           <CustomDataTable
-            rowKey={'eventid'}
+            rowKey={'hostid'}
             columns={DATA_COLUMNS}
             dataSource={get(data, 'data', [])}
             loading={isLoading || isRefetching}
@@ -189,6 +191,9 @@ const HostsPage = () => {
               pageSize: defaultFilters.limit,
               total: TOTAL_COUNT
             }}
+            footerElements={footerElements}
+            setSelectedRowKeys={setSelectedRowKeys}
+            selectedRowKeys={selectedRowKeys}
           />
           <CustomFilterDrawer
             open={filterOpen}

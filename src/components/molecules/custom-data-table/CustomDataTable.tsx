@@ -1,4 +1,4 @@
-import { Empty, Space, TableProps } from 'antd';
+import { Empty, Flex, Space, TableProps } from 'antd';
 import { get } from 'lodash';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -8,6 +8,9 @@ import { StyledCustomDataTable } from './CustomDataTable.styles';
 
 export interface CustomDataTableProps extends TableProps {
   dataSource?: any;
+  footerElements?: React.ReactNode;
+  setSelectedRowKeys?: (keys: React.Key[]) => void;
+  selectedRowKeys?: React.Key[];
 }
 
 const CustomDataTable: React.FC<CustomDataTableProps> = ({
@@ -17,30 +20,22 @@ const CustomDataTable: React.FC<CustomDataTableProps> = ({
   rowKey,
   size = 'large',
   loading = false,
+  footerElements,
+  setSelectedRowKeys,
+  selectedRowKeys,
   ...rest
 }) => {
   const { t } = useTranslation();
 
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
   const [tableData, setTableData] = useState<any[]>([]);
 
   useEffect(() => {
     setTableData(dataSource);
   }, [loading]);
 
-  const onSelectChange = (newSelectedRowKeys: React.Key[]) => {
-    setSelectedRowKeys(newSelectedRowKeys);
-  };
-
-  const rowSelection = {
-    selectedRowKeys,
-    onChange: onSelectChange
-  };
-
   const handleTableChange: TableProps['onChange'] = (pagination, filters, sorter) => {
-    console.log(sorter);
     setSearchParams((params) => {
       params.set('page', String(get(pagination, 'current', '')));
       params.set('limit', String(get(pagination, 'pageSize', '')));
@@ -68,9 +63,17 @@ const CustomDataTable: React.FC<CustomDataTableProps> = ({
           params.delete('sortorder');
         }
       }
-
       return params;
     });
+  };
+
+  const onSelectChange = (newSelectedRowKeys: React.Key[]) => {
+    setSelectedRowKeys?.(newSelectedRowKeys);
+  };
+
+  const rowSelection = {
+    selectedRowKeys,
+    onChange: onSelectChange
   };
 
   return (
@@ -81,18 +84,16 @@ const CustomDataTable: React.FC<CustomDataTableProps> = ({
             emptyText: (
               <Empty description={t('No data', { ns: 'common' })} style={{ padding: '50px 0' }} />
             )
-            // triggerDesc: t("Kamayish bo'yicha tartiblash uchun bosing", { ns: 'common' }),
-            // triggerAsc: t("O'sish bo'yicha tartiblash uchun bosing", { ns: 'common' }),
-            // cancelSort: t('Tartibni bekor qilish', { ns: 'common' })
           }}
           loading={loading}
           columns={columns}
           rowKey={rowKey}
-          rowSelection={rowSelection}
           style={{ maxWidth: '100%' }}
           scroll={{ x: true }}
           dataSource={tableData}
           bordered
+          size={size}
+          onChange={handleTableChange}
           pagination={
             pagination
               ? {
@@ -110,9 +111,15 @@ const CustomDataTable: React.FC<CustomDataTableProps> = ({
                 }
               : false
           }
-          size={size}
-          onChange={handleTableChange}
-          footer={() => <span>{`${selectedRowKeys.length} selected`}</span>}
+          rowSelection={footerElements ? rowSelection : undefined}
+          {...(footerElements && {
+            footer: () => (
+              <Flex align="center" gap="large">
+                <div>{`${selectedRowKeys?.length} selected`}</div>
+                {footerElements}
+              </Flex>
+            )
+          })}
           {...rest}
         />
       </>

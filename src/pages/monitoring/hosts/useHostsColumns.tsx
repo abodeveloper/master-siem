@@ -90,6 +90,7 @@ export const useHostsColumns = ({ defaultFilters }: any): ColumnsType => {
       {
         title: t('Tags', { ns: 'monitoring' }),
         dataIndex: 'inheritedTags',
+        width: 500,
         render: (inheritedTags) => (
           <>
             {inheritedTags.map((item: any, index: number) => (

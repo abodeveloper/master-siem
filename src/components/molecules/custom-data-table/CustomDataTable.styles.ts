@@ -25,6 +25,9 @@ export const StyledCustomDataTable = styled(Table)`
     }
 
     .ant-table-footer {
+      /* padding: 100px 0; */
+      padding-top: 20px;
+      padding-bottom: 20px;
     }
   }
 
