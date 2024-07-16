@@ -5,7 +5,7 @@ enum AuthMethods {
 
 enum ProblemMethods {
   problemGet = 'problem.get',
-  problemGetWithPagination = 'problem.get_with_pagination'
+  problemGetWithPagination = 'event.get_with_pagination'
 }
 
 enum HostMethods {

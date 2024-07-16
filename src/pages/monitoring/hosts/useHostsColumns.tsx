@@ -1,11 +1,12 @@
-import { Tag, type TableProps } from 'antd';
+import { Tag, type TableProps, Dropdown } from 'antd';
 import { HostInterfaceAvailableEnum } from 'enums/host-interface-available.enum';
 import { HostInterfaceTypeEnum } from 'enums/host-interface-type.enum';
-import { get } from 'lodash';
+import { get, isEmpty } from 'lodash';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { findSortOrderIndex } from 'utils/helper';
+import type { MenuProps } from 'antd';
 
 type ColumnsType = TableProps['columns'];
 
@@ -32,7 +33,75 @@ export const useHostsColumns = ({ defaultFilters }: any): ColumnsType => {
           | 'ascend'
           | 'descend'
           | undefined,
-        width: '10%'
+        width: '10%',
+        render: (name) => {
+          const items: MenuProps['items'] = [
+            {
+              key: '1',
+              // type: 'group',
+              label: 'HOST',
+              children: [
+                {
+                  label: <NavLink to={''}>{t('Inventory', { ns: 'monitoring' })}</NavLink>,
+                  key: '1-1'
+                },
+                {
+                  label: <NavLink to={''}>{t('Latest data', { ns: 'monitoring' })}</NavLink>,
+                  key: '1-2'
+                },
+                {
+                  label: <NavLink to={''}>{t('Problems', { ns: 'monitoring' })}</NavLink>,
+                  key: '1-3'
+                },
+                {
+                  label: <NavLink to={''}>{t('Graphs', { ns: 'monitoring' })}</NavLink>,
+                  key: '1-4'
+                },
+                {
+                  label: <NavLink to={''}>{t('Dashboards', { ns: 'monitoring' })}</NavLink>,
+                  key: '1-5'
+                },
+                {
+                  label: <NavLink to={''}>{t('Web', { ns: 'monitoring' })}</NavLink>,
+                  key: '1-6'
+                },
+                {
+                  label: <NavLink to={''}>{t('Configuration', { ns: 'monitoring' })}</NavLink>,
+                  key: '1-7'
+                }
+              ]
+            },
+            {
+              type: 'divider'
+            },
+            {
+              key: '2',
+              type: 'group',
+              label: 'SCRIPTS',
+              children: [
+                {
+                  label: (
+                    <NavLink to={''}>{t('Detect operating system', { ns: 'monitoring' })}</NavLink>
+                  ),
+                  key: '2-1'
+                },
+                {
+                  label: <NavLink to={''}>{t('Ping', { ns: 'monitoring' })}</NavLink>,
+                  key: '2-2'
+                },
+                {
+                  label: <NavLink to={''}>{t('Traceroute', { ns: 'monitoring' })}</NavLink>,
+                  key: '2-3'
+                }
+              ]
+            }
+          ];
+          return (
+            <Dropdown menu={{ items }} trigger={['click']}>
+              <a>{name}</a>
+            </Dropdown>
+          );
+        }
       },
       {
         title: t('Interfaces', { ns: 'monitoring' }),
@@ -69,7 +138,7 @@ export const useHostsColumns = ({ defaultFilters }: any): ColumnsType => {
               color = 'red';
               break;
             case HostInterfaceAvailableEnum.unknown:
-              color = 'black';
+              color = '';
               break;
           }
           return <Tag color={color}>{typeText}</Tag>;
@@ -81,16 +150,16 @@ export const useHostsColumns = ({ defaultFilters }: any): ColumnsType => {
         render: (status) => {
           switch (status) {
             case '0':
-              return <span style={{ color: 'green' }}>Enabled</span>;
+              return <span style={{ color: 'green' }}>{t('Enabled', { ns: 'monitoring' })}</span>;
             case '1':
-              return <span style={{ color: 'red' }}>Disabled</span>;
+              return <span style={{ color: 'red' }}>{t('Disabled', { ns: 'monitoring' })}</span>;
           }
         }
       },
       {
         title: t('Tags', { ns: 'monitoring' }),
         dataIndex: 'inheritedTags',
-        width: 500,
+        width: 400,
         render: (inheritedTags) => (
           <>
             {inheritedTags.map((item: any, index: number) => (
@@ -104,33 +173,65 @@ export const useHostsColumns = ({ defaultFilters }: any): ColumnsType => {
       {
         title: t('Latest Data', { ns: 'monitoring' }),
         dataIndex: 'items',
-        render: (items, item) => (
-          <Link
-            to={{
-              pathname: '/monitoring/latest-data',
-              search: `?hostids=${item.hostid}`
-            }}>
-            {t('Latest Data', { ns: 'monitoring' })} {items?.length}
-          </Link>
-        )
+        render: (items, item) => {
+          return (
+            <>
+              {!isEmpty(items) ? (
+                <Link
+                  to={{
+                    pathname: '/monitoring/latest-data',
+                    search: `?hostids=${item.hostid}`
+                  }}>
+                  {t('Latest Data', { ns: 'monitoring' })} {items?.length}
+                </Link>
+              ) : (
+                <span>{t('Latest Data', { ns: 'monitoring' })}</span>
+              )}
+            </>
+          );
+        }
       },
       {
         title: t('Dashboards', { ns: 'monitoring' }),
         dataIndex: 'dashboards',
-        render: (dashboards, item) => (
-          <Link to={`${item.hostid}/dashboards`}>
-            {t('Dashboards', { ns: 'monitoring' })} {dashboards?.length}
-          </Link>
-        )
+        render: (dashboards, item) => {
+          return (
+            <>
+              {!isEmpty(dashboards) ? (
+                <Link
+                  to={{
+                    pathname: '/monitoring/dashboards',
+                    search: `?hostids=${item.hostid}`
+                  }}>
+                  {t('Dashboards', { ns: 'monitoring' })} {dashboards?.length}
+                </Link>
+              ) : (
+                <span>{t('Dashboards', { ns: 'monitoring' })}</span>
+              )}
+            </>
+          );
+        }
       },
       {
         title: t('Graphs', { ns: 'monitoring' }),
         dataIndex: 'graphs',
-        render: (graphs, item) => (
-          <Link to={`${item.hostid}/graphs`}>
-            {t('Graphs', { ns: 'monitoring' })} {graphs?.length}
-          </Link>
-        )
+        render: (graphs, item) => {
+          return (
+            <>
+              {!isEmpty(graphs) ? (
+                <Link
+                  to={{
+                    pathname: '/monitoring/graphs',
+                    search: `?hostids=${item.hostid}`
+                  }}>
+                  {t('Graphs', { ns: 'monitoring' })} {graphs?.length}
+                </Link>
+              ) : (
+                <span>{t('Graphs', { ns: 'monitoring' })}</span>
+              )}
+            </>
+          );
+        }
       }
     ],
     [filters, search]

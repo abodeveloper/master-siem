@@ -1,5 +1,6 @@
 import { Tag, type TableProps } from 'antd';
 import useSeverityInfo from 'hooks/helpers/useSeverityInfo';
+import { get } from 'lodash';
 import { useEffect, useMemo, useState } from 'react';
 import { Trans } from 'react-i18next';
 import { useLocation } from 'react-router-dom';
@@ -19,17 +20,6 @@ export const useProblemsColumns = ({ defaultFilters }: any): ColumnsType => {
 
   return useMemo(
     () => [
-      {
-        title: 'ID',
-        dataIndex: 'eventid',
-        sorter: {
-          multiple: 2
-        },
-        defaultSortOrder: `${findSortOrderIndex('eventid', filters)}` as
-          | 'ascend'
-          | 'descend'
-          | undefined
-      },
       {
         title: <Trans ns="problems">Time</Trans>,
         dataIndex: 'clock',
@@ -52,8 +42,8 @@ export const useProblemsColumns = ({ defaultFilters }: any): ColumnsType => {
       },
       {
         title: <Trans ns="problems">Host</Trans>,
-        dataIndex: 'status',
-        render: (value) => <>Host name</>
+        dataIndex: 'hosts',
+        render: (hosts) => <>{get(hosts[0], 'name', '')}</>
       },
       {
         title: <Trans ns="problems">Problem</Trans>,
@@ -67,6 +57,7 @@ export const useProblemsColumns = ({ defaultFilters }: any): ColumnsType => {
       {
         title: <Trans ns="problems">Tags</Trans>,
         dataIndex: 'tags',
+        width: 400,
         render: (tags) => (
           <>
             {tags.map((item: any, index: number) => (

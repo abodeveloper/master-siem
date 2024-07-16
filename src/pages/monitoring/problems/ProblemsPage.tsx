@@ -46,6 +46,8 @@ const ProblemsPage = () => {
 
   const defaultFilters = {
     output: 'extend',
+    selectHosts: 'extend',
+    value: 1,
     selectTags: 'extend',
     selectInheritedTags: 'extend',
 
@@ -143,14 +145,13 @@ const ProblemsPage = () => {
             <CustomTitle>{t('Problems', { ns: 'common' })}</CustomTitle>
             <Flex gap="middle">
               <FilterButton onClick={() => setFilterOpen(true)} />
-              <CreateButton label={t('Create', { ns: 'common' })} />
             </Flex>
           </Flex>
         </Col>
         <Col span={24}>
           <CustomBreadCrumb items={BREADCRUMB_ITEMS} />
         </Col>
-        <Col span={24} style={{ marginTop: '34px' }}>
+        <Col span={24} style={{ marginTop: '20px' }}>
           <CustomDataTable
             rowKey={'eventid'}
             columns={DATA_COLUMNS}
