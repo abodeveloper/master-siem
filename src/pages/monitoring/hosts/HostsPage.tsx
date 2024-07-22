@@ -170,10 +170,10 @@ const HostsPage = () => {
       <Row gutter={[14, 14]}>
         <Col span={24}>
           <Flex align="center" justify="space-between" style={{ height: '100%' }}>
-            <CustomTitle>{t('Hosts', { ns: 'common' })}</CustomTitle>
+            <CustomTitle>{t('Hosts', { ns: 'monitoring' })}</CustomTitle>
             <Flex gap="middle">
               <FilterButton onClick={() => setFilterOpen(true)} />
-              <CreateButton label={t('Create host', { ns: 'common' })} />
+              <CreateButton label={t('Create host', { ns: 'monitoring' })} />
             </Flex>
           </Flex>
         </Col>

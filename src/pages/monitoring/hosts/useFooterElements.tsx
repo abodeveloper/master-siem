@@ -7,7 +7,7 @@ import { isEmpty } from 'lodash';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { QueryObserverResult, RefetchOptions, RefetchQueryFilters, useMutation } from 'react-query';
-import toast from 'services/toast.service';
+import toast from 'services/notification/toast';
 
 export const useFooterElements = (
   selectedRowKeys: React.Key[],

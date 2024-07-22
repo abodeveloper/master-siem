@@ -57,6 +57,7 @@ const lightTheme = {
     textBaseColor: 'rgba(15, 19, 36, 0.60)'
   },
   colors: {
+    colorPrimary: '#095FFC',
     textBasePrimary: '#14151A',
     textBaseSecondary: 'rgba(15, 19, 36, 0.60)',
     textBaseTertiary: 'rgba(13, 17, 38, 0.40)',

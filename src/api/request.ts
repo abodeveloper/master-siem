@@ -1,10 +1,10 @@
 import axios from 'axios';
 import { get, isEmpty, isEqual } from 'lodash';
-import toast from 'services/toast.service';
+import toast from 'services/notification/toast';
 import conf from 'utils/config';
 import { ErrorResponseMessagesEnum } from '../enums/error-response-codes.enum';
-import { RequestInterface } from '../interfaces/request.interface';
-import { ResponseInterface } from '../interfaces/response.interface';
+import { RequestInterface } from '../interfaces/common/request.interface';
+import { ResponseInterface } from '../interfaces/common/response.interface';
 import { AuthMethods } from './Methods';
 
 const noneAuthMethods: string[] = [AuthMethods.login, AuthMethods.checkAuthentication];

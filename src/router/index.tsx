@@ -8,7 +8,12 @@ import IsGuest from 'services/auth/IsGuest';
 // Monitoring pages
 const DashboardPage = lazy(() => import('pages/monitoring/dashboard/DashboardPage'));
 const ProblemsPage = lazy(() => import('pages/monitoring/problems/ProblemsPage'));
+
+// Host pages
 const HostsPage = lazy(() => import('pages/monitoring/hosts/HostsPage'));
+const CreateHostPage = lazy(() => import('pages/monitoring/hosts/create/CreateHostPage'));
+const UpdateHostPage = lazy(() => import('pages/monitoring/hosts/update/UpdateHostPage'));
+
 const DiscoveryRulePage = lazy(
   () => import('pages/monitoring/discovery/discovery-rule/DiscoveryRulePage')
 );
@@ -36,7 +41,12 @@ const Router = () => {
                 <Route index element={<Navigate to="/monitoring/dashboard" replace />} />
                 <Route path={'dashboard'} index element={<DashboardPage />} />
                 <Route path={'problems'} element={<ProblemsPage />} />
-                <Route path={'hosts'} element={<HostsPage />} />
+                <Route path="hosts">
+                  <Route index element={<HostsPage />} />
+                  {/* <Route path={`:id`} element={<HostDetailPage />} /> */}
+                  <Route path={`create`} element={<CreateHostPage />} />
+                  <Route path={`update/:id/`} element={<UpdateHostPage />} />
+                </Route>
               </Route>
 
               <Route path={'administration'}>
@@ -50,7 +60,6 @@ const Router = () => {
 
                 <Route path={'dashboard'} index element={<DashboardPage />} />
                 <Route path={'problems'} element={<ProblemsPage />} />
-                <Route path={'hosts'} element={<HostsPage />} />
               </Route>
 
               <Route path={'/'} element={<Navigate to={'/monitoring'} replace />} />

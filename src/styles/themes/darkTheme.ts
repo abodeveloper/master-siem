@@ -57,6 +57,7 @@ const darkTheme = {
     textBaseColor: 'rgba(255, 255, 255, 0.60)'
   },
   colors: {
+    colorPrimary: '#095FFC',
     textBasePrimary: '#FFF',
     textBaseSecondary: 'rgba(255, 255, 255, 0.60)',
     textBaseTertiary: 'rgba(255, 255, 255, 0.46)',

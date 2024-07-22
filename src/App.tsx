@@ -33,7 +33,8 @@ function App() {
 
   const config: ThemeConfig = {
     token: {
-      colorPrimary: '#000',
+      // colorPrimary: mode === 'light' ? '#000' : '#fff',
+      colorPrimary: '#095FFC',
       colorBgBase: THEME.globalColors.backgroundBaseColor,
       colorTextBase: THEME.globalColors.textBaseColor,
       borderRadius: 6,

@@ -1,5 +1,14 @@
 import { get, set } from 'lodash';
 import { FieldErrors } from 'react-hook-form';
+import toast from 'services/notification/toast';
+
+export function scrollToTop() {
+  window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+}
+
+export function handleSuccessNotification(successMessage = 'Muvaffaqiyatli bajarildi !') {
+  toast.setDuration(4).setMessage(successMessage).setDesc('').success();
+}
 
 export const paramsStrToObj = (paramsStr: string = '') => {
   const params = {};

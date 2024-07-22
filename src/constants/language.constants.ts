@@ -1,4 +1,4 @@
-import { LanguageInterface } from 'interfaces/language.interface';
+import { LanguageInterface } from 'interfaces/common/language.interface';
 
 export const LANGUAGES: LanguageInterface[] = [
   {

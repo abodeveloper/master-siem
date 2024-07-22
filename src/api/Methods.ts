@@ -23,9 +23,21 @@ enum HostGroupMethods {
   hostGroupDelete = 'hostgroup.delete'
 }
 
+enum TemplateMethods {
+  templateGet = 'template.get',
+  templateGetWithPagination = 'template.get_with_pagination'
+}
+
 enum SettingsMethods {
   settingsGet = 'settings.get',
   settingsUpdate = 'settings.update'
 }
 
-export { AuthMethods, HostMethods, HostGroupMethods, ProblemMethods, SettingsMethods };
+export {
+  AuthMethods,
+  TemplateMethods,
+  HostMethods,
+  HostGroupMethods,
+  ProblemMethods,
+  SettingsMethods
+};

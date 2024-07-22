@@ -11,7 +11,7 @@ import { Controller, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { useMutation } from 'react-query';
 import { useNavigate } from 'react-router-dom';
-import toast from 'services/toast.service';
+import toast from 'services/notification/toast';
 import useAuthStore from 'store/useAuthStore';
 import useSettingsStore from 'store/useSettingsStore';
 import useUserStore from 'store/useUserStore';

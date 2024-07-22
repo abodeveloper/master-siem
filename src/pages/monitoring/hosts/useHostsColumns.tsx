@@ -34,7 +34,7 @@ export const useHostsColumns = ({ defaultFilters }: any): ColumnsType => {
           | 'descend'
           | undefined,
         width: '10%',
-        render: (name) => {
+        render: (name, item, index) => {
           const items: MenuProps['items'] = [
             {
               key: '1',
@@ -66,7 +66,11 @@ export const useHostsColumns = ({ defaultFilters }: any): ColumnsType => {
                   key: '1-6'
                 },
                 {
-                  label: <NavLink to={''}>{t('Configuration', { ns: 'monitoring' })}</NavLink>,
+                  label: (
+                    <NavLink to={`update/${item.hostid}`}>
+                      {t('Configuration', { ns: 'monitoring' })}
+                    </NavLink>
+                  ),
                   key: '1-7'
                 }
               ]

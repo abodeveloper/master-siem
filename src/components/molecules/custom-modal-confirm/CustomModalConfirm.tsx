@@ -25,6 +25,7 @@ interface CustomModalConfirmProps {
   content?: string;
   isSuccess?: boolean | string;
   isLoading?: boolean;
+  quicklyClose?: boolean;
   onOk?: () => void;
   onCancel?: () => void;
 }
@@ -35,6 +36,7 @@ const CustomModalConfirm: React.FC<CustomModalConfirmProps> = ({
   content,
   isSuccess = true,
   isLoading = false,
+  quicklyClose = false,
   onOk,
   onCancel
 }) => {
@@ -48,6 +50,9 @@ const CustomModalConfirm: React.FC<CustomModalConfirmProps> = ({
   const handleOk = () => {
     if (onOk) {
       onOk();
+      if (quicklyClose) {
+        setIsModalVisible(false);
+      }
     }
   };
 
@@ -75,7 +80,7 @@ const CustomModalConfirm: React.FC<CustomModalConfirmProps> = ({
         title={
           <Flex align="center" gap="middle">
             <WarningOutlined />
-            {title || t('Tasdiqlash', { ns: 'common' })}
+            {title || t('Confirmation', { ns: 'common' })}
           </Flex>
         }
         open={isModalVisible}
@@ -83,7 +88,7 @@ const CustomModalConfirm: React.FC<CustomModalConfirmProps> = ({
         width={450}
         footer={[
           <CustomButton key="cancel" onClick={handleCancel}>
-            {t('Bekor qilish', { ns: 'common' })}
+            {t('Cancel', { ns: 'common' })}
           </CustomButton>,
           <CustomButton
             key="ok"
@@ -91,10 +96,10 @@ const CustomModalConfirm: React.FC<CustomModalConfirmProps> = ({
             onClick={handleOk}
             disabled={isLoading}
             loading={isLoading}>
-            {t('Tasdiqlash')}
+            {t('OK')}
           </CustomButton>
         ]}>
-        {content || t('Siz haqiqatdan buni bajarmoqchimisiz ?', { ns: 'common' })}
+        {content || t('Do you really want to do this?', { ns: 'common' })}
       </StyledElement>
     </>
   );

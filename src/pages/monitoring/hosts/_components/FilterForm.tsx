@@ -20,7 +20,7 @@ const FilterForm = () => {
   return (
     <Row gutter={[16, 16]}>
       <Col span={24}>
-        <Form.Item label={t('Status', { ns: 'problems' })} required={false}>
+        <Form.Item label={t('Status', { ns: 'monitoring' })} required={false}>
           <Controller
             name="status"
             control={control}
@@ -29,15 +29,15 @@ const FilterForm = () => {
                 {...field}
                 options={[
                   {
-                    label: t('Any', { ns: 'problems' }),
+                    label: t('Any', { ns: 'monitoring' }),
                     value: -1
                   },
                   {
-                    label: t('Enabled', { ns: 'problems' }),
+                    label: t('Enabled', { ns: 'monitoring' }),
                     value: 0
                   },
                   {
-                    label: t('Disabeld', { ns: 'problems' }),
+                    label: t('Disabeld', { ns: 'monitoring' }),
                     value: 1
                   }
                 ]}
@@ -47,52 +47,52 @@ const FilterForm = () => {
         </Form.Item>
       </Col>
       <Col span={24}>
-        <Form.Item label={t('Name', { ns: 'problems' })} required={false}>
+        <Form.Item label={t('Name', { ns: 'monitoring' })} required={false}>
           <Controller
             name="name"
             control={control}
             render={({ field }) => (
-              <CustomInput {...field} placeholder={t('Name', { ns: 'problems' })} />
+              <CustomInput {...field} placeholder={t('Name', { ns: 'monitoring' })} />
             )}
           />
         </Form.Item>
       </Col>
       <Col span={24}>
-        <Form.Item label={t('IP', { ns: 'problems' })} required={false}>
+        <Form.Item label={t('IP', { ns: 'monitoring' })} required={false}>
           <Controller
             name="ip"
             control={control}
             render={({ field }) => (
-              <CustomInput {...field} placeholder={t('IP', { ns: 'problems' })} />
+              <CustomInput {...field} placeholder={t('IP', { ns: 'monitoring' })} />
             )}
           />
         </Form.Item>
       </Col>
       <Col span={24}>
-        <Form.Item label={t('DNS', { ns: 'problems' })} required={false}>
+        <Form.Item label={t('DNS', { ns: 'monitoring' })} required={false}>
           <Controller
             name="dns"
             control={control}
             render={({ field }) => (
-              <CustomInput {...field} placeholder={t('DNS', { ns: 'problems' })} />
+              <CustomInput {...field} placeholder={t('DNS', { ns: 'monitoring' })} />
             )}
           />
         </Form.Item>
       </Col>
       <Col span={24}>
-        <Form.Item label={t('Port', { ns: 'problems' })} required={false}>
+        <Form.Item label={t('Port', { ns: 'monitoring' })} required={false}>
           <Controller
             name="port"
             control={control}
             render={({ field }) => (
-              <CustomInput {...field} placeholder={t('Port', { ns: 'problems' })} />
+              <CustomInput {...field} placeholder={t('Port', { ns: 'monitoring' })} />
             )}
           />
         </Form.Item>
       </Col>
 
       <Col span={24}>
-        <Form.Item label={t('Host groups', { ns: 'problems' })} required={false}>
+        <Form.Item label={t('Host groups', { ns: 'monitoring' })} required={false}>
           <Controller
             name="groupids"
             control={control}
@@ -103,7 +103,7 @@ const FilterForm = () => {
         </Form.Item>
       </Col>
       <Col span={24}>
-        <Form.Item label={t('Severity', { ns: 'problems' })} required={false}>
+        <Form.Item label={t('Severity', { ns: 'monitoring' })} required={false}>
           <Controller
             name="severities"
             control={control}

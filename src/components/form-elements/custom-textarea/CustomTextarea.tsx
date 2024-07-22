@@ -1,5 +1,6 @@
 import { Input } from 'antd';
 import { TextAreaProps } from 'antd/lib/input';
+import { useTranslation } from 'react-i18next';
 import styled from 'styled-components';
 
 const { TextArea } = Input;
@@ -11,10 +12,13 @@ const StyledElelement = styled(TextArea)`
 `;
 
 const CustomTextarea: React.FC<CustomTeaxtareaProps> = ({
-  autoSize = { minRows: 2, maxRows: 6 },
+  autoSize = { minRows: 4, maxRows: 6 },
   ...rest
 }) => {
-  return <StyledElelement autoSize={autoSize} allowClear {...rest} />;
+  const { t } = useTranslation();
+  return (
+    <StyledElelement placeholder={t('Description ....')} autoSize={autoSize} allowClear {...rest} />
+  );
 };
 
 export default CustomTextarea;
