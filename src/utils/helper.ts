@@ -76,3 +76,17 @@ export function getValidationStatus(
 
   return defaultValidationStatus;
 }
+
+export function getValidationStatusForArray(
+  errors: FieldErrors<any> | undefined,
+  arrayName: string,
+  index: number,
+  fieldName: string
+) {
+  return {
+    //@ts-ignore
+    validateStatus: errors[arrayName]?.[index]?.[fieldName] ? 'error' : '',
+    //@ts-ignore
+    help: errors[arrayName]?.[index]?.[fieldName]?.message || ''
+  };
+}

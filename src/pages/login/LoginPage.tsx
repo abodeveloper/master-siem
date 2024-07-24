@@ -138,7 +138,8 @@ const LoginPage: React.FC = () => {
                     type="primary"
                     style={{ width: '100%' }}
                     htmlType="submit"
-                    loading={isLoading}>
+                    loading={isLoading}
+                    disabled={isLoading}>
                     {t('SIGN IN', { ns: 'auth' })}
                   </CustomButton>
                 </Col>

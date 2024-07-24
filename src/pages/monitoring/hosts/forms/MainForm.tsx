@@ -10,6 +10,7 @@ import { useTranslation } from 'react-i18next';
 import { prepareHostDto } from 'services/prepare-data/host.dto';
 import * as yup from 'yup';
 import HostForm from './HostForm';
+import { useEffect } from 'react';
 
 const MainForm: React.FC<MainFormInterface<HostFormInterface>> = ({
   defaultValues = {},
@@ -23,7 +24,7 @@ const MainForm: React.FC<MainFormInterface<HostFormInterface>> = ({
 
   const validationSchema = yup.object().shape({
     host: yup.string().required('Field is required !'),
-    groups: yup.array().of(yup.string()).required('Field is required !'),
+    // groups: yup.array().of(yup.string()).required('Field is required !'),
     name: yup.string().optional()
   });
 
@@ -41,16 +42,19 @@ const MainForm: React.FC<MainFormInterface<HostFormInterface>> = ({
   const { reset, handleSubmit: handleFormSubmit } = methods;
 
   const handleReset = () => {
-    reset({});
+    reset({ interfaces: [] });
   };
 
   const onSubmit: SubmitHandler<HostFormInterface> = (values) => {
+    console.log(values);
     handleSubmit(prepareHostDto(values), handleReset);
   };
 
-  // useEffect(() => {
-  //   reset(defaultValues);
-  // }, [defaultValues]);
+  useEffect(() => {
+    if (updateButtons) {
+      reset(defaultValues);
+    }
+  }, [defaultValues]);
 
   return (
     <Form

@@ -29,7 +29,11 @@ const UpdateHostPage = () => {
   const updateElementState = useQuery({
     queryKey: ['host-one', id],
     queryFn: () =>
-      ApiService.AnyRequest(HostMethods.hostGet, { hostids: id, selectGroups: 'extend' }),
+      ApiService.AnyRequest(HostMethods.hostGet, {
+        hostids: id,
+        selectGroups: 'extend',
+        selectInterfaces: 'extend'
+      }),
     select: (response) => {
       if (isArray(response) && !isEmpty(response)) {
         return response[0];

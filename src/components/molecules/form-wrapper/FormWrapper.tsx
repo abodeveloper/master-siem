@@ -1,11 +1,9 @@
 import { Card, Result, Spin } from 'antd';
 import CustomButton from 'components/atoms/custom-button/CustomButton';
-import { t } from 'i18next';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-import { RiseLoader } from 'react-spinners';
-import styled, { useTheme } from 'styled-components';
+import styled from 'styled-components';
 
 const Styled = styled(Card)`
   border-radius: ${(props) => props.theme.radius.radiusmd};
