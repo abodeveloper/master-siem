@@ -8,6 +8,11 @@ enum ProblemMethods {
   problemGetWithPagination = 'event.get_with_pagination'
 }
 
+enum ItemMethods {
+  itemGet = 'item.get',
+  itemGetWithPagination = 'item.get_with_pagination'
+}
+
 enum HostMethods {
   hostGet = 'host.get',
   hostGetWithPagination = 'host.get_with_pagination',
@@ -37,6 +42,7 @@ export {
   AuthMethods,
   TemplateMethods,
   HostMethods,
+  ItemMethods,
   HostGroupMethods,
   ProblemMethods,
   SettingsMethods

@@ -18,9 +18,9 @@ import config from 'utils/config';
 import { paramsStrToObj } from 'utils/helper';
 import FilterForm from './_components/FilterForm';
 import { useListBreadcrumbItems } from './breadcrumbs/useListBreadcrumbItems';
-import { useHostsColumns } from './useHostsColumns';
-import CustomButton from 'components/atoms/custom-button/CustomButton';
 import useFooterElements from './useFooterElements';
+import { useHostsColumns } from './useHostsColumns';
+import ImportHosts from './_components/ImportHosts';
 
 const StyledPage = styled.div``;
 
@@ -126,6 +126,10 @@ const HostsPage = () => {
 
   const { handleSubmit, reset } = methods;
 
+  useEffect(() => {
+    reset(filterFields);
+  }, [search]);
+
   const onReset = () => {
     setSearchParams((params) => {
       // Create a new URLSearchParams object to preserve only necessary parameters
@@ -173,6 +177,7 @@ const HostsPage = () => {
             <CustomTitle>{t('Hosts', { ns: 'monitoring' })}</CustomTitle>
             <Flex gap="middle">
               <FilterButton onClick={() => setFilterOpen(true)} />
+              <ImportHosts refetch={refetch} />
               <CreateButton label={t('Create host', { ns: 'monitoring' })} />
             </Flex>
           </Flex>
@@ -185,7 +190,7 @@ const HostsPage = () => {
             rowKey={'hostid'}
             columns={DATA_COLUMNS}
             dataSource={get(data, 'data', [])}
-            loading={isLoading || isRefetching}
+            loading={isLoading}
             pagination={{
               current: defaultFilters.page,
               pageSize: defaultFilters.limit,

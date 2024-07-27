@@ -1,9 +1,10 @@
 import { Col, Form, Row } from 'antd';
+import { HostGroupMethods } from 'api/Methods';
 import CustomCheckboxGroup from 'components/form-elements/custom-checkbox-group/CustomCheckboxGroup';
 import CustomInput from 'components/form-elements/custom-input/CustomInput';
 import CustomRadioButtons from 'components/form-elements/custom-radio-buttons/CustomRadioButtons';
 import CustomSelect from 'components/form-elements/custom-select/CustomSelect';
-import useHostGroups from 'hooks/api/useHostGroups';
+import useOptions from 'hooks/api/useOptions';
 import useSeverity from 'hooks/options/useSeverity';
 import { Controller, useFormContext } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
@@ -14,7 +15,11 @@ const FilterForm = () => {
     control,
     formState: { errors }
   } = useFormContext();
-  const { hostGroupsOptions } = useHostGroups();
+  const { options: hostGroupsOptions } = useOptions({
+    method: HostGroupMethods.hostGroupGet,
+    params: {},
+    options: { label: 'name', value: 'groupid' }
+  });
   const SEVERITY_OPTIONS = useSeverity();
 
   return (

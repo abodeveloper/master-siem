@@ -23,9 +23,8 @@ const CustomSelect: React.FC<CustomSelectProps> = ({
       autoClearSearchValue={true}
       showSearch={true}
       virtual={false}
-      // placement={'topLeft'}
       optionFilterProp="label"
-      maxTagCount={'responsive'}
+      // maxTagCount={'responsive'}
       placeholder={placeholder}
       {...rest}
     />

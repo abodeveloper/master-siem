@@ -2,7 +2,6 @@ import { Col, Flex, Row } from 'antd';
 import ApiService from 'api/ApiService';
 import { ProblemMethods } from 'api/Methods';
 import CustomBreadCrumb from 'components/atoms/custom-breadcrumb/CustomBreadCrumb';
-import CreateButton from 'components/molecules/create-button/CreateButton';
 import CustomDataTable from 'components/molecules/custom-data-table/CustomDataTable';
 import CustomFilterDrawer from 'components/molecules/custom-filter-drawer/CustomFilterDrawer';
 import CustomTitle from 'components/molecules/custom-title/CustomTitle';
@@ -14,11 +13,11 @@ import { useTranslation } from 'react-i18next';
 import { useQuery } from 'react-query';
 import { useLocation, useSearchParams } from 'react-router-dom';
 import styled from 'styled-components';
+import config from 'utils/config';
 import { paramsStrToObj } from 'utils/helper';
 import FilterForm from './_components/FilterForm';
 import { useListBreadcrumbItems } from './breadcrumbs/useListBreadcrumbItems';
 import { useProblemsColumns } from './useProblemsColumns';
-import config from 'utils/config';
 
 const StyledPage = styled.div``;
 
@@ -101,6 +100,10 @@ const ProblemsPage = () => {
 
   const { handleSubmit, reset } = methods;
 
+  useEffect(() => {
+    reset(filterFields);
+  }, [search]);
+
   const onReset = () => {
     setSearchParams((params) => {
       // Create a new URLSearchParams object to preserve only necessary parameters
@@ -156,7 +159,7 @@ const ProblemsPage = () => {
             rowKey={'eventid'}
             columns={DATA_COLUMNS}
             dataSource={get(data, 'data', [])}
-            loading={isLoading || isRefetching}
+            loading={isLoading}
             pagination={{
               current: defaultFilters.page,
               pageSize: defaultFilters.limit,

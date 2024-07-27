@@ -53,14 +53,40 @@ const HostForm: React.FC<Props> = ({ readOnly }) => {
   });
 
   const handleMenuClick: MenuProps['onClick'] = (e) => {
-    if (Number(e.key) == 2) {
-      appendInterface({
-        type: e.key,
-        useip: '1',
-        details: { version: 1, community: '{$SNMP_COMMUNITY}', securitylevel: 0 }
-      });
-    } else {
-      appendInterface({ type: e.key, useip: '1' });
+    switch (Number(e.key)) {
+      case 1:
+        appendInterface({
+          type: e.key,
+          ip: '127.0.0.1',
+          port: '10050',
+          useip: '1'
+        });
+        break;
+      case 2:
+        appendInterface({
+          type: e.key,
+          ip: '127.0.0.1',
+          port: '161',
+          useip: '1',
+          details: { version: '1', community: '{$SNMP_COMMUNITY}', securitylevel: '0', bulk: true }
+        });
+        break;
+      case 3:
+        appendInterface({
+          type: e.key,
+          ip: '127.0.0.1',
+          port: '12345',
+          useip: '1'
+        });
+        break;
+      case 4:
+        appendInterface({
+          type: e.key,
+          ip: '127.0.0.1',
+          port: '623',
+          useip: '1'
+        });
+        break;
     }
   };
 
@@ -142,24 +168,6 @@ const HostForm: React.FC<Props> = ({ readOnly }) => {
                   {...field}
                   disabled={readOnly}
                   placeholder={t('Host name', { ns: 'monitoring' })}
-                />
-              )}
-            />
-          </Form.Item>
-        </Col>
-        <Col span={6}>
-          <Form.Item
-            label={t('Visible name', { ns: 'monitoring' })}
-            {...getValidationStatus(errors, 'name')}
-            required={false}>
-            <Controller
-              name="name"
-              control={control}
-              render={({ field }) => (
-                <CustomInput
-                  {...field}
-                  disabled={readOnly}
-                  placeholder={t('Visible name', { ns: 'monitoring' })}
                 />
               )}
             />
@@ -742,6 +750,24 @@ const HostForm: React.FC<Props> = ({ readOnly }) => {
                                               )}
                                             </>
                                           )}
+                                          <Col span={7}>
+                                            <Form.Item
+                                              label={t('Use bulk requests', { ns: 'monitoring' })}
+                                              {...getValidationStatusForArray(
+                                                errors,
+                                                'interfaces',
+                                                index,
+                                                'details.bulk'
+                                              )}>
+                                              <Controller
+                                                name={`interfaces.${index}.details.bulk`}
+                                                control={control}
+                                                render={({ field }) => (
+                                                  <CustomSwitch {...field} disabled={readOnly} />
+                                                )}
+                                              />
+                                            </Form.Item>
+                                          </Col>
                                         </Row>
                                       </Col>
                                       <Col span={3}>

@@ -184,12 +184,33 @@ export const useHostsColumns = ({ defaultFilters }: any): ColumnsType => {
                 <Link
                   to={{
                     pathname: '/monitoring/latest-data',
-                    search: `?hostids=${item.hostid}`
+                    search: `?hostids=${JSON.stringify([item.hostid])}`
                   }}>
                   {t('Latest Data', { ns: 'monitoring' })} {items?.length}
                 </Link>
               ) : (
                 <span>{t('Latest Data', { ns: 'monitoring' })}</span>
+              )}
+            </>
+          );
+        }
+      },
+      {
+        title: t('Problems', { ns: 'monitoring' }),
+        dataIndex: 'problems',
+        render: (problems, item) => {
+          return (
+            <>
+              {!isEmpty(problems) ? (
+                <Link
+                  to={{
+                    pathname: '/monitoring/problems',
+                    search: `?hostids=${item.hostid}`
+                  }}>
+                  {t('Problems', { ns: 'monitoring' })} {problems?.length}
+                </Link>
+              ) : (
+                <span>{t('Problems', { ns: 'monitoring' })}</span>
               )}
             </>
           );

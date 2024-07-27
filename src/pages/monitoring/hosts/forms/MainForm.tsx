@@ -4,13 +4,12 @@ import CustomButton from 'components/atoms/custom-button/CustomButton';
 import CustomTabs from 'components/atoms/custom-tabs/CustomTabs';
 import { HostFormInterface } from 'interfaces/api/host.interface';
 import { MainFormInterface } from 'interfaces/common/main-form.interface';
-import React from 'react';
+import React, { useEffect } from 'react';
 import { FormProvider, SubmitHandler, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { prepareHostDto } from 'services/prepare-data/host.dto';
 import * as yup from 'yup';
 import HostForm from './HostForm';
-import { useEffect } from 'react';
 
 const MainForm: React.FC<MainFormInterface<HostFormInterface>> = ({
   defaultValues = {},
@@ -24,8 +23,7 @@ const MainForm: React.FC<MainFormInterface<HostFormInterface>> = ({
 
   const validationSchema = yup.object().shape({
     host: yup.string().required('Field is required !'),
-    // groups: yup.array().of(yup.string()).required('Field is required !'),
-    name: yup.string().optional()
+    groups: yup.array().of(yup.string()).required('Field is required !')
   });
 
   const resolver = yupResolver(validationSchema);
