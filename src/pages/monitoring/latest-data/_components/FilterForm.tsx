@@ -28,18 +28,18 @@ const FilterForm = () => {
   return (
     <Row gutter={[16, 16]}>
       <Col span={24}>
-        <Form.Item label={t('Name', { ns: 'problems' })} required={false}>
+        <Form.Item label={t('Name', { ns: 'monitoring' })} required={false}>
           <Controller
             name="name"
             control={control}
             render={({ field }) => (
-              <CustomInput {...field} placeholder={t('Name', { ns: 'problems' })} />
+              <CustomInput {...field} placeholder={t('Name', { ns: 'monitoring' })} />
             )}
           />
         </Form.Item>
       </Col>
       <Col span={24}>
-        <Form.Item label={t('Host groups', { ns: 'problems' })} required={false}>
+        <Form.Item label={t('Host groups', { ns: 'monitoring' })} required={false}>
           <Controller
             name="groupids"
             control={control}
@@ -50,7 +50,7 @@ const FilterForm = () => {
         </Form.Item>
       </Col>
       <Col span={24}>
-        <Form.Item label={t('Hosts', { ns: 'problems' })} required={false}>
+        <Form.Item label={t('Hosts', { ns: 'monitoring' })} required={false}>
           <Controller
             name="hostids"
             control={control}

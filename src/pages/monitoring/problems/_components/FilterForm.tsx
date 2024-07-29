@@ -1,5 +1,5 @@
 import { Col, Form, Row } from 'antd';
-import { HostGroupMethods } from 'api/Methods';
+import { HostGroupMethods, HostMethods } from 'api/Methods';
 import CustomCheckboxGroup from 'components/form-elements/custom-checkbox-group/CustomCheckboxGroup';
 import CustomInput from 'components/form-elements/custom-input/CustomInput';
 import CustomRadioButtons from 'components/form-elements/custom-radio-buttons/CustomRadioButtons';
@@ -20,12 +20,17 @@ const FilterForm = () => {
     params: {},
     options: { label: 'name', value: 'groupid' }
   });
+  const { options: hostsOptions } = useOptions({
+    method: HostMethods.hostGet,
+    params: {},
+    options: { label: 'name', value: 'hostid' }
+  });
   const SEVERITY_OPTIONS = useSeverity();
 
   return (
     <Row gutter={[16, 16]}>
       <Col span={24}>
-        <Form.Item label={t('Show', { ns: 'problems' })} required={false}>
+        <Form.Item label={t('Show', { ns: 'monitoring' })} required={false}>
           <Controller
             name="recent"
             control={control}
@@ -34,11 +39,11 @@ const FilterForm = () => {
                 {...field}
                 options={[
                   {
-                    label: t('Recent problems', { ns: 'problems' }),
+                    label: t('Recent problems', { ns: 'monitoring' }),
                     value: false
                   },
                   {
-                    label: t('Problem', { ns: 'problems' }),
+                    label: t('Problem', { ns: 'monitoring' }),
                     value: true
                   }
                 ]}
@@ -48,18 +53,18 @@ const FilterForm = () => {
         </Form.Item>
       </Col>
       <Col span={24}>
-        <Form.Item label={t('Problem', { ns: 'problems' })} required={false}>
+        <Form.Item label={t('Problem', { ns: 'monitoring' })} required={false}>
           <Controller
             name="name"
             control={control}
             render={({ field }) => (
-              <CustomInput {...field} placeholder={t('Name', { ns: 'problems' })} />
+              <CustomInput {...field} placeholder={t('Name', { ns: 'monitoring' })} />
             )}
           />
         </Form.Item>
       </Col>
       <Col span={24}>
-        <Form.Item label={t('Host groups', { ns: 'problems' })} required={false}>
+        <Form.Item label={t('Host groups', { ns: 'monitoring' })} required={false}>
           <Controller
             name="groupids"
             control={control}
@@ -70,7 +75,18 @@ const FilterForm = () => {
         </Form.Item>
       </Col>
       <Col span={24}>
-        <Form.Item label={t('Severity', { ns: 'problems' })} required={false}>
+        <Form.Item label={t('Hosts', { ns: 'monitoring' })} required={false}>
+          <Controller
+            name="hostids"
+            control={control}
+            render={({ field }) => (
+              <CustomSelect {...field} options={hostsOptions} mode="multiple" />
+            )}
+          />
+        </Form.Item>
+      </Col>
+      <Col span={24}>
+        <Form.Item label={t('Severity', { ns: 'monitoring' })} required={false}>
           <Controller
             name="severities"
             control={control}

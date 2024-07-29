@@ -60,7 +60,7 @@ const HostsPage = () => {
     selectItems: 'extend',
     selectGraphs: 'extend',
     selectDashboards: 'extend',
-    selectProblems: 'extend',
+    selectTriggers: 'extend',
 
     //filters
     ...(get(filterFields, 'severities') && {

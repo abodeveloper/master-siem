@@ -21,7 +21,7 @@ export const useProblemsColumns = ({ defaultFilters }: any): ColumnsType => {
   return useMemo(
     () => [
       {
-        title: <Trans ns="problems">Time</Trans>,
+        title: <Trans ns="monitoring">Time</Trans>,
         dataIndex: 'clock',
         key: 'clock',
         width: '10%',
@@ -36,26 +36,26 @@ export const useProblemsColumns = ({ defaultFilters }: any): ColumnsType => {
         render: (clock) => <>{formatDateTime(clock)}</>
       },
       {
-        title: <Trans ns="problems">Severity</Trans>,
+        title: <Trans ns="monitoring">Severity</Trans>,
         dataIndex: 'severity',
         render: (severity) => <SeverityTag severity={severity} />
       },
       {
-        title: <Trans ns="problems">Host</Trans>,
+        title: <Trans ns="monitoring">Host</Trans>,
         dataIndex: 'hosts',
         render: (hosts) => <>{get(hosts[0], 'name', '')}</>
       },
       {
-        title: <Trans ns="problems">Problem</Trans>,
+        title: <Trans ns="monitoring">Problem</Trans>,
         dataIndex: 'name'
       },
       {
-        title: <Trans ns="problems">Duration</Trans>,
+        title: <Trans ns="monitoring">Duration</Trans>,
         dataIndex: 'status',
         render: (value, row) => <>{durationCounter(row.clock)}</>
       },
       {
-        title: <Trans ns="problems">Tags</Trans>,
+        title: <Trans ns="monitoring">Tags</Trans>,
         dataIndex: 'tags',
         width: 400,
         render: (tags) => (

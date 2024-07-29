@@ -1,4 +1,4 @@
-import { Tag, type TableProps, Dropdown } from 'antd';
+import { Tag, type TableProps, Dropdown, Button, Tooltip } from 'antd';
 import { HostInterfaceAvailableEnum } from 'enums/host-interface-available.enum';
 import { HostInterfaceTypeEnum } from 'enums/host-interface-type.enum';
 import { get, isEmpty } from 'lodash';
@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { findSortOrderIndex } from 'utils/helper';
 import type { MenuProps } from 'antd';
+import useSeverityInfo from 'hooks/helpers/useSeverityInfo';
 
 type ColumnsType = TableProps['columns'];
 
@@ -197,21 +198,88 @@ export const useHostsColumns = ({ defaultFilters }: any): ColumnsType => {
       },
       {
         title: t('Problems', { ns: 'monitoring' }),
-        dataIndex: 'problems',
-        render: (problems, item) => {
+        dataIndex: 'triggers',
+        render: (triggers, item) => {
+          let Not_classfield = 0;
+          let Information = 0;
+          let Warning = 0;
+          let Average = 0;
+          let High = 0;
+          let Disaster = 0;
+
+          const problems = triggers.filter(({ value }: any) => value === '1');
+
+          problems.forEach((element: any) => {
+            switch (get(element, 'priority', '')) {
+              case '0':
+                Not_classfield += 1;
+                break;
+              case '1':
+                Information += 1;
+                break;
+              case '2':
+                Warning += 1;
+                break;
+              case '3':
+                Average += 1;
+                break;
+              case '4':
+                High += 1;
+                break;
+              case '5':
+                Disaster += 1;
+                break;
+            }
+          });
+
           return (
             <>
-              {!isEmpty(problems) ? (
-                <Link
-                  to={{
-                    pathname: '/monitoring/problems',
-                    search: `?hostids=${item.hostid}`
-                  }}>
-                  {t('Problems', { ns: 'monitoring' })} {problems?.length}
-                </Link>
-              ) : (
-                <span>{t('Problems', { ns: 'monitoring' })}</span>
-              )}
+              <Link
+                to={{
+                  pathname: '/monitoring/problems',
+                  search: `?hostids=${JSON.stringify([item.hostid])}`
+                }}>
+                <Button.Group>
+                  {Disaster > 0 && (
+                    <SeverityButton
+                      hostid={get(item, 'hostid', '')}
+                      severity={'5'}
+                      count={Disaster}
+                    />
+                  )}
+                  {High > 0 && (
+                    <SeverityButton hostid={get(item, 'hostid', '')} severity={'4'} count={High} />
+                  )}
+                  {Average > 0 && (
+                    <SeverityButton
+                      hostid={get(item, 'hostid', '')}
+                      severity={'3'}
+                      count={Average}
+                    />
+                  )}
+                  {Warning > 0 && (
+                    <SeverityButton
+                      hostid={get(item, 'hostid', '')}
+                      severity={'2'}
+                      count={Warning}
+                    />
+                  )}
+                  {Information > 0 && (
+                    <SeverityButton
+                      hostid={get(item, 'hostid', '')}
+                      severity={'1'}
+                      count={Information}
+                    />
+                  )}
+                  {Not_classfield > 0 && (
+                    <SeverityButton
+                      hostid={get(item, 'hostid', '')}
+                      severity={'0'}
+                      count={Not_classfield}
+                    />
+                  )}
+                </Button.Group>
+              </Link>
             </>
           );
         }
@@ -260,5 +328,22 @@ export const useHostsColumns = ({ defaultFilters }: any): ColumnsType => {
       }
     ],
     [filters, search]
+  );
+};
+
+const SeverityButton = ({
+  hostid,
+  count,
+  severity
+}: {
+  hostid: string;
+  count: number;
+  severity: string;
+}) => {
+  const { severityName, severityColor } = useSeverityInfo({ severity });
+  return (
+    <Tooltip title={severityName}>
+      <Button style={{ backgroundColor: severityColor }}>{count}</Button>
+    </Tooltip>
   );
 };

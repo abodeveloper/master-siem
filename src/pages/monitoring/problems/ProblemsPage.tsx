@@ -24,6 +24,7 @@ const StyledPage = styled.div``;
 type FilterFormData = {
   severities: string[];
   groupids: string[];
+  hostids: string[];
   recent: boolean;
   name: string;
 };
@@ -40,13 +41,15 @@ const ProblemsPage = () => {
     severities: searchParams.get('severities')
       ? JSON.parse(String(searchParams.get('severities')))
       : null,
-    groupids: searchParams.get('groupids') ? JSON.parse(String(searchParams.get('groupids'))) : null
+    groupids: searchParams.get('groupids')
+      ? JSON.parse(String(searchParams.get('groupids')))
+      : null,
+    hostids: searchParams.get('hostids') ? JSON.parse(String(searchParams.get('hostids'))) : null
   };
 
   const defaultFilters = {
     output: 'extend',
     selectHosts: 'extend',
-    value: 1,
     selectTags: 'extend',
     selectInheritedTags: 'extend',
 
@@ -59,6 +62,13 @@ const ProblemsPage = () => {
     ...(get(filterFields, 'groupids') && {
       groupids: isEmpty(get(filterFields, 'groupids')) ? null : get(filterFields, 'groupids')
     }),
+    ...(get(filterFields, 'hostids') && {
+      hostids: isEmpty(get(filterFields, 'hostids')) ? null : get(filterFields, 'hostids')
+    }),
+
+    filter: {
+      value: 1
+    },
 
     search: {
       ...(get(filterFields, 'name') && {
@@ -145,7 +155,7 @@ const ProblemsPage = () => {
       <Row gutter={[14, 14]}>
         <Col span={24}>
           <Flex align="center" justify="space-between" style={{ height: '100%' }}>
-            <CustomTitle>{t('Problems', { ns: 'common' })}</CustomTitle>
+            <CustomTitle>{t('Problems', { ns: 'monitoring' })}</CustomTitle>
             <Flex gap="middle">
               <FilterButton onClick={() => setFilterOpen(true)} />
             </Flex>
