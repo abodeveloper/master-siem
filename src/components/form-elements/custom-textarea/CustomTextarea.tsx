@@ -16,9 +16,7 @@ const CustomTextarea: React.FC<CustomTeaxtareaProps> = ({
   ...rest
 }) => {
   const { t } = useTranslation();
-  return (
-    <StyledElelement placeholder={t('Description ....')} autoSize={autoSize} allowClear {...rest} />
-  );
+  return <StyledElelement placeholder={t('....')} autoSize={autoSize} allowClear {...rest} />;
 };
 
 export default CustomTextarea;

@@ -10,6 +10,8 @@ import { useTranslation } from 'react-i18next';
 import { prepareHostDto } from 'services/prepare-data/host.dto';
 import * as yup from 'yup';
 import HostForm from './HostForm';
+import IpmiForm from './IpmiForm';
+import InventoryForm from './InventoryForm';
 
 const MainForm: React.FC<MainFormInterface<HostFormInterface>> = ({
   defaultValues = {},
@@ -29,7 +31,8 @@ const MainForm: React.FC<MainFormInterface<HostFormInterface>> = ({
   const resolver = yupResolver(validationSchema);
 
   const mainDefaultValues = {
-    status: 1
+    status: 1,
+    inventory_mode: '-1'
   };
 
   const methods = useForm<HostFormInterface>({
@@ -68,7 +71,7 @@ const MainForm: React.FC<MainFormInterface<HostFormInterface>> = ({
               <HostForm readOnly={readOnly} />
             </Tabs.TabPane>
             <Tabs.TabPane tab={t('IPMI', { ns: 'monitoring' })} key="2">
-              IPMI
+              <IpmiForm readOnly={readOnly} />
             </Tabs.TabPane>
             <Tabs.TabPane tab={t('Tags', { ns: 'monitoring' })} key="3">
               Tags
@@ -77,7 +80,7 @@ const MainForm: React.FC<MainFormInterface<HostFormInterface>> = ({
               Macros
             </Tabs.TabPane>
             <Tabs.TabPane tab={t('Inventory', { ns: 'monitoring' })} key="5">
-              Inventory
+              <InventoryForm readOnly={readOnly} />
             </Tabs.TabPane>
             <Tabs.TabPane tab={t('Encryption', { ns: 'monitoring' })} key="6">
               Encryption
