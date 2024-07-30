@@ -1,10 +1,10 @@
-import { Tag, type TableProps, Dropdown, Button, Tooltip } from 'antd';
+import { Tag, type TableProps, Dropdown, Button, Tooltip, Flex } from 'antd';
 import { HostInterfaceAvailableEnum } from 'enums/host-interface-available.enum';
 import { HostInterfaceTypeEnum } from 'enums/host-interface-type.enum';
 import { get, isEmpty } from 'lodash';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { findSortOrderIndex } from 'utils/helper';
 import type { MenuProps } from 'antd';
 import useSeverityInfo from 'hooks/helpers/useSeverityInfo';
@@ -234,11 +234,16 @@ export const useHostsColumns = ({ defaultFilters }: any): ColumnsType => {
 
           return (
             <>
-              <Link
-                to={{
-                  pathname: '/monitoring/problems',
-                  search: `?hostids=${JSON.stringify([item.hostid])}`
-                }}>
+              <Flex vertical gap={'middle'}>
+                {!isEmpty(problems) && (
+                  <Link
+                    to={{
+                      pathname: '/monitoring/problems',
+                      search: `?hostids=${JSON.stringify([item.hostid])}`
+                    }}>
+                    {t('Problems', { ns: 'monitoring' })} {problems?.length}
+                  </Link>
+                )}
                 <Button.Group>
                   {Disaster > 0 && (
                     <SeverityButton
@@ -279,7 +284,7 @@ export const useHostsColumns = ({ defaultFilters }: any): ColumnsType => {
                     />
                   )}
                 </Button.Group>
-              </Link>
+              </Flex>
             </>
           );
         }
@@ -341,9 +346,20 @@ const SeverityButton = ({
   severity: string;
 }) => {
   const { severityName, severityColor } = useSeverityInfo({ severity });
+
+  const navigate = useNavigate();
+
   return (
     <Tooltip title={severityName}>
-      <Button style={{ backgroundColor: severityColor }}>{count}</Button>
+      <Button
+        style={{ backgroundColor: severityColor }}
+        onClick={() =>
+          navigate(
+            `/monitoring/problems?hostids=${JSON.stringify([hostid])}&severities=${JSON.stringify([severity])}`
+          )
+        }>
+        {count}
+      </Button>
     </Tooltip>
   );
 };

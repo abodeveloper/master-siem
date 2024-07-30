@@ -108,7 +108,7 @@ const ProblemsPage = () => {
     defaultValues: filterFields as Partial<FilterFormData>
   });
 
-  const { handleSubmit, reset } = methods;
+  const { handleSubmit, reset, watch } = methods;
 
   useEffect(() => {
     reset(filterFields);
@@ -149,6 +149,8 @@ const ProblemsPage = () => {
   const DATA_COLUMNS = useProblemsColumns({ defaultFilters });
   const BREADCRUMB_ITEMS = useListBreadcrumbItems();
   const TOTAL_COUNT = get(data, 'pagination.total_count', 1);
+
+  console.log(watch());
 
   return (
     <StyledPage>
