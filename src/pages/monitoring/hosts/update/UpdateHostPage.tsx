@@ -31,20 +31,20 @@ const UpdateHostPage = () => {
     queryFn: () =>
       ApiService.AnyRequest(HostMethods.hostGet, {
         hostids: id,
-        selectTriggers: 'extend',
-        selectHttpTests: 'extend',
-        selectDashboards: 'extend',
-        selectGraphs: 'extend',
+        // selectTriggers: 'extend',
+        // selectHttpTests: 'extend',
+        // selectDashboards: 'extend',
+        // selectGraphs: 'extend',
         selectGroups: 'extend',
-        selectItems: 'extend',
-        selectParentTemplates: 'extend',
-        selectMacros: 'extend',
+        // selectItems: 'extend',
+        // selectParentTemplates: 'extend',
+        // selectMacros: 'extend',
         selectInventory: 'extend',
         selectTemplates: 'extend',
-        selectInterfaces: 'extend',
-        selectValueMaps: 'extend',
-        selectInheritedTags: ['tag', 'value'],
-        selectTags: ['tag', 'value']
+        selectInterfaces: 'extend'
+        // selectValueMaps: 'extend',
+        // selectInheritedTags: ['tag', 'value'],
+        // selectTags: ['tag', 'value']
       }),
     select: (response) => {
       if (isArray(response) && !isEmpty(response)) {

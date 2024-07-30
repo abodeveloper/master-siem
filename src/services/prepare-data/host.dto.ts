@@ -35,8 +35,7 @@ export function prepareHostDto(item: HostFormInterface) {
         };
       }
     }),
-
-    tls_accept: get(item, 'tls_accept', []).reduce((accumulator: number, currentValue: string) => {
+    tls_accept: get(item, 'tls_accept', [])?.reduce((accumulator: number, currentValue: string) => {
       return accumulator + Number(currentValue);
     }, 0)
   };
