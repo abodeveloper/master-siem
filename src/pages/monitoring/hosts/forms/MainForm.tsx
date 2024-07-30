@@ -12,6 +12,7 @@ import * as yup from 'yup';
 import HostForm from './HostForm';
 import IpmiForm from './IpmiForm';
 import InventoryForm from './InventoryForm';
+import EncyriptionForm from './EncryptionForm';
 
 const MainForm: React.FC<MainFormInterface<HostFormInterface>> = ({
   defaultValues = {},
@@ -32,7 +33,9 @@ const MainForm: React.FC<MainFormInterface<HostFormInterface>> = ({
 
   const mainDefaultValues = {
     status: 1,
-    inventory_mode: '-1'
+    inventory_mode: '-1',
+    tls_connect: '1',
+    tls_accept: '1'
   };
 
   const methods = useForm<HostFormInterface>({
@@ -83,7 +86,7 @@ const MainForm: React.FC<MainFormInterface<HostFormInterface>> = ({
               <InventoryForm readOnly={readOnly} />
             </Tabs.TabPane>
             <Tabs.TabPane tab={t('Encryption', { ns: 'monitoring' })} key="6">
-              Encryption
+              <EncyriptionForm readOnly={readOnly} />
             </Tabs.TabPane>
             <Tabs.TabPane tab={t('Value mapping', { ns: 'monitoring' })} key="7">
               Value mapping

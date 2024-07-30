@@ -3,6 +3,7 @@ import { get } from 'lodash';
 
 export function prepareHostDto(item: HostFormInterface) {
   return {
+    ...item,
     host: get(item, 'host', ''),
     name: get(item, 'host', ''),
     groups: get(item, 'groups', []).map((item: string) => ({ groupid: item })),
@@ -33,24 +34,40 @@ export function prepareHostDto(item: HostFormInterface) {
           }
         };
       }
-    })
+    }),
+
+    tls_accept: get(item, 'tls_accept', []).reduce((accumulator: number, currentValue: string) => {
+      return accumulator + Number(currentValue);
+    }, 0)
   };
 }
 
 export function prepareHostForEditDto(item: HostInterface) {
   return {
+    ...item,
     host: get(item, 'host', ''),
     name: get(item, 'name', ''),
     groups: get(item, 'groups', []).map((item) => item.groupid),
     templates: get(item, 'templates', []).map((item) => item.templateid),
     description: get(item, 'description', ''),
     status: Number(get(item, 'status', 0)) === 1 ? false : true,
-    interfaces: get(item, 'interfaces', []).map((item) => ({
+    interfaces: get(item, 'interfaces', []).map((item: any) => ({
       ...item,
       details: {
         ...get(item, 'details', {}),
         bulk: Number(get(item, 'details.bulk', '')) === 1 ? true : false
       }
-    }))
+    })),
+
+    tls_accept:
+      get(item, 'tls_accept', '') === '7'
+        ? ['1', '2', '4']
+        : get(item, 'tls_accept', '') === '3'
+          ? ['1', '2']
+          : get(item, 'tls_accept', '') === '5'
+            ? ['1', '4']
+            : get(item, 'tls_accept', '') === '6'
+              ? ['2', '4']
+              : []
   };
 }
