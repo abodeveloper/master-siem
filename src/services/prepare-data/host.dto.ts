@@ -1,5 +1,5 @@
 import { HostFormInterface, HostInterface } from 'interfaces/api/host.interface';
-import { get } from 'lodash';
+import { get, isArray } from 'lodash';
 
 export function prepareHostDto(item: HostFormInterface) {
   return {
@@ -35,15 +35,19 @@ export function prepareHostDto(item: HostFormInterface) {
         };
       }
     }),
-    tls_accept: get(item, 'tls_accept', [])?.reduce((accumulator: number, currentValue: string) => {
-      return accumulator + Number(currentValue);
-    }, 0)
+    tls_accept: isArray(get(item, 'tls_accept', ''))
+      ? get(item, 'tls_accept', '')
+          ?.reduce((accumulator: number, currentValue: string) => {
+            return accumulator + Number(currentValue);
+          }, 0)
+          .toString()
+      : '1'
   };
 }
 
 export function prepareHostForEditDto(item: HostInterface) {
   return {
-    ...item,
+    //Host form
     host: get(item, 'host', ''),
     name: get(item, 'name', ''),
     groups: get(item, 'groups', []).map((item) => item.groupid),
@@ -58,6 +62,20 @@ export function prepareHostForEditDto(item: HostInterface) {
       }
     })),
 
+    //IPMI form
+    ipmi_authtype: get(item, 'ipmi_authtype', '-1'),
+    ipmi_password: get(item, 'ipmi_password', ''),
+    ipmi_privilege: get(item, 'ipmi_privilege', ''),
+    ipmi_username: get(item, 'ipmi_username', ''),
+
+    // Tags form
+    tags: get(item, 'tags', ''),
+
+    // Inventory form
+    inventory_mode: get(item, 'inventory_mode', '-1'),
+
+    // Encryption form
+    tls_connect: get(item, 'tls_connect', '1'),
     tls_accept:
       get(item, 'tls_accept', '') === '7'
         ? ['1', '2', '4']
@@ -67,6 +85,16 @@ export function prepareHostForEditDto(item: HostInterface) {
             ? ['1', '4']
             : get(item, 'tls_accept', '') === '6'
               ? ['2', '4']
-              : []
+              : get(item, 'tls_accept', '') === '1'
+                ? ['1']
+                : get(item, 'tls_accept', '') === '2'
+                  ? ['2']
+                  : get(item, 'tls_accept', '') === '4'
+                    ? ['4']
+                    : [],
+    tls_issuer: get(item, 'tls_issuer', ''),
+    tls_subject: get(item, 'tls_subject', ''),
+    tls_psk_identity: get(item, 'tls_issuer', ''),
+    tls_psk: get(item, 'tls_psk', '')
   };
 }

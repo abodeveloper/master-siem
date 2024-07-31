@@ -13,6 +13,7 @@ import HostForm from './HostForm';
 import IpmiForm from './IpmiForm';
 import InventoryForm from './InventoryForm';
 import EncyriptionForm from './EncryptionForm';
+import TagsForm from './TagsForm';
 
 const MainForm: React.FC<MainFormInterface<HostFormInterface>> = ({
   defaultValues = {},
@@ -35,7 +36,8 @@ const MainForm: React.FC<MainFormInterface<HostFormInterface>> = ({
     status: 1,
     inventory_mode: '-1',
     tls_connect: '1',
-    tls_accept: '1'
+    tls_accept: '1',
+    tags: [{ tag: '', value: '' }]
   };
 
   const methods = useForm<HostFormInterface>({
@@ -77,7 +79,7 @@ const MainForm: React.FC<MainFormInterface<HostFormInterface>> = ({
               <IpmiForm readOnly={readOnly} />
             </Tabs.TabPane>
             <Tabs.TabPane tab={t('Tags', { ns: 'monitoring' })} key="3">
-              Tags
+              <TagsForm readOnly={readOnly} />
             </Tabs.TabPane>
             <Tabs.TabPane tab={t('Macros', { ns: 'monitoring' })} key="4">
               Macros

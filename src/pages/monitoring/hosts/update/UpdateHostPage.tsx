@@ -41,10 +41,10 @@ const UpdateHostPage = () => {
         // selectMacros: 'extend',
         selectInventory: 'extend',
         selectTemplates: 'extend',
-        selectInterfaces: 'extend'
+        selectInterfaces: 'extend',
         // selectValueMaps: 'extend',
         // selectInheritedTags: ['tag', 'value'],
-        // selectTags: ['tag', 'value']
+        selectTags: ['tag', 'value']
       }),
     select: (response) => {
       if (isArray(response) && !isEmpty(response)) {
@@ -93,9 +93,9 @@ const UpdateHostPage = () => {
       scrollToTop();
       handleSuccessNotification(t('Host updated !') as string);
       navigate('/monitoring/hosts');
-      if (formReset) {
-        formReset();
-      }
+      // if (formReset) {
+      //   formReset();
+      // }
     },
     onError: (error: unknown) => {
       scrollToTop();
