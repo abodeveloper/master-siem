@@ -21,6 +21,20 @@ const DiscoveryRulePage = lazy(
 
 // Administration pages
 const GuiPage = lazy(() => import('pages/administration/general/gui/GuiPage'));
+const TriggerDisplayingOptionsPage = lazy(
+  () =>
+    import('pages/administration/general/trigger-displaying-options/TriggerDisplayingOptionsPage')
+);
+const HouseKeepingPage = lazy(
+  () => import('pages/administration/general/housekeeping/HouseKeepingPage')
+);
+const OtherConfigurationParametersPage = lazy(
+  () =>
+    import(
+      'pages/administration/general/other-configuration-parameters/OtherConfigurationParametersPage'
+    )
+);
+const MacrosPage = lazy(() => import('pages/administration/general/macros/MacrosPage'));
 const ImagesPage = lazy(() => import('pages/administration/general/images/ImagesPage'));
 
 // Login page
@@ -57,7 +71,19 @@ const Router = () => {
                 <Route path={'general'}>
                   <Route index element={<Navigate to="/administration/general/gui" replace />} />
                   <Route path={'gui'} index element={<GuiPage />} />
+                  <Route path={'housekeeping-and-audit-log'} index element={<HouseKeepingPage />} />
+                  <Route
+                    path={'trigger-displaying-options'}
+                    index
+                    element={<TriggerDisplayingOptionsPage />}
+                  />
+                  <Route
+                    path={'other-configuration-parameters'}
+                    index
+                    element={<OtherConfigurationParametersPage />}
+                  />
                   <Route path={'images'} index element={<ImagesPage />} />
+                  <Route path={'macros'} index element={<MacrosPage />} />
                 </Route>
 
                 <Route path={'dashboard'} index element={<DashboardPage />} />
