@@ -3,15 +3,15 @@ import ApiService from 'api/ApiService';
 import { UserMacrosMethods } from 'api/Methods';
 import CustomTitle from 'components/molecules/custom-title/CustomTitle';
 import FormWrapper from 'components/molecules/form-wrapper/FormWrapper';
-import { SettingsFormInterface } from 'interfaces/api/settings.inferface';
-import { get } from 'lodash';
+import { MacrosFormInterface } from 'interfaces/api/macros.interface';
+import { get, isEmpty } from 'lodash';
 import { useTranslation } from 'react-i18next';
 import { useMutation, useQuery } from 'react-query';
 import styled from 'styled-components';
 import { handleSuccessNotification, scrollToTop } from 'utils/helper';
 import UpdateForm from './forms/UpdateForm';
 
-export function prepareSettingsForEditDto(item: any) {
+export function prepareSettingsForEditDto(item: MacrosFormInterface[]) {
   return {
     macros: [...item]
   };
@@ -35,22 +35,56 @@ const MacrosPage = () => {
   });
 
   const mutationUpdate = useMutation({
-    mutationFn: (values: SettingsFormInterface) =>
+    mutationFn: (values: MacrosFormInterface) =>
       ApiService.AnyRequest(UserMacrosMethods.userMacroUpdateGlobal, { ...values }),
-    onSuccess: () => {
-      scrollToTop();
-      handleSuccessNotification(t('Updated !') as string);
-      updateElementState.refetch();
-    },
     onError: (error: unknown) => {
       scrollToTop();
       console.error(error);
     }
   });
 
-  const handleSubmit = async (values: SettingsFormInterface) => {
-    const { ...rest } = values;
-    await mutationUpdate.mutateAsync(rest);
+  const mutationCreate = useMutation({
+    mutationFn: (values: MacrosFormInterface) =>
+      ApiService.AnyRequest(UserMacrosMethods.userMacroCreateGlobal, { ...values }),
+    onError: (error: unknown) => {
+      scrollToTop();
+      console.error(error);
+    }
+  });
+
+  const mutationDelete = useMutation({
+    mutationFn: (values: MacrosFormInterface) =>
+      ApiService.AnyRequest(UserMacrosMethods.userMacroDeleteGlobal, { ...values }),
+    onError: (error: unknown) => {
+      scrollToTop();
+      console.error(error);
+    }
+  });
+
+  const handleSubmit = async (values: MacrosFormInterface) => {
+    const elements = get(updateElementState, 'data', []) as MacrosFormInterface[];
+
+    const deleteElements = elements
+      ?.filter(
+        (element: any) => !values.some((item: any) => item.globalmacroid === element.globalmacroid)
+      )
+      ?.map((item: any) => item.globalmacroid);
+    const updateElements = await values.filter((item: any) => item.globalmacroid != null);
+    const createElements = await values.filter((item: any) => item.globalmacroid == null);
+
+    try {
+      if (!isEmpty(updateElements)) {
+        await mutationUpdate.mutateAsync(updateElements);
+      }
+      if (!isEmpty(createElements)) {
+        await mutationCreate.mutateAsync(createElements);
+      }
+      if (!isEmpty(deleteElements)) {
+        await mutationDelete.mutateAsync(deleteElements);
+      }
+      await updateElementState.refetch();
+      handleSuccessNotification(t('Updated !') as string);
+    } catch (error) {}
   };
 
   return (
@@ -65,7 +99,9 @@ const MacrosPage = () => {
             isLoading={updateElementState.isLoading}>
             <UpdateForm
               handleSubmit={handleSubmit}
-              defaultValues={prepareSettingsForEditDto(get(updateElementState, 'data', []))}
+              defaultValues={prepareSettingsForEditDto(
+                get(updateElementState, 'data', []) as MacrosFormInterface[]
+              )}
               actionLoading={mutationUpdate.isLoading}
             />
           </FormWrapper>

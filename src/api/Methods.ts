@@ -49,7 +49,9 @@ enum SettingsMethods {
 
 enum UserMacrosMethods {
   userMacroGet = 'usermacro.get',
-  userMacroUpdateGlobal = 'usermacro.updateGlobal'
+  userMacroCreateGlobal = 'usermacro.createGlobal',
+  userMacroUpdateGlobal = 'usermacro.updateGlobal',
+  userMacroDeleteGlobal = 'usermacro.deleteGlobal'
 }
 
 export {

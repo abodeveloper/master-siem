@@ -14,6 +14,7 @@ import IpmiForm from './IpmiForm';
 import InventoryForm from './InventoryForm';
 import EncyriptionForm from './EncryptionForm';
 import TagsForm from './TagsForm';
+import MacrosForm from './MacrosForm';
 
 const MainForm: React.FC<MainFormInterface<HostFormInterface>> = ({
   defaultValues = {},
@@ -37,7 +38,9 @@ const MainForm: React.FC<MainFormInterface<HostFormInterface>> = ({
     inventory_mode: '-1',
     tls_connect: '1',
     tls_accept: '1',
-    tags: [{ tag: '', value: '' }]
+    // tags: [{ tag: '', value: '' }],
+    show_inherited_macros: '0'
+    // macros: [{}]
   };
 
   const methods = useForm<HostFormInterface>({
@@ -82,7 +85,7 @@ const MainForm: React.FC<MainFormInterface<HostFormInterface>> = ({
               <TagsForm readOnly={readOnly} />
             </Tabs.TabPane>
             <Tabs.TabPane tab={t('Macros', { ns: 'monitoring' })} key="4">
-              Macros
+              <MacrosForm readOnly={readOnly} />
             </Tabs.TabPane>
             <Tabs.TabPane tab={t('Inventory', { ns: 'monitoring' })} key="5">
               <InventoryForm readOnly={readOnly} />
@@ -90,9 +93,9 @@ const MainForm: React.FC<MainFormInterface<HostFormInterface>> = ({
             <Tabs.TabPane tab={t('Encryption', { ns: 'monitoring' })} key="6">
               <EncyriptionForm readOnly={readOnly} />
             </Tabs.TabPane>
-            <Tabs.TabPane tab={t('Value mapping', { ns: 'monitoring' })} key="7">
+            {/* <Tabs.TabPane tab={t('Value mapping', { ns: 'monitoring' })} key="7">
               Value mapping
-            </Tabs.TabPane>
+            </Tabs.TabPane> */}
           </CustomTabs>
           {!readOnly && (
             <Form.Item>

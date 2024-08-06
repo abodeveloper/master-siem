@@ -8,6 +8,7 @@ import { get } from 'lodash';
 import { useTranslation } from 'react-i18next';
 import { useMutation, useQuery } from 'react-query';
 import { useParams } from 'react-router-dom';
+import useSettingsStore from 'store/useSettingsStore';
 import styled from 'styled-components';
 import { handleSuccessNotification, scrollToTop } from 'utils/helper';
 import UpdateForm from './forms/UpdateForm';
@@ -29,9 +30,25 @@ export function prepareSettingsForEditDto(item: SettingsFormInterface) {
 const StyledPage = styled.div``;
 
 const GuiPage = () => {
-  const { t } = useTranslation();
+  const { settings, setSettings } = useSettingsStore();
+
+  const { t, i18n } = useTranslation();
 
   const { id } = useParams();
+
+  const changeLanguage = (lang: string) => {
+    switch (lang) {
+      case 'en_GB':
+        i18n.changeLanguage('uz');
+        break;
+      case 'en_US':
+        i18n.changeLanguage('en');
+        break;
+      case 'ru_RU':
+        i18n.changeLanguage('ru');
+        break;
+    }
+  };
 
   const updateElementState = useQuery({
     queryKey: ['settings', id],
@@ -44,10 +61,13 @@ const GuiPage = () => {
   const mutationUpdate = useMutation({
     mutationFn: (values: SettingsFormInterface) =>
       ApiService.AnyRequest(SettingsMethods.settingsUpdate, { ...values }),
-    onSuccess: () => {
+    onSuccess: async () => {
       scrollToTop();
+      const { data } = await updateElementState.refetch();
+      const updatedSettings = data;
+      setSettings({ ...settings, ...updatedSettings });
+      changeLanguage(get(updatedSettings, 'default_lang', 'en_GB'));
       handleSuccessNotification(t('Updated !') as string);
-      updateElementState.refetch();
     },
     onError: (error: unknown) => {
       scrollToTop();

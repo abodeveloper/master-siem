@@ -54,7 +54,7 @@ export function findSortOrderIndex(key: string, filters: any): any {
 
 interface ValidationStatus {
   validateStatus: 'error' | undefined;
-  help: string;
+  help: string | undefined;
 }
 
 export function getValidationStatus(
@@ -82,11 +82,11 @@ export function getValidationStatusForArray(
   arrayName: string,
   index: number,
   fieldName: string
-) {
+): ValidationStatus {
+  //@ts-ignore
+  const hasError = errors?.[arrayName]?.[index]?.[fieldName];
   return {
-    //@ts-ignore
-    validateStatus: errors[arrayName]?.[index]?.[fieldName] ? 'error' : '',
-    //@ts-ignore
-    help: errors[arrayName]?.[index]?.[fieldName]?.message || ''
+    validateStatus: hasError ? 'error' : undefined,
+    help: hasError?.message || ''
   };
 }

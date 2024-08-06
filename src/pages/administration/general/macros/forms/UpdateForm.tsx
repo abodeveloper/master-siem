@@ -4,7 +4,7 @@ import CustomButton from 'components/atoms/custom-button/CustomButton';
 import CustomInput from 'components/form-elements/custom-input/CustomInput';
 import CustomPasswordInput from 'components/form-elements/custom-password-input/CustomPasswordInput';
 import CustomSelect from 'components/form-elements/custom-select/CustomSelect';
-import { SettingsFormInterface } from 'interfaces/api/settings.inferface';
+import { MacrosFormInterface } from 'interfaces/api/macros.interface';
 import { MainFormInterface } from 'interfaces/common/main-form.interface';
 import { get } from 'lodash';
 import React, { useEffect } from 'react';
@@ -13,11 +13,11 @@ import { useTranslation } from 'react-i18next';
 import { getValidationStatusForArray } from 'utils/helper';
 import * as yup from 'yup';
 
-export function prepareSettingsDto(item: SettingsFormInterface) {
+export function prepareSettingsDto(item: MacrosFormInterface) {
   return [...get(item, 'macros', [])];
 }
 
-const UpdateForm: React.FC<MainFormInterface<SettingsFormInterface>> = ({
+const UpdateForm: React.FC<MainFormInterface<MacrosFormInterface>> = ({
   defaultValues = {},
   handleSubmit,
   actionLoading = false,
@@ -29,7 +29,7 @@ const UpdateForm: React.FC<MainFormInterface<SettingsFormInterface>> = ({
 
   const resolver = yupResolver(validationSchema);
 
-  const methods = useForm<SettingsFormInterface>({
+  const methods = useForm<MacrosFormInterface>({
     defaultValues: { ...defaultValues },
     resolver
   });
@@ -51,7 +51,7 @@ const UpdateForm: React.FC<MainFormInterface<SettingsFormInterface>> = ({
     name: 'macros'
   });
 
-  const onSubmit: SubmitHandler<SettingsFormInterface> = (values) => {
+  const onSubmit: SubmitHandler<MacrosFormInterface> = (values) => {
     handleSubmit(prepareSettingsDto(values));
   };
 
@@ -95,7 +95,7 @@ const UpdateForm: React.FC<MainFormInterface<SettingsFormInterface>> = ({
                 <Row gutter={[20, 20]}>
                   {macroFields.map((item, index) => {
                     return (
-                      <>
+                      <React.Fragment key={`${JSON.stringify(item)}`}>
                         <Col span={6}>
                           <Form.Item
                             {...getValidationStatusForArray(errors, 'macros', index, 'macro')}
@@ -197,7 +197,7 @@ const UpdateForm: React.FC<MainFormInterface<SettingsFormInterface>> = ({
                             </CustomButton>
                           </Flex>
                         </Col>
-                      </>
+                      </React.Fragment>
                     );
                   })}
                   <Col span={24}>

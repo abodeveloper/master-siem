@@ -1,11 +1,9 @@
 import {
   RiGlobalFill,
   RiLogoutBoxFill,
-  RiMoonClearFill,
   RiSearch2Fill,
   RiSettings5Fill,
-  RiShieldUserFill,
-  RiSunFill
+  RiShieldUserFill
 } from '@remixicon/react';
 import { Dropdown, type MenuProps } from 'antd';
 
@@ -97,14 +95,14 @@ const HeaderSide: React.FC<HeaderSideProps> = () => {
         <S.SearchBtn onClick={() => changeLanguage('uz')}>
           <RiSearch2Fill />
         </S.SearchBtn>
-        <S.LanguageBox>
+        {/* <S.LanguageBox>
           <Dropdown placement="bottomRight" menu={{ items: LANGUAGE_ITEMS }} trigger={['hover']}>
             <RiGlobalFill onClick={(e) => e.preventDefault()} />
           </Dropdown>
-        </S.LanguageBox>
-        <S.MoonSoonBtn onClick={toggleTheme}>
+        </S.LanguageBox> */}
+        {/* <S.MoonSoonBtn onClick={toggleTheme}>
           {mode === 'dark' ? <RiSunFill /> : <RiMoonClearFill />}
-        </S.MoonSoonBtn>
+        </S.MoonSoonBtn> */}
         <S.ProfileBox>
           <Dropdown menu={{ items: PROFILE_ITEMS }} trigger={['click']}>
             <img src={Avatar} alt="" onClick={(e) => e.preventDefault()} />

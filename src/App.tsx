@@ -1,21 +1,25 @@
-import Router from 'router';
-import useThemeStore from 'store/useThemeStore';
-import { ThemeProvider } from 'styled-components';
-import darkTheme from './styles/themes/darkTheme';
-import lightTheme from './styles/themes/lightTheme';
-import GlobalStyles from 'styles/global.styles';
 import type { ThemeConfig } from 'antd';
 import { ConfigProvider, theme } from 'antd';
-import uzUZ from 'antd/locale/uz_UZ';
-import ruRU from 'antd/locale/ru_RU';
 import enUS from 'antd/locale/en_US';
+import ruRU from 'antd/locale/ru_RU';
+import uzUZ from 'antd/locale/uz_UZ';
 import { useTranslation } from 'react-i18next';
+import Router from 'router';
+import useSettingsStore from 'store/useSettingsStore';
+import useThemeStore from 'store/useThemeStore';
+import { ThemeProvider } from 'styled-components';
+import GlobalStyles from 'styles/global.styles';
+import darkTheme from './styles/themes/darkTheme';
+import lightTheme from './styles/themes/lightTheme';
 
 function App() {
-  const { mode } = useThemeStore();
   const { i18n } = useTranslation();
 
-  const THEME = mode === 'light' ? lightTheme : darkTheme;
+  const {
+    settings: { default_theme }
+  } = useSettingsStore();
+
+  const THEME = default_theme === 'dark-theme' ? darkTheme : lightTheme;
 
   // Joriy tilga qarab locale tanlash
   const currentLocale = () => {
@@ -33,7 +37,6 @@ function App() {
 
   const config: ThemeConfig = {
     token: {
-      // colorPrimary: mode === 'light' ? '#000' : '#fff',
       colorPrimary: '#095FFC',
       colorBgBase: THEME.globalColors.backgroundBaseColor,
       colorTextBase: THEME.globalColors.textBaseColor,

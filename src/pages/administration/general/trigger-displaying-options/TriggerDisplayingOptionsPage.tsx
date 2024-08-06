@@ -8,6 +8,7 @@ import { get } from 'lodash';
 import { useTranslation } from 'react-i18next';
 import { useMutation, useQuery } from 'react-query';
 import { useParams } from 'react-router-dom';
+import useSettingsStore from 'store/useSettingsStore';
 import styled from 'styled-components';
 import { handleSuccessNotification, scrollToTop } from 'utils/helper';
 import UpdateForm from './forms/UpdateForm';
@@ -29,6 +30,8 @@ export function prepareSettingsForEditDto(item: SettingsInterface) {
 const StyledPage = styled.div``;
 
 const TriggerDisplayingOptionsPage = () => {
+  const { settings, setSettings } = useSettingsStore();
+
   const { t } = useTranslation();
 
   const { id } = useParams();
@@ -44,10 +47,12 @@ const TriggerDisplayingOptionsPage = () => {
   const mutationUpdate = useMutation({
     mutationFn: (values: SettingsFormInterface) =>
       ApiService.AnyRequest(SettingsMethods.settingsUpdate, { ...values }),
-    onSuccess: () => {
+    onSuccess: async () => {
       scrollToTop();
+      const { data } = await updateElementState.refetch();
+      const updatedSettings = data;
+      setSettings({ ...settings, ...updatedSettings });
       handleSuccessNotification(t('Updated !') as string);
-      updateElementState.refetch();
     },
     onError: (error: unknown) => {
       scrollToTop();

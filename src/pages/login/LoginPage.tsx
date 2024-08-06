@@ -49,7 +49,6 @@ const LoginPage: React.FC = () => {
         setAccessToken(data);
         setMe(responseMe);
         navigate('/');
-
         const responseSettings = await ApiService.GetSettings();
         setSettings(responseSettings);
       } catch (error) {

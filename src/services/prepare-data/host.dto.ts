@@ -35,6 +35,7 @@ export function prepareHostDto(item: HostFormInterface) {
         };
       }
     }),
+
     tls_accept: isArray(get(item, 'tls_accept', ''))
       ? get(item, 'tls_accept', '')
           ?.reduce((accumulator: number, currentValue: string) => {
@@ -70,6 +71,9 @@ export function prepareHostForEditDto(item: HostInterface) {
 
     // Tags form
     tags: get(item, 'tags', ''),
+
+    // Macros form
+    macros: get(item, 'macros', ''),
 
     // Inventory form
     inventory_mode: get(item, 'inventory_mode', '-1'),
