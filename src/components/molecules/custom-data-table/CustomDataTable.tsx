@@ -1,5 +1,5 @@
 import { Empty, Flex, Space, TableProps } from 'antd';
-import { get } from 'lodash';
+import { get, isEmpty } from 'lodash';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router-dom';
@@ -33,7 +33,7 @@ const CustomDataTable: React.FC<CustomDataTableProps> = ({
 
   useEffect(() => {
     setTableData(dataSource);
-  }, [loading]);
+  }, [loading, dataSource]);
 
   const handleTableChange: TableProps['onChange'] = (pagination, filters, sorter) => {
     setSearchParams((params) => {

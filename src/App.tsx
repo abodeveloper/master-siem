@@ -6,7 +6,6 @@ import uzUZ from 'antd/locale/uz_UZ';
 import { useTranslation } from 'react-i18next';
 import Router from 'router';
 import useSettingsStore from 'store/useSettingsStore';
-import useThemeStore from 'store/useThemeStore';
 import { ThemeProvider } from 'styled-components';
 import GlobalStyles from 'styles/global.styles';
 import darkTheme from './styles/themes/darkTheme';

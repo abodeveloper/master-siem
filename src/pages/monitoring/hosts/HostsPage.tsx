@@ -164,7 +164,7 @@ const HostsPage = () => {
 
   const DATA_COLUMNS = useHostsColumns({ defaultFilters });
   const BREADCRUMB_ITEMS = useListBreadcrumbItems();
-  const TOTAL_COUNT = get(data, 'pagination.total_count', 1);
+  const TOTAL_COUNT = get(data, 'pagination.total_count', 0);
 
   const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
   const footerElements = useFooterElements(selectedRowKeys, setSelectedRowKeys, refetch);
@@ -190,7 +190,7 @@ const HostsPage = () => {
             rowKey={'hostid'}
             columns={DATA_COLUMNS}
             dataSource={get(data, 'data', [])}
-            loading={isLoading}
+            loading={isLoading || isRefetching}
             pagination={{
               current: defaultFilters.page,
               pageSize: defaultFilters.limit,

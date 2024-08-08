@@ -21,6 +21,14 @@ enum HostMethods {
   hostDelete = 'host.delete'
 }
 
+enum MapMethods {
+  mapGet = 'map.get',
+  mapGetWithPagination = 'map.get_with_pagination',
+  mapCreate = 'map.create',
+  mapUpdate = 'map.update',
+  mapDelete = 'map.delete'
+}
+
 enum UserGroupMethods {
   userGroupGet = 'usergroup.get'
 }
@@ -57,6 +65,7 @@ enum UserMacrosMethods {
 export {
   AuthMethods,
   TemplateMethods,
+  MapMethods,
   HostMethods,
   ItemMethods,
   HostGroupMethods,
