@@ -35,6 +35,7 @@ enum UserGroupMethods {
 
 enum HostGroupMethods {
   hostGroupGet = 'hostgroup.get',
+  hostGroupGetWithPagination = 'hostgroup.get_with_pagination',
   hostGroupCreate = 'hostgroup.create',
   hostGroupUpdate = 'hostgroup.update',
   hostGroupDelete = 'hostgroup.delete'
@@ -42,7 +43,10 @@ enum HostGroupMethods {
 
 enum TemplateMethods {
   templateGet = 'template.get',
-  templateGetWithPagination = 'template.get_with_pagination'
+  templateGetWithPagination = 'template.get_with_pagination',
+  templateDelete = 'template.delete',
+  templateUpdate = 'template.update',
+  templateCreate = 'template.create',
 }
 
 enum HouseKeepingMethods {
@@ -63,15 +67,8 @@ enum UserMacrosMethods {
 }
 
 export {
-  AuthMethods,
-  TemplateMethods,
-  MapMethods,
-  HostMethods,
-  ItemMethods,
-  HostGroupMethods,
-  ProblemMethods,
-  SettingsMethods,
-  HouseKeepingMethods,
-  UserGroupMethods,
+  AuthMethods, HostGroupMethods, HostMethods, HouseKeepingMethods, ItemMethods, MapMethods, ProblemMethods,
+  SettingsMethods, TemplateMethods, UserGroupMethods,
   UserMacrosMethods
 };
+

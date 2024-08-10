@@ -1,5 +1,4 @@
 import {
-  RiGlobalFill,
   RiLogoutBoxFill,
   RiSearch2Fill,
   RiSettings5Fill,

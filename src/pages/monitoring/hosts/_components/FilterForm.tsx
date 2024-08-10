@@ -1,5 +1,5 @@
 import { Col, Form, Row } from 'antd';
-import { HostGroupMethods } from 'api/Methods';
+import { HostGroupMethods, TemplateMethods } from 'api/Methods';
 import CustomCheckboxGroup from 'components/form-elements/custom-checkbox-group/CustomCheckboxGroup';
 import CustomInput from 'components/form-elements/custom-input/CustomInput';
 import CustomRadioButtons from 'components/form-elements/custom-radio-buttons/CustomRadioButtons';
@@ -20,6 +20,13 @@ const FilterForm = () => {
     params: {},
     options: { label: 'name', value: 'groupid' }
   });
+
+  const { options: templatesOptions } = useOptions({
+    method: TemplateMethods.templateGet,
+    params: {},
+    options: { label: 'name', value: 'templateid' }
+  });
+
   const SEVERITY_OPTIONS = useSeverity();
 
   return (
@@ -103,6 +110,17 @@ const FilterForm = () => {
             control={control}
             render={({ field }) => (
               <CustomSelect {...field} options={hostGroupsOptions} mode="multiple" />
+            )}
+          />
+        </Form.Item>
+      </Col>
+      <Col span={24}>
+        <Form.Item label={t('Templates', { ns: 'monitoring' })} required={false}>
+          <Controller
+            name="templateids"
+            control={control}
+            render={({ field }) => (
+              <CustomSelect {...field} options={templatesOptions} mode="multiple" />
             )}
           />
         </Form.Item>

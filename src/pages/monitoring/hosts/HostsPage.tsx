@@ -17,16 +17,17 @@ import styled from 'styled-components';
 import config from 'utils/config';
 import { paramsStrToObj } from 'utils/helper';
 import FilterForm from './_components/FilterForm';
+import ImportHosts from './_components/ImportHosts';
 import { useListBreadcrumbItems } from './breadcrumbs/useListBreadcrumbItems';
 import useFooterElements from './useFooterElements';
 import { useHostsColumns } from './useHostsColumns';
-import ImportHosts from './_components/ImportHosts';
 
 const StyledPage = styled.div``;
 
 type FilterFormData = {
   severities: string[];
   groupids: string[];
+  templateids: string[];
   name: string;
   ip: string;
   dns: string;
@@ -49,7 +50,12 @@ const HostsPage = () => {
     severities: searchParams.get('severities')
       ? JSON.parse(String(searchParams.get('severities')))
       : null,
-    groupids: searchParams.get('groupids') ? JSON.parse(String(searchParams.get('groupids'))) : null
+    groupids: searchParams.get('groupids')
+      ? JSON.parse(String(searchParams.get('groupids')))
+      : null,
+    templateids: searchParams.get('templateids')
+      ? JSON.parse(String(searchParams.get('templateids')))
+      : null
   };
 
   const defaultFilters = {
@@ -68,6 +74,11 @@ const HostsPage = () => {
     }),
     ...(get(filterFields, 'groupids') && {
       groupids: isEmpty(get(filterFields, 'groupids')) ? null : get(filterFields, 'groupids')
+    }),
+    ...(get(filterFields, 'templateids') && {
+      templateids: isEmpty(get(filterFields, 'templateids'))
+        ? null
+        : get(filterFields, 'templateids')
     }),
 
     search: {

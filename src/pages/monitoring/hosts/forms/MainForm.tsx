@@ -15,6 +15,7 @@ import InventoryForm from './InventoryForm';
 import EncyriptionForm from './EncryptionForm';
 import TagsForm from './TagsForm';
 import MacrosForm from './MacrosForm';
+import { get, isEmpty, size } from 'lodash';
 
 const MainForm: React.FC<MainFormInterface<HostFormInterface>> = ({
   defaultValues = {},
@@ -81,10 +82,26 @@ const MainForm: React.FC<MainFormInterface<HostFormInterface>> = ({
             <Tabs.TabPane tab={t('IPMI', { ns: 'monitoring' })} key="2">
               <IpmiForm readOnly={readOnly} />
             </Tabs.TabPane>
-            <Tabs.TabPane tab={t('Tags', { ns: 'monitoring' })} key="3">
+            <Tabs.TabPane
+              tab={
+                <>
+                  {t('Tags', { ns: 'monitoring' })}
+                  {!isEmpty(get(defaultValues, 'tags', [])) &&
+                    ` ${size(get(defaultValues, 'tags', []))}`}
+                </>
+              }
+              key="3">
               <TagsForm readOnly={readOnly} />
             </Tabs.TabPane>
-            <Tabs.TabPane tab={t('Macros', { ns: 'monitoring' })} key="4">
+            <Tabs.TabPane
+              tab={
+                <>
+                  {t('Macros', { ns: 'monitoring' })}
+                  {!isEmpty(get(defaultValues, 'macros', [])) &&
+                    ` ${size(get(defaultValues, 'macros', []))}`}
+                </>
+              }
+              key="4">
               <MacrosForm readOnly={readOnly} />
             </Tabs.TabPane>
             <Tabs.TabPane tab={t('Inventory', { ns: 'monitoring' })} key="5">

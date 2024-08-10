@@ -1,6 +1,6 @@
 import { Col, Flex, Row } from 'antd';
 import ApiService from 'api/ApiService';
-import { MapMethods } from 'api/Methods';
+import { HostMethods, MapMethods } from 'api/Methods';
 import CustomBreadCrumb from 'components/atoms/custom-breadcrumb/CustomBreadCrumb';
 import CreateButton from 'components/molecules/create-button/CreateButton';
 import CustomDataTable from 'components/molecules/custom-data-table/CustomDataTable';
@@ -58,7 +58,6 @@ const MapsPage = () => {
     queryKey: ['maps', paramsStrToObj(search)],
     queryFn: () => ApiService.AnyRequest(MapMethods.mapGetWithPagination, defaultFilters),
     select: (response) => {
-      alert(1);
       return {
         data: get(response, 'data', {}),
         pagination: get(response, 'pagination', {})

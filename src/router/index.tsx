@@ -5,7 +5,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import IsAuth from 'services/auth/IsAuth';
 import IsGuest from 'services/auth/IsGuest';
 
-// Monitoring pages
+// MONITORING pages
 const DashboardPage = lazy(() => import('pages/monitoring/dashboard/DashboardPage'));
 const ProblemsPage = lazy(() => import('pages/monitoring/problems/ProblemsPage'));
 const LatestDataPage = lazy(() => import('pages/monitoring/latest-data/LatestDataPage'));
@@ -18,6 +18,26 @@ const UpdateHostPage = lazy(() => import('pages/monitoring/hosts/update/UpdateHo
 
 const DiscoveryRulePage = lazy(
   () => import('pages/monitoring/discovery/discovery-rule/DiscoveryRulePage')
+);
+
+// CONFIGURATION pages
+
+// Host groups pages
+const HostGroupsPage = lazy(() => import('pages/configuration/host-groups/HostGroupsPage'));
+const CreateHostGroupsPage = lazy(
+  () => import('pages/configuration/host-groups/create/CreateHostGroupsPage')
+);
+const UpdateHostGroupPage = lazy(
+  () => import('pages/configuration/host-groups/update/UpdateHostGroupPage')
+);
+
+// Templates pages
+const TemplatesPage = lazy(() => import('pages/configuration/templates/TemplatesPage'));
+const CreateTemplatePage = lazy(
+  () => import('pages/configuration/templates/create/CreateTemplatePage')
+);
+const UpdateTemplatePage = lazy(
+  () => import('pages/configuration/templates/update/UpdateTemplatePage')
 );
 
 // Administration pages
@@ -64,6 +84,22 @@ const Router = () => {
                   {/* <Route path={`:id`} element={<HostDetailPage />} /> */}
                   <Route path={`create`} element={<CreateHostPage />} />
                   <Route path={`update/:id/`} element={<UpdateHostPage />} />
+                </Route>
+              </Route>
+
+              <Route path={'configuration'}>
+                <Route index element={<Navigate to="/configuration/host-groups" replace />} />
+
+                <Route path="host-groups">
+                  <Route index element={<HostGroupsPage />} />
+                  <Route path={`create`} element={<CreateHostGroupsPage />} />
+                  <Route path={`update/:id/`} element={<UpdateHostGroupPage />} />
+                </Route>
+
+                <Route path="templates">
+                  <Route index element={<TemplatesPage />} />
+                  <Route path={`create`} element={<CreateTemplatePage />} />
+                  <Route path={`update/:id/`} element={<UpdateTemplatePage />} />
                 </Route>
               </Route>
 
