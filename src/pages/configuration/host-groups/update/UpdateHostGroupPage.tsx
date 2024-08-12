@@ -14,6 +14,8 @@ import { useNavigate, useParams } from 'react-router-dom';
 import styled from 'styled-components';
 import { handleSuccessNotification, scrollToTop } from 'utils/helper';
 import MainHostForm from '../forms/MainForm';
+import { useDetailBreadcrumbItems } from '../breadcrumbs/useDetailBreadcrumbItems';
+import CustomBreadCrumb from 'components/atoms/custom-breadcrumb/CustomBreadCrumb';
 
 const StyledPage = styled.div``;
 
@@ -101,6 +103,8 @@ const UpdateHostGroupPage = () => {
     }
   };
 
+  const BREADCRUMB_ITEMS = useDetailBreadcrumbItems({ data: get(updateElementState, 'data', {}) });
+
   return (
     <StyledPage>
       <Row gutter={[24, 24]}>
@@ -110,6 +114,9 @@ const UpdateHostGroupPage = () => {
               ? t('Update host group', { ns: 'configuration' })
               : t('New host group', { ns: 'configuration' })}
           </CustomTitle>
+        </Col>
+        <Col span={24}>
+          <CustomBreadCrumb items={BREADCRUMB_ITEMS} />
         </Col>
         <Col span={24}>
           <FormWrapper

@@ -15,6 +15,8 @@ import { handleSuccessNotification, scrollToTop } from 'utils/helper';
 import MainHostForm from '../forms/MainForm';
 import { HostFormInterface } from 'interfaces/api/host.interface';
 import { prepareHostForEditDto } from 'services/prepare-data/host.dto';
+import { useDetailBreadcrumbItems } from '../breadcrumbs/useDetailBreadcrumbItems';
+import CustomBreadCrumb from 'components/atoms/custom-breadcrumb/CustomBreadCrumb';
 
 const StyledPage = styled.div``;
 
@@ -113,6 +115,8 @@ const UpdateHostPage = () => {
     }
   };
 
+  const BREADCRUMB_ITEMS = useDetailBreadcrumbItems({ data: get(updateElementState, 'data', {}) });
+
   return (
     <StyledPage>
       <Row gutter={[24, 24]}>
@@ -122,6 +126,9 @@ const UpdateHostPage = () => {
               ? t('Update host', { ns: 'monitoring' })
               : t('New host', { ns: 'monitoring' })}
           </CustomTitle>
+        </Col>
+        <Col span={24}>
+          <CustomBreadCrumb items={BREADCRUMB_ITEMS} />
         </Col>
         <Col span={24}>
           <FormWrapper
