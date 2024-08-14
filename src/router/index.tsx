@@ -20,6 +20,15 @@ const DiscoveryRulePage = lazy(
   () => import('pages/monitoring/discovery/discovery-rule/DiscoveryRulePage')
 );
 
+// REPORTS pages
+
+const SystemInformationPage = lazy(
+  () => import('pages/reports/system-information/SystemInformationPage')
+);
+const AvailabilityReportPage = lazy(
+  () => import('pages/reports/availability-report/AvailabilityReportPage')
+);
+
 // CONFIGURATION pages
 
 // Host groups pages
@@ -85,6 +94,12 @@ const Router = () => {
                   <Route path={`create`} element={<CreateHostPage />} />
                   <Route path={`update/:id/`} element={<UpdateHostPage />} />
                 </Route>
+              </Route>
+
+              <Route path={'reports'}>
+                <Route index element={<Navigate to="/reports/system-infomation" replace />} />
+                <Route path={'system-information'} index element={<SystemInformationPage />} />
+                <Route path={'availability-report'} index element={<AvailabilityReportPage />} />
               </Route>
 
               <Route path={'configuration'}>

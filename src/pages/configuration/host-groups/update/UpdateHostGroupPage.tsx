@@ -1,6 +1,7 @@
 import { Col, Row } from 'antd';
 import ApiService from 'api/ApiService';
 import { HostGroupMethods } from 'api/Methods';
+import CustomBreadCrumb from 'components/atoms/custom-breadcrumb/CustomBreadCrumb';
 import CustomButton from 'components/atoms/custom-button/CustomButton';
 import CustomModalConfirm from 'components/molecules/custom-modal-confirm/CustomModalConfirm';
 import CustomTitle from 'components/molecules/custom-title/CustomTitle';
@@ -13,9 +14,8 @@ import { useMutation, useQuery } from 'react-query';
 import { useNavigate, useParams } from 'react-router-dom';
 import styled from 'styled-components';
 import { handleSuccessNotification, scrollToTop } from 'utils/helper';
-import MainHostForm from '../forms/MainForm';
 import { useDetailBreadcrumbItems } from '../breadcrumbs/useDetailBreadcrumbItems';
-import CustomBreadCrumb from 'components/atoms/custom-breadcrumb/CustomBreadCrumb';
+import MainHostForm from '../forms/MainForm';
 
 const StyledPage = styled.div``;
 
@@ -103,7 +103,10 @@ const UpdateHostGroupPage = () => {
     }
   };
 
-  const BREADCRUMB_ITEMS = useDetailBreadcrumbItems({ data: get(updateElementState, 'data', {}) });
+  const BREADCRUMB_ITEMS = useDetailBreadcrumbItems({
+    data: get(updateElementState, 'data', {}),
+    loading: updateElementState.isLoading
+  });
 
   return (
     <StyledPage>

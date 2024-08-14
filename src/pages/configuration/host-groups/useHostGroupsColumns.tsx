@@ -2,7 +2,7 @@ import { Tag, type TableProps } from 'antd';
 import { get, isEmpty } from 'lodash';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { findSortOrderIndex } from 'utils/helper';
 
 type ColumnsType = TableProps['columns'];
@@ -13,6 +13,7 @@ export const useHostGroupsColumns = ({ defaultFilters }: any): ColumnsType => {
   const { search } = useLocation();
 
   const { t } = useTranslation();
+  const navigate = useNavigate();
 
   useEffect(() => {
     setFilters(defaultFilters);
@@ -30,7 +31,7 @@ export const useHostGroupsColumns = ({ defaultFilters }: any): ColumnsType => {
           | 'ascend'
           | 'descend'
           | undefined,
-        width: '10%',
+        width: '15%',
         render: (name, item) => {
           return (
             <>
@@ -47,6 +48,7 @@ export const useHostGroupsColumns = ({ defaultFilters }: any): ColumnsType => {
       {
         title: t('Hosts', { ns: 'configuration' }),
         dataIndex: 'hosts',
+        width: '10%',
         render: (hosts, item) => {
           return (
             <>
@@ -68,6 +70,7 @@ export const useHostGroupsColumns = ({ defaultFilters }: any): ColumnsType => {
       {
         title: t('Templates', { ns: 'configuration' }),
         dataIndex: 'templates',
+        width: '10%',
         render: (templates, item) => {
           return (
             <>
@@ -85,21 +88,33 @@ export const useHostGroupsColumns = ({ defaultFilters }: any): ColumnsType => {
             </>
           );
         }
+      },
+      {
+        title: t('Members', { ns: 'configuration' }),
+        dataIndex: 'members',
+        width: 400,
+        render: (_, item) => (
+          <>
+            {get(item, 'hosts', []).map((item: any, index: number) => (
+              <Tag
+                onClick={() => navigate(`/monitoring/hosts/update/${item.hostid}`)}
+                key={index}
+                color={item.status == 1 ? 'red' : 'green'}
+                style={{ marginBottom: '5px', cursor: 'pointer' }}>
+                {item.name}: {item.value}
+              </Tag>
+            ))}
+            {get(item, 'templates', []).map((item: any, index: number) => (
+              <Tag
+                onClick={() => navigate(`/configuration/templates/update/${item.templateid}`)}
+                key={index}
+                style={{ marginBottom: '5px', cursor: 'pointer' }}>
+                {item.name}: {item.value}
+              </Tag>
+            ))}
+          </>
+        )
       }
-      // {
-      //   title: t('Tags', { ns: 'configuration' }),
-      //   dataIndex: 'inheritedTags',
-      //   width: 400,
-      //   render: (inheritedTags) => (
-      //     <>
-      //       {inheritedTags?.map((item: any, index: number) => (
-      //         <Tag key={index} style={{ marginBottom: '5px' }}>
-      //           {item.tag}: {item.value}
-      //         </Tag>
-      //       ))}
-      //     </>
-      //   )
-      // }
     ],
     [filters, search]
   );

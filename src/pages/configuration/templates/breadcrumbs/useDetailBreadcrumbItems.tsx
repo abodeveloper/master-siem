@@ -7,12 +7,13 @@ import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useQuery } from 'react-query';
 import { NavLink, useParams } from 'react-router-dom';
+import { renderItemWithLoading } from 'utils/helper-return-tsx';
 
 export const useDetailBreadcrumbItems = () => {
   const { t } = useTranslation();
   const { id } = useParams();
 
-  const { data: apiData } = useQuery({
+  const { data: apiData, isLoading } = useQuery({
     queryKey: ['template-one', id],
     queryFn: () =>
       ApiService.AnyRequest(TemplateMethods.templateGet, {
@@ -38,17 +39,18 @@ export const useDetailBreadcrumbItems = () => {
         title: (
           <>
             <RiSettings6Fill />
-            <span>{t('Configuration', { ns: 'common' })}</span>
+            <span>{renderItemWithLoading(t('Configuration', { ns: 'common' }), isLoading)}</span>
           </>
         )
       },
       {
-        title: (
-          <NavLink to={'/configuration/templates'}>{t('All Templates', { ns: 'common' })}</NavLink>
+        title: renderItemWithLoading(
+          <NavLink to={'/configuration/templates'}>{t('All Templates', { ns: 'common' })}</NavLink>,
+          isLoading
         )
       },
       {
-        title: (
+        title: renderItemWithLoading(
           <Flex align="center" gap={'large'}>
             <div>{get(apiData, 'name', '')}</div>
             <Flex gap={'large'} align="center">
@@ -75,11 +77,12 @@ export const useDetailBreadcrumbItems = () => {
                   ` ${size(get(apiData, 'discoveries', []))}`}
               </NavLink>
             </Flex>
-          </Flex>
+          </Flex>,
+          isLoading
         )
       }
     ],
-    [apiData, t, id]
+    [apiData, isLoading, t, id]
   );
 
   return breadcrumbItems;

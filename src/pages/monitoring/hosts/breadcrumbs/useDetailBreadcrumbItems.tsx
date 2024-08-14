@@ -1,14 +1,16 @@
-import { useMemo } from 'react';
 import { RiDashboard3Fill } from '@remixicon/react';
 import { get } from 'lodash';
+import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { NavLink } from 'react-router-dom';
+import { renderItemWithLoading } from 'utils/helper-return-tsx';
 
 interface PropsInterface {
   data?: any;
+  loading?: boolean;
 }
 
-export const useDetailBreadcrumbItems = ({ data }: PropsInterface) => {
+export const useDetailBreadcrumbItems = ({ data, loading = false }: PropsInterface) => {
   const { t } = useTranslation();
 
   return useMemo(
@@ -17,17 +19,20 @@ export const useDetailBreadcrumbItems = ({ data }: PropsInterface) => {
         title: (
           <>
             <RiDashboard3Fill />
-            <span>{t('Monitoring', { ns: 'common' })}</span>
+            <span>{renderItemWithLoading(t('Monitoring', { ns: 'common' }), loading)}</span>
           </>
         )
       },
       {
-        title: <NavLink to={'/monitoring/hosts'}>{t('Hosts', { ns: 'common' })}</NavLink>
+        title: renderItemWithLoading(
+          <NavLink to={'/monitoring/hosts'}>{t('Hosts', { ns: 'common' })}</NavLink>,
+          loading
+        )
       },
       {
-        title: <>{get(data, 'name', '')}</>
+        title: renderItemWithLoading(<>{get(data, 'name', '')}</>, loading)
       }
     ],
-    [data]
+    [data, loading]
   );
 };

@@ -1,3 +1,4 @@
+import dayjs from 'dayjs';
 import { get, set } from 'lodash';
 import { FieldErrors } from 'react-hook-form';
 import toast from 'services/notification/toast';
@@ -89,4 +90,28 @@ export function getValidationStatusForArray(
     validateStatus: hasError ? 'error' : undefined,
     help: hasError?.message || ''
   };
+}
+
+export function getUnixTimeFromInterval(interval: string): number {
+  const unit = interval.slice(-1); // Oxirgi harfni olamiz (masalan, 'd', 'h', 'y')
+  const value = parseInt(interval.slice(0, -1), 10); // Son qismini olamiz (masalan, 1, 5, 12)
+
+  switch (unit) {
+    case 's':
+      return dayjs().subtract(value, 'second').unix(); // Sekundlarga ayiradi
+    case 'm':
+      return dayjs().subtract(value, 'minute').unix(); // Daqiqalarga ayiradi
+    case 'h':
+      return dayjs().subtract(value, 'hour').unix(); // Soatlarga ayiradi
+    case 'd':
+      return dayjs().subtract(value, 'day').unix(); // Kunlarga ayiradi
+    case 'w':
+      return dayjs().subtract(value, 'week').unix(); // Haftalarga ayiradi
+    case 'M':
+      return dayjs().subtract(value, 'month').unix(); // Oylarga ayiradi
+    case 'y':
+      return dayjs().subtract(value, 'year').unix(); // Yillarga ayiradi
+    default:
+      throw new Error('Noto‘g‘ri interval formati');
+  }
 }

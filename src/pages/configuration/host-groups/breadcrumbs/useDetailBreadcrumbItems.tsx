@@ -3,12 +3,14 @@ import { get } from 'lodash';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { NavLink } from 'react-router-dom';
+import { renderItemWithLoading } from 'utils/helper-return-tsx';
 
 interface PropsInterface {
   data?: any;
+  loading?: boolean;
 }
 
-export const useDetailBreadcrumbItems = ({ data }: PropsInterface) => {
+export const useDetailBreadcrumbItems = ({ data, loading = false }: PropsInterface) => {
   const { t } = useTranslation();
 
   return useMemo(
@@ -17,19 +19,20 @@ export const useDetailBreadcrumbItems = ({ data }: PropsInterface) => {
         title: (
           <>
             <RiSettings6Fill />
-            <span>{t('Configuration', { ns: 'common' })}</span>
+            <span>{renderItemWithLoading(t('Configuration', { ns: 'common' }), loading)}</span>
           </>
         )
       },
       {
-        title: (
-          <NavLink to={'/configuration/host-groups'}>{t('Host groups', { ns: 'common' })}</NavLink>
+        title: renderItemWithLoading(
+          <NavLink to={'/configuration/host-groups'}>{t('Host groups', { ns: 'common' })}</NavLink>,
+          loading
         )
       },
       {
-        title: <>{get(data, 'name', '')}</>
+        title: renderItemWithLoading(<>{get(data, 'name', '')}</>, loading)
       }
     ],
-    [data]
+    [data, loading]
   );
 };

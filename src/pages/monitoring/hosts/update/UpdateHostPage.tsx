@@ -115,7 +115,10 @@ const UpdateHostPage = () => {
     }
   };
 
-  const BREADCRUMB_ITEMS = useDetailBreadcrumbItems({ data: get(updateElementState, 'data', {}) });
+  const BREADCRUMB_ITEMS = useDetailBreadcrumbItems({
+    data: get(updateElementState, 'data', {}),
+    loading: updateElementState.isLoading
+  });
 
   return (
     <StyledPage>
