@@ -24,9 +24,9 @@ import { useAvailabilityReportColumns } from './useAvailabilityReportColumns';
 const StyledPage = styled.div``;
 
 type FilterFormData = {
-  mode: string;
-  from: string;
-  to: string;
+  mode?: string;
+  from?: string;
+  to?: string;
 };
 
 const AvailabilityReportPage = () => {
@@ -168,13 +168,13 @@ const AvailabilityReportPage = () => {
         </Col>
         <Col span={24} style={{ marginTop: '20px' }}>
           <CustomDataTable
-            rowKey={'templateid'}
+            rowKey={'triggerid'}
             columns={DATA_COLUMNS}
             dataSource={get(data, 'data', [])}
             loading={isLoading || isRefetching}
             pagination={{
-              current: defaultFilters.page,
-              pageSize: defaultFilters.limit,
+              current: defaultFilters.page as number,
+              pageSize: defaultFilters.limit as number,
               total: TOTAL_COUNT
             }}
           />

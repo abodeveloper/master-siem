@@ -28,6 +28,8 @@ const SystemInformationPage = lazy(
 const AvailabilityReportPage = lazy(
   () => import('pages/reports/availability-report/AvailabilityReportPage')
 );
+const TriggersTop100Page = lazy(() => import('pages/reports/triggers-top-100/TriggersTop100Page'));
+const AuditPage = lazy(() => import('pages/reports/audit/AuditPage'));
 
 // CONFIGURATION pages
 
@@ -100,6 +102,8 @@ const Router = () => {
                 <Route index element={<Navigate to="/reports/system-infomation" replace />} />
                 <Route path={'system-information'} index element={<SystemInformationPage />} />
                 <Route path={'availability-report'} index element={<AvailabilityReportPage />} />
+                <Route path={'triggers-top-100'} index element={<TriggersTop100Page />} />
+                <Route path={'audit'} index element={<AuditPage />} />
               </Route>
 
               <Route path={'configuration'}>

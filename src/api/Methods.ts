@@ -29,6 +29,13 @@ enum MapMethods {
   mapDelete = 'map.delete'
 }
 
+enum UserMethods {
+  userGet = 'user.get',
+  userCreate = 'user.create',
+  userUpdate = 'user.update',
+  userDelete = 'user.delete'
+}
+
 enum UserGroupMethods {
   userGroupGet = 'usergroup.get'
 }
@@ -46,7 +53,7 @@ enum TemplateMethods {
   templateGetWithPagination = 'template.get_with_pagination',
   templateDelete = 'template.delete',
   templateUpdate = 'template.update',
-  templateCreate = 'template.create',
+  templateCreate = 'template.create'
 }
 
 enum HouseKeepingMethods {
@@ -67,8 +74,16 @@ enum UserMacrosMethods {
 }
 
 export {
-  AuthMethods, HostGroupMethods, HostMethods, HouseKeepingMethods, ItemMethods, MapMethods, ProblemMethods,
-  SettingsMethods, TemplateMethods, UserGroupMethods,
+  UserMethods,
+  AuthMethods,
+  HostGroupMethods,
+  HostMethods,
+  HouseKeepingMethods,
+  ItemMethods,
+  MapMethods,
+  ProblemMethods,
+  SettingsMethods,
+  TemplateMethods,
+  UserGroupMethods,
   UserMacrosMethods
 };
-

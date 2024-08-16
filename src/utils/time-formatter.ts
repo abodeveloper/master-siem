@@ -1,5 +1,5 @@
 import dayjs from 'dayjs';
-import { INTERVALS } from './constants/interval.constants';
+import { INTERVALS } from './constants/interval.constant';
 
 export function formatDateTime(timestamp: string, format = 'YYYY-MM-DD HH:mm') {
   return dayjs(Number(timestamp) * 1000).format(format);
