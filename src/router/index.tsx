@@ -30,6 +30,7 @@ const AvailabilityReportPage = lazy(
 );
 const TriggersTop100Page = lazy(() => import('pages/reports/triggers-top-100/TriggersTop100Page'));
 const AuditPage = lazy(() => import('pages/reports/audit/AuditPage'));
+const ActionLogPage = lazy(() => import('pages/reports/action-log/ActionLogPage'));
 
 // CONFIGURATION pages
 
@@ -104,6 +105,7 @@ const Router = () => {
                 <Route path={'availability-report'} index element={<AvailabilityReportPage />} />
                 <Route path={'triggers-top-100'} index element={<TriggersTop100Page />} />
                 <Route path={'audit'} index element={<AuditPage />} />
+                <Route path={'action-log'} index element={<ActionLogPage />} />
               </Route>
 
               <Route path={'configuration'}>

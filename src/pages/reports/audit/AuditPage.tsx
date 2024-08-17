@@ -64,12 +64,12 @@ const AuditPage = () => {
     ...(get(filterFields, 'time_from') && {
       time_from: isEmpty(get(filterFields, 'time_from'))
         ? null
-        : dayjs(Number(get(filterFields, 'time_from'))).unix()
+        : Number(get(filterFields, 'time_from'))
     }),
     ...(get(filterFields, 'time_till') && {
       time_till: isEmpty(get(filterFields, 'time_till'))
         ? null
-        : dayjs(Number(get(filterFields, 'time_till'))).unix()
+        : Number(get(filterFields, 'time_till'))
     }),
 
     filter: {
@@ -163,10 +163,10 @@ const AuditPage = () => {
   ) => {
     if (dates && !isEmpty(dates)) {
       if (dates[0]) {
-        searchParams.set('from', dates[0].toString());
+        searchParams.set('time_from', dates[0].toString());
       }
       if (dates[1]) {
-        searchParams.set('to', dates[1].toString());
+        searchParams.set('time_till', dates[1].toString());
       }
     }
     setSearchParams(searchParams);

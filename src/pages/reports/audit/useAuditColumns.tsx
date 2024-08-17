@@ -1,5 +1,6 @@
 import { type TableProps } from 'antd';
 import useAuditResource from 'hooks/options/useAuditResourcesAndActions';
+import { get } from 'lodash';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router-dom';
@@ -39,10 +40,13 @@ export const useAuditColumns = ({ defaultFilters }: any): ColumnsType => {
       },
       {
         title: t('Resource', { ns: 'reports' }),
-        dataIndex: 'resourcetype'
-        // render: (resourcetype) => (
-        //   <>{RESOURCE_TYPE.find((i: any) => i.value === resourcetype).label}</>
-        // )
+        dataIndex: 'resourcetype',
+        render: (value) => {
+          const item = RESOURCE_TYPES.find(
+            (i: { label: string; value: string }) => i.value == value
+          );
+          return <>{get(item, 'label', '')}</>;
+        }
       },
       {
         title: t('Resource name', { ns: 'reports' }),
@@ -58,7 +62,11 @@ export const useAuditColumns = ({ defaultFilters }: any): ColumnsType => {
       },
       {
         title: t('Action', { ns: 'reports' }),
-        dataIndex: 'action'
+        dataIndex: 'action',
+        render: (value) => {
+          const item = ACTIONS.find((i: { label: string; value: string }) => i.value == value);
+          return <>{get(item, 'label', '')}</>;
+        }
       },
       {
         title: t('Recordset ID', { ns: 'reports' }),

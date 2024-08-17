@@ -18,7 +18,7 @@ import styled from 'styled-components';
 import { getUnixTimeFromInterval, paramsStrToObj } from 'utils/helper';
 import FilterForm from './_components/FilterForm';
 import { useListBreadcrumbItems } from './breadcrumbs/useListBreadcrumbItems';
-import { useAvailabilityReportColumns, useTriggersColumns } from './useTriggersColumns';
+import { useTriggersColumns } from './useTriggersColumns';
 
 const StyledPage = styled.div``;
 
@@ -70,12 +70,10 @@ const TriggersTop100Page = () => {
 
     filter: {
       ...(get(filterFields, 'from') && {
-        from: isEmpty(get(filterFields, 'from'))
-          ? null
-          : dayjs(Number(get(filterFields, 'from'))).unix()
+        from: isEmpty(get(filterFields, 'from')) ? null : Number(get(filterFields, 'from'))
       }),
       ...(get(filterFields, 'to') && {
-        to: isEmpty(get(filterFields, 'to')) ? null : dayjs(Number(get(filterFields, 'to'))).unix()
+        to: isEmpty(get(filterFields, 'to')) ? null : Number(get(filterFields, 'to'))
       })
     }
   };

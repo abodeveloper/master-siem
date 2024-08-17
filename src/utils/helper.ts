@@ -93,25 +93,36 @@ export function getValidationStatusForArray(
 }
 
 export function getUnixTimeFromInterval(interval: string): number {
-  const unit = interval.slice(-1); // Oxirgi harfni olamiz (masalan, 'd', 'h', 'y')
-  const value = parseInt(interval.slice(0, -1), 10); // Son qismini olamiz (masalan, 1, 5, 12)
+  const unit = interval.slice(-1);
+  const amount = parseInt(interval.slice(0, -1), 10);
+
+  let timestamp = dayjs();
 
   switch (unit) {
     case 's':
-      return dayjs().subtract(value, 'second').unix(); // Sekundlarga ayiradi
+      timestamp = timestamp.subtract(amount, 'second');
+      break;
     case 'm':
-      return dayjs().subtract(value, 'minute').unix(); // Daqiqalarga ayiradi
+      timestamp = timestamp.subtract(amount, 'minute');
+      break;
     case 'h':
-      return dayjs().subtract(value, 'hour').unix(); // Soatlarga ayiradi
+      timestamp = timestamp.subtract(amount, 'hour');
+      break;
     case 'd':
-      return dayjs().subtract(value, 'day').unix(); // Kunlarga ayiradi
+      timestamp = timestamp.subtract(amount, 'day');
+      break;
     case 'w':
-      return dayjs().subtract(value, 'week').unix(); // Haftalarga ayiradi
+      timestamp = timestamp.subtract(amount, 'week');
+      break;
     case 'M':
-      return dayjs().subtract(value, 'month').unix(); // Oylarga ayiradi
+      timestamp = timestamp.subtract(amount, 'month');
+      break;
     case 'y':
-      return dayjs().subtract(value, 'year').unix(); // Yillarga ayiradi
+      timestamp = timestamp.subtract(amount, 'year');
+      break;
     default:
-      throw new Error('Noto‘g‘ri interval formati');
+      throw new Error('Noto‘g‘ri format');
   }
+
+  return timestamp.unix();
 }
