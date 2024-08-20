@@ -25,6 +25,15 @@ const DiscoveryRulePage = lazy(
 const SystemInformationPage = lazy(
   () => import('pages/reports/system-information/SystemInformationPage')
 );
+const ScheduledReportsPage = lazy(
+  () => import('pages/reports/scheduled-reports/ScheduledReportsPage')
+);
+const CreateScheduledReportPage = lazy(
+  () => import('pages/reports/scheduled-reports/create/CreateScheduledReportPage')
+);
+const UpdateScheduledReportPage = lazy(
+  () => import('pages/reports/scheduled-reports/create/CreateScheduledReportPage')
+);
 const AvailabilityReportPage = lazy(
   () => import('pages/reports/availability-report/AvailabilityReportPage')
 );
@@ -102,6 +111,13 @@ const Router = () => {
               <Route path={'reports'}>
                 <Route index element={<Navigate to="/reports/system-infomation" replace />} />
                 <Route path={'system-information'} index element={<SystemInformationPage />} />
+
+                <Route path="scheduled-reports">
+                  <Route index element={<ScheduledReportsPage />} />
+                  <Route path={`create`} element={<CreateScheduledReportPage />} />
+                  <Route path={`update/:id/`} element={<UpdateScheduledReportPage />} />
+                </Route>
+
                 <Route path={'availability-report'} index element={<AvailabilityReportPage />} />
                 <Route path={'triggers-top-100'} index element={<TriggersTop100Page />} />
                 <Route path={'audit'} index element={<AuditPage />} />

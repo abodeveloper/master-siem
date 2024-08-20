@@ -61,7 +61,7 @@ export const useActionLogColumns = ({ defaultFilters }: any): ColumnsType => {
               <p>{get(row, 'subject', '').replaceAll(/Zabbix|ZABBIX|zabbix/g, 'SIEM')}</p>
               <h6>{t('Message:')}</h6>
               <div>
-                {lines.map((line: any, index: number) => (
+                {lines?.map((line: any, index: number) => (
                   <p key={index}>{line.replaceAll(/Zabbix|ZABBIX|zabbix/g, 'SIEM')}</p>
                 ))}
               </div>

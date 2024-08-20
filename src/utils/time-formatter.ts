@@ -2,7 +2,11 @@ import dayjs from 'dayjs';
 import { INTERVALS } from './constants/interval.constant';
 
 export function formatDateTime(timestamp: string, format = 'YYYY-MM-DD HH:mm') {
-  return dayjs(Number(timestamp) * 1000).format(format);
+  if (Number(timestamp) > 0) {
+    return dayjs(Number(timestamp) * 1000).format(format);
+  } else {
+    return 'Never';
+  }
 }
 
 export const durationCounter = (from: number, till?: number): string => {

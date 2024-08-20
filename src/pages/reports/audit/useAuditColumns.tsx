@@ -42,8 +42,8 @@ export const useAuditColumns = ({ defaultFilters }: any): ColumnsType => {
         title: t('Resource', { ns: 'reports' }),
         dataIndex: 'resourcetype',
         render: (value) => {
-          const item = RESOURCE_TYPES.find(
-            (i: { label: string; value: string }) => i.value == value
+          const item = RESOURCE_TYPES?.find(
+            (i: { label: string; value: string }) => i?.value == value
           );
           return <>{get(item, 'label', '')}</>;
         }
@@ -64,7 +64,7 @@ export const useAuditColumns = ({ defaultFilters }: any): ColumnsType => {
         title: t('Action', { ns: 'reports' }),
         dataIndex: 'action',
         render: (value) => {
-          const item = ACTIONS.find((i: { label: string; value: string }) => i.value == value);
+          const item = ACTIONS?.find((i: { label: string; value: string }) => i?.value == value);
           return <>{get(item, 'label', '')}</>;
         }
       },

@@ -73,7 +73,16 @@ enum UserMacrosMethods {
   userMacroDeleteGlobal = 'usermacro.deleteGlobal'
 }
 
+enum ScheduledReportsMethods {
+  scheduleReportGet = 'report.get',
+  scheduleReportGetWithPagination = 'report.get_with_pagination',
+  scheduleReportCreate = 'report.create',
+  scheduleReportUpdate = 'report.update',
+  scheduleReportDelete = 'report.delete'
+}
+
 export {
+  ScheduledReportsMethods,
   UserMethods,
   AuthMethods,
   HostGroupMethods,

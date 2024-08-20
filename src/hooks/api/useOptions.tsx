@@ -5,7 +5,7 @@ import { useQuery } from 'react-query';
 type UseOptionsProps = {
   method: string; // API method
   params?: object;
-  options: { label: string; value: string }; // options object containing label and value keys
+  options?: { label: string; value: string }; // options object containing label and value keys
 };
 
 type Option = {
@@ -50,6 +50,7 @@ const useOptions = ({
   return {
     data,
     loading: isLoading,
+    //@ts-ignore
     error: isError, // Ensure this is a boolean
     options: formattedOptions,
     // Only include non-conflicting properties from rest
