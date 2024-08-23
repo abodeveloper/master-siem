@@ -17,9 +17,20 @@ const useScheduledReportOptions = () => {
     { value: '4', label: t('Yearly', { ns: 'reports' }) }
   ];
 
+  const WEEK_OPTIONS = [
+    { value: 1 << 0, label: t('Monday', { ns: 'reports' }) },
+    { value: 1 << 1, label: t('Tuesday', { ns: 'reports' }) },
+    { value: 1 << 2, label: t('Wednesday', { ns: 'reports' }) },
+    { value: 1 << 3, label: t('Thursday', { ns: 'reports' }) },
+    { value: 1 << 4, label: t('Friday', { ns: 'reports' }) },
+    { value: 1 << 5, label: t('Saturday', { ns: 'reports' }) },
+    { value: 1 << 6, label: t('Sunday', { ns: 'reports' }) }
+  ];
+
   return {
     PERIOD_OPTONS,
-    CYCLE_OPTIONS
+    CYCLE_OPTIONS,
+    WEEK_OPTIONS
   };
 };
 

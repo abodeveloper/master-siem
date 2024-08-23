@@ -126,3 +126,8 @@ export function getUnixTimeFromInterval(interval: string): number {
 
   return timestamp.unix();
 }
+
+export const getLabelFromValue = (options: { label: string; value: string }[], value: string): string => {
+  const item = options.find((i) => i.value === value);
+  return get(item, 'label', '');
+};

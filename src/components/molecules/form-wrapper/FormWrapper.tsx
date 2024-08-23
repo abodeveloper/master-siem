@@ -8,8 +8,15 @@ import styled from 'styled-components';
 const Styled = styled(Card)`
   border-radius: ${(props) => props.theme.radius.radiusmd};
   border: 1px solid ${(props) => props.theme.colors.borderActionNormal};
-  .ant-card-body {
+  &.outer-card .ant-card-body {
     padding: 32px;
+  }
+  .ant-card {
+    border-radius: ${(props) => props.theme.radius.radiusmd};
+    border: 1px solid ${(props) => props.theme.colors.borderActionNormal};
+    .ant-card-body {
+      padding: 16px; /* Masalan, ichki Card uchun boshqa padding */
+    }
   }
 `;
 
@@ -28,7 +35,7 @@ const FormWrapper: React.FC<Props> = ({
   ...rest
 }) => {
   return (
-    <Styled {...rest}>
+    <Styled className="outer-card" {...rest}>
       {isError ? (
         <>
           <Error />

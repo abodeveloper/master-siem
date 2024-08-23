@@ -32,7 +32,7 @@ const CreateScheduledReportPage = lazy(
   () => import('pages/reports/scheduled-reports/create/CreateScheduledReportPage')
 );
 const UpdateScheduledReportPage = lazy(
-  () => import('pages/reports/scheduled-reports/create/CreateScheduledReportPage')
+  () => import('pages/reports/scheduled-reports/update/UpdateScheduledReportPage')
 );
 const AvailabilityReportPage = lazy(
   () => import('pages/reports/availability-report/AvailabilityReportPage')

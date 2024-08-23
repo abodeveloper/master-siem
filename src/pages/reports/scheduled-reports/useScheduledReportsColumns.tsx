@@ -60,10 +60,7 @@ export const useScheduledReportsColumns = ({ defaultFilters }: any): ColumnsType
         title: t('Owner', { ns: 'reports' }),
         dataIndex: 'userid',
         render: (userid) => {
-          console.log(userid);
-          console.log(userData);
           const user = userData.find((user) => user.userid === userid);
-          console.log(user);
           return (
             <>
               {`${get(user, 'username', '')} ${get(user, 'name', '') || get(user, 'surname', '') ? `(${get(user, 'name', '')} ${get(user, 'surname', '')})` : ''}`}

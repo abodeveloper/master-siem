@@ -1,4 +1,4 @@
-import { RiSettings6Fill } from '@remixicon/react';
+import { RiFileChartFill, RiSettings6Fill } from '@remixicon/react';
 import { get } from 'lodash';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -18,14 +18,16 @@ export const useDetailBreadcrumbItems = ({ data, loading = false }: PropsInterfa
       {
         title: (
           <>
-            <RiSettings6Fill />
-            <span>{renderItemWithLoading(t('Configuration', { ns: 'common' }), loading)}</span>
+            <RiFileChartFill />
+            <span>{renderItemWithLoading(t('Reports', { ns: 'reports' }), loading)}</span>
           </>
         )
       },
       {
         title: renderItemWithLoading(
-          <NavLink to={'/configuration/host-groups'}>{t('Host groups', { ns: 'common' })}</NavLink>,
+          <NavLink to={'/reports/scheduled-reports'}>
+            {t('Scheduled reports', { ns: 'reports' })}
+          </NavLink>,
           loading
         )
       },

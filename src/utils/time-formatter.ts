@@ -30,3 +30,27 @@ export const durationCounter = (from: number, till?: number): string => {
 
   return duration.join(' ');
 };
+
+export function timeToSeconds(time: dayjs.Dayjs | null): number {
+  if (!time) return 0;
+  const hours = time.hour();
+  const minutes = time.minute();
+  return hours * 3600 + minutes * 60;
+}
+
+export function secondsToTime(seconds: number): any {
+  const hours = Math.floor(seconds / 3600);
+  const minutes = Math.floor((seconds % 3600) / 60);
+
+  const formattedHours = String(hours).padStart(2, '0');
+  const formattedMinutes = String(minutes).padStart(2, '0');
+
+  // dayjs yordamida vaqtni formatlash
+  const time = dayjs(`${formattedHours}:${formattedMinutes}`, 'HH:mm'); // Sekundni 0 ga o'rnatamiz
+
+  return time;
+}
+
+export function toTimestamp(dateString: string): number {
+  return dayjs(dateString).unix();
+}

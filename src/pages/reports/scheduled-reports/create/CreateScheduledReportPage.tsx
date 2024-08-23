@@ -1,6 +1,6 @@
 import { Col, Row } from 'antd';
 import ApiService from 'api/ApiService';
-import { HostGroupMethods } from 'api/Methods';
+import { ScheduledReportsMethods } from 'api/Methods';
 import CustomTitle from 'components/molecules/custom-title/CustomTitle';
 import FormWrapper from 'components/molecules/form-wrapper/FormWrapper';
 import { ScheduledReportFormInterface } from 'interfaces/api/scheduled-report';
@@ -21,7 +21,7 @@ const CreateScheduledReportPage = () => {
 
   const mutationCreate = useMutation({
     mutationFn: (values: ScheduledReportFormInterface) =>
-      ApiService.AnyRequest(HostGroupMethods.hostGroupCreate, values),
+      ApiService.AnyRequest(ScheduledReportsMethods.scheduleReportCreate, values),
     onSuccess: () => {
       scrollToTop();
       handleSuccessNotification(t('Report created!') as string);

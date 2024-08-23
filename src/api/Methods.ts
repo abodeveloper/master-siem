@@ -3,6 +3,14 @@ enum AuthMethods {
   checkAuthentication = 'user.checkAuthentication'
 }
 
+enum DashboardMethods {
+  dashboardGet = 'dashboard.get',
+  dashboardCreate = 'dashboard.create',
+  dashboardUpdate = 'dashboard.update',
+  dashboardDelete = 'dashboard.delete',
+  serverGet = 'hanode.get'
+}
+
 enum ProblemMethods {
   problemGet = 'problem.get',
   problemGetWithPagination = 'event.get_with_pagination'
@@ -82,6 +90,7 @@ enum ScheduledReportsMethods {
 }
 
 export {
+  DashboardMethods,
   ScheduledReportsMethods,
   UserMethods,
   AuthMethods,

@@ -1,6 +1,6 @@
 import { Col, Row } from 'antd';
 import ApiService from 'api/ApiService';
-import { HostGroupMethods } from 'api/Methods';
+import { HostGroupMethods, ScheduledReportsMethods } from 'api/Methods';
 import CustomBreadCrumb from 'components/atoms/custom-breadcrumb/CustomBreadCrumb';
 import CustomButton from 'components/atoms/custom-button/CustomButton';
 import CustomModalConfirm from 'components/molecules/custom-modal-confirm/CustomModalConfirm';
@@ -16,10 +16,11 @@ import styled from 'styled-components';
 import { handleSuccessNotification, scrollToTop } from 'utils/helper';
 import { useDetailBreadcrumbItems } from '../breadcrumbs/useDetailBreadcrumbItems';
 import MainHostForm from '../forms/MainForm';
+import { prepareScheduledReportForEditDto } from 'services/prepare-data/scheduled-report';
 
 const StyledPage = styled.div``;
 
-const UpdateHostGroupPage = () => {
+const UpdateScheduledReportPage = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [isClone, setIsClone] = useState<boolean>(false);
@@ -28,10 +29,12 @@ const UpdateHostGroupPage = () => {
   const { id } = useParams();
 
   const updateElementState = useQuery({
-    queryKey: ['host-group-one', id],
+    queryKey: ['scheduled-report-one', id],
     queryFn: () =>
-      ApiService.AnyRequest(HostGroupMethods.hostGroupGet, {
-        groupids: id
+      ApiService.AnyRequest(ScheduledReportsMethods.scheduleReportGet, {
+        reportids: id,
+        selectUsers: 'extend',
+        selectUserGroups: 'extend'
       }),
     select: (response) => {
       if (isArray(response) && !isEmpty(response)) {
@@ -43,11 +46,11 @@ const UpdateHostGroupPage = () => {
 
   const mutationDelete = useMutation({
     mutationFn: (value: string | number | undefined) =>
-      ApiService.AnyRequest(HostGroupMethods.hostGroupDelete, [value]),
+      ApiService.AnyRequest(ScheduledReportsMethods.scheduleReportDelete, [value]),
     onSuccess: () => {
       scrollToTop();
-      handleSuccessNotification(t('Host group deleted !') as string);
-      navigate('/configuration/host-groups');
+      handleSuccessNotification(t('Scheduled report deleted !') as string);
+      navigate('/reports/scheduled-reports');
     },
     onError: (error: unknown) => {
       scrollToTop();
@@ -61,11 +64,11 @@ const UpdateHostGroupPage = () => {
 
   const mutationClone = useMutation({
     mutationFn: (values: HostGroupFormInterface) =>
-      ApiService.AnyRequest(HostGroupMethods.hostGroupCreate, values),
+      ApiService.AnyRequest(ScheduledReportsMethods.scheduleReportCreate, values),
     onSuccess: () => {
       scrollToTop();
-      handleSuccessNotification(t('Host group created !') as string);
-      navigate('/configuration/host-groups');
+      handleSuccessNotification(t('Scheduled report created !') as string);
+      navigate('/reports/scheduled-reports');
     },
     onError: (error: unknown) => {
       scrollToTop();
@@ -75,14 +78,14 @@ const UpdateHostGroupPage = () => {
 
   const mutationUpdate = useMutation({
     mutationFn: (values: HostGroupFormInterface) =>
-      ApiService.AnyRequest(HostGroupMethods.hostGroupUpdate, {
-        groupid: id,
-        name: get(values, 'name', '')
+      ApiService.AnyRequest(ScheduledReportsMethods.scheduleReportUpdate, {
+        reportid: id,
+        ...values
       }),
     onSuccess: () => {
       scrollToTop();
-      handleSuccessNotification(t('Host group updated !') as string);
-      navigate('/configuration/host-groups');
+      handleSuccessNotification(t('Scheduled report updated !') as string);
+      navigate('/reports/scheduled-reports');
       // if (formReset) {
       //   formReset();
       // }
@@ -114,8 +117,8 @@ const UpdateHostGroupPage = () => {
         <Col span={24}>
           <CustomTitle>
             {!isClone
-              ? t('Update host group', { ns: 'configuration' })
-              : t('New host group', { ns: 'configuration' })}
+              ? t('Update scheduled report', { ns: 'reports' })
+              : t('New scheduled report', { ns: 'reports' })}
           </CustomTitle>
         </Col>
         <Col span={24}>
@@ -127,7 +130,9 @@ const UpdateHostGroupPage = () => {
             isLoading={updateElementState.isLoading}>
             <MainHostForm
               handleSubmit={handleSubmit}
-              defaultValues={{ ...get(updateElementState, 'data', {}) }}
+              defaultValues={prepareScheduledReportForEditDto({
+                ...get(updateElementState, 'data', {})
+              })}
               actionLoading={!isClone ? mutationUpdate.isLoading : mutationClone.isLoading}
               isClone={isClone}
               updateButtons={
@@ -135,7 +140,7 @@ const UpdateHostGroupPage = () => {
                   <CustomButton
                     htmlType="button"
                     onClick={() => {
-                      navigate('/configuration/host-groups');
+                      navigate('/reports/scheduled-reports');
                     }}>
                     {t('Cancel')}
                   </CustomButton>
@@ -169,4 +174,4 @@ const UpdateHostGroupPage = () => {
   );
 };
 
-export default UpdateHostGroupPage;
+export default UpdateScheduledReportPage;
