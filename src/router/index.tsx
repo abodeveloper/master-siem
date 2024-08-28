@@ -20,6 +20,11 @@ const DiscoveryRulePage = lazy(
   () => import('pages/monitoring/discovery/discovery-rule/DiscoveryRulePage')
 );
 
+// INVENTORY pages
+
+const OverviewPage = lazy(() => import('pages/inventory/overview/OverviewPage'));
+const HostInventoryPage = lazy(() => import('pages/inventory/hosts/HostInventoryPage'));
+
 // REPORTS pages
 
 const SystemInformationPage = lazy(
@@ -60,6 +65,9 @@ const CreateTemplatePage = lazy(
 const UpdateTemplatePage = lazy(
   () => import('pages/configuration/templates/update/UpdateTemplatePage')
 );
+
+// Host groups pages
+const HostsConfiguratonPage = lazy(() => import('pages/configuration/hosts/HostsPage'));
 
 // Administration pages
 const GuiPage = lazy(() => import('pages/administration/general/gui/GuiPage'));
@@ -108,6 +116,12 @@ const Router = () => {
                 </Route>
               </Route>
 
+              <Route path={'inventory'}>
+                <Route index element={<Navigate to="/inventory/overview" replace />} />
+                <Route path={'overview'} index element={<OverviewPage />} />
+                <Route path={'hosts'} element={<HostInventoryPage />} />
+              </Route>
+
               <Route path={'reports'}>
                 <Route index element={<Navigate to="/reports/system-infomation" replace />} />
                 <Route path={'system-information'} index element={<SystemInformationPage />} />
@@ -137,6 +151,12 @@ const Router = () => {
                   <Route index element={<TemplatesPage />} />
                   <Route path={`create`} element={<CreateTemplatePage />} />
                   <Route path={`update/:id/`} element={<UpdateTemplatePage />} />
+                </Route>
+
+                <Route path="hosts">
+                  <Route index element={<HostsConfiguratonPage />} />
+                  <Route path={`create`} element={<CreateHostPage />} />
+                  <Route path={`update/:id/`} element={<UpdateHostPage />} />
                 </Route>
               </Route>
 

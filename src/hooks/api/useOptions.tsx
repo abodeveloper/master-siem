@@ -16,14 +16,10 @@ type UseOptionsResult = {
   data: Option[];
   loading: boolean;
   error: boolean;
-  options: { label: string; value: string }[];
+  options?: { label: string; value: string }[];
 };
 
-const useOptions = ({
-  method,
-  params = {},
-  options: { label, value }
-}: UseOptionsProps): UseOptionsResult => {
+const useOptions = ({ method, params = {}, options }: UseOptionsProps): UseOptionsResult => {
   const {
     data = [],
     isLoading,
@@ -33,27 +29,32 @@ const useOptions = ({
     queryKey: [method, params],
     queryFn: () => ApiService.AnyRequest(method, { ...(params || {}) }),
     select: (response: any) => {
-      // Ensure that response is in the expected format
-      return Array.isArray(response) ? response : [];
+      // Return the response as is if it's an object or an array
+      if (Array.isArray(response) || (typeof response === 'object' && response !== null)) {
+        return response;
+      }
+      // Default to an empty array if response is neither object nor array
+      return [];
     }
   });
 
-  const formattedOptions = useMemo(
-    () =>
-      data.map((item: Option) => ({
+  const formattedOptions = useMemo(() => {
+    if (options) {
+      const { label, value } = options;
+      return data.map((item: Option) => ({
         label: item[label] || '',
         value: item[value] || ''
-      })),
-    [data, label, value]
-  );
+      }));
+    }
+    return [];
+  }, [data, options]);
 
   return {
     data,
     loading: isLoading,
     //@ts-ignore
-    error: isError, // Ensure this is a boolean
-    options: formattedOptions,
-    // Only include non-conflicting properties from rest
+    error: isError,
+    options: options ? formattedOptions : undefined, // return options if provided
     ...rest
   };
 };

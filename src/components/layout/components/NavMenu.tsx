@@ -25,9 +25,9 @@ const ITEMS: MenuItem[] = [
       { key: '/monitoring/dashboard', label: 'Dashboard' },
       { key: '/monitoring/problems', label: 'Problems' },
       { key: '/monitoring/hosts', label: 'Hosts' },
-      { key: '/monitoring/latest-data', label: 'Latest Data' },
-      { key: '/monitoring/maps', label: 'Maps' },
-      { key: '/monitoring/discovery', label: 'Discovery' }
+      { key: '/monitoring/latest-data', label: 'Latest Data' }
+      // { key: '/monitoring/maps', label: 'Maps' },
+      // { key: '/monitoring/discovery', label: 'Discovery' }
     ]
   },
   {
@@ -35,10 +35,10 @@ const ITEMS: MenuItem[] = [
     label: 'Services',
     icon: <RiServerFill size={20} />,
     children: [
-      { key: '/services/services', label: 'Services' },
-      { key: '/services/service-actions', label: 'Service actions' },
-      { key: '/services/sla', label: 'SLA' },
-      { key: '/services/sla-report', label: 'SLA report' }
+      // { key: '/services/services', label: 'Services' },
+      // { key: '/services/service-actions', label: 'Service actions' },
+      // { key: '/services/sla', label: 'SLA' },
+      // { key: '/services/sla-report', label: 'SLA report' }
     ]
   },
   {
@@ -60,8 +60,8 @@ const ITEMS: MenuItem[] = [
       { key: '/reports/availability-report', label: 'Availability report' },
       { key: '/reports/triggers-top-100', label: 'Triggers top 100' },
       { key: '/reports/audit', label: 'Audit' },
-      { key: '/reports/action-log', label: 'Action log' },
-      { key: '/reports/notifications', label: 'Notifications' }
+      { key: '/reports/action-log', label: 'Action log' }
+      // { key: '/reports/notifications', label: 'Notifications' }
     ]
   },
   {
@@ -71,6 +71,7 @@ const ITEMS: MenuItem[] = [
     children: [
       { key: '/configuration/host-groups', label: 'Host groups' },
       { key: '/configuration/templates', label: 'Templates' },
+      { key: '/configuration/hosts', label: 'Hosts' },
       { key: '/configuration/maintenance', label: 'Maintenance' },
       {
         key: 'actions',
