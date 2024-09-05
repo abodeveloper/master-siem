@@ -71,21 +71,21 @@ const ITEMS: MenuItem[] = [
     children: [
       { key: '/configuration/host-groups', label: 'Host groups' },
       { key: '/configuration/templates', label: 'Templates' },
-      { key: '/configuration/hosts', label: 'Hosts' },
-      { key: '/configuration/maintenance', label: 'Maintenance' },
-      {
-        key: 'actions',
-        label: 'Actions',
-        children: [
-          { key: '/configuration/actions/trigger-actions', label: 'Trigger actions' },
-          { key: '/configuration/actions/discovery-actions', label: 'Discovery actions' },
-          {
-            key: '/configuration/actions/autoregistration-actions',
-            label: 'Autoregistration actions'
-          },
-          { key: '/configuration/actions/internal-actions', label: 'Internal actions' }
-        ]
-      }
+      { key: '/configuration/hosts', label: 'Hosts' }
+      // { key: '/configuration/maintenance', label: 'Maintenance' },
+      // {
+      //   key: 'actions',
+      //   label: 'Actions',
+      //   children: [
+      //     { key: '/configuration/actions/trigger-actions', label: 'Trigger actions' },
+      //     { key: '/configuration/actions/discovery-actions', label: 'Discovery actions' },
+      //     {
+      //       key: '/configuration/actions/autoregistration-actions',
+      //       label: 'Autoregistration actions'
+      //     },
+      //     { key: '/configuration/actions/internal-actions', label: 'Internal actions' }
+      //   ]
+      // }
     ]
   },
   {
@@ -117,7 +117,8 @@ const ITEMS: MenuItem[] = [
           // { key: '/administration/general/api-tokens', label: 'API tokens' },
           { key: '/administration/general/other-configuration-parameters', label: 'Other' }
         ]
-      }
+      },
+      { key: '/administration/users', label: 'Users' }
     ]
   }
 ];

@@ -39,13 +39,26 @@ enum MapMethods {
 
 enum UserMethods {
   userGet = 'user.get',
+  userGetWithPagination = 'user.get_with_pagination',
   userCreate = 'user.create',
   userUpdate = 'user.update',
   userDelete = 'user.delete'
 }
 
+enum UserRoleMethods {
+  userRoleGet = 'role.get',
+  userRoleGetWithPagination = 'role.get_with_pagination',
+  userRoleCreate = 'role.create',
+  userRoleUpdate = 'role.update',
+  userRoleDelete = 'role.delete'
+}
+
 enum UserGroupMethods {
-  userGroupGet = 'usergroup.get'
+  userGroupGet = 'usergroup.get',
+  userGroupGetWithPagination = 'usergroup.get_with_pagination',
+  userGroupCreate = 'usergroup.create',
+  userGroupUpdate = 'usergroup.update',
+  userGroupDelete = 'usergroup.delete'
 }
 
 enum HostGroupMethods {
@@ -54,6 +67,14 @@ enum HostGroupMethods {
   hostGroupCreate = 'hostgroup.create',
   hostGroupUpdate = 'hostgroup.update',
   hostGroupDelete = 'hostgroup.delete'
+}
+
+enum MediaTypeMethods {
+  mediaTypeGet = 'mediatype.get',
+  mediaTypeGetWithPagination = 'mediatype.get_with_pagination',
+  mediaTypeCreate = 'mediatype.create',
+  mediaTypeUpdate = 'mediatype.update',
+  mediaTypeDelete = 'mediatype.delete'
 }
 
 enum TemplateMethods {
@@ -90,6 +111,8 @@ enum ScheduledReportsMethods {
 }
 
 export {
+  MediaTypeMethods,
+  UserRoleMethods,
   DashboardMethods,
   ScheduledReportsMethods,
   UserMethods,
