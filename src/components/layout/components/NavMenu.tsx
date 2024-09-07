@@ -118,6 +118,8 @@ const ITEMS: MenuItem[] = [
           { key: '/administration/general/other-configuration-parameters', label: 'Other' }
         ]
       },
+      { key: '/administration/user-groups', label: 'User groups' },
+      { key: '/administration/user-roles', label: 'User roles' },
       { key: '/administration/users', label: 'Users' }
     ]
   }

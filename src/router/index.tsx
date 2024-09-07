@@ -91,6 +91,14 @@ const UsersPage = lazy(() => import('pages/administration/users/UsersPage'));
 const CreateUserPage = lazy(() => import('pages/administration/users/create/CreateUserPage'));
 const UpdateUserPage = lazy(() => import('pages/administration/users/update/UpdateUserPage'));
 
+const UserGroupsPage = lazy(() => import('pages/administration/user-groups/UserGroupsPage'));
+const CreateUserGroupPage = lazy(() => import('pages/administration/users/create/CreateUserPage'));
+const UpdateUserGroupPage = lazy(() => import('pages/administration/users/update/UpdateUserPage'));
+
+const UserRolesPage = lazy(() => import('pages/administration/user-roles/UserRolesPage'));
+const CreateUserRolePage = lazy(() => import('pages/administration/users/create/CreateUserPage'));
+const UpdateUserRolePage = lazy(() => import('pages/administration/users/update/UpdateUserPage'));
+
 // Login page
 const LoginPage = lazy(() => import('pages/login/LoginPage'));
 
@@ -183,6 +191,18 @@ const Router = () => {
                   />
                   <Route path={'images'} index element={<ImagesPage />} />
                   <Route path={'macros'} index element={<MacrosPage />} />
+                </Route>
+
+                <Route path="user-groups">
+                  <Route index element={<UserGroupsPage />} />
+                  <Route path={`create`} element={<CreateUserGroupPage />} />
+                  <Route path={`update/:id/`} element={<UpdateUserGroupPage />} />
+                </Route>
+
+                <Route path="user-roles">
+                  <Route index element={<UserRolesPage />} />
+                  <Route path={`create`} element={<CreateUserRolePage />} />
+                  <Route path={`update/:id/`} element={<UpdateUserRolePage />} />
                 </Route>
 
                 <Route path="users">
