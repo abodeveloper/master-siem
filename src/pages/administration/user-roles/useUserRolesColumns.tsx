@@ -1,4 +1,4 @@
-import { Tag, Typography, type TableProps } from 'antd';
+import { type TableProps } from 'antd';
 import { get, isEmpty } from 'lodash';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -35,7 +35,7 @@ export const useUserRolesColumns = ({ defaultFilters }: any): ColumnsType => {
           return (
             <Link
               to={{
-                pathname: `/administration/user-groups/update/${get(item, 'usrgrpid', '')}`
+                pathname: `/administration/user-roles/update/${get(item, 'roleid', '')}`
               }}>
               {name}
             </Link>

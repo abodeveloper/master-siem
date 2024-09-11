@@ -146,7 +146,11 @@ const UserRolesPage = () => {
           <CustomDataTable
             rowKey={'roleid'}
             columns={DATA_COLUMNS}
-            dataSource={get(data, 'data', [])}
+            //@ts-ignore
+            dataSource={get(data, 'data', []).map((item: any) => ({
+              ...item,
+              isDisabled: item.name === 'Super admin role'
+            }))}
             loading={isLoading || isRefetching}
             pagination={{
               current: defaultFilters.page as number,

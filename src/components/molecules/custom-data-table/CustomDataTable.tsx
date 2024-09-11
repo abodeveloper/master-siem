@@ -73,7 +73,10 @@ const CustomDataTable: React.FC<CustomDataTableProps> = ({
 
   const rowSelection = {
     selectedRowKeys,
-    onChange: onSelectChange
+    onChange: onSelectChange,
+    getCheckboxProps: (record: any) => ({
+      disabled: record.isDisabled // `isDisabled` qiymatiga asoslanib checkboxni disabled qilamiz
+    })
   };
 
   return (

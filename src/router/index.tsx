@@ -96,8 +96,12 @@ const CreateUserGroupPage = lazy(() => import('pages/administration/users/create
 const UpdateUserGroupPage = lazy(() => import('pages/administration/users/update/UpdateUserPage'));
 
 const UserRolesPage = lazy(() => import('pages/administration/user-roles/UserRolesPage'));
-const CreateUserRolePage = lazy(() => import('pages/administration/users/create/CreateUserPage'));
-const UpdateUserRolePage = lazy(() => import('pages/administration/users/update/UpdateUserPage'));
+const CreateUserRolePage = lazy(
+  () => import('pages/administration/user-roles/create/CreateUserRolePage')
+);
+const UpdateUserRolePage = lazy(
+  () => import('pages/administration/user-roles/update/UpdateUserRolePage')
+);
 
 // Login page
 const LoginPage = lazy(() => import('pages/login/LoginPage'));

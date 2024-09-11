@@ -1,9 +1,9 @@
 import { Col, Row } from 'antd';
 import ApiService from 'api/ApiService';
-import { UserMethods } from 'api/Methods';
+import { UserRoleMethods } from 'api/Methods';
 import CustomTitle from 'components/molecules/custom-title/CustomTitle';
 import FormWrapper from 'components/molecules/form-wrapper/FormWrapper';
-import { UserFormInterface } from 'interfaces/api/user.interface';
+import { UserRoleFormInterface } from 'interfaces/api/user-role.interface';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useMutation } from 'react-query';
@@ -14,18 +14,18 @@ import MainForm from '../forms/MainForm';
 
 const StyledPage = styled.div``;
 
-const CreateUserPage = () => {
+const CreateUserRolePage = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [formReset, setFormReset] = useState<(() => void) | null>(null);
 
   const mutationCreate = useMutation({
-    mutationFn: (values: UserFormInterface) =>
-      ApiService.AnyRequest(UserMethods.userCreate, values),
+    mutationFn: (values: UserRoleFormInterface) =>
+      ApiService.AnyRequest(UserRoleMethods.userRoleCreate, values),
     onSuccess: () => {
       scrollToTop();
-      handleSuccessNotification(t('User created!') as string);
-      navigate('/administration/users');
+      handleSuccessNotification(t('User role created!') as string);
+      navigate('/administration/user-roles');
       if (formReset) {
         formReset();
       }
@@ -36,7 +36,7 @@ const CreateUserPage = () => {
     }
   });
 
-  const handleSubmit = async (values: UserFormInterface, handleReset: () => void) => {
+  const handleSubmit = async (values: UserRoleFormInterface, handleReset: () => void) => {
     setFormReset(() => handleReset);
     await mutationCreate.mutateAsync(values);
   };
@@ -45,7 +45,7 @@ const CreateUserPage = () => {
     <StyledPage>
       <Row gutter={[24, 24]}>
         <Col span={24}>
-          <CustomTitle>{t('Create user', { ns: 'administration' })}</CustomTitle>
+          <CustomTitle>{t('Create user role', { ns: 'administration' })}</CustomTitle>
         </Col>
         <Col span={24}>
           <FormWrapper>
@@ -61,4 +61,4 @@ const CreateUserPage = () => {
   );
 };
 
-export default CreateUserPage;
+export default CreateUserRolePage;

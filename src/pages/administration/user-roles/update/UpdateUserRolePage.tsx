@@ -1,18 +1,18 @@
 import { Col, Row } from 'antd';
 import ApiService from 'api/ApiService';
-import { UserMethods } from 'api/Methods';
+import { UserRoleMethods } from 'api/Methods';
 import CustomBreadCrumb from 'components/atoms/custom-breadcrumb/CustomBreadCrumb';
 import CustomButton from 'components/atoms/custom-button/CustomButton';
 import CustomModalConfirm from 'components/molecules/custom-modal-confirm/CustomModalConfirm';
 import CustomTitle from 'components/molecules/custom-title/CustomTitle';
 import FormWrapper from 'components/molecules/form-wrapper/FormWrapper';
-import { UserFormInterface } from 'interfaces/api/user.interface';
+import { UserRoleFormInterface } from 'interfaces/api/user-role.interface';
 import { get, isArray, isEmpty } from 'lodash';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useMutation, useQuery } from 'react-query';
 import { useNavigate, useParams } from 'react-router-dom';
-import { prepareUserForEditDto } from 'services/prepare-data/user.dto';
+import { prepareUserRoleForEditDto } from 'services/prepare-data/user-role.dto';
 import styled from 'styled-components';
 import { handleSuccessNotification, scrollToTop } from 'utils/helper';
 import { useDetailBreadcrumbItems } from '../breadcrumbs/useDetailBreadcrumbItems';
@@ -20,7 +20,7 @@ import MainHostForm from '../forms/MainForm';
 
 const StyledPage = styled.div``;
 
-const UpdateUserPage = () => {
+const UpdateUserRolePage = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [isClone, setIsClone] = useState<boolean>(false);
@@ -29,16 +29,13 @@ const UpdateUserPage = () => {
   const { id } = useParams();
 
   const updateElementState = useQuery({
-    queryKey: ['user-one', id],
+    queryKey: ['user-role-one', id],
     queryFn: () =>
-      ApiService.AnyRequest(UserMethods.userGet, {
-        userids: id,
+      ApiService.AnyRequest(UserRoleMethods.userRoleGet, {
+        roleids: id,
         output: 'extend',
-        selectRole: 'extend',
-        selectUsrgrps: 'extend',
-        selectMedias: 'extend',
-        selectMediatypes: 'extend',
-        getAccess: 'extend'
+        selectRules: 'extend',
+        selectUsers: 'extend'
       }),
     select: (response) => {
       if (isArray(response) && !isEmpty(response)) {
@@ -50,11 +47,11 @@ const UpdateUserPage = () => {
 
   const mutationDelete = useMutation({
     mutationFn: (value: string | number | undefined) =>
-      ApiService.AnyRequest(UserMethods.userDelete, [value]),
+      ApiService.AnyRequest(UserRoleMethods.userRoleDelete, [value]),
     onSuccess: () => {
       scrollToTop();
-      handleSuccessNotification(t('User deleted !') as string);
-      navigate('/administration/users');
+      handleSuccessNotification(t('User role deleted !') as string);
+      navigate('/administration/user-roles');
     },
     onError: (error: unknown) => {
       scrollToTop();
@@ -67,12 +64,12 @@ const UpdateUserPage = () => {
   };
 
   const mutationClone = useMutation({
-    mutationFn: (values: UserFormInterface) =>
-      ApiService.AnyRequest(UserMethods.userCreate, values),
+    mutationFn: (values: UserRoleFormInterface) =>
+      ApiService.AnyRequest(UserRoleMethods.userRoleCreate, values),
     onSuccess: () => {
       scrollToTop();
-      handleSuccessNotification(t('User created !') as string);
-      navigate('/administration/users');
+      handleSuccessNotification(t('User role created !') as string);
+      navigate('/administration/user-roles');
     },
     onError: (error: unknown) => {
       scrollToTop();
@@ -81,12 +78,12 @@ const UpdateUserPage = () => {
   });
 
   const mutationUpdate = useMutation({
-    mutationFn: (values: UserFormInterface) =>
-      ApiService.AnyRequest(UserMethods.userUpdate, { userid: id, ...values }),
+    mutationFn: (values: UserRoleFormInterface) =>
+      ApiService.AnyRequest(UserRoleMethods.userRoleUpdate, { roleid: id, ...values }),
     onSuccess: () => {
       scrollToTop();
-      handleSuccessNotification(t('User updated !') as string);
-      navigate('/administration/users');
+      handleSuccessNotification(t('User role updated !') as string);
+      navigate('/administration/user-roles');
       // if (formReset) {
       //   formReset();
       // }
@@ -97,7 +94,7 @@ const UpdateUserPage = () => {
     }
   });
 
-  const handleSubmit = async (values: UserFormInterface, handleReset: () => void) => {
+  const handleSubmit = async (values: UserRoleFormInterface, handleReset: () => void) => {
     setFormReset(() => handleReset);
     const { uuid, ...rest } = values;
     if (!isClone) {
@@ -118,8 +115,8 @@ const UpdateUserPage = () => {
         <Col span={24}>
           <CustomTitle>
             {!isClone
-              ? t('Update user', { ns: 'administration' })
-              : t('New user', { ns: 'administration' })}
+              ? t('Update user role', { ns: 'administration' })
+              : t('New user role', { ns: 'administration' })}
           </CustomTitle>
         </Col>
         <Col span={24}>
@@ -131,7 +128,7 @@ const UpdateUserPage = () => {
             isLoading={updateElementState.isLoading}>
             <MainHostForm
               handleSubmit={handleSubmit}
-              defaultValues={prepareUserForEditDto({ ...get(updateElementState, 'data', {}) })}
+              defaultValues={prepareUserRoleForEditDto({ ...get(updateElementState, 'data', {}) })}
               actionLoading={!isClone ? mutationUpdate.isLoading : mutationClone.isLoading}
               isClone={isClone}
               updateButtons={
@@ -139,7 +136,7 @@ const UpdateUserPage = () => {
                   <CustomButton
                     htmlType="button"
                     onClick={() => {
-                      navigate('/administration/users');
+                      navigate('/administration/user-roles');
                     }}>
                     {t('Cancel')}
                   </CustomButton>
@@ -173,4 +170,4 @@ const UpdateUserPage = () => {
   );
 };
 
-export default UpdateUserPage;
+export default UpdateUserRolePage;
