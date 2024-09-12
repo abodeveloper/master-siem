@@ -1,12 +1,12 @@
 import { Col, Row } from 'antd';
 import ApiService from 'api/ApiService';
-import { UserMethods } from 'api/Methods';
+import { UserGroupMethods } from 'api/Methods';
 import CustomBreadCrumb from 'components/atoms/custom-breadcrumb/CustomBreadCrumb';
 import CustomButton from 'components/atoms/custom-button/CustomButton';
 import CustomModalConfirm from 'components/molecules/custom-modal-confirm/CustomModalConfirm';
 import CustomTitle from 'components/molecules/custom-title/CustomTitle';
 import FormWrapper from 'components/molecules/form-wrapper/FormWrapper';
-import { UserFormInterface } from 'interfaces/api/user.interface';
+import { UserGroupFormInterface } from 'interfaces/api/user-group.interface';
 import { get, isArray, isEmpty } from 'lodash';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -17,10 +17,11 @@ import styled from 'styled-components';
 import { handleSuccessNotification, scrollToTop } from 'utils/helper';
 import { useDetailBreadcrumbItems } from '../breadcrumbs/useDetailBreadcrumbItems';
 import MainHostForm from '../forms/MainForm';
+import { prepareUserGroupForEditDto } from 'services/prepare-data/user-group.dto';
 
 const StyledPage = styled.div``;
 
-const UpdateUserPage = () => {
+const UpdateUserGroupPage = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [isClone, setIsClone] = useState<boolean>(false);
@@ -29,16 +30,14 @@ const UpdateUserPage = () => {
   const { id } = useParams();
 
   const updateElementState = useQuery({
-    queryKey: ['user-one', id],
+    queryKey: ['user-group-one', id],
     queryFn: () =>
-      ApiService.AnyRequest(UserMethods.userGet, {
-        userids: id,
+      ApiService.AnyRequest(UserGroupMethods.userGroupGet, {
+        usrgrpids: id,
         output: 'extend',
-        selectRole: 'extend',
-        selectUsrgrps: 'extend',
-        selectMedias: 'extend',
-        selectMediatypes: 'extend',
-        getAccess: 'extend'
+        selectTagFilters: 'extend',
+        selectUsers: 'extend',
+        selectRights: 'extend'
       }),
     select: (response) => {
       if (isArray(response) && !isEmpty(response)) {
@@ -50,11 +49,11 @@ const UpdateUserPage = () => {
 
   const mutationDelete = useMutation({
     mutationFn: (value: string | number | undefined) =>
-      ApiService.AnyRequest(UserMethods.userDelete, [value]),
+      ApiService.AnyRequest(UserGroupMethods.userGroupDelete, [value]),
     onSuccess: () => {
       scrollToTop();
-      handleSuccessNotification(t('User deleted !') as string);
-      navigate('/administration/users');
+      handleSuccessNotification(t('User group deleted !') as string);
+      navigate('/administration/user-groups');
     },
     onError: (error: unknown) => {
       scrollToTop();
@@ -67,12 +66,12 @@ const UpdateUserPage = () => {
   };
 
   const mutationClone = useMutation({
-    mutationFn: (values: UserFormInterface) =>
-      ApiService.AnyRequest(UserMethods.userCreate, values),
+    mutationFn: (values: UserGroupFormInterface) =>
+      ApiService.AnyRequest(UserGroupMethods.userGroupCreate, values),
     onSuccess: () => {
       scrollToTop();
       handleSuccessNotification(t('User created !') as string);
-      navigate('/administration/users');
+      navigate('/administration/user-groups');
     },
     onError: (error: unknown) => {
       scrollToTop();
@@ -81,12 +80,12 @@ const UpdateUserPage = () => {
   });
 
   const mutationUpdate = useMutation({
-    mutationFn: (values: UserFormInterface) =>
-      ApiService.AnyRequest(UserMethods.userUpdate, { userid: id, ...values }),
+    mutationFn: (values: UserGroupFormInterface) =>
+      ApiService.AnyRequest(UserGroupMethods.userGroupUpdate, { usrgrpid: id, ...values }),
     onSuccess: () => {
       scrollToTop();
-      handleSuccessNotification(t('User updated !') as string);
-      navigate('/administration/users');
+      handleSuccessNotification(t('User group updated !') as string);
+      navigate('/administration/user-groups');
       // if (formReset) {
       //   formReset();
       // }
@@ -97,7 +96,7 @@ const UpdateUserPage = () => {
     }
   });
 
-  const handleSubmit = async (values: UserFormInterface, handleReset: () => void) => {
+  const handleSubmit = async (values: UserGroupFormInterface, handleReset: () => void) => {
     setFormReset(() => handleReset);
     const { uuid, ...rest } = values;
     if (!isClone) {
@@ -130,8 +129,9 @@ const UpdateUserPage = () => {
             isError={updateElementState.isError}
             isLoading={updateElementState.isLoading}>
             <MainHostForm
+              //@ts-ignore
               handleSubmit={handleSubmit}
-              defaultValues={prepareUserForEditDto({ ...get(updateElementState, 'data', {}) })}
+              defaultValues={prepareUserGroupForEditDto({ ...get(updateElementState, 'data', {}) })}
               actionLoading={!isClone ? mutationUpdate.isLoading : mutationClone.isLoading}
               isClone={isClone}
               updateButtons={
@@ -173,4 +173,4 @@ const UpdateUserPage = () => {
   );
 };
 
-export default UpdateUserPage;
+export default UpdateUserGroupPage;

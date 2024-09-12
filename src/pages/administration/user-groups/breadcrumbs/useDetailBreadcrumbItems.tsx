@@ -32,7 +32,7 @@ export const useDetailBreadcrumbItems = ({ data, loading = false }: PropsInterfa
         )
       },
       {
-        title: renderItemWithLoading(<>{get(data, 'username', '')}</>, loading)
+        title: renderItemWithLoading(<>{get(data, 'name', '')}</>, loading)
       }
     ],
     [data, loading]

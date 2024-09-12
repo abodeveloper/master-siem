@@ -1,6 +1,6 @@
 import { Col, Row } from 'antd';
 import ApiService from 'api/ApiService';
-import { UserMethods } from 'api/Methods';
+import { UserGroupMethods } from 'api/Methods';
 import CustomTitle from 'components/molecules/custom-title/CustomTitle';
 import FormWrapper from 'components/molecules/form-wrapper/FormWrapper';
 import { UserFormInterface } from 'interfaces/api/user.interface';
@@ -14,18 +14,18 @@ import MainForm from '../forms/MainForm';
 
 const StyledPage = styled.div``;
 
-const CreateUserPage = () => {
+const CreateUserGroupPage = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [formReset, setFormReset] = useState<(() => void) | null>(null);
 
   const mutationCreate = useMutation({
     mutationFn: (values: UserFormInterface) =>
-      ApiService.AnyRequest(UserMethods.userCreate, values),
+      ApiService.AnyRequest(UserGroupMethods.userGroupCreate, values),
     onSuccess: () => {
       scrollToTop();
-      handleSuccessNotification(t('User created!') as string);
-      navigate('/administration/users');
+      handleSuccessNotification(t('User group created!') as string);
+      navigate('/administration/user-groups');
       if (formReset) {
         formReset();
       }
@@ -45,11 +45,12 @@ const CreateUserPage = () => {
     <StyledPage>
       <Row gutter={[24, 24]}>
         <Col span={24}>
-          <CustomTitle>{t('Create user', { ns: 'administration' })}</CustomTitle>
+          <CustomTitle>{t('Create user group', { ns: 'administration' })}</CustomTitle>
         </Col>
         <Col span={24}>
           <FormWrapper>
             <MainForm
+              //@ts-ignore
               handleSubmit={handleSubmit}
               defaultValues={{}}
               actionLoading={mutationCreate.isLoading}
@@ -61,4 +62,4 @@ const CreateUserPage = () => {
   );
 };
 
-export default CreateUserPage;
+export default CreateUserGroupPage;
