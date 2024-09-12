@@ -45,6 +45,13 @@ enum UserMethods {
   userDelete = 'user.delete'
 }
 
+enum ImageMethods {
+  imageGet = 'image.get',
+  imageCreate = 'image.create',
+  imageUpdate = 'image.update',
+  imageDelete = 'image.delete'
+}
+
 enum UserRoleMethods {
   userRoleGet = 'role.get',
   userRoleGetWithPagination = 'role.get_with_pagination',
@@ -111,6 +118,7 @@ enum ScheduledReportsMethods {
 }
 
 export {
+  ImageMethods,
   MediaTypeMethods,
   UserRoleMethods,
   DashboardMethods,

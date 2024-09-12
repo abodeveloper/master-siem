@@ -90,7 +90,7 @@ interface HostImportFormInputs {
 
 export const Styled = styled.div``;
 
-const ImportHosts = ({ refetch }) => {
+const ImportHosts = ({ refetch }: { refetch: any }) => {
   const [isModalVisible, setIsModalVisible] = useState(false);
 
   const showModal = () => {

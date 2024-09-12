@@ -85,7 +85,14 @@ const OtherConfigurationParametersPage = lazy(
     )
 );
 const MacrosPage = lazy(() => import('pages/administration/general/macros/MacrosPage'));
+
 const ImagesPage = lazy(() => import('pages/administration/general/images/ImagesPage'));
+const CreateImagePage = lazy(
+  () => import('pages/administration/general/images/create/CreateImagesPage')
+);
+const UpdateImagePage = lazy(
+  () => import('pages/administration/general/images/update/UpdateImagesPage')
+);
 
 const UsersPage = lazy(() => import('pages/administration/users/UsersPage'));
 const CreateUserPage = lazy(() => import('pages/administration/users/create/CreateUserPage'));
@@ -193,7 +200,13 @@ const Router = () => {
                     index
                     element={<OtherConfigurationParametersPage />}
                   />
-                  <Route path={'images'} index element={<ImagesPage />} />
+
+                  <Route path="images">
+                    <Route index element={<ImagesPage />} />
+                    <Route path={`create`} element={<CreateImagePage />} />
+                    <Route path={`update/:id/`} element={<UpdateImagePage />} />
+                  </Route>
+
                   <Route path={'macros'} index element={<MacrosPage />} />
                 </Route>
 

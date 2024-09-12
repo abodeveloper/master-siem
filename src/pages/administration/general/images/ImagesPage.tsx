@@ -1,58 +1,44 @@
-import { RiDashboard3Fill } from '@remixicon/react';
-import { Card, Col, Flex, Form, Image, Row, Typography } from 'antd';
+import { Card, Col, Flex, Image, Row, Skeleton, Typography } from 'antd';
 import ApiService from 'api/ApiService';
+import { ImageMethods } from 'api/Methods';
 import CustomBreadCrumb from 'components/atoms/custom-breadcrumb/CustomBreadCrumb';
-import CustomButton from 'components/atoms/custom-button/CustomButton';
-import CustomSelect from 'components/form-elements/custom-select/CustomSelect';
+import CreateButton from 'components/molecules/create-button/CreateButton';
 import CustomFilterDrawer from 'components/molecules/custom-filter-drawer/CustomFilterDrawer';
 import CustomTitle from 'components/molecules/custom-title/CustomTitle';
+import FilterButton from 'components/molecules/filter-button/FilterButton';
 import { get } from 'lodash';
-import { useEffect, useMemo, useState } from 'react';
-import { Controller, useForm } from 'react-hook-form';
+import { useEffect, useState } from 'react';
+import { FormProvider, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { useQuery } from 'react-query';
-import { useLocation, useSearchParams } from 'react-router-dom';
-import { getValidationStatus, paramsStrToObj } from 'utils/helper';
-import { StyledPage } from './page.styles';
+import { NavLink, useLocation, useSearchParams } from 'react-router-dom';
+import styled from 'styled-components';
+import { paramsStrToObj } from 'utils/helper';
+import FilterForm from './_components/FilterForm';
+import { useListBreadcrumbItems } from './breadcrumbs/useListBreadcrumbItems';
 
-const { Title } = Typography;
+const StyledPage = styled.div``;
 
-type FormData = {
+type FilterFormData = {
   imagetype: string;
 };
 
 const ImagesPage = () => {
   const { t } = useTranslation();
   const [filterOpen, setFilterOpen] = useState(false);
-
-  const placeholderData = useMemo(() => {
-    return Array.from({ length: 10 }).map(() => ({}));
-  }, []);
-
-  const BREADCRUMB_ITEMS = [
-    {
-      title: (
-        <>
-          <RiDashboard3Fill />
-          <span>Administration</span>
-        </>
-      )
-    },
-    {
-      title: <>Images</>
-    }
-  ];
-
   const { search } = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
 
   const filterFields = {
-    imagetype: searchParams.get('imagetype') ? searchParams.get('imagetype') : 1
+    imagetype: searchParams.get('imagetype') ? searchParams.get('imagetype') : '1'
   };
 
   const defaultFilters = {
     output: 'extend',
     select_image: true,
+    sortfield: 'name',
+    sortorder: 'ASC',
+
     filter: {
       ...(get(filterFields, 'imagetype') && {
         imagetype: get(filterFields, 'imagetype')
@@ -62,7 +48,7 @@ const ImagesPage = () => {
 
   const { data, isLoading, isError, isFetching, refetch, isRefetching, ...rest } = useQuery({
     queryKey: ['images', paramsStrToObj(search)],
-    queryFn: () => ApiService.AnyRequest('image.get', defaultFilters),
+    queryFn: () => ApiService.AnyRequest(ImageMethods.imageGet, defaultFilters),
     select: (response) => {
       return {
         data: response
@@ -74,83 +60,90 @@ const ImagesPage = () => {
     refetch();
   }, [search]);
 
-  const {
-    handleSubmit,
-    control,
-    watch,
-    reset,
-    formState: { errors }
-  } = useForm<FormData>({
-    defaultValues: filterFields as Partial<FormData>
+  const methods = useForm<FilterFormData>({
+    defaultValues: filterFields as Partial<FilterFormData>
   });
 
+  const { handleSubmit, reset } = methods;
+
+  useEffect(() => {
+    reset(filterFields);
+  }, [search]);
+
   const onReset = () => {
-    setSearchParams((params) => {
-      params.forEach((value, key) => {
-        params.set(key, '');
-      });
-      return params;
-    });
+    setSearchParams(new URLSearchParams());
     reset();
   };
 
-  const onSubmit = async (values: FormData): Promise<void> => {
+  const onSubmit = async (values: FilterFormData): Promise<void> => {
     for (const [key, value] of Object.entries(values)) {
       if (value !== undefined && value !== null) {
-        if (Array.isArray(value)) {
-          searchParams.set(key, JSON.stringify(value));
-        } else {
-          searchParams.set(key, String(value));
-        }
+        searchParams.set(key, String(value));
       }
     }
     setSearchParams(searchParams);
   };
 
-  useEffect(() => {}, [JSON.stringify(watch)]);
+  const BREADCRUMB_ITEMS = useListBreadcrumbItems();
 
   return (
     <StyledPage>
       <Row gutter={[14, 14]}>
         <Col span={24}>
           <Flex align="center" justify="space-between" style={{ height: '100%' }}>
-            <CustomTitle>{t('Images', { ns: 'common' })}</CustomTitle>
+            <CustomTitle>{t('Images', { ns: 'administration' })}</CustomTitle>
             <Flex gap="middle">
-              <CustomButton type="default" size="large" onClick={() => setFilterOpen(true)}>
-                Filter
-              </CustomButton>
-              <CustomButton type="primary" size="large" onClick={() => setFilterOpen(true)}>
-                Create Icon
-              </CustomButton>
+              <FilterButton onClick={() => setFilterOpen(true)} />
+              <CreateButton label={t('Create icon', { ns: 'administration' })} />
             </Flex>
           </Flex>
         </Col>
         <Col span={24}>
           <CustomBreadCrumb items={BREADCRUMB_ITEMS} />
         </Col>
-        <Col span={24} style={{ marginTop: '34px' }}>
+        <Col span={24} style={{ marginTop: '20px' }}>
           <Image.PreviewGroup
             preview={{
               onChange: (current, prev) =>
                 console.log(`current index: ${current}, prev index: ${prev}`)
             }}>
             <Row gutter={[20, 20]}>
-              {/* {get(data, 'data', [])?.map((item: any, index: number) => (
-                <Col span={4}>
-                  <Card
-                    loading={isLoading}
-                    style={{
-                      height: '100%',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      flexDirection: 'column'
-                    }}>
-                    <Image src={`data:image/png;base64,${item.image}`} />
-                    <Title level={5}>{item.name}</Title>
-                  </Card>
-                </Col>
-              ))} */}
+              {isLoading
+                ? Array.from({ length: 12 }).map((_, index) => (
+                    <Col span={4} key={index}>
+                      <Card
+                        style={{
+                          height: '100%',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          flexDirection: 'column'
+                        }}>
+                        <Skeleton.Image active />
+                        <Skeleton title={false} active />
+                      </Card>
+                    </Col>
+                  ))
+                : Array.isArray(get(data, 'data', [])) &&
+                  get(data, 'data', []).map((item: any, index: number) => (
+                    <Col span={4} key={index}>
+                      <Card
+                        style={{
+                          height: '100%',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          flexDirection: 'column'
+                        }}>
+                        <Image src={`data:image/png;base64,${item.image}`} />
+                        <Typography.Title level={5}>
+                          <NavLink to={`/administration/general/images/update/${item.imageid}`}>
+                            {item.name}
+                          </NavLink>
+                        </Typography.Title>
+                      </Card>
+                    </Col>
+                  ))}
             </Row>
           </Image.PreviewGroup>
           <CustomFilterDrawer
@@ -160,28 +153,9 @@ const ImagesPage = () => {
             onReset={onReset}
             loading={isLoading}
             disabled={isLoading || isRefetching}>
-            <Row gutter={[16, 16]}>
-              <Col span={24}>
-                <Form.Item
-                  label="Image type"
-                  {...getValidationStatus(errors, 'imagetype')}
-                  required={false}>
-                  <Controller
-                    name="imagetype"
-                    control={control}
-                    render={({ field }) => (
-                      <CustomSelect
-                        {...field}
-                        options={[
-                          { label: 'Icon', value: 1 },
-                          { label: 'Backgorund image', value: 2 }
-                        ]}
-                      />
-                    )}
-                  />
-                </Form.Item>
-              </Col>
-            </Row>
+            <FormProvider {...methods}>
+              <FilterForm />
+            </FormProvider>
           </CustomFilterDrawer>
         </Col>
       </Row>
