@@ -33,6 +33,7 @@ type FilterFormData = {
   dns: string;
   port: string;
   status: string | number;
+  type: string | number;
 };
 
 const HostsPage = () => {
@@ -46,6 +47,7 @@ const HostsPage = () => {
     ip: searchParams.get('ip') || '',
     dns: searchParams.get('dns') || '',
     port: searchParams.get('port') || '',
+    type: searchParams.get('type') || null,
     status: searchParams.get('status') ? JSON.parse(String(searchParams.get('status'))) : -1,
     severities: searchParams.get('severities')
       ? JSON.parse(String(searchParams.get('severities')))
@@ -100,7 +102,10 @@ const HostsPage = () => {
       ...(get(filterFields, 'status') &&
         get(filterFields, 'status') != -1 && {
           status: get(filterFields, 'status')
-        })
+        }),
+      ...(get(filterFields, 'type') && {
+        type: get(filterFields, 'type')
+      })
     },
 
     //pagination

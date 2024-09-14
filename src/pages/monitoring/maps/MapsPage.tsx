@@ -141,8 +141,8 @@ const MapsPage = () => {
             dataSource={get(data, 'data', [])}
             loading={isLoading || isRefetching}
             pagination={{
-              current: defaultFilters.page,
-              pageSize: defaultFilters.limit,
+              current: defaultFilters.page as number,
+              pageSize: defaultFilters.limit as number,
               total: TOTAL_COUNT
             }}
             footerElements={footerElements}

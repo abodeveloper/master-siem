@@ -16,6 +16,7 @@ type UseOptionsResult = {
   data: Option[];
   loading: boolean;
   error: boolean;
+  isSuccess: boolean;
   options?: { label: string; value: string }[];
 };
 
@@ -24,6 +25,7 @@ const useOptions = ({ method, params = {}, options }: UseOptionsProps): UseOptio
     data = [],
     isLoading,
     isError,
+    isSuccess,
     ...rest
   } = useQuery({
     queryKey: [method, params],
@@ -54,6 +56,7 @@ const useOptions = ({ method, params = {}, options }: UseOptionsProps): UseOptio
     loading: isLoading,
     //@ts-ignore
     error: isError,
+    isSuccess: isSuccess,
     options: options ? formattedOptions : undefined, // return options if provided
     ...rest
   };

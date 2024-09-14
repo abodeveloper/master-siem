@@ -29,6 +29,25 @@ const FilterForm = () => {
 
   const SEVERITY_OPTIONS = useSeverity();
 
+  const INTERFACES_TYPES = [
+    {
+      label: t('Agent', { ns: 'monitoring' }),
+      value: '1'
+    },
+    {
+      label: t('SNMP', { ns: 'monitoring' }),
+      value: '2'
+    },
+    {
+      label: t('IPMI', { ns: 'monitoring' }),
+      value: '3'
+    },
+    {
+      label: t('JMX', { ns: 'monitoring' }),
+      value: '4'
+    }
+  ];
+
   return (
     <Row gutter={[16, 16]}>
       <Col span={24}>
@@ -122,6 +141,15 @@ const FilterForm = () => {
             render={({ field }) => (
               <CustomSelect {...field} options={templatesOptions} mode="multiple" />
             )}
+          />
+        </Form.Item>
+      </Col>
+      <Col span={24}>
+        <Form.Item label={t('Interface type', { ns: 'monitoring' })} required={false}>
+          <Controller
+            name="type"
+            control={control}
+            render={({ field }) => <CustomSelect {...field} options={INTERFACES_TYPES} />}
           />
         </Form.Item>
       </Col>

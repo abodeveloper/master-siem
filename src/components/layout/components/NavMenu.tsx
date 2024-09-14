@@ -25,8 +25,8 @@ const ITEMS: MenuItem[] = [
       { key: '/monitoring/dashboard', label: 'Dashboard' },
       { key: '/monitoring/problems', label: 'Problems' },
       { key: '/monitoring/hosts', label: 'Hosts' },
-      { key: '/monitoring/latest-data', label: 'Latest Data' }
-      // { key: '/monitoring/maps', label: 'Maps' },
+      { key: '/monitoring/latest-data', label: 'Latest Data' },
+      { key: '/monitoring/maps', label: 'Maps' }
       // { key: '/monitoring/discovery', label: 'Discovery' }
     ]
   },
