@@ -1,5 +1,10 @@
 import { Col, Row } from 'antd';
 import HostIcon from 'assets/images/dashboard-icons/host-icon.png';
+import ActiveHostIcon from 'assets/images/dashboard-icons/active-host-icon.png';
+import AgentIcon from 'assets/images/dashboard-icons/agent-icon.png';
+import SNMPIcon from 'assets/images/dashboard-icons/snmp-icon.png';
+import IPMIIcon from 'assets/images/dashboard-icons/ipmi-icon.png';
+import JMXIcon from 'assets/images/dashboard-icons/jmx-icon.png';
 import CountCard from 'components/molecules/count-card/CountCard';
 import { get } from 'lodash';
 import { useTranslation } from 'react-i18next';
@@ -18,7 +23,23 @@ const Counts = () => {
       <Row gutter={[16, 16]}>
         <Col span={4}>
           <CountCard
-            title={t('Host', { ns: 'monitoring' })}
+            title={t('Active hosts', { ns: 'monitoring' })}
+            count={get(data, 'active_host', 0)}
+            icon={ActiveHostIcon}
+            onClick={() =>
+              navigate({
+                pathname: '/monitoring/hosts',
+                search: `?${createSearchParams({
+                  status: '0'
+                })}`
+              })
+            }
+            loading={isLoading}
+          />
+        </Col>
+        <Col span={4}>
+          <CountCard
+            title={t('Hosts', { ns: 'monitoring' })}
             count={get(data, 'host', 0)}
             icon={HostIcon}
             onClick={() => navigate('/monitoring/hosts')}
@@ -29,7 +50,7 @@ const Counts = () => {
           <CountCard
             title={t('Agent', { ns: 'monitoring' })}
             count={get(data, 'agent', 0)}
-            icon={HostIcon}
+            icon={AgentIcon}
             loading={isLoading}
             onClick={() =>
               navigate({
@@ -45,7 +66,7 @@ const Counts = () => {
           <CountCard
             title={t('SNMP', { ns: 'monitoring' })}
             count={get(data, 'snmp', 0)}
-            icon={HostIcon}
+            icon={SNMPIcon}
             loading={isLoading}
             onClick={() =>
               navigate({
@@ -61,7 +82,7 @@ const Counts = () => {
           <CountCard
             title={t('IPMI', { ns: 'monitoring' })}
             count={get(data, 'ipmi', 0)}
-            icon={HostIcon}
+            icon={IPMIIcon}
             loading={isLoading}
             onClick={() =>
               navigate({
@@ -77,7 +98,7 @@ const Counts = () => {
           <CountCard
             title={t('JMX', { ns: 'monitoring' })}
             count={get(data, 'jmx', 0)}
-            icon={HostIcon}
+            icon={JMXIcon}
             loading={isLoading}
             onClick={() =>
               navigate({
@@ -87,15 +108,6 @@ const Counts = () => {
                 })}`
               })
             }
-          />
-        </Col>
-        <Col span={4}>
-          <CountCard
-            title={t('Other', { ns: 'monitoring' })}
-            count={get(data, 'other', 0)}
-            icon={HostIcon}
-            loading={isLoading}
-            onClick={() => navigate('/monitoring/hosts')}
           />
         </Col>
       </Row>

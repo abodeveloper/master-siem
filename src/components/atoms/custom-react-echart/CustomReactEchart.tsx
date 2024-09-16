@@ -22,7 +22,7 @@ interface CustomEchartProps {
   option?: any;
 }
 
-const CustomEchart: React.FC<CustomEchartProps> = ({ option, ...rest }) => {
+const CustomReactEchart: React.FC<CustomEchartProps> = ({ option, ...rest }) => {
   const {
     settings: { default_theme }
   } = useSettingsStore();
@@ -37,4 +37,4 @@ const CustomEchart: React.FC<CustomEchartProps> = ({ option, ...rest }) => {
   );
 };
 
-export default CustomEchart;
+export default CustomReactEchart;

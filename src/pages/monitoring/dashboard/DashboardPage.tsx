@@ -1,14 +1,14 @@
 import { RiDashboard3Fill } from '@remixicon/react';
-import { Card, Col, Flex, Row, Statistic } from 'antd';
-import HostIcon from 'assets/images/dashboard-icons/host-icon.png';
+import { Col, Flex, Row } from 'antd';
 import CustomBreadCrumb from 'components/atoms/custom-breadcrumb/CustomBreadCrumb';
-import CountCard from 'components/molecules/count-card/CountCard';
 import CustomTitle from 'components/molecules/custom-title/CustomTitle';
 import { useTranslation } from 'react-i18next';
 import styled from 'styled-components';
 import Counts from './_components/Counts';
-import HostProblemsBySeverity from './_components/HostProblemsBySeverity';
 import HostByStatus from './_components/HostByStatus';
+import HostProblemsBySeverity from './_components/HostProblemsBySeverity';
+import TopHostsByProblems from './_components/TopHostsByProblems';
+import MapNetwork from './_components/MapNetwork';
 
 const StyledPage = styled.div``;
 
@@ -69,6 +69,12 @@ const DashboardPage = () => {
             <Col span={12}>
               <HostByStatus />
             </Col>
+            <Col span={12}>
+              <TopHostsByProblems />
+            </Col>
+            {/* <Col span={12}>
+              <MapNetwork />
+            </Col> */}
           </Row>
         </Col>
       </Row>

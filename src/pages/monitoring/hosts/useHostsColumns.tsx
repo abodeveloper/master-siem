@@ -1,4 +1,4 @@
-import { Tag, type TableProps, Dropdown, Button, Tooltip, Flex } from 'antd';
+import { Tag, type TableProps, Dropdown, Button, Tooltip, Flex, Popover, Table } from 'antd';
 import { HostInterfaceAvailableEnum } from 'enums/host-interface-available.enum';
 import { HostInterfaceTypeEnum } from 'enums/host-interface-type.enum';
 import { get, isEmpty } from 'lodash';
@@ -114,39 +114,92 @@ export const useHostsColumns = ({ defaultFilters }: any): ColumnsType => {
         render: (interfaces) => `${get(interfaces[0], 'ip', '')}: ${get(interfaces[0], 'port', '')}`
       },
       {
-        title: t('Availability', { ns: 'monitoring' }),
+        title: t('Availability', { ns: 'configuration' }),
         dataIndex: 'interfaces',
         render: (interfaces) => {
-          const type = get(interfaces[0], 'type', '');
-          const available = get(interfaces[0], 'available', false);
-          let color = '';
-          let typeText = '';
-          switch (type) {
-            case HostInterfaceTypeEnum.Agent:
-              typeText = 'Agent';
-              break;
-            case HostInterfaceTypeEnum.SNMP:
-              typeText = 'SNMP';
-              break;
-            case HostInterfaceTypeEnum.JMX:
-              typeText = 'JMX';
-              break;
-            case HostInterfaceTypeEnum.IPMI:
-              typeText = 'IPMI';
-              break;
-          }
-          switch (available) {
-            case HostInterfaceAvailableEnum.available:
-              color = 'green';
-              break;
-            case HostInterfaceAvailableEnum.unavailable:
-              color = 'red';
-              break;
-            case HostInterfaceAvailableEnum.unknown:
-              color = '';
-              break;
-          }
-          return <Tag color={color}>{typeText}</Tag>;
+          // Group interfaces by type
+          const groupedInterfaces = interfaces.reduce((acc: any, interfaceItem: any) => {
+            const type = get(interfaceItem, 'type', '');
+            if (!acc[type]) {
+              acc[type] = [];
+            }
+            acc[type].push(interfaceItem);
+            return acc;
+          }, {});
+
+          // Map of type enums to text
+          const typeMap = {
+            [HostInterfaceTypeEnum.Agent]: 'Agent',
+            [HostInterfaceTypeEnum.SNMP]: 'SNMP',
+            [HostInterfaceTypeEnum.JMX]: 'JMX',
+            [HostInterfaceTypeEnum.IPMI]: 'IPMI'
+          };
+
+          // Map of availability enums to colors
+          const colorMap = {
+            [HostInterfaceAvailableEnum.available]: 'green',
+            [HostInterfaceAvailableEnum.unavailable]: 'red',
+            [HostInterfaceAvailableEnum.unknown]: 'default'
+          };
+
+          return (
+            <Flex>
+              {Object.entries(groupedInterfaces)
+                .slice(0, 4)
+                .map(([type, interfaceItems], index) => {
+                  const typeText = typeMap[type] || 'Unknown';
+                  const color = colorMap[interfaceItems[0]?.available] || 'default';
+
+                  const columns = [
+                    {
+                      title: t('Interface', { ns: 'configuration' }),
+                      dataIndex: 'ip',
+                      render: (status: any, row: any) => {
+                        return (
+                          <>
+                            {get(row, 'ip', '')}: {get(row, 'port', '')}
+                          </>
+                        );
+                      }
+                    },
+                    {
+                      title: t('Status', { ns: 'configuration' }),
+                      dataIndex: 'available',
+                      render: (status: any) => {
+                        switch (status) {
+                          case '0':
+                            return <Tag>{t('Unknown', { ns: 'configuration' })}</Tag>;
+                          case '1':
+                            return <Tag>{t('Available', { ns: 'configuration' })}</Tag>;
+                          case '2':
+                            return <Tag>{t('Unavailable', { ns: 'configuration' })}</Tag>;
+                        }
+                      }
+                    },
+                    {
+                      title: t('Error', { ns: 'configuration' }),
+                      dataIndex: 'error'
+                    }
+                  ];
+
+                  // Tooltip content with details of all interfaces of the same type
+                  const tooltipContent = (
+                    <Table
+                      style={{ width: '100%' }}
+                      dataSource={interfaceItems}
+                      columns={columns}
+                      pagination={false}
+                    />
+                  );
+
+                  return (
+                    <Popover key={index} content={tooltipContent}>
+                      <Tag color={color}>{typeText}</Tag>
+                    </Popover>
+                  );
+                })}
+            </Flex>
+          );
         }
       },
       {

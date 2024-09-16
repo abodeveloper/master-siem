@@ -48,7 +48,7 @@ const HostsPage = () => {
     dns: searchParams.get('dns') || '',
     port: searchParams.get('port') || '',
     type: searchParams.get('type') || null,
-    status: searchParams.get('status') ? JSON.parse(String(searchParams.get('status'))) : -1,
+    status: searchParams.get('status') ? searchParams.get('status') : -1,
     severities: searchParams.get('severities')
       ? JSON.parse(String(searchParams.get('severities')))
       : null,

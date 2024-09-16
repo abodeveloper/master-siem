@@ -28,7 +28,6 @@ const prepareData = (data: any[], t: (key: string) => string) => {
   return output;
 };
 
-// Custom hook to fetch and prepare data for host problems by severity
 const useHostByStatus = () => {
   const { t } = useTranslation();
   const {
@@ -40,7 +39,6 @@ const useHostByStatus = () => {
     params: {}
   });
 
-  // Prepare data using useMemo to avoid unnecessary recalculations
   const preparedData = useMemo(
     () => prepareData(isSuccess ? (data as unknown as any[]) : [], t),
     [isSuccess, data, t]

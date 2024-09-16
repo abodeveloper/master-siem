@@ -5,6 +5,7 @@ import styled from 'styled-components';
 const { Title } = Typography;
 
 const Styled = styled(Card)`
+  height: '100%';
   border-radius: 12px;
   .title {
     font-size: 14px;
@@ -34,7 +35,7 @@ const CardWrapper: React.FC<PropsInterface> = ({
 }) => {
   return (
     <Styled {...rest}>
-      <Flex vertical gap={16}>
+      <Flex vertical gap={20}>
         <Flex gap={8} align="center">
           {icon && icon}
           <Title className="title">

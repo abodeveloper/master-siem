@@ -1,5 +1,5 @@
-import { RiPieChartFill } from '@remixicon/react';
-import CustomReactEChart from 'components/atoms/custom-react-echart/CustomReactEchart';
+import { RiPieChartLine } from '@remixicon/react';
+import DoughnutChart from 'components/charts/pie/DoughnutChart';
 import { t } from 'i18next';
 import useHostProblemsBySeverity from '../hooks/useHostProblemsBySeverity';
 import CardWrapper from './CardWrapper';
@@ -14,30 +14,12 @@ const HostProblemsBySeverity = () => {
       }))
     : [];
 
-  const option = {
-    tooltip: {
-      trigger: 'item'
-    },
-    legend: {
-      orient: 'vertical',
-      left: 'left'
-    },
-    series: [
-      {
-        name: 'Problems',
-        type: 'pie',
-        radius: '50%',
-        data: chartData
-      }
-    ]
-  };
-
   return (
     <CardWrapper
       title={t('Problems by severity', { ns: 'monitoring' })}
-      icon={<RiPieChartFill className="icon" />}
+      icon={<RiPieChartLine className="icon" />}
       loading={isLoading}>
-      <CustomReactEChart option={option} />
+      <DoughnutChart data={chartData} />
     </CardWrapper>
   );
 };

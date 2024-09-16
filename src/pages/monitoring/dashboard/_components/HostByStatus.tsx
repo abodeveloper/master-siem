@@ -1,8 +1,8 @@
-import { RiPieChartFill } from '@remixicon/react';
-import CustomReactEChart from 'components/atoms/custom-react-echart/CustomReactEchart';
+import { RiPieChartLine } from '@remixicon/react';
 import { t } from 'i18next';
 import useHostByStatus from '../hooks/useHostByStatus';
 import CardWrapper from './CardWrapper';
+import DoughnutChart from 'components/charts/pie/DoughnutChart';
 
 const HostByStatus = () => {
   const { data, isLoading } = useHostByStatus();
@@ -14,30 +14,12 @@ const HostByStatus = () => {
       }))
     : [];
 
-  const option = {
-    tooltip: {
-      trigger: 'item'
-    },
-    legend: {
-      orient: 'vertical',
-      left: 'left'
-    },
-    series: [
-      {
-        name: 'Problems',
-        type: 'pie',
-        radius: '50%',
-        data: chartData
-      }
-    ]
-  };
-
   return (
     <CardWrapper
-      title={t('Hosts by status', { ns: 'monitoring' })}
-      icon={<RiPieChartFill className="icon" />}
+      title={t('Availability of host interface', { ns: 'monitoring' })}
+      icon={<RiPieChartLine className="icon" />}
       loading={isLoading}>
-      <CustomReactEChart option={option} />
+      <DoughnutChart data={chartData} type="half" />
     </CardWrapper>
   );
 };
