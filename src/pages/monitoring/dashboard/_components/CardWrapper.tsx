@@ -5,7 +5,7 @@ import styled from 'styled-components';
 const { Title } = Typography;
 
 const Styled = styled(Card)`
-  height: '100%';
+  height: 100%;
   border-radius: 12px;
   .title {
     font-size: 14px;

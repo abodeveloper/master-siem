@@ -9,6 +9,7 @@ import HostByStatus from './_components/HostByStatus';
 import HostProblemsBySeverity from './_components/HostProblemsBySeverity';
 import TopHostsByProblems from './_components/TopHostsByProblems';
 import MapNetwork from './_components/MapNetwork';
+import TopHostsChart from './_components/TopHostsChart';
 
 const StyledPage = styled.div``;
 
@@ -72,9 +73,9 @@ const DashboardPage = () => {
             <Col span={12}>
               <TopHostsByProblems />
             </Col>
-            {/* <Col span={12}>
-              <MapNetwork />
-            </Col> */}
+            <Col span={12}>
+              <TopHostsChart />
+            </Col>
           </Row>
         </Col>
       </Row>

@@ -20,9 +20,10 @@ echarts.registerTheme('custom-dark-theme', darkThemeJson);
 
 interface CustomEchartProps {
   option?: any;
+  style?: React.CSSProperties;
 }
 
-const CustomReactEchart: React.FC<CustomEchartProps> = ({ option, ...rest }) => {
+const CustomReactEchart: React.FC<CustomEchartProps> = ({ option, style, ...rest }) => {
   const {
     settings: { default_theme }
   } = useSettingsStore();
@@ -31,7 +32,7 @@ const CustomReactEchart: React.FC<CustomEchartProps> = ({ option, ...rest }) => 
     <ReactECharts
       option={option}
       theme={default_theme === 'dark-theme' ? 'custom-dark-theme' : 'custom-light-theme'}
-      style={{ width: '100%' }}
+      style={{ width: '100%', ...style }}
       {...rest}
     />
   );

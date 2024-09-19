@@ -1,13 +1,28 @@
-import { Tag, type TableProps, Dropdown, Button, Tooltip, Flex, Popover, Table } from 'antd';
+import type { MenuProps } from 'antd';
+import {
+  Button,
+  Dropdown,
+  Flex,
+  Popover,
+  Spin,
+  Table,
+  Tag,
+  Tooltip,
+  Typography,
+  type TableProps
+} from 'antd';
+import ApiService from 'api/ApiService';
+import { ScriptMethods } from 'api/Methods';
 import { HostInterfaceAvailableEnum } from 'enums/host-interface-available.enum';
 import { HostInterfaceTypeEnum } from 'enums/host-interface-type.enum';
+import useOptions from 'hooks/api/useOptions';
+import useSeverityInfo from 'hooks/helpers/useSeverityInfo';
 import { get, isEmpty } from 'lodash';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useMutation } from 'react-query';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { findSortOrderIndex } from 'utils/helper';
-import type { MenuProps } from 'antd';
-import useSeverityInfo from 'hooks/helpers/useSeverityInfo';
 
 type ColumnsType = TableProps['columns'];
 
@@ -86,17 +101,30 @@ export const useHostsColumns = ({ defaultFilters }: any): ColumnsType => {
               children: [
                 {
                   label: (
-                    <NavLink to={''}>{t('Detect operating system', { ns: 'monitoring' })}</NavLink>
+                    <ScriptComponent
+                      hostid={get(item, 'hostid')}
+                      name={t('Detect operating system', { ns: 'monitoring' })}
+                    />
+                  ),
+                  key: '2-0'
+                },
+                {
+                  label: (
+                    <ScriptComponent
+                      hostid={get(item, 'hostid')}
+                      name={t('Ping', { ns: 'monitoring' })}
+                    />
                   ),
                   key: '2-1'
                 },
                 {
-                  label: <NavLink to={''}>{t('Ping', { ns: 'monitoring' })}</NavLink>,
+                  label: (
+                    <ScriptComponent
+                      hostid={get(item, 'hostid')}
+                      name={t('Traceroute', { ns: 'monitoring' })}
+                    />
+                  ),
                   key: '2-2'
-                },
-                {
-                  label: <NavLink to={''}>{t('Traceroute', { ns: 'monitoring' })}</NavLink>,
-                  key: '2-3'
                 }
               ]
             }
@@ -414,5 +442,85 @@ const SeverityButton = ({
         {count}
       </Button>
     </Tooltip>
+  );
+};
+
+import { Modal } from 'antd';
+import CustomButton from 'components/atoms/custom-button/CustomButton';
+
+const ScriptComponent = ({ hostid, name }: { hostid: string; name: string }) => {
+  const { t } = useTranslation();
+
+  const [isModalVisible, setIsModalVisible] = useState(false);
+  const [modalContent, setModalContent] = useState('');
+  const [modalTitle, setModalTitle] = useState('');
+
+  const handleOk = () => {
+    setIsModalVisible(false);
+  };
+
+  const handleCancel = () => {
+    setIsModalVisible(false);
+  };
+
+  const { data } = useOptions({
+    method: ScriptMethods.scriptGet,
+    params: {}
+  });
+
+  const scriptExecuteMutate = useMutation({
+    mutationFn: (values: any) => ApiService.AnyRequest(ScriptMethods.scriptExecute, values),
+    onSuccess: (res) => {
+      setModalContent(get(res, 'value', ''));
+    },
+    onError: (error: any) => {
+      setModalContent(get(error, 'data'));
+    }
+  });
+
+  const handleExecute = (hostid: string) => {
+    const script = data.find((item) => item.name === name);
+    scriptExecuteMutate.mutate({ hostid, scriptid: get(script, 'scriptid') });
+    setModalTitle(get(script, 'name'));
+    setIsModalVisible(true);
+  };
+
+  return (
+    <>
+      <div onClick={() => handleExecute(hostid)}>{name}</div>
+      <Modal
+        title={modalTitle}
+        open={isModalVisible}
+        onCancel={handleCancel}
+        footer={[
+          <CustomButton key="cancel" onClick={handleCancel}>
+            {t('Cancel', { ns: 'common' })}
+          </CustomButton>,
+          <CustomButton
+            key="ok"
+            type="primary"
+            onClick={handleOk}
+            disabled={scriptExecuteMutate.isLoading}
+            loading={scriptExecuteMutate.isLoading}>
+            {t('OK')}
+          </CustomButton>
+        ]}>
+        <div style={{ padding: '20px 0 10px 0' }}>
+          {scriptExecuteMutate.isLoading ? (
+            <Flex
+              align="center"
+              justify="center"
+              gap="middle"
+              style={{ width: '100%', minHeight: '150px' }}>
+              <Spin size="large" />
+            </Flex>
+          ) : (
+            <Typography.Text type={scriptExecuteMutate.isError ? 'danger' : 'success'}>
+              {modalContent}
+            </Typography.Text>
+          )}
+        </div>
+      </Modal>
+    </>
   );
 };

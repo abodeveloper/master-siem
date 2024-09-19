@@ -1,5 +1,5 @@
 import { RiPieChartLine } from '@remixicon/react';
-import DoughnutChart from 'components/charts/pie/DoughnutChart';
+import PieChart from 'components/charts/pie/PieChart';
 import { t } from 'i18next';
 import useHostProblemsBySeverity from '../hooks/useHostProblemsBySeverity';
 import CardWrapper from './CardWrapper';
@@ -19,7 +19,7 @@ const HostProblemsBySeverity = () => {
       title={t('Problems by severity', { ns: 'monitoring' })}
       icon={<RiPieChartLine className="icon" />}
       loading={isLoading}>
-      <DoughnutChart data={chartData} />
+      <PieChart data={chartData} type="doughnut" sizeType="full" />
     </CardWrapper>
   );
 };

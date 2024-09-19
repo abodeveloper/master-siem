@@ -117,7 +117,17 @@ enum ScheduledReportsMethods {
   scheduleReportDelete = 'report.delete'
 }
 
+enum ScriptMethods {
+  scriptGet = 'script.get',
+  scriptGetWithPagination = 'script.get_with_pagination',
+  scriptDelete = 'script.delete',
+  scriptUpdate = 'script.update',
+  scriptCreate = 'script.create',
+  scriptExecute = 'script.execute'
+}
+
 export {
+  ScriptMethods,
   ImageMethods,
   MediaTypeMethods,
   UserRoleMethods,

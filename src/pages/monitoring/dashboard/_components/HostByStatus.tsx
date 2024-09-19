@@ -1,8 +1,8 @@
 import { RiPieChartLine } from '@remixicon/react';
+import PieChart from 'components/charts/pie/PieChart';
 import { t } from 'i18next';
 import useHostByStatus from '../hooks/useHostByStatus';
 import CardWrapper from './CardWrapper';
-import DoughnutChart from 'components/charts/pie/DoughnutChart';
 
 const HostByStatus = () => {
   const { data, isLoading } = useHostByStatus();
@@ -19,7 +19,7 @@ const HostByStatus = () => {
       title={t('Availability of host interface', { ns: 'monitoring' })}
       icon={<RiPieChartLine className="icon" />}
       loading={isLoading}>
-      <DoughnutChart data={chartData} type="half" />
+      <PieChart data={chartData} type="nightigale" sizeType="full" />
     </CardWrapper>
   );
 };
