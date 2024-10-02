@@ -23,10 +23,20 @@ const ITEMS: MenuItem[] = [
     icon: <RiDashboard3Fill size={20} />,
     children: [
       { key: '/monitoring/dashboard', label: 'Dashboard' },
+      {
+        key: 'monitoring/vulners',
+        label: 'Vulners',
+        children: [
+          { key: '/monitoring/vulners/dashboard', label: 'Vulners dashboard' },
+          { key: '/monitoring/vulners/cves', label: 'CVES' },
+          { key: '/monitoring/vulners/vulner-hosts', label: 'Velner hosts' }
+        ]
+      },
       { key: '/monitoring/problems', label: 'Problems' },
       { key: '/monitoring/hosts', label: 'Hosts' },
       { key: '/monitoring/latest-data', label: 'Latest Data' },
-      { key: '/monitoring/maps', label: 'Maps' }
+      { key: '/monitoring/maps', label: 'Maps' },
+      { key: '/monitoring/custom-dashboard', label: 'Custom dashboards' }
       // { key: '/monitoring/discovery', label: 'Discovery' }
     ]
   },
@@ -71,7 +81,8 @@ const ITEMS: MenuItem[] = [
     children: [
       { key: '/configuration/host-groups', label: 'Host groups' },
       { key: '/configuration/templates', label: 'Templates' },
-      { key: '/configuration/hosts', label: 'Hosts' }
+      { key: '/configuration/hosts', label: 'Hosts' },
+      { key: '/configuration/backup', label: 'Backup' }
       // { key: '/configuration/maintenance', label: 'Maintenance' },
       // {
       //   key: 'actions',

@@ -8,31 +8,12 @@ import Counts from './_components/Counts';
 import HostByStatus from './_components/HostByStatus';
 import HostProblemsBySeverity from './_components/HostProblemsBySeverity';
 import TopHostsByProblems from './_components/TopHostsByProblems';
-import MapNetwork from './_components/MapNetwork';
 import TopHostsChart from './_components/TopHostsChart';
 
 const StyledPage = styled.div``;
 
 const DashboardPage = () => {
   const { t } = useTranslation('monitoring');
-
-  const options = {
-    title: {
-      text: 'ECharts misoli'
-    },
-    tooltip: {},
-    xAxis: {
-      data: ['Olma', 'Banan', 'Apelsin', 'Gilos', 'Uzum', 'Behi']
-    },
-    yAxis: {},
-    series: [
-      {
-        name: 'Miqdori',
-        type: 'bar',
-        data: [5, 20, 36, 10, 10, 20]
-      }
-    ]
-  };
 
   const BREADCRUMB_ITEMS = [
     {

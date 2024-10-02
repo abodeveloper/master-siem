@@ -4,7 +4,7 @@ import CustomButton from 'components/atoms/custom-button/CustomButton';
 import CustomTabs from 'components/atoms/custom-tabs/CustomTabs';
 import { HostFormInterface } from 'interfaces/api/host.interface';
 import { MainFormInterface } from 'interfaces/common/main-form.interface';
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { FormProvider, SubmitHandler, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { prepareHostDto } from 'services/prepare-data/host.dto';

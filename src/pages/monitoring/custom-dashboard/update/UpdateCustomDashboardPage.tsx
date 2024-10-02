@@ -1,24 +1,26 @@
 import { Col, Row } from 'antd';
 import ApiService from 'api/ApiService';
-import { HostMethods } from 'api/Methods';
+import { DashboardMethods } from 'api/Methods';
+import CustomBreadCrumb from 'components/atoms/custom-breadcrumb/CustomBreadCrumb';
 import CustomButton from 'components/atoms/custom-button/CustomButton';
 import CustomModalConfirm from 'components/molecules/custom-modal-confirm/CustomModalConfirm';
 import CustomTitle from 'components/molecules/custom-title/CustomTitle';
 import FormWrapper from 'components/molecules/form-wrapper/FormWrapper';
+import { DashboardFormInterface } from 'interfaces/api/dashboard.interface';
 import { get, isArray, isEmpty } from 'lodash';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useMutation, useQuery } from 'react-query';
 import { useNavigate, useParams } from 'react-router-dom';
+import { prepareDashboardForEditDto } from 'services/prepare-data/dashboard.dto';
 import styled from 'styled-components';
 import { handleSuccessNotification, scrollToTop } from 'utils/helper';
+import { useDetailBreadcrumbItems } from '../breadcrumbs/useDetailBreadcrumbItems';
 import MainHostForm from '../forms/MainForm';
-import { HostFormInterface } from 'interfaces/api/host.interface';
-import { prepareHostForEditDto } from 'services/prepare-data/host.dto';
 
 const StyledPage = styled.div``;
 
-const UpdateHostPage = () => {
+const UpdateCustomDashboardPage = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [isClone, setIsClone] = useState<boolean>(false);
@@ -27,24 +29,13 @@ const UpdateHostPage = () => {
   const { id } = useParams();
 
   const updateElementState = useQuery({
-    queryKey: ['host-one', id],
+    queryKey: ['dashboard-one', id],
     queryFn: () =>
-      ApiService.AnyRequest(HostMethods.hostGet, {
-        hostids: id,
-        // selectTriggers: 'extend',
-        // selectHttpTests: 'extend',
-        // selectDashboards: 'extend',
-        // selectGraphs: 'extend',
-        selectGroups: 'extend',
-        // selectItems: 'extend',
-        // selectParentTemplates: 'extend',
-        selectMacros: 'extend',
-        selectInventory: 'extend',
-        selectTemplates: 'extend',
-        selectInterfaces: 'extend',
-        // selectValueMaps: 'extend',
-        // selectInheritedTags: ['tag', 'value'],
-        selectTags: ['tag', 'value']
+      ApiService.AnyRequest(DashboardMethods.dashboardGet, {
+        dashboardids: id,
+        selectUsers: 'extend',
+        selectUserGroups: 'extend',
+        selectPages: 'extend'
       }),
     select: (response) => {
       if (isArray(response) && !isEmpty(response)) {
@@ -56,11 +47,11 @@ const UpdateHostPage = () => {
 
   const mutationDelete = useMutation({
     mutationFn: (value: string | number | undefined) =>
-      ApiService.AnyRequest(HostMethods.hostDelete, [value]),
+      ApiService.AnyRequest(DashboardMethods.dashboardDelete, [value]),
     onSuccess: () => {
       scrollToTop();
-      handleSuccessNotification(t('Host deleted !') as string);
-      navigate('/monitoring/hosts');
+      handleSuccessNotification(t('Dashboard deleted !') as string);
+      navigate('/monitoring/custom-dashboard');
     },
     onError: (error: unknown) => {
       scrollToTop();
@@ -73,12 +64,12 @@ const UpdateHostPage = () => {
   };
 
   const mutationClone = useMutation({
-    mutationFn: (values: HostFormInterface) =>
-      ApiService.AnyRequest(HostMethods.hostCreate, values),
+    mutationFn: (values: DashboardFormInterface) =>
+      ApiService.AnyRequest(DashboardMethods.dashboardCreate, values),
     onSuccess: () => {
       scrollToTop();
-      handleSuccessNotification(t('Host created !') as string);
-      navigate('/monitoring/hosts');
+      handleSuccessNotification(t('Dashboard created !') as string);
+      navigate('/monitoring/dashboard');
     },
     onError: (error: unknown) => {
       scrollToTop();
@@ -87,12 +78,12 @@ const UpdateHostPage = () => {
   });
 
   const mutationUpdate = useMutation({
-    mutationFn: (values: HostFormInterface) =>
-      ApiService.AnyRequest(HostMethods.hostUpdate, { hostid: id, ...values }),
+    mutationFn: (values: DashboardFormInterface) =>
+      ApiService.AnyRequest(DashboardMethods.dashboardUpdate, { dashboardid: id, ...values }),
     onSuccess: () => {
       scrollToTop();
-      handleSuccessNotification(t('Host updated !') as string);
-      navigate('/monitoring/hosts');
+      handleSuccessNotification(t('Dashboard updated !') as string);
+      navigate('/monitoring/custom-dashboard');
       // if (formReset) {
       //   formReset();
       // }
@@ -103,7 +94,7 @@ const UpdateHostPage = () => {
     }
   });
 
-  const handleSubmit = async (values: HostFormInterface, handleReset: () => void) => {
+  const handleSubmit = async (values: DashboardFormInterface, handleReset: () => void) => {
     setFormReset(() => handleReset);
     const { uuid, ...rest } = values;
     if (!isClone) {
@@ -113,23 +104,32 @@ const UpdateHostPage = () => {
     }
   };
 
+  const BREADCRUMB_ITEMS = useDetailBreadcrumbItems({
+    data: get(updateElementState, 'data', {}),
+    loading: updateElementState.isLoading
+  });
+
   return (
     <StyledPage>
       <Row gutter={[24, 24]}>
         <Col span={24}>
           <CustomTitle>
             {!isClone
-              ? t('Update host', { ns: 'monitoring' })
-              : t('New host', { ns: 'monitoring' })}
+              ? t('Update dashboard', { ns: 'monitoring' })
+              : t('New dashboard', { ns: 'monitoring' })}
           </CustomTitle>
+        </Col>
+        <Col span={24}>
+          <CustomBreadCrumb items={BREADCRUMB_ITEMS} />
         </Col>
         <Col span={24}>
           <FormWrapper
             isError={updateElementState.isError}
             isLoading={updateElementState.isLoading}>
             <MainHostForm
+              //@ts-ignore
               handleSubmit={handleSubmit}
-              defaultValues={prepareHostForEditDto({ ...get(updateElementState, 'data', {}) })}
+              defaultValues={prepareDashboardForEditDto({ ...get(updateElementState, 'data', {}) })}
               actionLoading={!isClone ? mutationUpdate.isLoading : mutationClone.isLoading}
               isClone={isClone}
               updateButtons={
@@ -137,7 +137,7 @@ const UpdateHostPage = () => {
                   <CustomButton
                     htmlType="button"
                     onClick={() => {
-                      navigate('/monitoring/hosts');
+                      navigate('/monitoring/custom-dashboard');
                     }}>
                     {t('Cancel')}
                   </CustomButton>
@@ -171,4 +171,4 @@ const UpdateHostPage = () => {
   );
 };
 
-export default UpdateHostPage;
+export default UpdateCustomDashboardPage;

@@ -23,7 +23,9 @@ export const useMapsColumns = ({ defaultFilters }: any): ColumnsType => {
         dataIndex: 'name',
         width: '10%',
         render: (value, item, index) => {
-          return <NavLink to={`/monitoring/maps/${item.sysmapid}`}>{value}</NavLink>;
+          return (
+            <NavLink to={`/monitoring/maps/update-map-topology/${item.sysmapid}`}>{value}</NavLink>
+          );
         }
       },
       {

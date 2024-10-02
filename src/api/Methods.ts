@@ -5,6 +5,7 @@ enum AuthMethods {
 
 enum DashboardMethods {
   dashboardGet = 'dashboard.get',
+  dashboardGetWithPagination = 'dashboard.get_with_pagination',
   dashboardCreate = 'dashboard.create',
   dashboardUpdate = 'dashboard.update',
   dashboardDelete = 'dashboard.delete',

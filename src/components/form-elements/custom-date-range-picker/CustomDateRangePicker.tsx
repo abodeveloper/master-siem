@@ -6,7 +6,9 @@ import styled from 'styled-components';
 
 const { RangePicker } = DatePicker;
 
-export interface CustomDateRangePickerProps extends TimeRangePickerProps {}
+export interface CustomDateRangePickerProps extends TimeRangePickerProps {
+  showTime: boolean;
+}
 
 const StyledElement = styled(RangePicker)`
   /* Stil qoshishingiz mumkin, hozircha bo'sh qoldirilgan */
@@ -84,7 +86,8 @@ const rangePresets: TimeRangePickerProps['presets'] = [
 ];
 
 const CustomDateRangePicker: React.FC<CustomDateRangePickerProps> = ({
-  format = 'YYYY/MM/DD HH:mm',
+  showTime = true,
+  format = showTime ? 'YYYY/MM/DD HH:mm' : 'YYYY/MM/DD',
   onChange,
   ...rest
 }) => {
@@ -100,7 +103,7 @@ const CustomDateRangePicker: React.FC<CustomDateRangePickerProps> = ({
 
   return (
     <StyledElement
-      showTime
+      showTime={showTime}
       presets={rangePresets}
       format={format}
       onChange={onRangeChange}

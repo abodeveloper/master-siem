@@ -7,7 +7,7 @@ interface ChartProps {
   type?: 'basic' | 'doughnut' | 'nightigale';
   sizeType?: 'full' | 'half';
   data: Array<{ value: number; name: string }>;
-  style: React.CSSProperties;
+  style?: React.CSSProperties;
 }
 
 const PieChart: React.FC<ChartProps> = ({

@@ -7,9 +7,31 @@ import IsGuest from 'services/auth/IsGuest';
 
 // MONITORING pages
 const DashboardPage = lazy(() => import('pages/monitoring/dashboard/DashboardPage'));
+const CustomDashboardPage = lazy(
+  () => import('pages/monitoring/custom-dashboard/CustomDashboardPage')
+);
+const CreateCustomDashboardPage = lazy(
+  () => import('pages/monitoring/custom-dashboard/create/CreateCustomDashboardPage')
+);
+const UpdateCustomDashboardPage = lazy(
+  () => import('pages/monitoring/custom-dashboard/update/UpdateCustomDashboardPage')
+);
 const ProblemsPage = lazy(() => import('pages/monitoring/problems/ProblemsPage'));
 const LatestDataPage = lazy(() => import('pages/monitoring/latest-data/LatestDataPage'));
 const MapsPage = lazy(() => import('pages/monitoring/maps/MapsPage'));
+const UpdateMapTopologyPage = lazy(
+  () => import('pages/monitoring/maps/update/UpdateMapTopologyPage')
+);
+
+const VulnersPage = lazy(() => import('pages/monitoring/vulners/dashboard/VulnersPage'));
+const CvesPage = lazy(() => import('pages/monitoring/vulners/cves/CvesPage'));
+const CveDetailPage = lazy(() => import('pages/monitoring/vulners/cves/CveDetailPage'));
+const ListOfHostsPage = lazy(
+  () => import('pages/monitoring/vulners/list-of-hosts/ListOfHostsPage')
+);
+const VulnerHostsDetailPage = lazy(
+  () => import('pages/monitoring/vulners/list-of-hosts/VulnerHostDetailPage')
+);
 
 // Host pages
 const HostsPage = lazy(() => import('pages/monitoring/hosts/HostsPage'));
@@ -65,6 +87,9 @@ const CreateTemplatePage = lazy(
 const UpdateTemplatePage = lazy(
   () => import('pages/configuration/templates/update/UpdateTemplatePage')
 );
+
+// Backup
+const BackupPage = lazy(() => import('pages/configuration/backup/BackupPage'));
 
 // Host groups pages
 const HostsConfiguratonPage = lazy(() => import('pages/configuration/hosts/HostsPage'));
@@ -132,9 +157,40 @@ const Router = () => {
               <Route path={'monitoring'}>
                 <Route index element={<Navigate to="/monitoring/dashboard" replace />} />
                 <Route path={'dashboard'} index element={<DashboardPage />} />
+
+                <Route path="custom-dashboard">
+                  <Route index element={<CustomDashboardPage />} />
+                  {/* <Route path={`:id`} element={<HostDetailPage />} /> */}
+                  <Route path={'custom-dashboard'} index element={<CustomDashboardPage />} />
+                  <Route path={`create`} element={<CreateCustomDashboardPage />} />
+                  <Route path={`update/:id/`} element={<UpdateCustomDashboardPage />} />
+                </Route>
+
+                <Route path={'vulners'}>
+                  <Route index element={<Navigate to="/vulners/dashboard" replace />} />
+                  <Route path={'dashboard'} index element={<VulnersPage />} />
+
+                  <Route path="cves">
+                    <Route index element={<CvesPage />} />
+                    <Route path={`:id/`} element={<CveDetailPage />} />
+                  </Route>
+
+                  <Route path="vulner-hosts">
+                    <Route index element={<ListOfHostsPage />} />
+                    <Route path={`:host_id/:port/`} element={<VulnerHostsDetailPage />} />
+                  </Route>
+                </Route>
+
                 <Route path={'problems'} element={<ProblemsPage />} />
                 <Route path={'latest-data'} element={<LatestDataPage />} />
                 <Route path={'maps'} element={<MapsPage />} />
+
+                <Route path="maps">
+                  <Route index element={<MapsPage />} />
+                  <Route path={`create`} element={<CreateHostPage />} />
+                  <Route path={`update-map-topology/:id/`} element={<UpdateMapTopologyPage />} />
+                </Route>
+
                 <Route path="hosts">
                   <Route index element={<HostsPage />} />
                   {/* <Route path={`:id`} element={<HostDetailPage />} /> */}
@@ -167,6 +223,8 @@ const Router = () => {
 
               <Route path={'configuration'}>
                 <Route index element={<Navigate to="/configuration/host-groups" replace />} />
+
+                <Route path={'backup'} index element={<BackupPage />} />
 
                 <Route path="host-groups">
                   <Route index element={<HostGroupsPage />} />
