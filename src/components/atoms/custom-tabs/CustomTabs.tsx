@@ -10,6 +10,8 @@ const Styled = styled(Tabs)`
 
 // Define props interface
 interface CustomTabsProps {
+  activeKey?: string;
+  onChange?: any;
   children?: React.ReactNode;
 }
 

@@ -16,6 +16,9 @@ const CreateCustomDashboardPage = lazy(
 const UpdateCustomDashboardPage = lazy(
   () => import('pages/monitoring/custom-dashboard/update/UpdateCustomDashboardPage')
 );
+const DashboardDetailPage = lazy(
+  () => import('pages/monitoring/custom-dashboard/detail/DashboardDetailPage')
+);
 const ProblemsPage = lazy(() => import('pages/monitoring/problems/ProblemsPage'));
 const LatestDataPage = lazy(() => import('pages/monitoring/latest-data/LatestDataPage'));
 const MapsPage = lazy(() => import('pages/monitoring/maps/MapsPage'));
@@ -164,6 +167,7 @@ const Router = () => {
                   <Route path={'custom-dashboard'} index element={<CustomDashboardPage />} />
                   <Route path={`create`} element={<CreateCustomDashboardPage />} />
                   <Route path={`update/:id/`} element={<UpdateCustomDashboardPage />} />
+                  <Route path={`view/:id/`} element={<DashboardDetailPage />} />
                 </Route>
 
                 <Route path={'vulners'}>

@@ -25,9 +25,7 @@ export const useProblemsColumns = ({ defaultFilters }: any): ColumnsType => {
         dataIndex: 'clock',
         key: 'clock',
         width: '10%',
-        sorter: {
-          multiple: 1
-        },
+        sorter: true,
         defaultSortOrder: `${findSortOrderIndex('clock', filters)}` as
           | 'ascend'
           | 'descend'
@@ -47,7 +45,14 @@ export const useProblemsColumns = ({ defaultFilters }: any): ColumnsType => {
       },
       {
         title: <Trans ns="monitoring">Problem</Trans>,
-        dataIndex: 'name'
+        dataIndex: 'name',
+        key: 'name',
+        sorter: true,
+        defaultSortOrder: `${findSortOrderIndex('name', filters)}` as
+          | 'ascend'
+          | 'descend'
+          | undefined,
+        render: (name) => <>{name}</>
       },
       {
         title: <Trans ns="monitoring">Duration</Trans>,

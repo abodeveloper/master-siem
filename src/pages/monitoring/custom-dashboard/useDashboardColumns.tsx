@@ -51,7 +51,7 @@ export const useDashboardColumns = ({ defaultFilters }: any): ColumnsType => {
             <>
               <Link
                 to={{
-                  pathname: `/monitoring/custom-dashboard/update/${dashboardid}`
+                  pathname: `/monitoring/custom-dashboard/view/${dashboardid}`
                 }}>
                 {t('View dashboard', { ns: 'monitoring' })}
               </Link>
