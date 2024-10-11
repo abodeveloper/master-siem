@@ -1,0 +1,422 @@
+import { WidgetTypeEnum } from 'enums/widget-type.enum';
+import { get, isEmpty } from 'lodash';
+
+export function prepareWidgetDto(item: any) {
+  const type = get(item, 'type');
+  const name = get(item, 'name');
+  const rf_rate = get(item, 'rf_rate');
+
+  switch (type) {
+    case WidgetTypeEnum.problemsbysv: {
+      const groupids = get(item, 'groupids', []).map((item: string | number) => ({
+        type: '2',
+        name: 'groupids',
+        value: item
+      }));
+
+      const exclude_groupids = get(item, 'exclude_groupids', []).map((item: string | number) => ({
+        type: '2',
+        name: 'exclude_groupids',
+        value: item
+      }));
+
+      const hostids = get(item, 'hostids', []).map((item: string | number) => ({
+        type: '3',
+        name: 'hostids',
+        value: item
+      }));
+
+      const severities = get(item, 'severities', []).map((item: string | number) => ({
+        type: '0',
+        name: 'severities',
+        value: item
+      }));
+
+      const problem = get(item, 'problem');
+      const show_type = get(item, 'show_type');
+
+      return {
+        name: name,
+        ...(type && { type }),
+        fields: [
+          {
+            type: '0',
+            name: 'rf_rate',
+            value: rf_rate
+          },
+          problem && {
+            type: '1',
+            name: 'problem',
+            value: problem
+          },
+          show_type && {
+            type: '0',
+            name: 'show_type',
+            value: show_type
+          },
+          ...groupids,
+          ...exclude_groupids,
+          ...hostids,
+          ...severities
+        ].filter(Boolean)
+      };
+    }
+
+    case WidgetTypeEnum.clock: {
+      const time_type = get(item, 'time_type');
+      const itemid = get(item, 'itemid');
+
+      return {
+        name: name,
+        ...(type && { type }),
+        fields: [
+          {
+            type: '0',
+            name: 'rf_rate',
+            value: rf_rate
+          },
+          {
+            type: '0',
+            name: 'time_type',
+            value: time_type
+          },
+          time_type === 2 &&
+            itemid && {
+              type: '4',
+              name: 'itemid',
+              value: itemid
+            }
+        ].filter(Boolean)
+      };
+    }
+
+    case WidgetTypeEnum.hostavail: {
+      const groupids = get(item, 'groupids', []).map((item: string | number) => ({
+        type: '2',
+        name: 'groupids',
+        value: item
+      }));
+
+      const layout = get(item, 'layout');
+      const interface_type = get(item, 'interface_type');
+
+      return {
+        name: name,
+        ...(type && { type }),
+        fields: [
+          {
+            type: '0',
+            name: 'rf_rate',
+            value: rf_rate
+          },
+          layout && {
+            type: '0',
+            name: 'layout',
+            value: layout
+          },
+          interface_type && {
+            type: '0',
+            name: 'interface_type',
+            value: interface_type
+          },
+          ...groupids
+        ].filter(Boolean)
+      };
+    }
+
+    case WidgetTypeEnum.problems: {
+      const groupids = get(item, 'groupids', []).map((item: string | number) => ({
+        type: '2',
+        name: 'groupids',
+        value: item
+      }));
+
+      const exclude_groupids = get(item, 'exclude_groupids', []).map((item: string | number) => ({
+        type: '2',
+        name: 'exclude_groupids',
+        value: item
+      }));
+
+      const hostids = get(item, 'hostids', []).map((item: string | number) => ({
+        type: '3',
+        name: 'hostids',
+        value: item
+      }));
+
+      const severities = get(item, 'severities', []).map((item: string | number) => ({
+        type: '0',
+        name: 'severities',
+        value: item
+      }));
+
+      const problem = get(item, 'problem');
+
+      return {
+        name: name,
+        ...(type && { type }),
+        fields: [
+          {
+            type: '0',
+            name: 'rf_rate',
+            value: rf_rate
+          },
+          problem && {
+            type: '1',
+            name: 'problem',
+            value: problem
+          },
+          ...groupids,
+          ...exclude_groupids,
+          ...hostids,
+          ...severities
+        ].filter(Boolean)
+      };
+    }
+
+    case WidgetTypeEnum.item: {
+      const itemid = get(item, 'itemid');
+
+      const show = get(item, 'show', []).map((item: string | number) => ({
+        type: '0',
+        name: 'show',
+        value: item
+      }));
+
+      return {
+        name: name,
+        ...(type && { type }),
+        fields: [
+          {
+            type: '0',
+            name: 'rf_rate',
+            value: rf_rate
+          },
+          ...show,
+          itemid && {
+            type: '4',
+            name: 'itemid',
+            value: itemid
+          }
+        ].filter(Boolean)
+      };
+    }
+
+    case WidgetTypeEnum.plaintext: {
+      const itemids = get(item, 'itemids', []).map((item: string | number) => ({
+        type: '4',
+        name: 'itemids',
+        value: item
+      }));
+
+      const show_lines = get(item, 'show_lines');
+
+      return {
+        name: name,
+        ...(type && { type }),
+        fields: [
+          {
+            type: '0',
+            name: 'rf_rate',
+            value: rf_rate
+          },
+          show_lines && {
+            type: '1',
+            name: 'show_lines',
+            value: show_lines
+          },
+          ...itemids
+        ].filter(Boolean)
+      };
+    }
+
+    case WidgetTypeEnum.url: {
+      const url = get(item, 'url');
+
+      return {
+        name: name,
+        ...(type && { type }),
+        fields: [
+          {
+            type: '0',
+            name: 'rf_rate',
+            value: rf_rate
+          },
+          {
+            type: '1',
+            name: 'url',
+            value: url
+          }
+        ].filter(Boolean)
+      };
+    }
+
+    default:
+      return {
+        name: name,
+        ...(type && { type }),
+        fields: [
+          {
+            type: '0',
+            name: 'rf_rate',
+            value: rf_rate
+          }
+        ]
+      };
+  }
+}
+
+export function prepareWidgetForEditDto(item: any) {
+  const type = get(item, 'type');
+  const name = get(item, 'name');
+
+  const fields = get(item, 'fields', []);
+
+  const rf_rate = fields.find((item: any) => item.name === 'rf_rate')?.value;
+
+  switch (type) {
+    case WidgetTypeEnum.problemsbysv: {
+      const groupids = fields
+        .filter((item: any) => item.name === 'groupids')
+        .map((item: any) => item.value);
+
+      const exclude_groupids = fields
+        .filter((item: any) => item.name === 'exclude_groupids')
+        .map((item: any) => item.value);
+
+      const hostids = fields
+        .filter((item: any) => item.name === 'hostids')
+        .map((item: any) => item.value);
+
+      const severities = fields
+        .filter((item: any) => item.name === 'severities')
+        .map((item: any) => item.value);
+
+      const problem = fields.find((item: any) => item.name === 'problem')?.value;
+      const show_type = fields.find((item: any) => item.name === 'show_type')?.value;
+
+      return {
+        ...(name && { name }),
+        ...(type && { type }),
+        ...(rf_rate && { rf_rate }),
+        ...(problem && { problem }),
+        ...(show_type && { show_type }),
+        ...(!isEmpty(groupids) && { groupids }),
+        ...(!isEmpty(exclude_groupids) && { exclude_groupids }),
+        ...(!isEmpty(hostids) && { hostids }),
+        ...(!isEmpty(severities) && { severities })
+      };
+    }
+
+    case WidgetTypeEnum.clock: {
+      const time_type = fields.find((item: any) => item.name === 'time_type')?.value;
+      const itemid = fields.find((item: any) => item.name === 'itemid')?.value;
+
+      return {
+        ...(name && { name }),
+        ...(type && { type }),
+        ...(rf_rate && { rf_rate }),
+        ...(time_type && { time_type }),
+        ...(itemid && { itemid })
+      };
+    }
+
+    case WidgetTypeEnum.hostavail: {
+      const groupids = fields
+        .filter((item: any) => item.name === 'groupids')
+        .map((item: any) => item.value);
+
+      const layout = fields.find((item: any) => item.name === 'layout')?.value;
+      const interface_type = fields.find((item: any) => item.name === 'interface_type')?.value;
+
+      return {
+        ...(name && { name }),
+        ...(type && { type }),
+        ...(rf_rate && { rf_rate }),
+        ...(layout && { layout }),
+        ...(interface_type && { interface_type }),
+        ...(!isEmpty(groupids) && { groupids })
+      };
+    }
+
+    case WidgetTypeEnum.problems: {
+      const groupids = fields
+        .filter((item: any) => item.name === 'groupids')
+        .map((item: any) => item.value);
+
+      const exclude_groupids = fields
+        .filter((item: any) => item.name === 'exclude_groupids')
+        .map((item: any) => item.value);
+
+      const hostids = fields
+        .filter((item: any) => item.name === 'hostids')
+        .map((item: any) => item.value);
+
+      const severities = fields
+        .filter((item: any) => item.name === 'severities')
+        .map((item: any) => item.value);
+
+      const problem = fields.find((item: any) => item.name === 'problem')?.value;
+
+      return {
+        ...(name && { name }),
+        ...(type && { type }),
+        ...(rf_rate && { rf_rate }),
+        ...(problem && { problem }),
+        ...(!isEmpty(groupids) && { groupids }),
+        ...(!isEmpty(exclude_groupids) && { exclude_groupids }),
+        ...(!isEmpty(hostids) && { hostids }),
+        ...(!isEmpty(severities) && { severities })
+      };
+    }
+
+    case WidgetTypeEnum.item: {
+      const itemid = fields.find((item: any) => item.name === 'itemid')?.value;
+
+      const show = fields
+        .filter((item: any) => item.name === 'show')
+        .map((item: any) => item.value);
+
+      return {
+        ...(name && { name }),
+        ...(type && { type }),
+        ...(rf_rate && { rf_rate }),
+        ...(itemid && { itemid }),
+        ...(!isEmpty(show) && { show })
+      };
+    }
+
+    case WidgetTypeEnum.plaintext: {
+      const itemids = fields
+        .filter((item: any) => item.name === 'itemids')
+        .map((item: any) => item.value);
+
+      const show_lines = fields.find((item: any) => item.name === 'show_lines')?.value;
+
+      return {
+        ...(name && { name }),
+        ...(type && { type }),
+        ...(rf_rate && { rf_rate }),
+        ...(show_lines && { show_lines }),
+        ...(!isEmpty(itemids) && { itemids })
+      };
+    }
+
+    case WidgetTypeEnum.url: {
+      const url = fields.find((item: any) => item.name === 'url')?.value;
+
+      return {
+        ...(name && { name }),
+        ...(type && { type }),
+        ...(rf_rate && { rf_rate }),
+        ...(url && { url })
+      };
+    }
+
+    default:
+      return {
+        ...(name && { name }),
+        ...(type && { type }),
+        ...(rf_rate && { rf_rate })
+      };
+  }
+}

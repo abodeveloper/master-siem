@@ -17,6 +17,7 @@ import { useDetailBreadcrumbItems } from '../breadcrumbs/useDetailBreadcrumbItem
 import CreatePage from './_components/CreatePage';
 import EditPage from './_components/EditPage';
 import PageWidgets from './_components/PageWidgets';
+import CreateWidget from './_components/CreateWidget';
 
 const DashboardDetailPage = () => {
   const { t } = useTranslation();
@@ -87,7 +88,6 @@ const DashboardDetailPage = () => {
 
   useEffect(() => {
     setDashboard(get(updateElementState, 'data', {}));
-    console.log('AAAA', get(updateElementState, 'data', {}));
   }, [JSON.stringify(updateElementState)]);
 
   const BREADCRUMB_ITEMS = useDetailBreadcrumbItems({
@@ -166,6 +166,11 @@ const DashboardDetailPage = () => {
                               dashboard={dashboard}
                               setDashboard={setDashboard}
                             />
+                            <CreateWidget
+                              pageIndex={index}
+                              dashboard={dashboard}
+                              setDashboard={setDashboard}
+                            />
                           </>
                         )}
                       </Flex>
@@ -176,6 +181,7 @@ const DashboardDetailPage = () => {
                           pageIndex={index}
                           widgets={get(page, 'widgets', [])}
                           isEdit={isEdit}
+                          setIsEdit={setIsEdit}
                         />
                       </div>
                     </Flex>
