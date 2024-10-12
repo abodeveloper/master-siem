@@ -173,6 +173,55 @@ export function prepareWidgetDto(item: any) {
       };
     }
 
+    case WidgetTypeEnum.problemhosts: {
+      const groupids = get(item, 'groupids', []).map((item: string | number) => ({
+        type: '2',
+        name: 'groupids',
+        value: item
+      }));
+
+      const exclude_groupids = get(item, 'exclude_groupids', []).map((item: string | number) => ({
+        type: '2',
+        name: 'exclude_groupids',
+        value: item
+      }));
+
+      const hostids = get(item, 'hostids', []).map((item: string | number) => ({
+        type: '3',
+        name: 'hostids',
+        value: item
+      }));
+
+      const severities = get(item, 'severities', []).map((item: string | number) => ({
+        type: '0',
+        name: 'severities',
+        value: item
+      }));
+
+      const problem = get(item, 'problem');
+
+      return {
+        name: name,
+        ...(type && { type }),
+        fields: [
+          {
+            type: '0',
+            name: 'rf_rate',
+            value: rf_rate
+          },
+          problem && {
+            type: '1',
+            name: 'problem',
+            value: problem
+          },
+          ...groupids,
+          ...exclude_groupids,
+          ...hostids,
+          ...severities
+        ].filter(Boolean)
+      };
+    }
+
     case WidgetTypeEnum.item: {
       const itemid = get(item, 'itemid');
 
@@ -225,6 +274,61 @@ export function prepareWidgetDto(item: any) {
             value: show_lines
           },
           ...itemids
+        ].filter(Boolean)
+      };
+    }
+
+    case WidgetTypeEnum.graph: {
+      const source_type = get(item, 'source_type');
+      const itemid = get(item, 'itemid');
+      const graphid = get(item, 'graphid');
+
+      return {
+        name: name,
+        ...(type && { type }),
+        fields: [
+          {
+            type: '0',
+            name: 'rf_rate',
+            value: rf_rate
+          },
+          {
+            type: '0',
+            name: 'source_type',
+            value: source_type
+          },
+          source_type == 1
+            ? itemid && {
+                type: '4',
+                name: 'itemid',
+                value: itemid
+              }
+            : graphid && {
+                type: '6',
+                name: 'graphid',
+                value: graphid
+              }
+        ].filter(Boolean)
+      };
+    }
+
+    case WidgetTypeEnum.map: {
+      const sysmapid = get(item, 'sysmapid');
+
+      return {
+        name: name,
+        ...(type && { type }),
+        fields: [
+          {
+            type: '0',
+            name: 'rf_rate',
+            value: rf_rate
+          },
+          sysmapid && {
+            type: '8',
+            name: 'sysmapid',
+            value: sysmapid
+          }
         ].filter(Boolean)
       };
     }
@@ -369,6 +473,37 @@ export function prepareWidgetForEditDto(item: any) {
       };
     }
 
+    case WidgetTypeEnum.problemhosts: {
+      const groupids = fields
+        .filter((item: any) => item.name === 'groupids')
+        .map((item: any) => item.value);
+
+      const exclude_groupids = fields
+        .filter((item: any) => item.name === 'exclude_groupids')
+        .map((item: any) => item.value);
+
+      const hostids = fields
+        .filter((item: any) => item.name === 'hostids')
+        .map((item: any) => item.value);
+
+      const severities = fields
+        .filter((item: any) => item.name === 'severities')
+        .map((item: any) => item.value);
+
+      const problem = fields.find((item: any) => item.name === 'problem')?.value;
+
+      return {
+        ...(name && { name }),
+        ...(type && { type }),
+        ...(rf_rate && { rf_rate }),
+        ...(problem && { problem }),
+        ...(!isEmpty(groupids) && { groupids }),
+        ...(!isEmpty(exclude_groupids) && { exclude_groupids }),
+        ...(!isEmpty(hostids) && { hostids }),
+        ...(!isEmpty(severities) && { severities })
+      };
+    }
+
     case WidgetTypeEnum.item: {
       const itemid = fields.find((item: any) => item.name === 'itemid')?.value;
 
@@ -398,6 +533,32 @@ export function prepareWidgetForEditDto(item: any) {
         ...(rf_rate && { rf_rate }),
         ...(show_lines && { show_lines }),
         ...(!isEmpty(itemids) && { itemids })
+      };
+    }
+
+    case WidgetTypeEnum.graph: {
+      const source_type = fields.find((item: any) => item.name === 'source_type')?.value;
+      const itemid = fields.find((item: any) => item.name === 'itemid')?.value;
+      const graphid = fields.find((item: any) => item.name === 'graphid')?.value;
+
+      return {
+        ...(name && { name }),
+        ...(type && { type }),
+        ...(rf_rate && { rf_rate }),
+        ...(source_type && { source_type }),
+        ...(graphid && { graphid }),
+        ...(itemid && { itemid })
+      };
+    }
+
+    case WidgetTypeEnum.map: {
+      const sysmapid = fields.find((item: any) => item.name === 'sysmapid')?.value;
+
+      return {
+        ...(name && { name }),
+        ...(type && { type }),
+        ...(rf_rate && { rf_rate }),
+        ...(sysmapid && { sysmapid })
       };
     }
 

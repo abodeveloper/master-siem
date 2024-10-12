@@ -22,6 +22,11 @@ enum ItemMethods {
   itemGetWithPagination = 'item.get_with_pagination'
 }
 
+enum GraphMethods {
+  graphGet = 'graph.get',
+  graphGetWithPagination = 'graph.get_with_pagination'
+}
+
 enum HostMethods {
   hostGet = 'host.get',
   hostGetWithPagination = 'host.get_with_pagination',
@@ -128,6 +133,7 @@ enum ScriptMethods {
 }
 
 export {
+  GraphMethods,
   ScriptMethods,
   ImageMethods,
   MediaTypeMethods,

@@ -8,6 +8,7 @@ import SystemInformation from './widgets/SystemInformation';
 import Item from './widgets/Item';
 import URL from './widgets/URL';
 import PlainText from './widgets/PlainText';
+import GraphClassic from './widgets/GraphClassic';
 
 interface PropsInterface {
   widgetData: any;
@@ -65,11 +66,11 @@ const WidgetManager: React.FC<PropsInterface> = ({
     },
     {
       type: WidgetTypeEnum.svggraph,
-      name: t('SVG Graph', { ns: 'monitoring' })
+      name: t('Graph', { ns: 'monitoring' })
     },
     {
       type: WidgetTypeEnum.graph,
-      name: t('Graph', { ns: 'monitoring' })
+      name: t('Graph (classic)', { ns: 'monitoring' })
     },
     {
       type: WidgetTypeEnum.graphprototype,
@@ -156,6 +157,9 @@ const WidgetManager: React.FC<PropsInterface> = ({
       break;
     case WidgetTypeEnum.url:
       widget = <URL widgetData={widgetData} />;
+      break;
+    case WidgetTypeEnum.graph:
+      widget = <GraphClassic widgetData={widgetData} />;
       break;
     case WidgetTypeEnum.plaintext:
       widget = <PlainText widgetData={widgetData} />;

@@ -1,11 +1,9 @@
 import { Table } from 'antd';
-import { useProblemsColumns } from 'pages/monitoring/problems/useProblemsColumns';
-import React from 'react';
-import useProblems from '../hooks/useProblems';
-import usePlainText from '../hooks/usePlainText';
-import { useTranslation } from 'react-i18next';
 import { get } from 'lodash';
+import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { formatDateTime } from 'utils/time-formatter';
+import usePlainText from '../hooks/usePlainText';
 
 interface PropsInterface {
   widgetData: {

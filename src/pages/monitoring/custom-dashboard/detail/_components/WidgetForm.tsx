@@ -1,6 +1,6 @@
 import { yupResolver } from '@hookform/resolvers/yup';
 import { Col, Flex, Form, Row } from 'antd';
-import { HostGroupMethods, HostMethods, ItemMethods } from 'api/Methods';
+import { GraphMethods, HostGroupMethods, HostMethods, ItemMethods, MapMethods } from 'api/Methods';
 import CustomButton from 'components/atoms/custom-button/CustomButton';
 import CustomCheckboxGroup from 'components/form-elements/custom-checkbox-group/CustomCheckboxGroup';
 import CustomInput from 'components/form-elements/custom-input/CustomInput';
@@ -48,7 +48,10 @@ const WidgetForm: React.FC<PropsInterface> = ({
     layout: '0',
 
     //item
-    show: ['1', '2', '3', '4']
+    show: ['1', '2', '3', '4'],
+
+    //graph classic
+    source_type: '0'
   };
 
   const methods = useForm<any>({
@@ -112,11 +115,11 @@ const WidgetForm: React.FC<PropsInterface> = ({
     },
     {
       value: WidgetTypeEnum.svggraph,
-      label: t('SVG Graph', { ns: 'monitoring' })
+      label: t('Graph', { ns: 'monitoring' })
     },
     {
       value: WidgetTypeEnum.graph,
-      label: t('Graph', { ns: 'monitoring' })
+      label: t('Graph (classic)', { ns: 'monitoring' })
     },
     {
       value: WidgetTypeEnum.graphprototype,
@@ -272,6 +275,12 @@ const WidgetForm: React.FC<PropsInterface> = ({
     options: { label: 'name', value: 'hostid' }
   });
 
+  const { options: mapOptions } = useOptions({
+    method: MapMethods.mapGet,
+    params: { output: ['name', 'sysmapid'] },
+    options: { label: 'name', value: 'sysmapid' }
+  });
+
   const { data: itemsData } = useOptions({
     method: ItemMethods.itemGet,
     params: { output: ['name', 'itemid'], selectHosts: 'extend' },
@@ -284,6 +293,19 @@ const WidgetForm: React.FC<PropsInterface> = ({
       value: item.itemid
     }));
   }, [itemsData]);
+
+  const { data: graphData } = useOptions({
+    method: GraphMethods.graphGet,
+    params: { output: ['name', 'graphid'], selectHosts: 'extend' },
+    options: { label: 'name', value: 'graphid' }
+  });
+
+  const GRAPH_OPTIONS = useMemo(() => {
+    return graphData?.map((graph) => ({
+      label: `${graph.hosts[0].name}: ${graph.name}`,
+      value: graph.graphid
+    }));
+  }, [graphData]);
 
   return (
     <Form
@@ -455,7 +477,7 @@ const WidgetForm: React.FC<PropsInterface> = ({
                       <Controller
                         name="itemid"
                         control={control}
-                        render={({ field }) => <CustomSelect {...field} options={itemOptions} />}
+                        render={({ field }) => <CustomSelect {...field} options={ITEM_OPTIONS} />}
                       />
                     </Form.Item>
                   </Col>
@@ -652,6 +674,79 @@ const WidgetForm: React.FC<PropsInterface> = ({
               </>
             )}
 
+            {watch('type') === WidgetTypeEnum.graph && (
+              <>
+                <Col span={12}>
+                  <Form.Item label={t('Source type', { ns: 'monitoring' })} required={false}>
+                    <Controller
+                      name="source_type"
+                      control={control}
+                      render={({ field }) => (
+                        <CustomRadioButtons
+                          {...field}
+                          options={[
+                            {
+                              label: t('Graph', { ns: 'monitoring' }),
+                              value: '0'
+                            },
+                            {
+                              label: t('Simple graph', { ns: 'monitoring' }),
+                              value: '1'
+                            }
+                          ]}
+                        />
+                      )}
+                    />
+                  </Form.Item>
+                </Col>
+
+                {watch('source_type') === '1' ? (
+                  <Col span={12}>
+                    <Form.Item
+                      label={t('Item', { ns: 'monitoring' })}
+                      {...getValidationStatus(errors, 'itemid')}
+                      required={true}>
+                      <Controller
+                        name="itemid"
+                        control={control}
+                        render={({ field }) => <CustomSelect {...field} options={ITEM_OPTIONS} />}
+                      />
+                    </Form.Item>
+                  </Col>
+                ) : (
+                  <Col span={12}>
+                    <Form.Item
+                      label={t('Graph', { ns: 'monitoring' })}
+                      {...getValidationStatus(errors, 'graphid')}
+                      required={true}>
+                      <Controller
+                        name="graphid"
+                        control={control}
+                        render={({ field }) => <CustomSelect {...field} options={GRAPH_OPTIONS} />}
+                      />
+                    </Form.Item>
+                  </Col>
+                )}
+              </>
+            )}
+
+            {watch('type') === WidgetTypeEnum.map && (
+              <>
+                <Col span={12}>
+                  <Form.Item
+                    label={t('Map', { ns: 'monitoring' })}
+                    {...getValidationStatus(errors, 'sysmapid')}
+                    required={true}>
+                    <Controller
+                      name="sysmapid"
+                      control={control}
+                      render={({ field }) => <CustomSelect {...field} options={mapOptions} />}
+                    />
+                  </Form.Item>
+                </Col>
+              </>
+            )}
+
             {watch('type') === WidgetTypeEnum.url && (
               <>
                 <Col span={12}>
@@ -663,6 +758,83 @@ const WidgetForm: React.FC<PropsInterface> = ({
                       name="url"
                       control={control}
                       render={({ field }) => <CustomInput {...field} />}
+                    />
+                  </Form.Item>
+                </Col>
+              </>
+            )}
+
+            {watch('type') === WidgetTypeEnum.problemhosts && (
+              <>
+                <Col span={12}>
+                  <Form.Item
+                    label={t('Host groups', { ns: 'monitoring' })}
+                    {...getValidationStatus(errors, 'groupids')}
+                    required={false}>
+                    <Controller
+                      name="groupids"
+                      control={control}
+                      render={({ field }) => (
+                        <CustomSelect {...field} options={hostGroupsOptions} mode="multiple" />
+                      )}
+                    />
+                  </Form.Item>
+                </Col>
+
+                <Col span={12}>
+                  <Form.Item
+                    label={t('Exclude host groups', { ns: 'monitoring' })}
+                    {...getValidationStatus(errors, 'exclude_groupids')}
+                    required={false}>
+                    <Controller
+                      name="exclude_groupids"
+                      control={control}
+                      render={({ field }) => (
+                        <CustomSelect {...field} options={hostGroupsOptions} mode="multiple" />
+                      )}
+                    />
+                  </Form.Item>
+                </Col>
+
+                <Col span={12}>
+                  <Form.Item
+                    label={t('Hosts', { ns: 'monitoring' })}
+                    {...getValidationStatus(errors, 'hostids')}
+                    required={false}>
+                    <Controller
+                      name="hostids"
+                      control={control}
+                      render={({ field }) => (
+                        <CustomSelect {...field} options={hostsOptions} mode="multiple" />
+                      )}
+                    />
+                  </Form.Item>
+                </Col>
+
+                <Col span={12}>
+                  <Form.Item
+                    label={t('Problem', { ns: 'monitoring' })}
+                    {...getValidationStatus(errors, 'problem')}
+                    required={false}>
+                    <Controller
+                      name="problem"
+                      control={control}
+                      render={({ field }) => <CustomInput {...field} />}
+                    />
+                  </Form.Item>
+                </Col>
+
+                <Col span={24}>
+                  <Form.Item
+                    label={t('Severity', { ns: 'monitoring' })}
+                    {...getValidationStatus(errors, 'severities')}
+                    required={false}>
+                    <Controller
+                      name="severities"
+                      control={control}
+                      render={({ field }) => (
+                        <CustomCheckboxGroup {...field} options={SEVERITY_OPTIONS} />
+                      )}
                     />
                   </Form.Item>
                 </Col>
