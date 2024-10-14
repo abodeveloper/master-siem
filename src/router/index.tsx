@@ -21,6 +21,7 @@ const DashboardDetailPage = lazy(
 );
 const ProblemsPage = lazy(() => import('pages/monitoring/problems/ProblemsPage'));
 const LatestDataPage = lazy(() => import('pages/monitoring/latest-data/LatestDataPage'));
+const ItemValuesPage = lazy(() => import('pages/monitoring/latest-data/ItemValuesPage'));
 const MapsPage = lazy(() => import('pages/monitoring/maps/MapsPage'));
 const UpdateMapTopologyPage = lazy(
   () => import('pages/monitoring/maps/update/UpdateMapTopologyPage')
@@ -186,7 +187,12 @@ const Router = () => {
                 </Route>
 
                 <Route path={'problems'} element={<ProblemsPage />} />
-                <Route path={'latest-data'} element={<LatestDataPage />} />
+
+                <Route path="latest-data">
+                  <Route index element={<LatestDataPage />} />
+                  <Route path={`:id/`} element={<ItemValuesPage />} />
+                </Route>
+
                 <Route path={'maps'} element={<MapsPage />} />
 
                 <Route path="maps">

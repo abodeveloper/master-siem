@@ -2,7 +2,7 @@ import { Tag, type TableProps } from 'antd';
 import { get } from 'lodash';
 import { useEffect, useMemo, useState } from 'react';
 import { Trans } from 'react-i18next';
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { findSortOrderIndex } from 'utils/helper';
 import { durationCounter } from 'utils/time-formatter';
 
@@ -22,7 +22,6 @@ export const useLatestDataColumns = ({ defaultFilters }: any): ColumnsType => {
       {
         title: <Trans ns="monitoring">Host</Trans>,
         dataIndex: 'hosts',
-
         render: (hosts) => <>{get(hosts[0], 'name', '')}</>
       },
       {
@@ -36,7 +35,9 @@ export const useLatestDataColumns = ({ defaultFilters }: any): ColumnsType => {
           | 'ascend'
           | 'descend'
           | undefined,
-        render: (severity) => <>{severity} </>
+        render: (name, row) => (
+          <Link to={`/monitoring/latest-data/${get(row, 'itemid')}`}>{name} </Link>
+        )
       },
       {
         title: <Trans ns="monitoring">Last value</Trans>,

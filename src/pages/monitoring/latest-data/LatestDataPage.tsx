@@ -1,6 +1,6 @@
 import { Col, Flex, Row } from 'antd';
 import ApiService from 'api/ApiService';
-import { ItemMethods, ProblemMethods } from 'api/Methods';
+import { HostMethods, ItemMethods, ProblemMethods } from 'api/Methods';
 import CustomBreadCrumb from 'components/atoms/custom-breadcrumb/CustomBreadCrumb';
 import CustomDataTable from 'components/molecules/custom-data-table/CustomDataTable';
 import CustomFilterDrawer from 'components/molecules/custom-filter-drawer/CustomFilterDrawer';
@@ -43,6 +43,17 @@ const LatestDataPage = () => {
     hostids: searchParams.get('hostids') ? JSON.parse(String(searchParams.get('hostids'))) : null
   };
 
+  const { data: hostidsData } = useQuery({
+    queryKey: ['hostids', {}],
+    queryFn: () => ApiService.AnyRequest(HostMethods.hostGet, { output: 'hostid' }),
+    select: (response) => {
+      if (Array.isArray(response)) {
+        return response.map((item) => get(item, 'hostid'));
+      }
+      return [];
+    }
+  });
+
   const defaultFilters = {
     output: 'extend',
     selectHosts: 'extend',
@@ -52,6 +63,7 @@ const LatestDataPage = () => {
     ...(get(filterFields, 'groupids') && {
       groupids: isEmpty(get(filterFields, 'groupids')) ? null : get(filterFields, 'groupids')
     }),
+    hostids: hostidsData,
     ...(get(filterFields, 'hostids') && {
       hostids: isEmpty(get(filterFields, 'hostids')) ? null : get(filterFields, 'hostids')
     }),
@@ -75,16 +87,19 @@ const LatestDataPage = () => {
       : ['ASC']
   };
 
-  const { data, isLoading, isError, isFetching, refetch, isRefetching, ...rest } = useQuery({
-    queryKey: ['latest-data', paramsStrToObj(search)],
-    queryFn: () => ApiService.AnyRequest(ItemMethods.itemGetWithPagination, defaultFilters),
-    select: (response) => {
-      return {
-        data: get(response, 'data', {}),
-        pagination: get(response, 'pagination', {})
-      };
+  const { data, isLoading, isError, isFetching, refetch, isRefetching, ...rest } = useQuery(
+    ['latest-data', { ...paramsStrToObj(search), hostids: hostidsData }],
+    () => ApiService.AnyRequest(ItemMethods.itemGetWithPagination, defaultFilters),
+    {
+      select: (response) => {
+        return {
+          data: get(response, 'data', {}),
+          pagination: get(response, 'pagination', {})
+        };
+      },
+      enabled: !!hostidsData?.length
     }
-  });
+  );
 
   useEffect(() => {
     refetch();
