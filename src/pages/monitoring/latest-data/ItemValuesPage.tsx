@@ -1,3 +1,4 @@
+import { RiDashboard3Fill } from '@remixicon/react';
 import { Col, Flex, Row } from 'antd';
 import ApiService from 'api/ApiService';
 import CustomBreadCrumb from 'components/atoms/custom-breadcrumb/CustomBreadCrumb';
@@ -5,17 +6,17 @@ import CustomDateRangePicker from 'components/form-elements/custom-date-range-pi
 import CustomDataTable from 'components/molecules/custom-data-table/CustomDataTable';
 import CustomTitle from 'components/molecules/custom-title/CustomTitle';
 import dayjs, { Dayjs } from 'dayjs';
-import { defer, get, isEmpty } from 'lodash';
+import { get, isEmpty } from 'lodash';
 import { useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useQuery } from 'react-query';
-import { useLocation, useParams, useSearchParams } from 'react-router-dom';
+import { NavLink, useLocation, useParams, useSearchParams } from 'react-router-dom';
 import useSettingsStore from 'store/useSettingsStore';
 import styled from 'styled-components';
 import config from 'utils/config';
 import { findSortOrderIndex, getUnixTimeFromInterval } from 'utils/helper';
+import { renderItemWithLoading } from 'utils/helper-return-tsx';
 import { formatDateTime } from 'utils/time-formatter';
-import { useListBreadcrumbItems } from './breadcrumbs/useListBreadcrumbItems';
 
 const StyledPage = styled.div``;
 
@@ -29,7 +30,7 @@ const ItemValuesPage = () => {
   const { search } = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const { data: itemData = [] } = useQuery(
+  const { data: itemData = [], isLoading: isLoadingItemData } = useQuery(
     ['item-data', id],
     () =>
       ApiService.AnyRequest('item.get', {
@@ -69,7 +70,15 @@ const ItemValuesPage = () => {
 
     // pagination
     page: searchParams.get('page') ? Number(searchParams.get('page')) : 1,
-    limit: searchParams.get('limit') ? Number(searchParams.get('limit')) : config.DEFAULT_PAGE_SIZE
+    limit: searchParams.get('limit') ? Number(searchParams.get('limit')) : config.DEFAULT_PAGE_SIZE,
+
+    // sort
+    sortfield: searchParams.get('sortfield')
+      ? JSON.parse(String(searchParams.get('sortfield')))
+      : ['clock'],
+    sortorder: searchParams.get('sortorder')
+      ? JSON.parse(String(searchParams.get('sortorder')))
+      : ['DESC']
   };
 
   const { data, isLoading, isError, isFetching, refetch, isRefetching, ...rest } = useQuery(
@@ -90,23 +99,6 @@ const ItemValuesPage = () => {
     refetch();
   }, [search]);
 
-//   const DATA_COLUMNS = [
-//     {
-//       title: t('Timestamp', { ns: 'monitoring' }),
-//       dataIndex: 'clock',
-//       render: (value: string) => <>{formatDateTime(value)}</>
-//     },
-//     {
-//       title: t('Value', { ns: 'monitoring' }),
-//       dataIndex: 'value',
-//       render: (value: string, row: any) => (
-//         <>
-//           {value} {get(itemData[0], 'units')}
-//         </>
-//       )
-//     }
-//   ];
-
   const DATA_COLUMNS = useMemo(
     () => [
       {
@@ -122,11 +114,6 @@ const ItemValuesPage = () => {
       {
         title: t('Value', { ns: 'monitoring' }),
         dataIndex: 'value',
-        sorter: true,
-        defaultSortOrder: `${findSortOrderIndex('value', defaultFilters)}` as
-          | 'ascend'
-          | 'descend'
-          | undefined,
         render: (value: string, row: any) => (
           <>
             {value} {get(itemData[0], 'units')}
@@ -137,7 +124,31 @@ const ItemValuesPage = () => {
     [search]
   );
 
-  const BREADCRUMB_ITEMS = useListBreadcrumbItems();
+  const BREADCRUMB_ITEMS = useMemo(
+    () => [
+      {
+        title: (
+          <>
+            <RiDashboard3Fill />
+            <span>
+              {renderItemWithLoading(t('Monitoring', { ns: 'common' }), isLoadingItemData)}
+            </span>
+          </>
+        )
+      },
+      {
+        title: renderItemWithLoading(
+          <NavLink to={'/monitoring/latest-data'}>{t('Latest data', { ns: 'common' })}</NavLink>,
+          isLoadingItemData
+        )
+      },
+      {
+        title: renderItemWithLoading(<>{get(itemData[0], 'name', '')}</>, isLoadingItemData)
+      }
+    ],
+    [itemData, isLoadingItemData]
+  );
+
   const TOTAL_COUNT = get(data, 'pagination.total_count', 0);
 
   const handleDateChange = (
@@ -161,7 +172,8 @@ const ItemValuesPage = () => {
         <Col span={24}>
           <Flex align="center" justify="space-between" style={{ height: '100%' }}>
             <CustomTitle>
-              {get(itemData[0], 'hosts[0].name')} {get(itemData[0], 'name')}
+              {get(itemData[0], 'hosts[0].name')}
+              {':'} {get(itemData[0], 'name')}
             </CustomTitle>
             <Flex gap="middle">
               <CustomDateRangePicker
