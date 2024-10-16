@@ -9,6 +9,7 @@ import Item from './widgets/Item';
 import URL from './widgets/URL';
 import PlainText from './widgets/PlainText';
 import GraphClassic from './widgets/GraphClassic';
+import React, { useEffect, useRef, useState } from 'react';
 
 interface PropsInterface {
   widgetData: any;
@@ -30,8 +31,10 @@ const WidgetManager: React.FC<PropsInterface> = ({
   setIsEdit
 }) => {
   const { t } = useTranslation();
+  const [widget, setWidget] = useState<React.ReactNode>(null); // Add state for widget
 
-  let widget = null;
+  const [widgetHeight, setWidgetHeight] = useState<number>(0); // Default height
+  const cardRef = useRef<HTMLDivElement>(null);
 
   const widget_type = get(widgetData, 'type');
 
@@ -142,36 +145,47 @@ const WidgetManager: React.FC<PropsInterface> = ({
     }
   };
 
-  switch (widget_type) {
-    case WidgetTypeEnum.problemsbysv:
-      widget = <ProblemsBySeverity widgetData={widgetData} />;
-      break;
-    case WidgetTypeEnum.systeminfo:
-      widget = <SystemInformation widgetData={widgetData} />;
-      break;
-    case WidgetTypeEnum.problems:
-      widget = <Problems widgetData={widgetData} />;
-      break;
-    case WidgetTypeEnum.item:
-      widget = <Item widgetData={widgetData} />;
-      break;
-    case WidgetTypeEnum.url:
-      widget = <URL widgetData={widgetData} />;
-      break;
-    case WidgetTypeEnum.graph:
-      widget = <GraphClassic widgetData={widgetData} />;
-      break;
-    case WidgetTypeEnum.plaintext:
-      widget = <PlainText widgetData={widgetData} />;
-      break;
-    default:
-      widget = null;
-      break;
-  }
+  useEffect(() => {
+    // Update widget when widget_type changes
+    switch (widget_type) {
+      case WidgetTypeEnum.problemsbysv:
+        setWidget(<ProblemsBySeverity widgetData={widgetData} />);
+        break;
+      case WidgetTypeEnum.systeminfo:
+        setWidget(<SystemInformation widgetData={widgetData} />);
+        break;
+      case WidgetTypeEnum.problems:
+        setWidget(<Problems widgetData={widgetData} />);
+        break;
+      case WidgetTypeEnum.item:
+        setWidget(<Item widgetData={widgetData} />);
+        break;
+      case WidgetTypeEnum.url:
+        setWidget(<URL widgetData={widgetData} />);
+        break;
+      case WidgetTypeEnum.graph:
+        setWidget(<GraphClassic widgetData={widgetData} widgetHeigh={widgetHeight} />);
+        break;
+      case WidgetTypeEnum.plaintext:
+        setWidget(<PlainText widgetData={widgetData} />);
+        break;
+      default:
+        setWidget(null);
+        break;
+    }
+  }, [widget_type, widgetData]); // Dependency array includes widget_type and widgetData
+
+  useEffect(() => {
+    // CardWrapper joriy balandligini olish
+    if (cardRef.current) {
+      setWidgetHeight(cardRef.current.clientHeight);
+    }
+  }, [widget, dashboard]);
 
   return (
     <>
       <CardWrapper
+        ref={cardRef}
         isEdit={isEdit}
         setIsEdit={setIsEdit}
         pageIndex={pageIndex}

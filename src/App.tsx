@@ -14,11 +14,9 @@ import lightTheme from './styles/themes/lightTheme';
 function App() {
   const { i18n } = useTranslation();
 
-  const {
-    settings: { default_theme }
-  } = useSettingsStore();
+  const { settings } = useSettingsStore();
 
-  const THEME = default_theme === 'dark-theme' ? darkTheme : lightTheme;
+  const THEME = settings?.default_theme === 'dark-theme' ? darkTheme : lightTheme;
 
   // Joriy tilga qarab locale tanlash
   const currentLocale = () => {
