@@ -1,10 +1,9 @@
-import React, { useEffect, useMemo } from 'react';
-import ReactECharts from 'echarts-for-react';
 import { get } from 'lodash';
+import React, { useMemo } from 'react';
 import CustomReactEchart from 'components/atoms/custom-react-echart/CustomReactEchart';
 import dayjs from 'dayjs';
+import { useTranslation } from 'react-i18next';
 
-// GraphType mumkin bo'lgan qiymatlari
 enum GraphType {
   NORMAL = '0',
   STACKED = '1',
@@ -108,291 +107,380 @@ interface GraphProps {
       };
     }>[];
   };
-  height: string;
+  height?: string;
 }
 
 const SiemGraph: React.FC<GraphProps> = ({ data, height }) => {
-  // Common options for all graph types
-  const commonOptions = {
-    tooltip: {
-      trigger: 'item'
-    }
-  };
-
   const graphtype = get(data, 'graphtype', '0');
 
-  const unit = get(data, 'gitems[0].item.units', '');
+  const gitems = get(data, 'gitems', []);
+  const count_gitems = gitems.length;
 
-  const count_gitems = get(data, 'gitems', []).length;
+  const grid_height = 300;
+  const legent_item = 15;
+  const legent_item_gap = 10;
+  const legend_height = count_gitems * legent_item + (count_gitems - 1) * legent_item_gap + 50;
 
-  // Graph configuration based on graphtype
-  const getOptions = () => {
-    switch (graphtype) {
-      case GraphType.PIE: {
-        const chart_data = get(data, 'gitems', []).map((item) => ({
-          name: get(item, 'item.name', ''),
-          value: Number(get(item, 'item.historyData[0].value', 0))
-        }));
+  const chart_height = legend_height + grid_height;
 
-        const totalValue = chart_data.reduce((sum, item) => sum + Number(item.value), 0);
+  if (graphtype === GraphType.PIE) {
+    return (
+      <PieGraph
+        data={data}
+        legend_height={legend_height}
+        legent_item={legent_item_gap}
+        legent_item_gap={legent_item_gap}
+        grid_height={grid_height}
+        chart_height={chart_height}
+      />
+    );
+  }
 
-        return {
-          tooltip: {
-            trigger: 'item',
-            formatter: '{b}: {c} ({d}%)',
-            textStyle: {
-              fontFamily: 'Inter'
-            }
-          },
-          legend: {
-            top: '0',
-            orient: 'vertical',
-            left: 'left',
-            textStyle: {
-              fontFamily: 'Inter'
-            },
-            formatter: (name: string) => {
-              const item = chart_data.find((d) => d.name === name);
-              if (item) {
-                const percentage = (Number(item.value) / totalValue) * 100;
-                const formattedPercentage = Number.isInteger(percentage)
-                  ? percentage.toFixed(0)
-                  : percentage.toFixed(1);
-                return `${name} - ${item.value} (${formattedPercentage}%)`;
-              }
-              return name;
-            }
-          },
-          series: [
-            {
-              type: 'pie',
-              radius: ['40%', '80%'],
-              center: ['50%', '50%'],
-              startAngle: 0,
-              endAngle: 360,
-              avoidLabelOverlap: false,
-              itemStyle: {
-                borderRadius: 10,
-                borderColor: '#fff',
-                borderWidth: 4
-              },
-              label: {
-                show: false,
-                position: 'center'
-              },
-              emphasis: {
-                label: {
-                  show: true,
-                  fontSize: 16,
-                  fontWeight: 'bold',
-                  fontFamily: 'Inter'
-                }
-              },
-              labelLine: {
-                show: false
-              },
-              data: chart_data
-            }
-          ]
-        };
-      }
+  if (graphtype === GraphType.NORMAL || graphtype === GraphType.STACKED) {
+    return (
+      <StackedGraph
+        data={data}
+        legend_height={legend_height}
+        legent_item={legent_item_gap}
+        legent_item_gap={legent_item_gap}
+        grid_height={grid_height}
+        chart_height={chart_height}
+      />
+    );
+  }
 
-      case GraphType.NORMAL: {
-        const series = get(data, 'gitems', []).map((item) => {
-          const drawtype = Number(get(item, 'drawtype', '0'));
-          const itemData = get(item, 'item.historyData', []).map((i) => Number(get(i, 'value')));
-
-          let seriesItem = {
-            name: get(item, 'item.name'),
-            type: 'line', // Default type
-            data: itemData,
-            color: `#${get(item, 'color')}`
-          };
-
-          switch (drawtype) {
-            case 0:
-              seriesItem.type = 'line';
-              break;
-            case 1:
-              seriesItem = { ...seriesItem, type: 'line', areaStyle: {} };
-              break;
-            case 2:
-              seriesItem = { ...seriesItem, type: 'line', lineWidth: 4 };
-              break;
-            case 3:
-              seriesItem = { ...seriesItem, type: 'scatter', symbol: 'circle', symbolSize: 5 };
-              break;
-            case 4:
-              seriesItem = { ...seriesItem, type: 'line', lineDash: [5, 5] };
-              break;
-            case 5:
-              seriesItem = {
-                ...seriesItem,
-                type: 'line',
-                lineWidth: 2,
-                opacity: 0.8,
-                lineStyle: {
-                  type: 'linear',
-                  x: 0,
-                  y: 0,
-                  x2: 1,
-                  y2: 0,
-                  colorStops: [
-                    { offset: 0, color: 'red' },
-                    { offset: 1, color: 'blue' }
-                  ]
-                }
-              };
-              break;
-            default:
-              break;
-          }
-
-          return seriesItem;
-        });
-
-        const legendName = get(data, 'gitems', []).map((item) => get(item, 'item.name', ''));
-        const timeData = get(data, 'gitems[0].item.historyData', []).map((item, index, array) => {
-          const clock = get(item, 'clock', '');
-          const formattedTime =
-            index === 0 || index === array.length - 1 // Boshlanish va tugash vaqtini ajratish
-              ? dayjs.unix(Number(clock)).format('DD-MM HH:mm') // Boshi va oxiri uchun DD-MM HH:mm format
-              : dayjs.unix(Number(clock)).format('HH:mm'); // O'rtadagi vaqtlar uchun HH:mm format
-
-          return formattedTime;
-        });
-
-        const legendHeight = count_gitems * 30;
-
-        return {
-          ...commonOptions,
-          legend: {
-            data: legendName,
-            bottom: '0', // Legend pastda
-            left: 'left',
-            orient: 'vertical',
-            itemGap: 10, // Legend elementlari o'rtasidagi bo'shliq
-            padding: [0, 0] // Legendning ustidan va pastidan bo'shliq
-          },
-          grid: {
-            top: '15px',
-            left: '0%',
-            right: '0%',
-            bottom: legendHeight, // Legend balandligini hisobga olgan holda 50px pastda
-            containLabel: true
-          },
-          xAxis: {
-            type: 'category',
-            boundaryGap: true,
-            data: timeData,
-            axisLabel: {
-              rotate: 90,
-              formatter: (value: string) => {
-                const minutes = dayjs(value, 'HH:mm').minute();
-                return minutes % 30 === 0 ? `{red|${value}}` : value;
-              },
-              rich: {
-                red: {
-                  color: 'green'
-                }
-              },
-              interval: (index: number) => index % Math.ceil(timeData.length / 13) === 0
-            }
-          },
-          yAxis: {
-            type: 'value',
-            axisLabel: {
-              formatter: (value: number) => {
-                return `${value} ${unit}`; // Format the label to include the unit
-              }
-            }
-          },
-          series: series
-        };
-      }
-
-      case GraphType.STACKED: {
-        const series = get(data, 'gitems', []).map((item) => {
-          const drawtype = Number(get(item, 'drawtype', '0'));
-          const itemData = get(item, 'item.historyData', []).map((i) => Number(get(i, 'value')));
-
-          let seriesItem = {
-            name: get(item, 'item.name'),
-            type: 'line', // Default type
-            data: itemData,
-            color: `#${get(item, 'color')}`
-          };
-          return seriesItem;
-        });
-
-        const legendName = get(data, 'gitems', []).map((item) => get(item, 'item.name', ''));
-        const timeData = get(data, 'gitems[0].item.historyData', []).map((item, index, array) => {
-          const clock = get(item, 'clock', '');
-          const formattedTime =
-            index === 0 || index === array.length - 1 // Boshlanish va tugash vaqtini ajratish
-              ? dayjs.unix(Number(clock)).format('DD-MM HH:mm') // Boshi va oxiri uchun DD-MM HH:mm format
-              : dayjs.unix(Number(clock)).format('HH:mm'); // O'rtadagi vaqtlar uchun HH:mm format
-
-          return formattedTime;
-        });
-
-        const legendHeight = count_gitems * 30;
-
-        return {
-          ...commonOptions,
-          legend: {
-            data: legendName,
-            bottom: '0', // Legend pastda
-            left: 'left',
-            orient: 'vertical',
-            itemGap: 10, // Legend elementlari o'rtasidagi bo'shliq
-            padding: [0, 0] // Legendning ustidan va pastidan bo'shliq
-          },
-          grid: {
-            top: '15px',
-            left: '0%',
-            right: '10%',
-            bottom: legendHeight, // Legend balandligini hisobga olgan holda 50px pastda
-            containLabel: true
-          },
-          xAxis: {
-            type: 'category',
-            boundaryGap: true,
-            data: timeData,
-            axisLabel: {
-              rotate: 90,
-              formatter: (value: string) => {
-                const minutes = dayjs(value, 'HH:mm').minute();
-                return minutes % 30 === 0 ? `{red|${value}}` : value;
-              },
-              rich: {
-                red: {
-                  color: 'green'
-                }
-              },
-              interval: (index: number) => index % Math.ceil(timeData.length / 13) === 0
-            }
-          },
-          yAxis: {
-            type: 'value',
-            axisLabel: {
-              formatter: (value: number) => {
-                return `${value} ${unit}`; // Format the label to include the unit
-              }
-            }
-          },
-          series: series
-        };
-      }
-
-      default:
-        return {};
-    }
-  };
-
-  const chartOptions = useMemo(() => getOptions(), [data]); // Options o'zgarganda yangilanish
-
-  return <CustomReactEchart option={chartOptions} style={{ height: `${Number(height)}px` }} />;
+  return null; // Hech narsa ko'rsatmaslik
 };
 
 export default SiemGraph;
+
+interface ChartProps extends GraphProps {
+  legend_height: number;
+  legent_item: number;
+  legent_item_gap: number;
+  grid_height: number;
+  chart_height: number;
+}
+
+const StackedGraph: React.FC<ChartProps> = ({
+  data,
+  legend_height,
+  legent_item,
+  legent_item_gap,
+  grid_height,
+  chart_height
+}) => {
+  const { t } = useTranslation();
+
+  const gitems = get(data, 'gitems', []);
+
+  const uniqueYaxisSides = new Set(gitems.map((item) => item.yaxisside));
+  const uniqueYaxisSideCount = uniqueYaxisSides.size;
+
+  const unitLeft =
+    gitems.length === 0 ? '' : gitems.find((item) => item.yaxisside == 0)?.item?.units || '';
+  const unitRight =
+    gitems.length === 0 ? '' : gitems.find((item) => item.yaxisside == 1)?.item?.units || '';
+
+  const series = get(data, 'gitems', []).map((item) => {
+    const drawtype = Number(get(item, 'drawtype', '0'));
+
+    const itemData = get(item, 'item.historyData', []).map((i) => Number(get(i, 'value')));
+
+    // `lastValue` — so'nggi qiymat
+    const lastValue = itemData.length > 0 ? itemData[itemData.length - 1] : null;
+
+    // `maxValue` — maksimal qiymat
+    const maxValue = itemData.length > 0 ? Math.max(...itemData) : null;
+
+    // `minValue` — minimal qiymat
+    const minValue = itemData.length > 0 ? Math.min(...itemData) : null;
+
+    // `avgValue` — o'rtacha qiymat
+    const avgValue =
+      itemData.length > 0
+        ? (itemData.reduce((acc, val) => acc + val, 0) / itemData.length).toFixed(2)
+        : null;
+
+    const colorHex = `#${get(item, 'color')}`;
+
+    // Chizma uslublari uchun turli xil parametrlar
+    let seriesItem: any = {
+      name: get(item, 'item.name'),
+      data: itemData,
+      color: colorHex,
+      ...(uniqueYaxisSideCount == 2 && { yAxisIndex: get(item, 'yaxisside') }),
+      symbol: 'circle',
+      symbolSize: 4,
+      lineStyle: { width: 1 },
+      smooth: true,
+      lastValue, // So'nggi qiymat
+      maxValue, // Maksimal qiymat
+      minValue, // Minimal qiymat
+      avgValue // O'rtacha qiymat
+    };
+
+    // `drawtype` ga mos keladigan grafik uslubini tanlash
+    switch (drawtype) {
+      case 0:
+        seriesItem.type = 'line'; // Oddiy chiziq
+        break;
+      case 1:
+        seriesItem.type = 'line'; // Chiziq osti to'ldirilgan grafik
+        seriesItem.areaStyle = {
+          color: `#${get(item, 'color')}`
+        };
+        break;
+      case 2:
+        seriesItem.type = 'line'; // Qalin chiziq
+        seriesItem.lineStyle = { width: 3 }; // Qalinligi 3 px bo'lgan chiziq
+        break;
+      case 3:
+        seriesItem.type = 'line'; // Nuqtali chiziq
+        seriesItem.lineStyle = { type: 'dotted' };
+        break;
+      case 4:
+        seriesItem.type = 'line'; // Chiziq qirqib olingan (dash)
+        seriesItem.lineStyle = { type: 'dashed' };
+        break;
+      case 5:
+        seriesItem.type = 'line'; // Gradient chiziq (chiziqning rang o'zgarishi)
+        seriesItem.areaStyle = {
+          color: {
+            type: 'linear', // Linear gradient
+            x: 0,
+            y: 0,
+            x2: 0,
+            y2: 1, // Yuqoridan pastga gradient
+            colorStops: [
+              { offset: 0, color: `${colorHex}90` }, // Boshlanish rangi (asosiy rang, yuqori qismi)
+              { offset: 1, color: `${colorHex}35` } // Tugash rangi (asosiy rangning pastroq shaffofligi)
+            ],
+            global: false // Gradient lokal bo'lishi uchun
+          }
+        };
+        break;
+      default:
+        seriesItem.type = 'line'; // Default chiziq turi
+        break;
+    }
+
+    return seriesItem;
+  });
+
+  const legendName = get(data, 'gitems', []).map((item) => get(item, 'item.name', ''));
+  const timeData = get(data, 'gitems[0].item.historyData', []).map((item, index, array) => {
+    const clock = get(item, 'clock', '');
+    const formattedTime =
+      index === 0 || index === array.length - 1 // Boshlanish va tugash vaqtini ajratish
+        ? dayjs.unix(Number(clock)).format('YYYY-MM-DD HH:mm') // Boshi va oxiri uchun DD-MM HH:mm format
+        : dayjs.unix(Number(clock)).format('YYYY-MM-DD HH:mm'); // O'rtadagi vaqtlar uchun HH:mm format
+
+    return formattedTime;
+  });
+
+  const chartOptions = useMemo(() => {
+    return {
+      tooltip: {
+        trigger: 'item'
+      },
+      legend: {
+        data: legendName,
+        bottom: '0',
+        left: 'left',
+        orient: 'vertical',
+        itemGap: legent_item_gap,
+        type: 'scroll',
+        height: legend_height,
+        itemHeight: legent_item,
+
+        formatter: (name: string) => {
+          const seriesItem = series.find((s) => s.name === name);
+          if (!seriesItem) return name;
+
+          const formatValue = (value: number | null) => {
+            if (value === null) return 'N/A';
+            return Number.isInteger(value) ? value : value.toFixed(2);
+          };
+
+          const lastValue = formatValue(seriesItem.lastValue);
+          const maxValue = formatValue(seriesItem.maxValue);
+          const minValue = formatValue(seriesItem.minValue);
+          const avgValue = formatValue(Number(seriesItem.avgValue));
+
+          return `${name} -  ${t('last')}: ${lastValue} | ${t('min')}: ${minValue} | ${t('max')}: ${maxValue} | ${t('avg')}: ${avgValue}`;
+        }
+      },
+      grid: {
+        top: '15px',
+        left: '10px',
+        right: '10px',
+        containLabel: true,
+        height: grid_height
+      },
+      xAxis: {
+        type: 'category',
+        boundaryGap: true,
+        data: timeData,
+        axisLine: {
+          show: true,
+          symbol: ['none', 'arrow'],
+          symbolSize: [8, 10]
+        },
+        axisLabel: {
+          rotate: 90,
+          formatter: (value: string) => {
+            const minutes = dayjs(value, 'HH:mm').minute();
+            return minutes % 30 === 0 ? `{red|${value}}` : value;
+          },
+          rich: {
+            red: {
+              color: 'green'
+            }
+          },
+          interval: (index: number) => index % Math.ceil(timeData.length / 13) === 0
+        }
+      },
+      yAxis:
+        uniqueYaxisSideCount !== 2
+          ? {
+              type: 'value',
+              //position: 'left',
+              axisLine: {
+                show: true,
+                symbol: ['none', 'arrow'],
+                symbolSize: [8, 10]
+              },
+              axisLabel: {
+                formatter: (value: number) => {
+                  return `${value} ${unitLeft}`;
+                }
+              }
+            }
+          : [
+              {
+                type: 'value',
+                position: 'left',
+                axisLine: {
+                  show: true,
+                  symbol: ['none', 'arrow'],
+                  symbolSize: [8, 10]
+                },
+                axisLabel: {
+                  formatter: (value: number) => {
+                    return `${value} ${unitLeft}`;
+                  }
+                }
+              },
+              {
+                type: 'value',
+                position: 'right',
+                axisLine: {
+                  show: true,
+                  symbol: ['none', 'arrow'],
+                  symbolSize: [8, 10]
+                },
+                axisLabel: {
+                  formatter: (value: number) => {
+                    return `${value} ${unitRight}`;
+                  }
+                }
+              }
+            ],
+      series: series
+    };
+  }, [series, timeData, legendName, unitLeft, unitRight, uniqueYaxisSideCount]);
+
+  return <CustomReactEchart option={chartOptions} style={{ height: chart_height }} />;
+};
+
+const PieGraph: React.FC<ChartProps> = ({
+  data,
+  legend_height,
+  legent_item,
+  legent_item_gap,
+  grid_height,
+  chart_height
+}) => {
+  const gitems = get(data, 'gitems', []);
+
+  const chart_data = get(data, 'gitems', []).map((item) => ({
+    name: get(item, 'item.name', ''),
+    value: Number(get(item, 'item.historyData[0].value', 0))
+  }));
+
+  const totalValue = chart_data.reduce((sum, item) => sum + Number(item.value), 0);
+
+  const chartOptions = {
+    tooltip: {
+      trigger: 'item',
+      formatter: '{b}: {c} ({d}%)',
+      textStyle: {
+        fontFamily: 'Inter'
+      }
+    },
+    legend: {
+      textStyle: {
+        fontFamily: 'Inter'
+      },
+      formatter: (name: string) => {
+        const item = chart_data.find((d) => d.name === name);
+        if (item) {
+          const percentage = (Number(item.value) / totalValue) * 100;
+          const formattedPercentage = Number.isInteger(percentage)
+            ? percentage.toFixed(0)
+            : percentage.toFixed(1);
+          return `${name} - ${item.value} (${formattedPercentage}%)`;
+        }
+        return name;
+      },
+      bottom: '0',
+      left: 'left',
+      orient: 'vertical',
+      itemGap: legent_item_gap,
+      type: 'scroll',
+      height: legend_height,
+      itemHeight: legent_item
+    },
+    grid: {
+      top: '15px',
+      left: '0',
+      right: '0',
+      containLabel: true,
+      height: grid_height
+    },
+    series: [
+      {
+        type: 'pie',
+        radius: ['40%', '70%'],
+        center: ['50%', '40%'],
+        startAngle: 0,
+        endAngle: 360,
+        avoidLabelOverlap: false,
+        itemStyle: {
+          borderRadius: 10,
+          borderColor: '#fff',
+          borderWidth: 4
+        },
+        label: {
+          show: false,
+          position: 'center'
+        },
+        emphasis: {
+          label: {
+            show: true,
+            fontSize: 16,
+            fontWeight: 'bold',
+            fontFamily: 'Inter'
+          }
+        },
+        labelLine: {
+          show: false
+        },
+        data: chart_data
+      }
+    ]
+  };
+
+  return <CustomReactEchart option={chartOptions} style={{ height: chart_height }} />;
+};

@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import { RiDeleteBin6Line, RiEditLine, RiSettings4Line } from '@remixicon/react';
 import type { MenuProps } from 'antd';
 import { Card, Dropdown, Flex, Typography } from 'antd';
@@ -72,97 +72,92 @@ interface PropsInterface {
   children?: React.ReactNode;
 }
 
-const CardWrapper = forwardRef<HTMLDivElement, PropsInterface>(
-  (
-    {
-      title,
-      pageIndex,
-      widgetIndex,
-      dashboard,
-      setDashboard,
-      loading = false,
-      isEdit,
-      setIsEdit,
-      children,
-      ...rest
-    },
-    ref
-  ) => {
-    const { t } = useTranslation();
+const CardWrapper: React.FC<PropsInterface> = ({
+  title,
+  pageIndex,
+  widgetIndex,
+  dashboard,
+  setDashboard,
+  loading = false,
+  isEdit,
+  setIsEdit,
+  children,
+  ...rest
+}) => {
+  const { t } = useTranslation();
 
-    const deleteWidget = () => {
-      const pages = get(dashboard, 'pages', []);
-      const targetPage = pages[pageIndex];
-      const updatedWidgets = targetPage.widgets.filter(
-        (widget: any, index: number) => index !== widgetIndex
-      );
-      const updatedPages = pages.map((page: any, index: number) =>
-        index === pageIndex ? { ...page, widgets: updatedWidgets } : page
-      );
+  const deleteWidget = () => {
+    const pages = get(dashboard, 'pages', []);
+    const targetPage = pages[pageIndex];
+    const updatedWidgets = targetPage.widgets.filter(
+      (widget: any, index: number) => index !== widgetIndex
+    );
+    const updatedPages = pages.map((page: any, index: number) =>
+      index === pageIndex ? { ...page, widgets: updatedWidgets } : page
+    );
 
-      const submitData: any = {
-        ...dashboard,
-        pages: updatedPages
-      };
-
-      const { uuid, ...rest } = submitData;
-      setDashboard(rest);
+    const submitData: any = {
+      ...dashboard,
+      pages: updatedPages
     };
 
-    const items: MenuProps['items'] = [
-      {
-        label: (
-          <div>
-            <EditWidget
-              pageIndex={pageIndex}
-              widgetIndex={widgetIndex}
-              dashboard={dashboard}
-              setDashboard={setDashboard}
-            />
-          </div>
-        ),
-        key: '0',
-        icon: <RiEditLine />
-      },
-      {
-        label: <div>{t('Delete')}</div>,
-        key: '1',
-        icon: <RiDeleteBin6Line color="red" />,
-        onClick: deleteWidget
-      }
-    ];
+    const { uuid, ...rest } = submitData;
+    setDashboard(rest);
+  };
 
-    return (
-      <Styled ref={ref} {...rest}>
-        <>
-          <Flex gap={8} align="center" justify="space-between" className="top">
-            <Title
-              className="title"
-              style={{
-                width: '100%',
-                cursor: isEdit ? 'pointer' : 'default'
-              }}>
-              {title}
-            </Title>
-            <Flex align="center" gap={'middle'}>
-              <Dropdown menu={{ items }} trigger={['click']}>
-                <a
-                  style={{ display: 'flex', alignItems: 'center' }}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    setIsEdit(true);
-                  }}>
-                  <RiSettings4Line />
-                </a>
-              </Dropdown>
-            </Flex>
+  const items: MenuProps['items'] = [
+    {
+      label: (
+        <div>
+          <EditWidget
+            pageIndex={pageIndex}
+            widgetIndex={widgetIndex}
+            dashboard={dashboard}
+            setDashboard={setDashboard}
+          />
+        </div>
+      ),
+      key: '0',
+      icon: <RiEditLine />
+    },
+    {
+      label: <div>{t('Delete')}</div>,
+      key: '1',
+      icon: <RiDeleteBin6Line color="red" />,
+      onClick: deleteWidget
+    }
+  ];
+
+  return (
+    <Styled {...rest}>
+      <>
+        <Flex gap={8} align="center" justify="space-between" className="top">
+          <Title
+            className="title"
+            style={{
+              width: '100%',
+              cursor: isEdit ? 'pointer' : 'default'
+            }}>
+            {title}
+          </Title>
+          <Flex align="center" gap={'middle'}>
+            <Dropdown menu={{ items }} trigger={['click']}>
+              <a
+                style={{ display: 'flex', alignItems: 'center' }}
+                onClick={(e) => {
+                  e.preventDefault();
+                  setIsEdit(true);
+                }}>
+                <RiSettings4Line />
+              </a>
+            </Dropdown>
           </Flex>
+        </Flex>
 
-          <div className="content">{children}</div>
-        </>
-      </Styled>
-    );
-  }
-);
+        <div className="content">{children}</div>
+      </>
+    </Styled>
+  );
+};
 
 export default CardWrapper;

@@ -1,15 +1,15 @@
 import { WidgetTypeEnum } from 'enums/widget-type.enum';
 import { get } from 'lodash';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import CardWrapper from './CardWrapper';
+import GraphClassic from './widgets/GraphClassic';
+import Item from './widgets/Item';
+import PlainText from './widgets/PlainText';
 import Problems from './widgets/Problems';
 import ProblemsBySeverity from './widgets/ProblemsBySeverity';
 import SystemInformation from './widgets/SystemInformation';
-import Item from './widgets/Item';
 import URL from './widgets/URL';
-import PlainText from './widgets/PlainText';
-import GraphClassic from './widgets/GraphClassic';
-import React, { useEffect, useRef, useState } from 'react';
 
 interface PropsInterface {
   widgetData: any;
@@ -19,6 +19,10 @@ interface PropsInterface {
   widgetIndex: number;
   isEdit: boolean;
   setIsEdit: any;
+  rangeDate: {
+    time_from: string | number;
+    time_till: string | number;
+  };
 }
 
 const WidgetManager: React.FC<PropsInterface> = ({
@@ -28,13 +32,11 @@ const WidgetManager: React.FC<PropsInterface> = ({
   pageIndex,
   widgetIndex,
   isEdit,
-  setIsEdit
+  setIsEdit,
+  rangeDate
 }) => {
   const { t } = useTranslation();
   const [widget, setWidget] = useState<React.ReactNode>(null); // Add state for widget
-
-  const [widgetHeight, setWidgetHeight] = useState<number>(0); // Default height
-  const cardRef = useRef<HTMLDivElement>(null);
 
   const widget_type = get(widgetData, 'type');
 
@@ -164,7 +166,7 @@ const WidgetManager: React.FC<PropsInterface> = ({
         setWidget(<URL widgetData={widgetData} />);
         break;
       case WidgetTypeEnum.graph:
-        setWidget(<GraphClassic widgetData={widgetData} widgetHeigh={widgetHeight} />);
+        setWidget(<GraphClassic widgetData={widgetData} rangeDate={rangeDate} />);
         break;
       case WidgetTypeEnum.plaintext:
         setWidget(<PlainText widgetData={widgetData} />);
@@ -173,19 +175,11 @@ const WidgetManager: React.FC<PropsInterface> = ({
         setWidget(null);
         break;
     }
-  }, [widget_type, widgetData]); // Dependency array includes widget_type and widgetData
-
-  useEffect(() => {
-    // CardWrapper joriy balandligini olish
-    if (cardRef.current) {
-      setWidgetHeight(cardRef.current.clientHeight);
-    }
-  }, [widget, dashboard]);
+  }, [widget_type, widgetData, rangeDate]); // Dependency array includes widget_type and widgetData
 
   return (
     <>
       <CardWrapper
-        ref={cardRef}
         isEdit={isEdit}
         setIsEdit={setIsEdit}
         pageIndex={pageIndex}

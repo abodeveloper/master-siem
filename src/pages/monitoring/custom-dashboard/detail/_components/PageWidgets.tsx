@@ -15,6 +15,10 @@ interface PropsInterface {
   widgets: any[];
   isEdit: boolean;
   setIsEdit: any;
+  rangeDate: {
+    time_from: string | number;
+    time_till: string | number;
+  }
 }
 
 const PageWidgets: React.FC<PropsInterface> = ({
@@ -23,7 +27,8 @@ const PageWidgets: React.FC<PropsInterface> = ({
   pageIndex,
   widgets,
   isEdit,
-  setIsEdit
+  setIsEdit,
+  rangeDate
 }) => {
   const { t } = useTranslation();
 
@@ -91,6 +96,7 @@ const PageWidgets: React.FC<PropsInterface> = ({
               setDashboard={setDashboard}
               isEdit={isEdit}
               setIsEdit={setIsEdit}
+              rangeDate={rangeDate}
             />
           </div>
         ))}

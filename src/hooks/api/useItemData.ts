@@ -1,19 +1,10 @@
 import ApiService from 'api/ApiService';
-import { get } from 'lodash';
 import { useMemo } from 'react';
 import { useQuery } from 'react-query';
 
-interface WidgetData {
-  fields: {
-    value: string;
-    name: string;
-    type: string;
-  }[];
-}
-
 interface RangeDate {
-  time_from: string;
-  time_till: string;
+  time_from: string | number;
+  time_till: string | number;
 }
 
 interface UseHookResult {
@@ -26,17 +17,15 @@ const prepareData = (data: any[]): any[] => {
   return data;
 };
 
-const useGraphClassic = (widgetData: WidgetData, rangeDate?: RangeDate): UseHookResult => {
-  const fields = get(widgetData, 'fields', []);
-
-  // rf_rate'ni topish, default 60 soniya
-  const rf_rate = Number(fields.find((item) => item.name === 'rf_rate')?.value) || 60;
-  const graphid = fields.find((item) => item.name === 'graphid')?.value;
-
+const useItemData = (
+  itemid: number | string,
+  rf_rate: number = 60,
+  rangeDate?: RangeDate
+): UseHookResult => {
   // Parametrlar
   const params = {
     output: 'extend',
-    ...(graphid && { graphid }),
+    ...(itemid && { itemid }),
     ...(rangeDate && { time_from: rangeDate.time_from, time_till: rangeDate.time_till })
   };
 
@@ -47,8 +36,8 @@ const useGraphClassic = (widgetData: WidgetData, rangeDate?: RangeDate): UseHook
     isSuccess,
     ...rest
   } = useQuery({
-    queryKey: ['graph-data', params],
-    queryFn: () => ApiService.AnyRequest('graph.get_full', { ...(params || {}) }),
+    queryKey: ['item-data', params],
+    queryFn: () => ApiService.AnyRequest('item.get_full', { ...(params || {}) }),
     select: (response: any) => {
       if (Array.isArray(response) || (typeof response === 'object' && response !== null)) {
         return response;
@@ -72,4 +61,4 @@ const useGraphClassic = (widgetData: WidgetData, rangeDate?: RangeDate): UseHook
   };
 };
 
-export default useGraphClassic;
+export default useItemData;

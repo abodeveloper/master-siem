@@ -4,24 +4,42 @@ import { DashboardMethods } from 'api/Methods';
 import CustomBreadCrumb from 'components/atoms/custom-breadcrumb/CustomBreadCrumb';
 import CustomButton from 'components/atoms/custom-button/CustomButton';
 import CustomTabs from 'components/atoms/custom-tabs/CustomTabs';
+import CustomDateRangePicker from 'components/form-elements/custom-date-range-picker/CustomDateRangePicker';
 import CustomModalConfirm from 'components/molecules/custom-modal-confirm/CustomModalConfirm';
 import CustomTitle from 'components/molecules/custom-title/CustomTitle';
+import dayjs, { Dayjs } from 'dayjs';
 import { get, isArray, isEmpty } from 'lodash';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useMutation, useQuery } from 'react-query';
-import { useParams } from 'react-router-dom';
+import { useParams, useSearchParams } from 'react-router-dom';
+import useSettingsStore from 'store/useSettingsStore';
 import styled from 'styled-components';
-import { handleSuccessNotification } from 'utils/helper';
+import { getUnixTimeFromInterval, handleSuccessNotification } from 'utils/helper';
 import { useDetailBreadcrumbItems } from '../breadcrumbs/useDetailBreadcrumbItems';
 import CreatePage from './_components/CreatePage';
+import CreateWidget from './_components/CreateWidget';
 import EditPage from './_components/EditPage';
 import PageWidgets from './_components/PageWidgets';
-import CreateWidget from './_components/CreateWidget';
 
 const DashboardDetailPage = () => {
   const { t } = useTranslation();
   const { id } = useParams();
+
+  const {
+    settings: { period_default }
+  } = useSettingsStore();
+
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const rangeDate = {
+    time_from: searchParams.get('time_from')
+      ? String(searchParams.get('time_from'))
+      : String(getUnixTimeFromInterval(period_default)),
+    time_till: searchParams.get('time_till')
+      ? String(searchParams.get('time_till'))
+      : String(dayjs().unix())
+  };
 
   const [dashboard, setDashboard] = useState({});
   const [isEdit, setIsEdit] = useState(false);
@@ -95,6 +113,21 @@ const DashboardDetailPage = () => {
     loading: updateElementState.isLoading
   });
 
+  const handleDateChange = (
+    dates: [Dayjs | null, Dayjs | null] | null,
+    dateStrings: [string, string]
+  ) => {
+    if (dates && !isEmpty(dates)) {
+      if (dates[0]) {
+        searchParams.set('time_from', dates[0].toString());
+      }
+      if (dates[1]) {
+        searchParams.set('time_till', dates[1].toString());
+      }
+    }
+    setSearchParams(searchParams);
+  };
+
   return (
     <>
       <Row gutter={[24, 24]}>
@@ -102,6 +135,17 @@ const DashboardDetailPage = () => {
           <Flex align="center" justify="space-between" style={{ height: '100%' }}>
             <CustomTitle>{get(dashboard, 'name')}</CustomTitle>
             <Flex gap="middle">
+              <CustomDateRangePicker
+                defaultValue={[
+                  get(rangeDate, 'time_from')
+                    ? dayjs.unix(Number(get(rangeDate, 'time_from')))
+                    : null,
+                  get(rangeDate, 'time_till')
+                    ? dayjs.unix(Number(get(rangeDate, 'time_till')))
+                    : null
+                ]}
+                onChange={handleDateChange}
+              />
               {isEdit ? (
                 <>
                   <CreatePage dashboard={dashboard} setDashboard={setDashboard} />
@@ -182,6 +226,7 @@ const DashboardDetailPage = () => {
                           widgets={get(page, 'widgets', [])}
                           isEdit={isEdit}
                           setIsEdit={setIsEdit}
+                          rangeDate={rangeDate}
                         />
                       </div>
                     </Flex>

@@ -1,7 +1,10 @@
 import SiemGraph from 'components/siem-graphs/SiemGraph';
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { useTranslation } from 'react-i18next';
-import useGraphClassic from '../hooks/useGraphClassic';
+import { get } from 'lodash';
+import useGraphData from 'hooks/api/useGraphData';
+import useItemData from 'hooks/api/useItemData';
+import ItemGraph from 'components/siem-graphs/ItemGraph';
 
 interface PropsInterface {
   widgetData: {
@@ -13,28 +16,39 @@ interface PropsInterface {
       type: string;
     }[];
   };
-  widgetHeigh: string;
+  rangeDate: {
+    time_from: string | number;
+    time_till: string | number;
+  };
 }
 
-const GraphClassic: React.FC<PropsInterface> = ({ widgetData, widgetHeigh }) => {
+const GraphClassic: React.FC<PropsInterface> = ({ widgetData, rangeDate }) => {
   const { t } = useTranslation();
 
-  const [chartHeight, setChartHeight] = useState(0);
+  const fields = get(widgetData, 'fields', []);
 
-  const { data, isLoading } = useGraphClassic(widgetData);
+  // rf_rate'ni topish, default 60 soniya
+  const rf_rate = Number(fields.find((item) => item.name === 'rf_rate')?.value) || 60;
+  const source_type = fields.find((item) => item.name === 'source_type')?.value || '0';
 
-  useEffect(() => {
-    const chart_height = Number(widgetHeigh) - 70;
-    setChartHeight(chart_height);
-  }, [widgetHeigh]);
+  const graphid = fields.find((item) => item.name === 'graphid')?.value;
+  const itemid = fields.find((item) => item.name === 'itemid')?.value;
 
-  return (
-    <>
-      {/* {get(data, 'graphtype')}
-      {JSON.stringify(data)} */}
-      <SiemGraph data={data} height={chartHeight} />
-    </>
-  );
+  let data: any, isLoading: boolean;
+
+  if (source_type == '0' && graphid) {
+    // useGraphData chaqirish
+    ({ data, isLoading } = useGraphData(graphid, rf_rate, rangeDate));
+  } else if (source_type == '1' && itemid) {
+    // useItemData chaqirish
+    ({ data, isLoading } = useItemData(itemid, rf_rate, rangeDate));
+  } else {
+    // Agar source_type boshqa qiymat bo'lsa, data bo'sh va loading true
+    data = [];
+    isLoading = true;
+  }
+
+  return <>{source_type == '0' ? <SiemGraph data={data} /> : <ItemGraph data={data} />}</>;
 };
 
 export default GraphClassic;
