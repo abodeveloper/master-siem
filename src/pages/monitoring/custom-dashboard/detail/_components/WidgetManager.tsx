@@ -175,7 +175,7 @@ const WidgetManager: React.FC<PropsInterface> = ({
         setWidget(null);
         break;
     }
-  }, [widget_type, widgetData, rangeDate]); // Dependency array includes widget_type and widgetData
+  }, [widget_type, widgetData, rangeDate]);
 
   return (
     <>
@@ -187,7 +187,7 @@ const WidgetManager: React.FC<PropsInterface> = ({
         dashboard={dashboard}
         setDashboard={setDashboard}
         title={getName(get(widgetData, 'name'), get(widgetData, 'type'))}>
-        <div>{widget ? <>{widget}</> : <>{JSON.stringify(widgetData)}</>}</div>
+        <div>{widget ? <>{widget}</> : <></>}</div>
       </CardWrapper>
     </>
   );

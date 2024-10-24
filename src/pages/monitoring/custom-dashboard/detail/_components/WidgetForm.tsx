@@ -86,6 +86,34 @@ const WidgetForm: React.FC<PropsInterface> = ({
 
   const WIDGET_TYPES = [
     {
+      value: WidgetTypeEnum.problems,
+      label: t('Problems', { ns: 'monitoring' })
+    },
+    {
+      value: WidgetTypeEnum.problemsbysv,
+      label: t('Problems by Severity', { ns: 'monitoring' })
+    },
+    {
+      value: WidgetTypeEnum.graph,
+      label: t('Graph (classic)', { ns: 'monitoring' })
+    },
+    {
+      value: WidgetTypeEnum.item,
+      label: t('Item value', { ns: 'monitoring' })
+    },
+    {
+      value: WidgetTypeEnum.plaintext,
+      label: t('Plain Text', { ns: 'monitoring' })
+    },
+    {
+      value: WidgetTypeEnum.systeminfo,
+      label: t('System Information', { ns: 'monitoring' })
+    },
+    {
+      value: WidgetTypeEnum.url,
+      label: t('URL', { ns: 'monitoring' })
+    },
+    {
       value: WidgetTypeEnum.actionlog,
       label: t('Action Log', { ns: 'monitoring' })
     },
@@ -117,10 +145,7 @@ const WidgetForm: React.FC<PropsInterface> = ({
       value: WidgetTypeEnum.svggraph,
       label: t('Graph', { ns: 'monitoring' })
     },
-    {
-      value: WidgetTypeEnum.graph,
-      label: t('Graph (classic)', { ns: 'monitoring' })
-    },
+
     {
       value: WidgetTypeEnum.graphprototype,
       label: t('Graph Prototype', { ns: 'monitoring' })
@@ -129,10 +154,7 @@ const WidgetForm: React.FC<PropsInterface> = ({
       value: WidgetTypeEnum.hostavail,
       label: t('Host Availability', { ns: 'monitoring' })
     },
-    {
-      value: WidgetTypeEnum.item,
-      label: t('Item value', { ns: 'monitoring' })
-    },
+
     {
       value: WidgetTypeEnum.map,
       label: t('Map', { ns: 'monitoring' })
@@ -141,30 +163,17 @@ const WidgetForm: React.FC<PropsInterface> = ({
       value: WidgetTypeEnum.navtree,
       label: t('Navigation Tree', { ns: 'monitoring' })
     },
-    {
-      value: WidgetTypeEnum.plaintext,
-      label: t('Plain Text', { ns: 'monitoring' })
-    },
+
     {
       value: WidgetTypeEnum.problemhosts,
       label: t('Problem Hosts', { ns: 'monitoring' })
     },
-    {
-      value: WidgetTypeEnum.problems,
-      label: t('Problems', { ns: 'monitoring' })
-    },
-    {
-      value: WidgetTypeEnum.problemsbysv,
-      label: t('Problems by Severity', { ns: 'monitoring' })
-    },
+
     {
       value: WidgetTypeEnum.slareport,
       label: t('SLA Report', { ns: 'monitoring' })
     },
-    {
-      value: WidgetTypeEnum.systeminfo,
-      label: t('System Information', { ns: 'monitoring' })
-    },
+
     {
       value: WidgetTypeEnum.tophosts,
       label: t('Top Hosts', { ns: 'monitoring' })
@@ -173,10 +182,7 @@ const WidgetForm: React.FC<PropsInterface> = ({
       value: WidgetTypeEnum.trigover,
       label: t('Trigger Overview', { ns: 'monitoring' })
     },
-    {
-      value: WidgetTypeEnum.url,
-      label: t('URL', { ns: 'monitoring' })
-    },
+
     {
       value: WidgetTypeEnum.web,
       label: t('Web', { ns: 'monitoring' })

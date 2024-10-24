@@ -1,14 +1,14 @@
-import type { MenuProps, StatisticProps } from 'antd';
-import { Card, Col, Dropdown, Popover, Row, Statistic, Table, Tag, Typography } from 'antd';
+import type { MenuProps } from 'antd';
+import { Col, Dropdown, Popover, Row, Table, Tag, Typography } from 'antd';
 import useSeverityInfo from 'hooks/helpers/useSeverityInfo';
 import { get, isEmpty } from 'lodash';
 import React, { useMemo } from 'react';
 import CountUp from 'react-countup';
 import { useTranslation } from 'react-i18next';
+import { NavLink, useNavigate } from 'react-router-dom';
+import styled from 'styled-components';
 import { durationCounter, formatDateTime } from 'utils/time-formatter';
 import useProblemsBySeverity from '../hooks/useProblemsBySeverity';
-import styled from 'styled-components';
-import { Link, NavLink, Navigate, useNavigate } from 'react-router-dom';
 
 interface PropsInterface {
   widgetData: {
@@ -28,6 +28,8 @@ const ProblemsBySeverity: React.FC<PropsInterface> = ({ widgetData }) => {
   const fields = get(widgetData, 'fields', []);
 
   const show_type = fields.find((item) => item.name === 'show_type')?.value || 0;
+
+  const severities = fields.filter((item) => item.name === 'severities').map((item) => item.value);
 
   const { data, isLoading } = useProblemsBySeverity(widgetData);
 
@@ -52,45 +54,51 @@ const ProblemsBySeverity: React.FC<PropsInterface> = ({ widgetData }) => {
         dataIndex: ['stats', '5'],
         render: (value: object, item: object) => (
           <SeverityTag severity={'5'} data={value} item={item} />
-        )
+        ),
+        hidden: !severities.includes('5') && !isEmpty(severities)
       },
       {
         title: t('High', { ns: 'monitoring' }),
         dataIndex: ['stats', '4'],
         render: (value: object, item: object) => (
           <SeverityTag severity={'4'} data={value} item={item} />
-        )
+        ),
+        hidden: !severities.includes('4') && !isEmpty(severities)
       },
       {
         title: t('Average', { ns: 'monitoring' }),
         dataIndex: ['stats', '3'],
         render: (value: object, item: object) => (
           <SeverityTag severity={'3'} data={value} item={item} />
-        )
+        ),
+        hidden: !severities.includes('3') && !isEmpty(severities)
       },
       {
         title: t('Warning', { ns: 'monitoring' }),
         dataIndex: ['stats', '2'],
         render: (value: object, item: object) => (
           <SeverityTag severity={'2'} data={value} item={item} />
-        )
+        ),
+        hidden: !severities.includes('2') && !isEmpty(severities)
       },
       {
         title: t('Information', { ns: 'monitoring' }),
         dataIndex: ['stats', '1'],
         render: (value: object, item: object) => (
           <SeverityTag severity={'1'} data={value} item={item} />
-        )
+        ),
+        hidden: !severities.includes('1') && !isEmpty(severities)
       },
       {
         title: t('Not classified', { ns: 'monitoring' }),
         dataIndex: ['stats', '0'],
         render: (value: object, item: object) => (
           <SeverityTag severity={'0'} data={value} item={item} />
-        )
+        ),
+        hidden: !severities.includes('0') && !isEmpty(severities)
       }
     ],
-    []
+    [widgetData]
   );
 
   const DATA = Object.values(get(data, 'groups', []));
@@ -99,30 +107,29 @@ const ProblemsBySeverity: React.FC<PropsInterface> = ({ widgetData }) => {
     <>
       {show_type == 0 ? (
         <Table
-          rowKey={'eventid'}
           columns={DATA_COLUMNS}
           dataSource={isEmpty(DATA) ? [] : DATA}
           loading={isLoading}
           pagination={false}
         />
       ) : (
-        <Row gutter={[10, 20]}>
-          <Col span={4}>
+        <Row gutter={[10, 10]}>
+          <Col span={8}>
             <SeverityCard severity="5" data={get(data, 'stats.5')} />
           </Col>
-          <Col span={4}>
+          <Col span={8}>
             <SeverityCard severity="4" data={get(data, 'stats.4')} />
           </Col>
-          <Col span={4}>
+          <Col span={8}>
             <SeverityCard severity="3" data={get(data, 'stats.3')} />
           </Col>
-          <Col span={4}>
+          <Col span={8}>
             <SeverityCard severity="2" data={get(data, 'stats.2')} />
           </Col>
-          <Col span={4}>
+          <Col span={8}>
             <SeverityCard severity="1" data={get(data, 'stats.1')} />
           </Col>
-          <Col span={4}>
+          <Col span={8}>
             <SeverityCard severity="0" data={get(data, 'stats.0')} />
           </Col>
         </Row>
@@ -375,22 +382,20 @@ const SeverityCard = ({ severity, data }: { severity: string; data: any }) => {
   }
 
   const StyledCard = styled.div<StyledCardProps>`
-    height: 200px;
+    height: 180px;
     padding: 10px;
     cursor: pointer;
     background-color: ${(props) => props.severityColor};
-    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
 
     .title {
       text-align: center;
-      margin: 15px;
     }
 
     .count {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
       margin: 0;
     }
   `;
@@ -399,10 +404,10 @@ const SeverityCard = ({ severity, data }: { severity: string; data: any }) => {
     <StyledCard
       severityColor={severityColor}
       onClick={() => navigate(`/monitoring/problems/?severities=${JSON.stringify([severity])}`)}>
-      <Typography.Title level={4} className="title">
+      <Typography.Title level={3} className="title">
         {severityName}
       </Typography.Title>
-      <Typography.Title level={4} style={{ textAlign: 'center' }}>
+      <Typography.Title level={3} style={{ textAlign: 'center' }}>
         <CountUp start={0} end={count as number} separator=" " className="count" />
       </Typography.Title>
     </StyledCard>
