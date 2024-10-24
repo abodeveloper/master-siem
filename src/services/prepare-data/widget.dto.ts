@@ -97,8 +97,14 @@ export function prepareWidgetDto(item: any) {
         value: item
       }));
 
+      const interface_type = get(item, 'interface_type', []).map((item: string | number) => ({
+        type: '0',
+        name: 'interface_type',
+        value: item
+      }));
+
       const layout = get(item, 'layout');
-      const interface_type = get(item, 'interface_type');
+      const maintenance = get(item, 'maintenance');
 
       return {
         name: name,
@@ -114,12 +120,13 @@ export function prepareWidgetDto(item: any) {
             name: 'layout',
             value: layout
           },
-          interface_type && {
+          maintenance && {
             type: '0',
-            name: 'interface_type',
-            value: interface_type
+            name: 'maintenance',
+            value: maintenance === true ? '1' : '0'
           },
-          ...groupids
+          ...groupids,
+          ...interface_type
         ].filter(Boolean)
       };
     }
@@ -429,8 +436,12 @@ export function prepareWidgetForEditDto(item: any) {
         .filter((item: any) => item.name === 'groupids')
         .map((item: any) => item.value);
 
+      const interface_type = fields
+        .filter((item: any) => item.name === 'interface_type')
+        .map((item: any) => item.value);
+
       const layout = fields.find((item: any) => item.name === 'layout')?.value;
-      const interface_type = fields.find((item: any) => item.name === 'interface_type')?.value;
+      const maintenance = fields.find((item: any) => item.name === 'maintenance')?.value;
 
       return {
         ...(name && { name }),
@@ -438,6 +449,7 @@ export function prepareWidgetForEditDto(item: any) {
         ...(rf_rate && { rf_rate }),
         ...(layout && { layout }),
         ...(interface_type && { interface_type }),
+        ...(maintenance && { maintenance: maintenance == 1 ? true : false }),
         ...(!isEmpty(groupids) && { groupids })
       };
     }

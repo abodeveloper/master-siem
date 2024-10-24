@@ -3,9 +3,11 @@ import { Col, Flex, Form, Row } from 'antd';
 import { GraphMethods, HostGroupMethods, HostMethods, ItemMethods, MapMethods } from 'api/Methods';
 import CustomButton from 'components/atoms/custom-button/CustomButton';
 import CustomCheckboxGroup from 'components/form-elements/custom-checkbox-group/CustomCheckboxGroup';
+import CustomCheckbox from 'components/form-elements/custom-checkbox/CustomCheckbox';
 import CustomInput from 'components/form-elements/custom-input/CustomInput';
 import CustomRadioButtons from 'components/form-elements/custom-radio-buttons/CustomRadioButtons';
 import CustomSelect from 'components/form-elements/custom-select/CustomSelect';
+import CustomSwitch from 'components/form-elements/custom-switch/CustomSwitch';
 import { WidgetTypeEnum } from 'enums/widget-type.enum';
 import useOptions from 'hooks/api/useOptions';
 import useSeverity from 'hooks/options/useSeverity';
@@ -114,6 +116,10 @@ const WidgetForm: React.FC<PropsInterface> = ({
       label: t('URL', { ns: 'monitoring' })
     },
     {
+      value: WidgetTypeEnum.hostavail,
+      label: t('Host Availability', { ns: 'monitoring' })
+    },
+    {
       value: WidgetTypeEnum.actionlog,
       label: t('Action Log', { ns: 'monitoring' })
     },
@@ -149,10 +155,6 @@ const WidgetForm: React.FC<PropsInterface> = ({
     {
       value: WidgetTypeEnum.graphprototype,
       label: t('Graph Prototype', { ns: 'monitoring' })
-    },
-    {
-      value: WidgetTypeEnum.hostavail,
-      label: t('Host Availability', { ns: 'monitoring' })
     },
 
     {
@@ -213,25 +215,6 @@ const WidgetForm: React.FC<PropsInterface> = ({
     {
       label: t('15 minutes', { ns: 'monitoring' }),
       value: '900'
-    }
-  ];
-
-  const ITEM_SHOW_TYPES = [
-    {
-      value: '1',
-      label: t('Description', { ns: 'monitoring' })
-    },
-    {
-      value: '2',
-      label: t('Value', { ns: 'monitoring' })
-    },
-    {
-      value: '3',
-      label: t('Time', { ns: 'monitoring' })
-    },
-    {
-      value: '4',
-      label: t('Change indicator', { ns: 'monitoring' })
     }
   ];
 
@@ -546,6 +529,19 @@ const WidgetForm: React.FC<PropsInterface> = ({
                           ]}
                         />
                       )}
+                    />
+                  </Form.Item>
+                </Col>
+
+                <Col span={12}>
+                  <Form.Item
+                    label={t('Show hosts in maintenance', { ns: 'monitoring' })}
+                    {...getValidationStatus(errors, 'maintenance')}
+                    required={false}>
+                    <Controller
+                      name="maintenance"
+                      control={control}
+                      render={({ field }) => <CustomSwitch {...field} />}
                     />
                   </Form.Item>
                 </Col>
