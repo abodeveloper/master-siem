@@ -34,12 +34,15 @@ const useProblemsBySeverity = (widgetData: WidgetData): UseHookResult => {
   const hostids = fields.filter((item) => item.name === 'hostids').map((item) => item.value);
   const severities = fields.filter((item) => item.name === 'severities').map((item) => item.value);
 
+  const problem = fields.find((item) => item.name === 'problem')?.value;
+
   // Parametrlar
   const params = {
     ...(!isEmpty(groupids) && { groupids }),
     ...(!isEmpty(exclude_groupids) && { exclude_groupids }),
     ...(!isEmpty(hostids) && { hostids }),
-    ...(!isEmpty(severities) && { severities })
+    ...(!isEmpty(severities) && { severities }),
+    ...(problem && { problem })
   };
 
   const {

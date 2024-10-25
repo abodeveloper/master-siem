@@ -840,6 +840,32 @@ const WidgetForm: React.FC<PropsInterface> = ({
                     />
                   </Form.Item>
                 </Col>
+
+                <Col span={12}>
+                  <Form.Item
+                    label={t('Show suppressed problems', { ns: 'monitoring' })}
+                    {...getValidationStatus(errors, 'show_suppressed')}
+                    required={false}>
+                    <Controller
+                      name="show_suppressed"
+                      control={control}
+                      render={({ field }) => <CustomSwitch {...field} />}
+                    />
+                  </Form.Item>
+                </Col>
+
+                <Col span={12}>
+                  <Form.Item
+                    label={t('Hide groups without problems', { ns: 'monitoring' })}
+                    {...getValidationStatus(errors, 'hide_empty_groups')}
+                    required={false}>
+                    <Controller
+                      name="hide_empty_groups"
+                      control={control}
+                      render={({ field }) => <CustomSwitch {...field} />}
+                    />
+                  </Form.Item>
+                </Col>
               </>
             )}
           </Row>

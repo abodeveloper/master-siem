@@ -206,6 +206,8 @@ export function prepareWidgetDto(item: any) {
       }));
 
       const problem = get(item, 'problem');
+      const show_suppressed = get(item, 'show_suppressed');
+      const hide_empty_groups = get(item, 'hide_empty_groups');
 
       return {
         name: name,
@@ -220,6 +222,16 @@ export function prepareWidgetDto(item: any) {
             type: '1',
             name: 'problem',
             value: problem
+          },
+          show_suppressed && {
+            type: '0',
+            name: 'show_suppressed',
+            value: show_suppressed === true ? '1' : '0'
+          },
+          hide_empty_groups && {
+            type: '0',
+            name: 'hide_empty_groups',
+            value: hide_empty_groups === true ? '1' : '0'
           },
           ...groupids,
           ...exclude_groupids,
@@ -503,6 +515,10 @@ export function prepareWidgetForEditDto(item: any) {
         .map((item: any) => item.value);
 
       const problem = fields.find((item: any) => item.name === 'problem')?.value;
+      const show_suppressed = fields.find((item: any) => item.name === 'show_suppressed')?.value;
+      const hide_empty_groups = fields.find(
+        (item: any) => item.name === 'hide_empty_groups'
+      )?.value;
 
       return {
         ...(name && { name }),
@@ -512,7 +528,9 @@ export function prepareWidgetForEditDto(item: any) {
         ...(!isEmpty(groupids) && { groupids }),
         ...(!isEmpty(exclude_groupids) && { exclude_groupids }),
         ...(!isEmpty(hostids) && { hostids }),
-        ...(!isEmpty(severities) && { severities })
+        ...(!isEmpty(severities) && { severities }),
+        ...(show_suppressed && { show_suppressed: show_suppressed == 1 ? true : false }),
+        ...(hide_empty_groups && { hide_empty_groups: hide_empty_groups == 1 ? true : false })
       };
     }
 

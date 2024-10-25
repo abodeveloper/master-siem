@@ -11,6 +11,7 @@ import ProblemsBySeverity from './widgets/ProblemsBySeverity';
 import SystemInformation from './widgets/SystemInformation';
 import URL from './widgets/URL';
 import HostAvailability from './widgets/HostAvailability';
+import ProblemHosts from './widgets/ProblemHosts';
 
 interface PropsInterface {
   widgetData: any;
@@ -153,6 +154,9 @@ const WidgetManager: React.FC<PropsInterface> = ({
     switch (widget_type) {
       case WidgetTypeEnum.problemsbysv:
         setWidget(<ProblemsBySeverity widgetData={widgetData} />);
+        break;
+      case WidgetTypeEnum.problemhosts:
+        setWidget(<ProblemHosts widgetData={widgetData} />);
         break;
       case WidgetTypeEnum.hostavail:
         setWidget(<HostAvailability widgetData={widgetData} />);
