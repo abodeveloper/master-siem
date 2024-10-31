@@ -4,6 +4,7 @@ import { GraphMethods, HostGroupMethods, HostMethods, ItemMethods, MapMethods } 
 import CustomButton from 'components/atoms/custom-button/CustomButton';
 import CustomCheckboxGroup from 'components/form-elements/custom-checkbox-group/CustomCheckboxGroup';
 import CustomCheckbox from 'components/form-elements/custom-checkbox/CustomCheckbox';
+import CustomInputNumber from 'components/form-elements/custom-input-number/CustomInputNumber';
 import CustomInput from 'components/form-elements/custom-input/CustomInput';
 import CustomRadioButtons from 'components/form-elements/custom-radio-buttons/CustomRadioButtons';
 import CustomSelect from 'components/form-elements/custom-select/CustomSelect';
@@ -53,7 +54,11 @@ const WidgetForm: React.FC<PropsInterface> = ({
     show: ['1', '2', '3', '4'],
 
     //graph classic
-    source_type: '0'
+    source_type: '0',
+
+    // action log
+    show_lines: 25,
+    sort_triggers: '4'
   };
 
   const methods = useForm<any>({
@@ -252,6 +257,41 @@ const WidgetForm: React.FC<PropsInterface> = ({
     }
   ];
 
+  const SORT_TRIGGERS_OPTIONS = [
+    {
+      value: '3',
+      label: t('Time (ascending)', { ns: 'monitoring' })
+    },
+    {
+      value: '4',
+      label: t('Time (descending)', { ns: 'monitoring' })
+    },
+    {
+      value: '5',
+      label: t('Type (ascending)', { ns: 'monitoring' })
+    },
+    {
+      value: '6',
+      label: t('Type (descending)', { ns: 'monitoring' })
+    },
+    {
+      value: '7',
+      label: t('Status (ascending)', { ns: 'monitoring' })
+    },
+    {
+      value: '8',
+      label: t('Status (descending)', { ns: 'monitoring' })
+    },
+    {
+      value: '11',
+      label: t('Recipient (ascending)', { ns: 'monitoring' })
+    },
+    {
+      value: '12',
+      label: t('Recipient (descending)', { ns: 'monitoring' })
+    }
+  ];
+
   const { options: hostGroupsOptions } = useOptions({
     method: HostGroupMethods.hostGroupGet,
     params: { output: ['name', 'groupid'] },
@@ -437,6 +477,38 @@ const WidgetForm: React.FC<PropsInterface> = ({
                       render={({ field }) => (
                         <CustomCheckboxGroup {...field} options={SEVERITY_OPTIONS} />
                       )}
+                    />
+                  </Form.Item>
+                </Col>
+              </>
+            )}
+
+            {watch('type') === WidgetTypeEnum.actionlog && (
+              <>
+                <Col span={12}>
+                  <Form.Item
+                    label={t('Sort entries by', { ns: 'monitoring' })}
+                    {...getValidationStatus(errors, 'sort_triggers')}
+                    required={false}>
+                    <Controller
+                      name="sort_triggers"
+                      control={control}
+                      render={({ field }) => (
+                        <CustomSelect {...field} options={SORT_TRIGGERS_OPTIONS} />
+                      )}
+                    />
+                  </Form.Item>
+                </Col>
+
+                <Col span={12}>
+                  <Form.Item
+                    label={t('Show lines', { ns: 'monitoring' })}
+                    {...getValidationStatus(errors, 'show_lines')}
+                    required={true}>
+                    <Controller
+                      name="show_lines"
+                      control={control}
+                      render={({ field }) => <CustomInputNumber {...field} />}
                     />
                   </Form.Item>
                 </Col>
@@ -861,6 +933,68 @@ const WidgetForm: React.FC<PropsInterface> = ({
                     required={false}>
                     <Controller
                       name="hide_empty_groups"
+                      control={control}
+                      render={({ field }) => <CustomSwitch {...field} />}
+                    />
+                  </Form.Item>
+                </Col>
+              </>
+            )}
+
+            {watch('type') === WidgetTypeEnum.problemhosts && (
+              <>
+                <Col span={12}>
+                  <Form.Item
+                    label={t('Host groups', { ns: 'monitoring' })}
+                    {...getValidationStatus(errors, 'groupids')}
+                    required={false}>
+                    <Controller
+                      name="groupids"
+                      control={control}
+                      render={({ field }) => (
+                        <CustomSelect {...field} options={hostGroupsOptions} mode="multiple" />
+                      )}
+                    />
+                  </Form.Item>
+                </Col>
+
+                <Col span={12}>
+                  <Form.Item
+                    label={t('Exclude host groups', { ns: 'monitoring' })}
+                    {...getValidationStatus(errors, 'exclude_groupids')}
+                    required={false}>
+                    <Controller
+                      name="exclude_groupids"
+                      control={control}
+                      render={({ field }) => (
+                        <CustomSelect {...field} options={hostGroupsOptions} mode="multiple" />
+                      )}
+                    />
+                  </Form.Item>
+                </Col>
+
+                <Col span={12}>
+                  <Form.Item
+                    label={t('Hosts', { ns: 'monitoring' })}
+                    {...getValidationStatus(errors, 'hostids')}
+                    required={false}>
+                    <Controller
+                      name="hostids"
+                      control={control}
+                      render={({ field }) => (
+                        <CustomSelect {...field} options={hostsOptions} mode="multiple" />
+                      )}
+                    />
+                  </Form.Item>
+                </Col>
+
+                <Col span={12}>
+                  <Form.Item
+                    label={t('Show hosts in maintenance', { ns: 'monitoring' })}
+                    {...getValidationStatus(errors, 'maintenance')}
+                    required={false}>
+                    <Controller
+                      name="maintenance"
                       control={control}
                       render={({ field }) => <CustomSwitch {...field} />}
                     />

@@ -1,4 +1,5 @@
-import { Tag, type TableProps } from 'antd';
+import { RiErrorWarningFill } from '@remixicon/react';
+import { Tag, type TableProps, Tooltip } from 'antd';
 import { get } from 'lodash';
 import { useEffect, useMemo, useState } from 'react';
 import { Trans } from 'react-i18next';
@@ -36,8 +37,13 @@ export const useLatestDataColumns = ({ defaultFilters }: any): ColumnsType => {
           | 'descend'
           | undefined,
         render: (name, row) => (
-          <Link to={`/monitoring/latest-data/${get(row, 'itemid')}`}>{name} </Link>
+          <Link to={`/monitoring/latest-data/${get(row, 'itemid')}?activeTab=2`}>{name} </Link>
         )
+      },
+      {
+        title: <Trans ns="monitoring">Last check</Trans>,
+        dataIndex: 'lastclock',
+        render: (value, row) => <>{durationCounter(value)}</>
       },
       {
         title: <Trans ns="monitoring">Last value</Trans>,
@@ -49,14 +55,13 @@ export const useLatestDataColumns = ({ defaultFilters }: any): ColumnsType => {
         )
       },
       {
-        title: <Trans ns="monitoring">Last check</Trans>,
-        dataIndex: 'lastcheck',
-        render: (value, row) => <>{durationCounter(value)}</>
-      },
-      {
-        title: <Trans ns="monitoring">Info</Trans>,
-        dataIndex: 'lastns',
-        render: (value, row) => <>Graph</>
+        title: <Trans ns="monitoring">Change</Trans>,
+        dataIndex: 'prevvalue',
+        render: (value, row) => (
+          <>
+            {get(row, 'lastvalue') - value} {row.units}
+          </>
+        )
       },
       {
         title: <Trans ns="problems">Tags</Trans>,
@@ -69,6 +74,28 @@ export const useLatestDataColumns = ({ defaultFilters }: any): ColumnsType => {
                 {item.tag}: {item.value}
               </Tag>
             ))}
+          </>
+        )
+      },
+      {
+        title: <Trans ns="monitoring"></Trans>,
+        dataIndex: 'name',
+        render: (name, row) => (
+          <Link to={`/monitoring/latest-data/${get(row, 'itemid')}?activeTab=1`}>
+            <Trans ns="monitoring">Graph</Trans>
+          </Link>
+        )
+      },
+      {
+        title: <Trans ns="monitoring">Info</Trans>,
+        dataIndex: 'error',
+        render: (error) => (
+          <>
+            {error && (
+              <Tooltip title={error} color={'red'}>
+                <RiErrorWarningFill color="red" />
+              </Tooltip>
+            )}
           </>
         )
       }

@@ -2,6 +2,8 @@ import { Table, Typography } from 'antd';
 import { get } from 'lodash';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import useProblemHosts from '../hooks/useProblemHosts';
+import useUrl from '../hooks/useUrl';
 
 interface PropsInterface {
   widgetData: {
@@ -18,10 +20,10 @@ interface PropsInterface {
 const URL: React.FC<PropsInterface> = ({ widgetData }) => {
   const { t } = useTranslation();
 
-  const fields = get(widgetData, 'fields', []);
+  const { data, isLoading } = useUrl(widgetData);
 
-  const url = fields.find((item: any) => item.name === 'url')?.value;
-  const is_available = fields.find((item: any) => item.name === 'url')?.is_available;
+  const url = get(data, 'url');
+  const is_available = get(data, 'is_available', false);
 
   const DATA = [
     {
@@ -63,19 +65,11 @@ const URL: React.FC<PropsInterface> = ({ widgetData }) => {
 
   return (
     <>
-      {/* <iframe
-        src={url}
-        width="100%"
-        height="415px"
-        title={get(widgetData, 'name')}
-        style={{ border: 'none' }}
-      /> */}
-
       <Table
         rowKey={'parameter'}
         columns={DATA_COLUMNS}
         dataSource={DATA}
-        loading={false}
+        loading={isLoading}
         pagination={false}
       />
     </>

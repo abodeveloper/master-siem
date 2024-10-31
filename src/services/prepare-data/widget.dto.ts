@@ -7,6 +7,33 @@ export function prepareWidgetDto(item: any) {
   const rf_rate = get(item, 'rf_rate');
 
   switch (type) {
+    case WidgetTypeEnum.actionlog: {
+      const show_lines = get(item, 'show_lines');
+      const sort_triggers = get(item, 'sort_triggers');
+
+      return {
+        name: name,
+        ...(type && { type }),
+        fields: [
+          {
+            type: '0',
+            name: 'rf_rate',
+            value: rf_rate
+          },
+          show_lines && {
+            type: '0',
+            name: 'show_lines',
+            value: show_lines
+          },
+          sort_triggers && {
+            type: '0',
+            name: 'sort_triggers',
+            value: sort_triggers
+          }
+        ].filter(Boolean)
+      };
+    }
+
     case WidgetTypeEnum.problemsbysv: {
       const groupids = get(item, 'groupids', []).map((item: string | number) => ({
         type: '2',
@@ -241,6 +268,48 @@ export function prepareWidgetDto(item: any) {
       };
     }
 
+    case WidgetTypeEnum.web: {
+      const groupids = get(item, 'groupids', []).map((item: string | number) => ({
+        type: '2',
+        name: 'groupids',
+        value: item
+      }));
+
+      const exclude_groupids = get(item, 'exclude_groupids', []).map((item: string | number) => ({
+        type: '2',
+        name: 'exclude_groupids',
+        value: item
+      }));
+
+      const hostids = get(item, 'hostids', []).map((item: string | number) => ({
+        type: '3',
+        name: 'hostids',
+        value: item
+      }));
+
+      const maintenance = get(item, 'maintenance');
+
+      return {
+        name: name,
+        ...(type && { type }),
+        fields: [
+          {
+            type: '0',
+            name: 'rf_rate',
+            value: rf_rate
+          },
+          maintenance && {
+            type: '0',
+            name: 'maintenance',
+            value: maintenance === true ? '1' : '0'
+          },
+          ...groupids,
+          ...exclude_groupids,
+          ...hostids
+        ].filter(Boolean)
+      };
+    }
+
     case WidgetTypeEnum.item: {
       const itemid = get(item, 'itemid');
 
@@ -397,6 +466,19 @@ export function prepareWidgetForEditDto(item: any) {
   const rf_rate = fields.find((item: any) => item.name === 'rf_rate')?.value;
 
   switch (type) {
+    case WidgetTypeEnum.actionlog: {
+      const sort_triggers = fields.find((item: any) => item.name === 'sort_triggers')?.value;
+      const show_lines = fields.find((item: any) => item.name === 'show_lines')?.value;
+
+      return {
+        ...(name && { name }),
+        ...(type && { type }),
+        ...(rf_rate && { rf_rate }),
+        ...(sort_triggers && { sort_triggers }),
+        ...(show_lines && { show_lines })
+      };
+    }
+
     case WidgetTypeEnum.problemsbysv: {
       const groupids = fields
         .filter((item: any) => item.name === 'groupids')
@@ -531,6 +613,32 @@ export function prepareWidgetForEditDto(item: any) {
         ...(!isEmpty(severities) && { severities }),
         ...(show_suppressed && { show_suppressed: show_suppressed == 1 ? true : false }),
         ...(hide_empty_groups && { hide_empty_groups: hide_empty_groups == 1 ? true : false })
+      };
+    }
+
+    case WidgetTypeEnum.web: {
+      const groupids = fields
+        .filter((item: any) => item.name === 'groupids')
+        .map((item: any) => item.value);
+
+      const exclude_groupids = fields
+        .filter((item: any) => item.name === 'exclude_groupids')
+        .map((item: any) => item.value);
+
+      const hostids = fields
+        .filter((item: any) => item.name === 'hostids')
+        .map((item: any) => item.value);
+
+      const maintenance = fields.find((item: any) => item.name === 'maintenance')?.value;
+
+      return {
+        ...(name && { name }),
+        ...(type && { type }),
+        ...(rf_rate && { rf_rate }),
+        ...(!isEmpty(groupids) && { groupids }),
+        ...(!isEmpty(exclude_groupids) && { exclude_groupids }),
+        ...(!isEmpty(hostids) && { hostids }),
+        ...(maintenance && { maintenance: maintenance == 1 ? true : false })
       };
     }
 

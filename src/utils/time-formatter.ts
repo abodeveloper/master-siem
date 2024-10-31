@@ -9,10 +9,12 @@ export function formatDateTime(timestamp: string, format = 'YYYY-MM-DD HH:mm') {
   }
 }
 
-export const durationCounter = (from: number, till?: number): string => {
-  let tillTimestamp = till || dayjs().unix(); // Agar till berilmagan bo'lsa, bugungi vaqt
+export const durationCounter = (from: number | string, till?: number | string): string | null => {
+  if (Number(from) === 0) return null; // Agar from 0 bo'lsa, null qaytar
 
-  let seconds = tillTimestamp - from;
+  let tillTimestamp = Number(till) || dayjs().unix(); // Agar till berilmagan bo'lsa, bugungi vaqt
+
+  let seconds = tillTimestamp - Number(from);
 
   const duration = [];
   for (let interval of INTERVALS) {

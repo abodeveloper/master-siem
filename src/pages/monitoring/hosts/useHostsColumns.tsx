@@ -262,7 +262,7 @@ export const useHostsColumns = ({ defaultFilters }: any): ColumnsType => {
         render: (items, item) => {
           return (
             <>
-              {!isEmpty(items) ? (
+              {!isEmpty(items) && (
                 <Link
                   to={{
                     pathname: '/monitoring/latest-data',
@@ -270,8 +270,6 @@ export const useHostsColumns = ({ defaultFilters }: any): ColumnsType => {
                   }}>
                   {t('Latest Data', { ns: 'monitoring' })} {items?.length}
                 </Link>
-              ) : (
-                <span>{t('Latest Data', { ns: 'monitoring' })}</span>
               )}
             </>
           );
@@ -376,16 +374,13 @@ export const useHostsColumns = ({ defaultFilters }: any): ColumnsType => {
         render: (dashboards, item) => {
           return (
             <>
-              {!isEmpty(dashboards) ? (
+              {!isEmpty(dashboards) && (
                 <Link
                   to={{
-                    pathname: '/monitoring/dashboards',
-                    search: `?hostids=${item.hostid}`
+                    pathname: `/monitoring/hosts/dashboards/${item.hostid}`
                   }}>
                   {t('Dashboards', { ns: 'monitoring' })} {dashboards?.length}
                 </Link>
-              ) : (
-                <span>{t('Dashboards', { ns: 'monitoring' })}</span>
               )}
             </>
           );
@@ -397,16 +392,32 @@ export const useHostsColumns = ({ defaultFilters }: any): ColumnsType => {
         render: (graphs, item) => {
           return (
             <>
-              {!isEmpty(graphs) ? (
+              {!isEmpty(graphs) && (
                 <Link
                   to={{
-                    pathname: '/monitoring/graphs',
-                    search: `?hostids=${item.hostid}`
+                    pathname: `/monitoring/hosts/graphs/${item.hostid}`
                   }}>
                   {t('Graphs', { ns: 'monitoring' })} {graphs?.length}
                 </Link>
-              ) : (
-                <span>{t('Graphs', { ns: 'monitoring' })}</span>
+              )}
+            </>
+          );
+        }
+      },
+      {
+        title: t('Web', { ns: 'monitoring' }),
+        dataIndex: 'httpTests',
+        render: (httpTests, item) => {
+          return (
+            <>
+              {!isEmpty(httpTests) && (
+                <Link
+                  to={{
+                    pathname: `/monitoring/hosts/webs`,
+                    search: `?hostids=${JSON.stringify([item.hostid])}`
+                  }}>
+                  {t('Web', { ns: 'monitoring' })} {httpTests?.length}
+                </Link>
               )}
             </>
           );

@@ -35,6 +35,14 @@ enum HostMethods {
   hostDelete = 'host.delete'
 }
 
+enum HttpTestMethods {
+  httpTestGet = 'httptest.get',
+  httpTestGetWithPagination = 'httptest.get_with_pagination',
+  httpTestCreate = 'httptest.create',
+  httpTestUpdate = 'httptest.update',
+  httpTestDelete = 'httptest.delete'
+}
+
 enum MapMethods {
   mapGet = 'map.get',
   mapGetWithPagination = 'map.get_with_pagination',
@@ -133,6 +141,7 @@ enum ScriptMethods {
 }
 
 export {
+  HttpTestMethods,
   GraphMethods,
   ScriptMethods,
   ImageMethods,

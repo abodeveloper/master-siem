@@ -107,16 +107,17 @@ interface GraphProps {
       };
     }>[];
   };
-  height?: string;
+  gridHeight?: number;
+  isLoading?: boolean;
 }
 
-const SiemGraph: React.FC<GraphProps> = ({ data, height }) => {
+const SiemGraph: React.FC<GraphProps> = ({ data, gridHeight = 300, isLoading = false }) => {
   const graphtype = get(data, 'graphtype', '0');
 
   const gitems = get(data, 'gitems', []);
   const count_gitems = gitems.length;
 
-  const grid_height = 300;
+  const grid_height = gridHeight;
   const legent_item = 15;
   const legent_item_gap = 10;
   const legend_height = count_gitems * legent_item + (count_gitems - 1) * legent_item_gap + 50;
@@ -132,6 +133,7 @@ const SiemGraph: React.FC<GraphProps> = ({ data, height }) => {
         legent_item_gap={legent_item_gap}
         grid_height={grid_height}
         chart_height={chart_height}
+        isLoading={isLoading}
       />
     );
   }
@@ -145,6 +147,7 @@ const SiemGraph: React.FC<GraphProps> = ({ data, height }) => {
         legent_item_gap={legent_item_gap}
         grid_height={grid_height}
         chart_height={chart_height}
+        isLoading={isLoading}
       />
     );
   }
@@ -160,6 +163,7 @@ interface ChartProps extends GraphProps {
   legent_item_gap: number;
   grid_height: number;
   chart_height: number;
+  isLoading?: boolean;
 }
 
 const StackedGraph: React.FC<ChartProps> = ({
@@ -168,7 +172,8 @@ const StackedGraph: React.FC<ChartProps> = ({
   legent_item,
   legent_item_gap,
   grid_height,
-  chart_height
+  chart_height,
+  isLoading
 }) => {
   const { t } = useTranslation();
 
@@ -391,7 +396,13 @@ const StackedGraph: React.FC<ChartProps> = ({
     };
   }, [series, timeData, legendName, unitLeft, unitRight, uniqueYaxisSideCount]);
 
-  return <CustomReactEchart option={chartOptions} style={{ height: chart_height }} />;
+  return (
+    <CustomReactEchart
+      option={chartOptions}
+      style={{ height: chart_height }}
+      showLoading={isLoading}
+    />
+  );
 };
 
 const PieGraph: React.FC<ChartProps> = ({
@@ -400,7 +411,8 @@ const PieGraph: React.FC<ChartProps> = ({
   legent_item,
   legent_item_gap,
   grid_height,
-  chart_height
+  chart_height,
+  isLoading
 }) => {
   const gitems = get(data, 'gitems', []);
 
@@ -482,5 +494,11 @@ const PieGraph: React.FC<ChartProps> = ({
     ]
   };
 
-  return <CustomReactEchart option={chartOptions} style={{ height: chart_height }} />;
+  return (
+    <CustomReactEchart
+      option={chartOptions}
+      style={{ height: chart_height }}
+      showLoading={isLoading}
+    />
+  );
 };

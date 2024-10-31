@@ -66,17 +66,18 @@ interface GraphProps {
       ns: string;
     }>;
   };
-  height: string;
+  gridHeight?: number;
+  isLoading?: boolean;
 }
 
-const ItemGraph: React.FC<GraphProps> = ({ data, height }) => {
+const ItemGraph: React.FC<GraphProps> = ({ data, gridHeight = 300, isLoading = false }) => {
   const { t } = useTranslation();
 
   const count_gitems = 1;
 
   const unitLeft = data.units || '';
 
-  const grid_height = 300;
+  const grid_height = gridHeight;
   const legent_item = 15;
   const legent_item_gap = 10;
   const legend_height = count_gitems * legent_item + (count_gitems - 1) * legent_item_gap + 50;
@@ -216,7 +217,13 @@ const ItemGraph: React.FC<GraphProps> = ({ data, height }) => {
     series: series
   };
 
-  return <CustomReactEchart option={chartOption} style={{ height: `${chart_height}px` }} />;
+  return (
+    <CustomReactEchart
+      option={chartOption}
+      style={{ height: `${chart_height}px` }}
+      showLoading={isLoading}
+    />
+  );
 };
 
 export default ItemGraph;

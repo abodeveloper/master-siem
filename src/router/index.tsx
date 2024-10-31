@@ -41,6 +41,10 @@ const VulnerHostsDetailPage = lazy(
 const HostsPage = lazy(() => import('pages/monitoring/hosts/HostsPage'));
 const CreateHostPage = lazy(() => import('pages/monitoring/hosts/create/CreateHostPage'));
 const UpdateHostPage = lazy(() => import('pages/monitoring/hosts/update/UpdateHostPage'));
+const HostGraphsPage = lazy(() => import('pages/monitoring/hosts/detail/HostGraphsPage'));
+const HostDashboardPage = lazy(() => import('pages/monitoring/hosts/detail/HostDashboardPage'));
+
+const WebsPage = lazy(() => import('pages/monitoring/webs/WebsPage'));
 
 const DiscoveryRulePage = lazy(
   () => import('pages/monitoring/discovery/discovery-rule/DiscoveryRulePage')
@@ -206,6 +210,10 @@ const Router = () => {
                   {/* <Route path={`:id`} element={<HostDetailPage />} /> */}
                   <Route path={`create`} element={<CreateHostPage />} />
                   <Route path={`update/:id/`} element={<UpdateHostPage />} />
+                  <Route path={`graphs/:id/`} element={<HostGraphsPage />} />
+                  <Route path={`dashboards/:id/`} element={<HostDashboardPage />} />
+
+                  <Route path={`webs`} element={<WebsPage />} />
                 </Route>
               </Route>
 

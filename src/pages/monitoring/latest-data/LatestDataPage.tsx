@@ -33,8 +33,6 @@ const LatestDataPage = () => {
   const { search } = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
 
-  // const [] =
-
   const filterFields = {
     name: searchParams.get('name') || '',
     groupids: searchParams.get('groupids')

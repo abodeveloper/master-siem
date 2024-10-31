@@ -36,8 +36,8 @@ const ITEMS: MenuItem[] = [
       { key: '/monitoring/hosts', label: 'Hosts' },
       { key: '/monitoring/latest-data', label: 'Latest Data' },
       { key: '/monitoring/maps', label: 'Maps' },
-      { key: '/monitoring/custom-dashboard', label: 'Custom dashboards' }
-      // { key: '/monitoring/discovery', label: 'Discovery' }
+      { key: '/monitoring/custom-dashboard', label: 'Custom dashboards' },
+      { key: '/monitoring/discovery', label: 'Discovery' }
     ]
   },
   {

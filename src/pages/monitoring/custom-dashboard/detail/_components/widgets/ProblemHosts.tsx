@@ -28,7 +28,6 @@ const ProblemHosts: React.FC<PropsInterface> = ({ widgetData }) => {
       {
         title: t('Host group', { ns: 'monitoring' }),
         dataIndex: 'name',
-        width: '10%',
         render: (value: string, row: object) => (
           <NavLink
             to={{

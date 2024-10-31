@@ -24,11 +24,7 @@ import { useActionLogColumns } from './useActionLogColumns';
 const StyledPage = styled.div``;
 
 type FilterFormData = {
-  userid?: string;
-  action?: string;
-  resourcetype?: string;
-  resourceid?: string;
-  recordsetid?: string;
+  recipients?: string;
   time_from?: string;
   time_till?: string;
 };
@@ -43,11 +39,9 @@ const ActionLogPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
 
   const filterFields = {
-    resourceid: searchParams.get('resourceid') || '',
-    recordsetid: searchParams.get('recordsetid') || '',
-
-    action: searchParams.get('action') ? JSON.parse(String(searchParams.get('action'))) : null,
-    userid: searchParams.get('userid') ? JSON.parse(String(searchParams.get('userid'))) : null,
+    recipients: searchParams.get('recipients')
+      ? JSON.parse(String(searchParams.get('recipients')))
+      : null,
 
     time_from: searchParams.get('time_from')
       ? String(searchParams.get('time_from'))
@@ -72,24 +66,9 @@ const ActionLogPage = () => {
         : Number(get(filterFields, 'time_till'))
     }),
 
-    filter: {
-      ...(get(filterFields, 'resourceid') && {
-        resourceid: isEmpty(get(filterFields, 'resourceid'))
-          ? null
-          : Number(get(filterFields, 'resourceid'))
-      }),
-      ...(get(filterFields, 'recordsetid') && {
-        recordsetid: isEmpty(get(filterFields, 'recordsetid'))
-          ? null
-          : Number(get(filterFields, 'recordsetid'))
-      }),
-      ...(get(filterFields, 'userid') && {
-        userid: isEmpty(get(filterFields, 'userid')) ? null : get(filterFields, 'userid')
-      }),
-      ...(get(filterFields, 'action') && {
-        action: isEmpty(get(filterFields, 'action')) ? null : get(filterFields, 'action')
-      })
-    },
+    ...(get(filterFields, 'recipients') && {
+      userids: isEmpty(get(filterFields, 'recipients')) ? null : get(filterFields, 'recipients')
+    }),
 
     // pagination
     page: searchParams.get('page') ? Number(searchParams.get('page')) : 1,
@@ -97,11 +76,11 @@ const ActionLogPage = () => {
   };
 
   const { data, isLoading, isError, isFetching, refetch, isRefetching, ...rest } = useQuery({
-    queryKey: ['audit-log', paramsStrToObj(search)],
+    queryKey: ['action-log', paramsStrToObj(search)],
     queryFn: () => ApiService.AnyRequest('action.log_with_pagination', defaultFilters),
     select: (response) => {
       return {
-        data: get(response, 'data.alerts', {}),
+        data: get(response, 'data', {}),
         pagination: get(response, 'pagination', {})
       };
     }

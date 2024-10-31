@@ -3,15 +3,18 @@ import { get } from 'lodash';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import CardWrapper from './CardWrapper';
+import ActionLog from './widgets/ActionLog';
+import DiscoveryStatus from './widgets/DiscoveryStatus';
 import GraphClassic from './widgets/GraphClassic';
+import HostAvailability from './widgets/HostAvailability';
 import Item from './widgets/Item';
 import PlainText from './widgets/PlainText';
+import ProblemHosts from './widgets/ProblemHosts';
 import Problems from './widgets/Problems';
 import ProblemsBySeverity from './widgets/ProblemsBySeverity';
 import SystemInformation from './widgets/SystemInformation';
 import URL from './widgets/URL';
-import HostAvailability from './widgets/HostAvailability';
-import ProblemHosts from './widgets/ProblemHosts';
+import WebMonitoring from './widgets/WebMonitoring';
 
 interface PropsInterface {
   widgetData: any;
@@ -154,6 +157,15 @@ const WidgetManager: React.FC<PropsInterface> = ({
     switch (widget_type) {
       case WidgetTypeEnum.problemsbysv:
         setWidget(<ProblemsBySeverity widgetData={widgetData} />);
+        break;
+      case WidgetTypeEnum.actionlog:
+        setWidget(<ActionLog widgetData={widgetData} />);
+        break;
+      case WidgetTypeEnum.discovery:
+        setWidget(<DiscoveryStatus widgetData={widgetData} />);
+        break;
+      case WidgetTypeEnum.web:
+        setWidget(<WebMonitoring widgetData={widgetData} />);
         break;
       case WidgetTypeEnum.problemhosts:
         setWidget(<ProblemHosts widgetData={widgetData} />);

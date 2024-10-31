@@ -48,7 +48,15 @@ const GraphClassic: React.FC<PropsInterface> = ({ widgetData, rangeDate }) => {
     isLoading = true;
   }
 
-  return <>{source_type == '0' ? <SiemGraph data={data} /> : <ItemGraph data={data} />}</>;
+  return (
+    <>
+      {source_type == '0' ? (
+        <SiemGraph data={data} isLoading={isLoading} />
+      ) : (
+        <ItemGraph data={data} isLoading={isLoading} />
+      )}
+    </>
+  );
 };
 
 export default GraphClassic;

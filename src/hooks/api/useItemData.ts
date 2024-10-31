@@ -18,7 +18,7 @@ const prepareData = (data: any[]): any[] => {
 };
 
 const useItemData = (
-  itemid: number | string,
+  itemid: string | number,
   rf_rate: number = 60,
   rangeDate?: RangeDate
 ): UseHookResult => {
@@ -56,7 +56,7 @@ const useItemData = (
   return {
     data: preparedData,
     isSuccess,
-    isLoading,
+    isLoading: isLoading,
     ...rest
   };
 };

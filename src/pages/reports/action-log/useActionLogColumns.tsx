@@ -1,4 +1,5 @@
-import { type TableProps } from 'antd';
+import { RiErrorWarningFill } from '@remixicon/react';
+import { Typography, type TableProps, Tooltip, Tag } from 'antd';
 import { get } from 'lodash';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -29,7 +30,10 @@ export const useActionLogColumns = ({ defaultFilters }: any): ColumnsType => {
       },
       {
         title: t('Action', { ns: 'reports' }),
-        dataIndex: 'ip'
+        dataIndex: 'action',
+        render: (value) => {
+          return <>{get(value, 'name')}</>;
+        }
       },
       {
         title: t('Type', { ns: 'reports' }),
@@ -45,7 +49,10 @@ export const useActionLogColumns = ({ defaultFilters }: any): ColumnsType => {
       },
       {
         title: t('Recipient', { ns: 'reports' }),
-        dataIndex: 'ip'
+        dataIndex: 'user',
+        render: (value) => {
+          return <>{get(value, 'username')}</>;
+        }
       },
       {
         title: t('Message', { ns: 'reports' }),
@@ -57,32 +64,54 @@ export const useActionLogColumns = ({ defaultFilters }: any): ColumnsType => {
 
           return (
             <div>
-              <h6>{t('Subject:')}</h6>
+              <Typography.Title level={5}>{t('Subject:')}</Typography.Title>
               <p>{get(row, 'subject', '').replaceAll(/Zabbix|ZABBIX|zabbix/g, 'SIEM')}</p>
-              <h6>{t('Message:')}</h6>
+              <Typography.Title level={5}>{t('Message:')}</Typography.Title>
               <div>
                 {lines?.map((line: any, index: number) => (
                   <p key={index}>{line.replaceAll(/Zabbix|ZABBIX|zabbix/g, 'SIEM')}</p>
                 ))}
               </div>
-              <hr />
             </div>
           );
         }
       },
       {
-        title: t('Status', { ns: 'reports' }),
+        title: t('Status', { ns: 'monitoring' }),
         dataIndex: 'status',
-        render: (value) => {
-          switch (value) {
-            case '2':
-              return <>{t('Failed')}</>;
-            case '1':
-              return <>{t('Sent')}</>;
+        render: (status: string) => {
+          switch (status) {
             case '0':
-              return <>{t('Not sent')}</>;
+              return <Tag color="success">{t('Message not sent', { ns: 'monitoring' })}</Tag>;
+            case '1':
+              return <Tag color="success">{t('Message sent', { ns: 'monitoring' })}</Tag>;
+            case '2':
+              return (
+                <Tag color="error">
+                  {t('Failed after a number of retries', { ns: 'monitoring' })}
+                </Tag>
+              );
+            case '3':
+              return (
+                <Tag color="success">
+                  {t('New alert is not yet processed by alert manager', { ns: 'monitoring' })}
+                </Tag>
+              );
           }
         }
+      },
+      {
+        title: t('Info', { ns: 'monitoring' }),
+        dataIndex: 'error',
+        render: (error) => (
+          <>
+            {error && (
+              <Tooltip title={error} color={'red'}>
+                <RiErrorWarningFill color="red" />
+              </Tooltip>
+            )}
+          </>
+        )
       }
     ],
     [filters, search]

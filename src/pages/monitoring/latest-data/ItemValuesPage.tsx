@@ -1,11 +1,14 @@
 import { RiDashboard3Fill } from '@remixicon/react';
-import { Col, Flex, Row } from 'antd';
+import { Card, Col, Flex, Row, Tabs } from 'antd';
 import ApiService from 'api/ApiService';
 import CustomBreadCrumb from 'components/atoms/custom-breadcrumb/CustomBreadCrumb';
+import CustomTabs from 'components/atoms/custom-tabs/CustomTabs';
 import CustomDateRangePicker from 'components/form-elements/custom-date-range-picker/CustomDateRangePicker';
 import CustomDataTable from 'components/molecules/custom-data-table/CustomDataTable';
 import CustomTitle from 'components/molecules/custom-title/CustomTitle';
+import ItemGraph from 'components/siem-graphs/ItemGraph';
 import dayjs, { Dayjs } from 'dayjs';
+import useItemData from 'hooks/api/useItemData';
 import { get, isEmpty } from 'lodash';
 import { useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -166,6 +169,19 @@ const ItemValuesPage = () => {
     setSearchParams(searchParams);
   };
 
+  const handleTabChange = (key: string) => {
+    searchParams.set('activeTab', key);
+    setSearchParams(searchParams);
+  };
+
+  const activeTab = searchParams.get('activeTab') || '1';
+
+  const { data: itemValueData, isLoading: itemValueDataLoading } = useItemData(
+    Number(id),
+    60,
+    filterFields
+  );
+
   return (
     <StyledPage>
       <Row gutter={[14, 14]}>
@@ -194,17 +210,26 @@ const ItemValuesPage = () => {
           <CustomBreadCrumb items={BREADCRUMB_ITEMS} />
         </Col>
         <Col span={24} style={{ marginTop: '20px' }}>
-          <CustomDataTable
-            rowKey={'clock'}
-            columns={DATA_COLUMNS}
-            dataSource={get(data, 'data', [])}
-            loading={isLoading || isRefetching}
-            pagination={{
-              current: defaultFilters.page as number,
-              pageSize: defaultFilters.limit as number,
-              total: TOTAL_COUNT
-            }}
-          />
+          <CustomTabs activeKey={activeTab} onChange={handleTabChange}>
+            <Tabs.TabPane tab={t('Graph', { ns: 'monitoring' })} key="1">
+              <Card>
+                <ItemGraph data={itemValueData} gridHeight={400} isLoading={itemValueDataLoading} />
+              </Card>
+            </Tabs.TabPane>
+            <Tabs.TabPane tab={t('Values', { ns: 'monitoring' })} key="2">
+              <CustomDataTable
+                rowKey={'clock'}
+                columns={DATA_COLUMNS}
+                dataSource={get(data, 'data', [])}
+                loading={isLoading || isRefetching}
+                pagination={{
+                  current: defaultFilters.page as number,
+                  pageSize: defaultFilters.limit as number,
+                  total: TOTAL_COUNT
+                }}
+              />
+            </Tabs.TabPane>
+          </CustomTabs>
         </Col>
       </Row>
     </StyledPage>
