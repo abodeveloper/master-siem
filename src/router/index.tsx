@@ -46,9 +46,7 @@ const HostDashboardPage = lazy(() => import('pages/monitoring/hosts/detail/HostD
 
 const WebsPage = lazy(() => import('pages/monitoring/webs/WebsPage'));
 
-const DiscoveryRulePage = lazy(
-  () => import('pages/monitoring/discovery/discovery-rule/DiscoveryRulePage')
-);
+const DiscoveryPage = lazy(() => import('pages/monitoring/discovery/DiscoveryPage'));
 
 // INVENTORY pages
 
@@ -215,6 +213,8 @@ const Router = () => {
 
                   <Route path={`webs`} element={<WebsPage />} />
                 </Route>
+
+                <Route path={'discovery'} element={<DiscoveryPage />} />
               </Route>
 
               <Route path={'inventory'}>
