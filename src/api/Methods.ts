@@ -140,8 +140,27 @@ enum ScriptMethods {
   scriptExecute = 'script.execute'
 }
 
+enum DiscoveryRuleMethods {
+  dRuleGet = 'drule.get',
+  dRuleGetWithPagination = 'drule.get_with_pagination',
+  dRuleDelete = 'drule.delete',
+  dRuleUpdate = 'drule.update',
+  dRuleCreate = 'drule.create'
+}
+
+enum MaintenanceMethods {
+  maintenanceGet = 'maintenance.get',
+  maintenanceGetWithPagination = 'maintenance.get_with_pagination',
+  maintenanceDelete = 'maintenance.delete',
+  maintenanceUpdate = 'maintenance.update',
+  maintenanceCreate = 'maintenance.create'
+}
+
+
 export {
   HttpTestMethods,
+  MaintenanceMethods,
+  DiscoveryRuleMethods,
   GraphMethods,
   ScriptMethods,
   ImageMethods,

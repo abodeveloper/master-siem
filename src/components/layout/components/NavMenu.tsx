@@ -82,8 +82,8 @@ const ITEMS: MenuItem[] = [
       { key: '/configuration/host-groups', label: 'Host groups' },
       { key: '/configuration/templates', label: 'Templates' },
       { key: '/configuration/hosts', label: 'Hosts' },
-      { key: '/configuration/backup', label: 'Backup' }
-      // { key: '/configuration/maintenance', label: 'Maintenance' },
+      { key: '/configuration/backup', label: 'Backup' },
+      { key: '/configuration/maintenance', label: 'Maintenance' },
       // {
       //   key: 'actions',
       //   label: 'Actions',
@@ -97,6 +97,7 @@ const ITEMS: MenuItem[] = [
       //     { key: '/configuration/actions/internal-actions', label: 'Internal actions' }
       //   ]
       // }
+      { key: '/configuration/discovery', label: 'Discovery' }
     ]
   },
   {

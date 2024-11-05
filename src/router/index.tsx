@@ -100,6 +100,24 @@ const BackupPage = lazy(() => import('pages/configuration/backup/BackupPage'));
 // Host groups pages
 const HostsConfiguratonPage = lazy(() => import('pages/configuration/hosts/HostsPage'));
 
+// Discovery rule pages
+const DiscoveryRulePage = lazy(() => import('pages/configuration/discovery/DiscoveryPage'));
+const CreateDiscoveryRulePage = lazy(
+  () => import('pages/configuration/templates/create/CreateTemplatePage')
+);
+const UpdateDiscoveryRulePage = lazy(
+  () => import('pages/configuration/templates/update/UpdateTemplatePage')
+);
+
+// Maintenance pages
+const MaintenancePage = lazy(() => import('pages/configuration/maintenance/MaintenancePage'));
+const CreateMaintenancePage = lazy(
+  () => import('pages/configuration/templates/create/CreateTemplatePage')
+);
+const UpdateMaintenancePage = lazy(
+  () => import('pages/configuration/templates/update/UpdateTemplatePage')
+);
+
 // Administration pages
 const GuiPage = lazy(() => import('pages/administration/general/gui/GuiPage'));
 const TriggerDisplayingOptionsPage = lazy(
@@ -260,6 +278,18 @@ const Router = () => {
                   <Route index element={<HostsConfiguratonPage />} />
                   <Route path={`create`} element={<CreateHostPage />} />
                   <Route path={`update/:id/`} element={<UpdateHostPage />} />
+                </Route>
+
+                <Route path="discovery">
+                  <Route index element={<DiscoveryRulePage />} />
+                  <Route path={`create`} element={<CreateDiscoveryRulePage />} />
+                  <Route path={`update/:id/`} element={<UpdateDiscoveryRulePage />} />
+                </Route>
+
+                <Route path="maintenance">
+                  <Route index element={<MaintenancePage />} />
+                  <Route path={`create`} element={<CreateMaintenancePage />} />
+                  <Route path={`update/:id/`} element={<UpdateMaintenancePage />} />
                 </Route>
               </Route>
 
