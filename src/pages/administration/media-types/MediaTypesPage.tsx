@@ -61,7 +61,7 @@ const MediaTypesPage = () => {
 
     //pagination
     page: searchParams.get('page') ? searchParams.get('page') : 1,
-    limit: searchParams.get('limit') ? searchParams.get('limit') : config.DEFAULT_PAGE_SIZE,
+    limit: searchParams.get('limit') ? searchParams.get('limit') : config.DEFAULT_PAGE_SIZE
 
     // sort
     // sortfield: searchParams.get('sortfield')
