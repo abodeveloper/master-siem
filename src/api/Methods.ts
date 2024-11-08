@@ -12,6 +12,14 @@ enum DashboardMethods {
   serverGet = 'hanode.get'
 }
 
+enum ProxyMethods {
+  proxyGet = 'proxy.get',
+  proxyGetWithPagination = 'proxy.get_with_pagination',
+  proxyCreate = 'proxy.create',
+  proxyUpdate = 'proxy.update',
+  proxyDelete = 'proxy.delete'
+}
+
 enum ProblemMethods {
   problemGet = 'problem.get',
   problemGetWithPagination = 'event.get_with_pagination'
@@ -179,5 +187,6 @@ export {
   SettingsMethods,
   TemplateMethods,
   UserGroupMethods,
-  UserMacrosMethods
+  UserMacrosMethods,
+  ProxyMethods
 };

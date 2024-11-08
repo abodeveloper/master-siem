@@ -103,10 +103,10 @@ const HostsConfiguratonPage = lazy(() => import('pages/configuration/hosts/Hosts
 // Discovery rule pages
 const DiscoveryRulePage = lazy(() => import('pages/configuration/discovery/DiscoveryPage'));
 const CreateDiscoveryRulePage = lazy(
-  () => import('pages/configuration/templates/create/CreateTemplatePage')
+  () => import('pages/configuration/discovery/create/CreateDiscoveryPage')
 );
 const UpdateDiscoveryRulePage = lazy(
-  () => import('pages/configuration/templates/update/UpdateTemplatePage')
+  () => import('pages/configuration/discovery/update/UpdateDiscoveryRulePage')
 );
 
 // Maintenance pages
@@ -153,6 +153,20 @@ const CreateUserGroupPage = lazy(
 );
 const UpdateUserGroupPage = lazy(
   () => import('pages/administration/user-groups/update/UpdateUserGroupPage')
+);
+
+const ProxiesPage = lazy(() => import('pages/administration/proxies/ProxiesPage'));
+const CreateProxyPage = lazy(
+  () => import('pages/administration/proxies/create/CreateProxyPage')
+);
+const UpdateProxyPage = lazy(
+  () => import('pages/administration/proxies/update/UpdateProxyPage')
+);
+
+const MediaTypesPage = lazy(() => import('pages/administration/media-types/MediaTypesPage'));
+const CreateMediaTypePage = lazy(() => import('pages/administration/proxies/create/CreateProxyPage'));
+const UpdateMediaTypePage = lazy(
+  () => import('pages/administration/proxies/update/UpdateProxyPage')
 );
 
 const UserRolesPage = lazy(() => import('pages/administration/user-roles/UserRolesPage'));
@@ -324,6 +338,18 @@ const Router = () => {
                   <Route index element={<UserGroupsPage />} />
                   <Route path={`create`} element={<CreateUserGroupPage />} />
                   <Route path={`update/:id/`} element={<UpdateUserGroupPage />} />
+                </Route>
+
+                <Route path="proxies">
+                  <Route index element={<ProxiesPage />} />
+                  <Route path={`create`} element={<CreateProxyPage />} />
+                  <Route path={`update/:id/`} element={<UpdateProxyPage />} />
+                </Route>
+
+                <Route path="media-types">
+                  <Route index element={<MediaTypesPage />} />
+                  <Route path={`create`} element={<CreateMediaTypePage />} />
+                  <Route path={`update/:id/`} element={<UpdateMediaTypePage />} />
                 </Route>
 
                 <Route path="user-roles">

@@ -130,9 +130,11 @@ const ITEMS: MenuItem[] = [
           { key: '/administration/general/other-configuration-parameters', label: 'Other' }
         ]
       },
+      { key: '/administration/proxies', label: 'Proxies' },
       { key: '/administration/user-groups', label: 'User groups' },
       { key: '/administration/user-roles', label: 'User roles' },
-      { key: '/administration/users', label: 'Users' }
+      { key: '/administration/users', label: 'Users' },
+      { key: '/administration/media-types', label: 'Media types' },
     ]
   }
 ];

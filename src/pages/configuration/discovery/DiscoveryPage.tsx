@@ -19,6 +19,7 @@ import FilterForm from './_components/FilterForm';
 import { useListBreadcrumbItems } from './breadcrumbs/useListBreadcrumbItems';
 import { useDiscoveryColumns } from './useDiscoveryColumns';
 import useFooterElements from './useFooterElements';
+import CreateButton from 'components/molecules/create-button/CreateButton';
 
 const StyledPage = styled.div``;
 
@@ -143,7 +144,7 @@ const DiscoveryPage = () => {
             <CustomTitle>{t('Discovery rules', { ns: 'monitoring' })}</CustomTitle>
             <Flex gap="middle">
               <FilterButton onClick={() => setFilterOpen(true)} />
-              {/* <CreateButton label={t('Create discovery rule', { ns: 'monitoring' })} /> */}
+              <CreateButton label={t('Create discovery rule', { ns: 'monitoring' })} />
             </Flex>
           </Flex>
         </Col>
