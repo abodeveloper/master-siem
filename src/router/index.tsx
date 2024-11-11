@@ -164,9 +164,19 @@ const UpdateProxyPage = lazy(
 );
 
 const MediaTypesPage = lazy(() => import('pages/administration/media-types/MediaTypesPage'));
-const CreateMediaTypePage = lazy(() => import('pages/administration/proxies/create/CreateProxyPage'));
+const CreateMediaTypePage = lazy(
+  () => import('pages/administration/media-types/create/CreateMediaTypePage')
+);
 const UpdateMediaTypePage = lazy(
-  () => import('pages/administration/proxies/update/UpdateProxyPage')
+  () => import('pages/administration/media-types/update/UpdateMediaTypePage')
+);
+
+const ScriptsPage = lazy(() => import('pages/administration/scripts/ScriptsPage'));
+const CreateScriptPage = lazy(
+  () => import('pages/administration/media-types/create/CreateMediaTypePage')
+);
+const UpdateScriptPage = lazy(
+  () => import('pages/administration/media-types/update/UpdateMediaTypePage')
 );
 
 const UserRolesPage = lazy(() => import('pages/administration/user-roles/UserRolesPage'));
@@ -350,6 +360,12 @@ const Router = () => {
                   <Route index element={<MediaTypesPage />} />
                   <Route path={`create`} element={<CreateMediaTypePage />} />
                   <Route path={`update/:id/`} element={<UpdateMediaTypePage />} />
+                </Route>
+
+                <Route path="scripts">
+                  <Route index element={<ScriptsPage />} />
+                  <Route path={`create`} element={<CreateScriptPage />} />
+                  <Route path={`update/:id/`} element={<UpdateScriptPage />} />
                 </Route>
 
                 <Route path="user-roles">

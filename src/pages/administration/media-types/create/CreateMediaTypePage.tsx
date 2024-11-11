@@ -1,9 +1,9 @@
 import { Col, Row } from 'antd';
 import ApiService from 'api/ApiService';
-import { ProxyMethods } from 'api/Methods';
+import { MediaTypeMethods } from 'api/Methods';
 import CustomTitle from 'components/molecules/custom-title/CustomTitle';
 import FormWrapper from 'components/molecules/form-wrapper/FormWrapper';
-import { ProxyFormInterface } from 'interfaces/api/proxy.interface';
+import { MediaTypeFormInterface } from 'interfaces/api/media-type.interface';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useMutation } from 'react-query';
@@ -14,18 +14,18 @@ import MainForm from '../forms/MainForm';
 
 const StyledPage = styled.div``;
 
-const CreateProxyPage = () => {
+const CreateMediaTypePage = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [formReset, setFormReset] = useState<(() => void) | null>(null);
 
   const mutationCreate = useMutation({
-    mutationFn: (values: ProxyFormInterface) =>
-      ApiService.AnyRequest(ProxyMethods.proxyCreate, values),
+    mutationFn: (values: MediaTypeFormInterface) =>
+      ApiService.AnyRequest(MediaTypeMethods.mediaTypeCreate, values),
     onSuccess: () => {
       scrollToTop();
-      handleSuccessNotification(t('Proxy created!') as string);
-      navigate('/administration/proxies');
+      handleSuccessNotification(t('Media type created!') as string);
+      navigate('/administration/media-types');
       if (formReset) {
         formReset();
       }
@@ -36,7 +36,7 @@ const CreateProxyPage = () => {
     }
   });
 
-  const handleSubmit = async (values: ProxyFormInterface, handleReset: () => void) => {
+  const handleSubmit = async (values: MediaTypeFormInterface, handleReset: () => void) => {
     setFormReset(() => handleReset);
     await mutationCreate.mutateAsync(values);
   };
@@ -45,7 +45,7 @@ const CreateProxyPage = () => {
     <StyledPage>
       <Row gutter={[24, 24]}>
         <Col span={24}>
-          <CustomTitle>{t('Create proxy', { ns: 'administration' })}</CustomTitle>
+          <CustomTitle>{t('Create media type', { ns: 'administration' })}</CustomTitle>
         </Col>
         <Col span={24}>
           <FormWrapper>
@@ -61,4 +61,4 @@ const CreateProxyPage = () => {
   );
 };
 
-export default CreateProxyPage;
+export default CreateMediaTypePage;

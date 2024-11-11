@@ -2,17 +2,18 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { Flex, Form, Tabs } from 'antd';
 import CustomButton from 'components/atoms/custom-button/CustomButton';
 import CustomTabs from 'components/atoms/custom-tabs/CustomTabs';
-import { ProxyFormInterface } from 'interfaces/api/proxy.interface';
+import { MediaTypeFormInterface } from 'interfaces/api/media-type.interface';
 import { MainFormInterface } from 'interfaces/common/main-form.interface';
 import React, { useEffect } from 'react';
 import { FormProvider, SubmitHandler, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { prepareProxyDto } from 'services/prepare-data/proxy.dto';
+import { prepareMediaTypeDto } from 'services/prepare-data/media-type.dto';
 import * as yup from 'yup';
-import EncyriptionForm from './EncryptionForm';
-import ProxyForm from './ProxyForm';
+import MediaTypeForm from './MediaTypeForm';
+import MessageTemplatesForm from './MessageTemplatesForm';
+import OptionsForm from './OptionsForm';
 
-const MainForm: React.FC<MainFormInterface<ProxyFormInterface>> = ({
+const MainForm: React.FC<MainFormInterface<MediaTypeFormInterface>> = ({
   defaultValues = {},
   handleSubmit,
   actionLoading = false,
@@ -23,21 +24,53 @@ const MainForm: React.FC<MainFormInterface<ProxyFormInterface>> = ({
   const { t } = useTranslation();
 
   const validationSchema = yup.object().shape({
-    host: yup.string().required('Field is required !')
+    name: yup.string().required('Field is required !')
   });
 
   const resolver = yupResolver(validationSchema);
 
   const mainDefaultValues = {
-    status: '5',
-    tls_connect: '1',
-    tls_accept: '1',
-    interface: {
-      useip: '1',
-    }
+    type: '0',
+    smtp_server: 'mail.example.com',
+    smtp_port: '25',
+    smtp_helo: 'example.com',
+    smtp_email: 'sime@example.com',
+    smtp_security: '0',
+    smtp_authentication: '0',
+    content_type: '0',
+
+    gsm_modem: '/dev/ttyS0',
+
+    parameters: [
+      {
+        name: 'URL',
+        value: ''
+      },
+      {
+        name: 'HTTPProxy',
+        value: ''
+      },
+      {
+        name: 'To',
+        value: '{ALERT.SENDTO}'
+      },
+      {
+        name: 'Subject',
+        value: '{ALERT.SUBJECT}'
+      },
+      {
+        name: 'Message',
+        value: '{ALERT.MESSAGE}'
+      }
+    ],
+    timeout: '30s',
+
+    maxsessions: '1',
+    maxattempts: '3',
+    attempt_interval: '10s'
   };
 
-  const methods = useForm<ProxyFormInterface>({
+  const methods = useForm<MediaTypeFormInterface>({
     defaultValues: { ...mainDefaultValues, ...defaultValues },
     resolver
   });
@@ -48,8 +81,8 @@ const MainForm: React.FC<MainFormInterface<ProxyFormInterface>> = ({
     reset({});
   };
 
-  const onSubmit: SubmitHandler<ProxyFormInterface> = (values) => {
-    handleSubmit(prepareProxyDto(values), handleReset);
+  const onSubmit: SubmitHandler<MediaTypeFormInterface> = (values) => {
+    handleSubmit(prepareMediaTypeDto(values), handleReset);
   };
 
   useEffect(() => {
@@ -68,11 +101,14 @@ const MainForm: React.FC<MainFormInterface<ProxyFormInterface>> = ({
       <FormProvider {...methods}>
         <Flex vertical gap={'32px'}>
           <CustomTabs>
-            <Tabs.TabPane tab={t('Proxy', { ns: 'monitoring' })} key="1">
-              <ProxyForm readOnly={readOnly} />
+            <Tabs.TabPane tab={t('Media type', { ns: 'monitoring' })} key="1">
+              <MediaTypeForm readOnly={readOnly} />
             </Tabs.TabPane>
-            <Tabs.TabPane tab={t('Encryption', { ns: 'monitoring' })} key="2">
-              <EncyriptionForm readOnly={readOnly} />
+            <Tabs.TabPane tab={t('Message templates', { ns: 'monitoring' })} key="2">
+              <MessageTemplatesForm readOnly={readOnly} defaultValues={defaultValues}/>
+            </Tabs.TabPane>
+            <Tabs.TabPane tab={t('Options', { ns: 'monitoring' })} key="3">
+              <OptionsForm readOnly={readOnly} />
             </Tabs.TabPane>
           </CustomTabs>
           {!readOnly && (

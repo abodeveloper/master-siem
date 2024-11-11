@@ -145,7 +145,7 @@ const MediaTypesPage = () => {
             <CustomTitle>{t('Media types', { ns: 'administration' })}</CustomTitle>
             <Flex gap="middle">
               <FilterButton onClick={() => setFilterOpen(true)} />
-              <CreateButton label={t('Create proxy', { ns: 'administration' })} />
+              <CreateButton label={t('Create media type', { ns: 'administration' })} />
             </Flex>
           </Flex>
         </Col>

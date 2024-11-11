@@ -97,7 +97,7 @@ const ProxyForm: React.FC<Props> = ({ readOnly }) => {
                       />
                     </Form.Item>
                   </Col>
-                  <Col span={7}>
+                  <Col span={6}>
                     <Form.Item
                       label={t('Port', { ns: 'monitoring' })}
                       {...getValidationStatus(errors, 'interface.port')}
@@ -109,7 +109,7 @@ const ProxyForm: React.FC<Props> = ({ readOnly }) => {
                       />
                     </Form.Item>
                   </Col>
-                  <Col span={3}>
+                  <Col span={4}>
                     <Form.Item
                       label={t('Connect to', { ns: 'monitoring' })}
                       {...getValidationStatus(errors, 'interface.useip')}

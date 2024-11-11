@@ -135,6 +135,7 @@ const ITEMS: MenuItem[] = [
       { key: '/administration/user-roles', label: 'User roles' },
       { key: '/administration/users', label: 'Users' },
       { key: '/administration/media-types', label: 'Media types' },
+      { key: '/administration/scripts', label: 'Scripts' },
     ]
   }
 ];

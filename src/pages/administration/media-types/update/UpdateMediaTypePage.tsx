@@ -1,6 +1,6 @@
 import { Col, Row } from 'antd';
 import ApiService from 'api/ApiService';
-import { ProxyMethods } from 'api/Methods';
+import { MediaTypeMethods } from 'api/Methods';
 import CustomBreadCrumb from 'components/atoms/custom-breadcrumb/CustomBreadCrumb';
 import CustomButton from 'components/atoms/custom-button/CustomButton';
 import CustomModalConfirm from 'components/molecules/custom-modal-confirm/CustomModalConfirm';
@@ -12,7 +12,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useMutation, useQuery } from 'react-query';
 import { useNavigate, useParams } from 'react-router-dom';
-import { prepareProxyForEditDto } from 'services/prepare-data/proxy.dto';
+import { prepareMediaTypeForEditDto } from 'services/prepare-data/media-type.dto';
 import styled from 'styled-components';
 import { handleSuccessNotification, scrollToTop } from 'utils/helper';
 import { useDetailBreadcrumbItems } from '../breadcrumbs/useDetailBreadcrumbItems';
@@ -20,7 +20,7 @@ import MainHostForm from '../forms/MainForm';
 
 const StyledPage = styled.div``;
 
-const UpdateProxyPage = () => {
+const UpdateMediaTypePage = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [isClone, setIsClone] = useState<boolean>(false);
@@ -29,11 +29,12 @@ const UpdateProxyPage = () => {
   const { id } = useParams();
 
   const updateElementState = useQuery({
-    queryKey: ['proxy', id],
+    queryKey: ['medai-type', id],
     queryFn: () =>
-      ApiService.AnyRequest(ProxyMethods.proxyGet, {
-        proxyids: id,
-        selectInterface: 'extend'
+      ApiService.AnyRequest(MediaTypeMethods.mediaTypeGet, {
+        mediatypeids: id,
+        selectMessageTemplates: 'extend',
+        selectUsers: 'extend'
       }),
     select: (response) => {
       if (isArray(response) && !isEmpty(response)) {
@@ -45,11 +46,11 @@ const UpdateProxyPage = () => {
 
   const mutationDelete = useMutation({
     mutationFn: (value: string | number | undefined) =>
-      ApiService.AnyRequest(ProxyMethods.proxyDelete, [value]),
+      ApiService.AnyRequest(MediaTypeMethods.mediaTypeDelete, [value]),
     onSuccess: () => {
       scrollToTop();
-      handleSuccessNotification(t('Proxy deleted !') as string);
-      navigate('/administration/proxies');
+      handleSuccessNotification(t('Media type deleted !') as string);
+      navigate('/administration/media-types');
     },
     onError: (error: unknown) => {
       scrollToTop();
@@ -63,11 +64,11 @@ const UpdateProxyPage = () => {
 
   const mutationClone = useMutation({
     mutationFn: (values: ProxyFormInterface) =>
-      ApiService.AnyRequest(ProxyMethods.proxyCreate, values),
+      ApiService.AnyRequest(MediaTypeMethods.mediaTypeCreate, values),
     onSuccess: () => {
       scrollToTop();
-      handleSuccessNotification(t('Proxy created !') as string);
-      navigate('/administration/proxies');
+      handleSuccessNotification(t('Media type created !') as string);
+      navigate('/administration/media-types');
     },
     onError: (error: unknown) => {
       scrollToTop();
@@ -77,11 +78,11 @@ const UpdateProxyPage = () => {
 
   const mutationUpdate = useMutation({
     mutationFn: (values: ProxyFormInterface) =>
-      ApiService.AnyRequest(ProxyMethods.proxyUpdate, { proxyid: id, ...values }),
+      ApiService.AnyRequest(MediaTypeMethods.mediaTypeUpdate, { mediatypeid: id, ...values }),
     onSuccess: () => {
       scrollToTop();
-      handleSuccessNotification(t('Proxy updated !') as string);
-      navigate('/administration/proxies');
+      handleSuccessNotification(t('Media type updated !') as string);
+      navigate('/administration/media-types');
       // if (formReset) {
       //   formReset();
       // }
@@ -113,8 +114,8 @@ const UpdateProxyPage = () => {
         <Col span={24}>
           <CustomTitle>
             {!isClone
-              ? t('Update proxy', { ns: 'monitoring' })
-              : t('New proxy', { ns: 'monitoring' })}
+              ? t('Update media type', { ns: 'monitoring' })
+              : t('New media type', { ns: 'monitoring' })}
           </CustomTitle>
         </Col>
         <Col span={24}>
@@ -126,7 +127,7 @@ const UpdateProxyPage = () => {
             isLoading={updateElementState.isLoading}>
             <MainHostForm
               handleSubmit={handleSubmit}
-              defaultValues={prepareProxyForEditDto({ ...get(updateElementState, 'data', {}) })}
+              defaultValues={prepareMediaTypeForEditDto({ ...get(updateElementState, 'data', {}) })}
               actionLoading={!isClone ? mutationUpdate.isLoading : mutationClone.isLoading}
               isClone={isClone}
               updateButtons={
@@ -134,7 +135,7 @@ const UpdateProxyPage = () => {
                   <CustomButton
                     htmlType="button"
                     onClick={() => {
-                      navigate('/monitoring/hosts');
+                      navigate('/administration/media-types');
                     }}>
                     {t('Cancel')}
                   </CustomButton>
@@ -168,4 +169,4 @@ const UpdateProxyPage = () => {
   );
 };
 
-export default UpdateProxyPage;
+export default UpdateMediaTypePage;
