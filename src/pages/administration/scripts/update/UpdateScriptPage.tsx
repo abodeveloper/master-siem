@@ -1,12 +1,12 @@
 import { Col, Row } from 'antd';
 import ApiService from 'api/ApiService';
-import { MediaTypeMethods } from 'api/Methods';
+import { ScriptMethods } from 'api/Methods';
 import CustomBreadCrumb from 'components/atoms/custom-breadcrumb/CustomBreadCrumb';
 import CustomButton from 'components/atoms/custom-button/CustomButton';
 import CustomModalConfirm from 'components/molecules/custom-modal-confirm/CustomModalConfirm';
 import CustomTitle from 'components/molecules/custom-title/CustomTitle';
 import FormWrapper from 'components/molecules/form-wrapper/FormWrapper';
-import { ProxyFormInterface } from 'interfaces/api/proxy.interface';
+import { ScriptFormInterface } from 'interfaces/api/script.interface';
 import { get, isArray, isEmpty } from 'lodash';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -20,7 +20,7 @@ import MainHostForm from '../forms/MainForm';
 
 const StyledPage = styled.div``;
 
-const UpdateMediaTypePage = () => {
+const UpdateScriptPage = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [isClone, setIsClone] = useState<boolean>(false);
@@ -29,12 +29,13 @@ const UpdateMediaTypePage = () => {
   const { id } = useParams();
 
   const updateElementState = useQuery({
-    queryKey: ['medai-type', id],
+    queryKey: ['script', id],
     queryFn: () =>
-      ApiService.AnyRequest(MediaTypeMethods.mediaTypeGet, {
-        mediatypeids: id,
-        selectMessageTemplates: 'extend',
-        selectUsers: 'extend'
+      ApiService.AnyRequest(ScriptMethods.scriptGet, {
+        scriptids: id,
+        selectGroups: 'extend',
+        selectHosts: 'extend',
+        selectActions: 'extend'
       }),
     select: (response) => {
       if (isArray(response) && !isEmpty(response)) {
@@ -46,11 +47,11 @@ const UpdateMediaTypePage = () => {
 
   const mutationDelete = useMutation({
     mutationFn: (value: string | number | undefined) =>
-      ApiService.AnyRequest(MediaTypeMethods.mediaTypeDelete, [value]),
+      ApiService.AnyRequest(ScriptMethods.scriptDelete, [value]),
     onSuccess: () => {
       scrollToTop();
-      handleSuccessNotification(t('Media type deleted !') as string);
-      navigate('/administration/media-types');
+      handleSuccessNotification(t('Script deleted !') as string);
+      navigate('/administration/scripts');
     },
     onError: (error: unknown) => {
       scrollToTop();
@@ -63,12 +64,12 @@ const UpdateMediaTypePage = () => {
   };
 
   const mutationClone = useMutation({
-    mutationFn: (values: ProxyFormInterface) =>
-      ApiService.AnyRequest(MediaTypeMethods.mediaTypeCreate, values),
+    mutationFn: (values: ScriptFormInterface) =>
+      ApiService.AnyRequest(ScriptMethods.scriptCreate, values),
     onSuccess: () => {
       scrollToTop();
-      handleSuccessNotification(t('Media type created !') as string);
-      navigate('/administration/media-types');
+      handleSuccessNotification(t('Script created !') as string);
+      navigate('/administration/scripts');
     },
     onError: (error: unknown) => {
       scrollToTop();
@@ -77,12 +78,12 @@ const UpdateMediaTypePage = () => {
   });
 
   const mutationUpdate = useMutation({
-    mutationFn: (values: ProxyFormInterface) =>
-      ApiService.AnyRequest(MediaTypeMethods.mediaTypeUpdate, { mediatypeid: id, ...values }),
+    mutationFn: (values: ScriptFormInterface) =>
+      ApiService.AnyRequest(ScriptMethods.scriptUpdate, { scriptid: id, ...values }),
     onSuccess: () => {
       scrollToTop();
-      handleSuccessNotification(t('Media type updated !') as string);
-      navigate('/administration/media-types');
+      handleSuccessNotification(t('Script updated !') as string);
+      navigate('/administration/scripts');
       // if (formReset) {
       //   formReset();
       // }
@@ -93,7 +94,7 @@ const UpdateMediaTypePage = () => {
     }
   });
 
-  const handleSubmit = async (values: ProxyFormInterface, handleReset: () => void) => {
+  const handleSubmit = async (values: ScriptFormInterface, handleReset: () => void) => {
     setFormReset(() => handleReset);
     const { uuid, ...rest } = values;
     if (!isClone) {
@@ -114,8 +115,8 @@ const UpdateMediaTypePage = () => {
         <Col span={24}>
           <CustomTitle>
             {!isClone
-              ? t('Update media type', { ns: 'monitoring' })
-              : t('New media type', { ns: 'monitoring' })}
+              ? t('Update script', { ns: 'monitoring' })
+              : t('New script', { ns: 'monitoring' })}
           </CustomTitle>
         </Col>
         <Col span={24}>
@@ -135,7 +136,7 @@ const UpdateMediaTypePage = () => {
                   <CustomButton
                     htmlType="button"
                     onClick={() => {
-                      navigate('/administration/media-types');
+                      navigate('/administration/scripts');
                     }}>
                     {t('Cancel')}
                   </CustomButton>
@@ -169,4 +170,4 @@ const UpdateMediaTypePage = () => {
   );
 };
 
-export default UpdateMediaTypePage;
+export default UpdateScriptPage;

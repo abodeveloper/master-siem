@@ -173,10 +173,10 @@ const UpdateMediaTypePage = lazy(
 
 const ScriptsPage = lazy(() => import('pages/administration/scripts/ScriptsPage'));
 const CreateScriptPage = lazy(
-  () => import('pages/administration/media-types/create/CreateMediaTypePage')
+  () => import('pages/administration/scripts/create/CreateScriptPage')
 );
 const UpdateScriptPage = lazy(
-  () => import('pages/administration/media-types/update/UpdateMediaTypePage')
+  () => import('pages/administration/scripts/update/UpdateScriptPage')
 );
 
 const UserRolesPage = lazy(() => import('pages/administration/user-roles/UserRolesPage'));

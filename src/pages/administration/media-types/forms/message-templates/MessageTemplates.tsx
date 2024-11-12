@@ -1,7 +1,7 @@
 import { Button, Flex, Modal, Table } from 'antd';
 import CustomButton from 'components/atoms/custom-button/CustomButton';
 import { t } from 'i18next';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { getLabelFromValue } from 'utils/helper';
 import TemplateForm from './TemplateForm';
 
@@ -187,11 +187,15 @@ Device service uptime: {DISCOVERY.SERVICE.UPTIME}`
     }
   ];
 
-
   useEffect(() => {
     const updatedData = [...data];
     setValue('message_templates', updatedData);
   }, [data]);
+
+  const filteredOptions = useMemo(
+    () => MESSAGE_TYPE_OPTIONS.filter((item) => !data.some((d) => d.type === item.value)),
+    [MESSAGE_TYPE_OPTIONS, data]
+  );
 
   return (
     <Flex vertical gap={'large'}>
@@ -220,7 +224,7 @@ Device service uptime: {DISCOVERY.SERVICE.UPTIME}`
           readOnly={false}
           onSubmit={handleSubmit}
           onCancel={closeAddModal}
-          MESSAGE_TYPE_OPTIONS={MESSAGE_TYPE_OPTIONS}
+          MESSAGE_TYPE_OPTIONS={filteredOptions}
         />
       </Modal>
     </Flex>

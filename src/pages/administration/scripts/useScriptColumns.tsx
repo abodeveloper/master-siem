@@ -20,43 +20,6 @@ export const useScriptColumns = ({ defaultFilters, refetch }: any): ColumnsType 
     setFilters(defaultFilters);
   }, [search]);
 
-  const getDetailsHtml = (item: any) => {
-    switch (item.type) {
-      case '0':
-        return (
-          <>
-            {item.smtp_server && (
-              <Typography.Text>SMTP server: {`"${item.smtp_server}"`}</Typography.Text>
-            )}
-            {item.smtp_helo && (
-              <Typography.Text>SMTP helo: {`"${item.smtp_helo}"`}</Typography.Text>
-            )}
-            {item.smtp_email && (
-              <Typography.Text>SMTP email: {`"${item.smtp_email}"`}</Typography.Text>
-            )}
-          </>
-        );
-      case '1':
-        return (
-          <>
-            {item.exec_path && (
-              <Typography.Text>Script name: {`"${item.exec_path}"`}</Typography.Text>
-            )}
-          </>
-        );
-      case '2':
-        return (
-          <>
-            {item.gsm_modem && (
-              <Typography.Text>GSM modem: {`"${item.gsm_modem}"`}</Typography.Text>
-            )}
-          </>
-        );
-      default:
-        return null;
-    }
-  };
-
   const getActionsHtml = (actions: any, mediatypeid: string) => {
     if (!actions || actions.length === 0) {
       return null;
@@ -82,10 +45,6 @@ export const useScriptColumns = ({ defaultFilters, refetch }: any): ColumnsType 
       console.log('Error updating media type status:', error);
     }
   });
-
-  const handleToggleProxyStatus = (mediatypeid: string, status: string) => {
-    changeStatusMutate.mutate({ mediatypeid, status: status === '1' ? '0' : '1' });
-  };
 
   return useMemo(
     () => [
@@ -185,8 +144,10 @@ export const useScriptColumns = ({ defaultFilters, refetch }: any): ColumnsType 
       },
       {
         title: t('User group', { ns: 'administration' }),
-        dataIndex: 'usrgrpid',
-        render: (value) => <div>{value == '0' ? t('All', { ns: 'administration' }) : ''}</div>
+        dataIndex: 'usrgrp',
+        render: (value: object | null) => (
+          <div>{value == null ? t('All', { ns: 'administration' }) : get(value, 'name')}</div>
+        )
       },
       {
         title: t('Host group', { ns: 'administration' }),
