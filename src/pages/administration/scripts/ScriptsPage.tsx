@@ -42,7 +42,7 @@ const ScriptsPage = () => {
   const defaultFilters = {
     output: 'extend',
     selectGroups: 'extend',
-    selectActions: 'extend',
+    //selectActions: 'extend',
     selectHosts: 'extend',
 
     //filters

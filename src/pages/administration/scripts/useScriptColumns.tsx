@@ -92,11 +92,11 @@ export const useScriptColumns = ({ defaultFilters, refetch }: any): ColumnsType 
           }
         }
       },
-      {
-        title: t('Used in actions', { ns: 'administration' }),
-        dataIndex: 'actions',
-        render: (actions, item) => <div>{getActionsHtml(actions, item.mediatypeid)}</div>
-      },
+      // {
+      //   title: t('Used in actions', { ns: 'administration' }),
+      //   dataIndex: 'actions',
+      //   render: (actions, item) => <div>{getActionsHtml(actions, item.mediatypeid)}</div>
+      // },
       {
         title: t('Type', { ns: 'administration' }),
         dataIndex: 'type',
