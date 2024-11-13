@@ -33,6 +33,8 @@ type FilterFormData = {
   dns: string;
   port: string;
   status: string | number;
+  evaltype: string;
+  tags: { tag: string; value: string; operator: string }[];
 };
 
 const HostsPage = () => {
@@ -55,7 +57,11 @@ const HostsPage = () => {
       : null,
     templateids: searchParams.get('templateids')
       ? JSON.parse(String(searchParams.get('templateids')))
-      : null
+      : null,
+    evaltype: searchParams.get('evaltype') || '0',
+    tags: searchParams.get('tags')
+      ? JSON.parse(String(searchParams.get('tags')))
+      : [{ tag: '', value: '', operator: '0' }]
   };
 
   const defaultFilters = {
@@ -82,6 +88,21 @@ const HostsPage = () => {
       templateids: isEmpty(get(filterFields, 'templateids'))
         ? null
         : get(filterFields, 'templateids')
+    }),
+
+    ...(get(filterFields, 'tags') && {
+      tags:
+        get(filterFields, 'tags').filter(
+          (tag: { tag: string; value: string }) => tag.tag !== '' || tag.value !== ''
+        ).length > 0 // tag yoki value bo'sh bo'lmasligi kerak // faqat bo'sh emas elementlar qolsa
+          ? get(filterFields, 'tags').filter(
+              (tag: { tag: string; value: string }) => tag.tag !== '' || tag.value !== ''
+            ) // filtrlash
+          : null // agar bo'sh bo'lsa, null o'rnatiladi
+    }),
+
+    ...(get(filterFields, 'evaltype') && {
+      evaltype: get(filterFields, 'evaltype')
     }),
 
     search: {
@@ -220,7 +241,7 @@ const HostsPage = () => {
             onFinish={handleSubmit(onSubmit)}
             onReset={onReset}
             loading={isLoading}
-            disabled={isLoading || isRefetching}>
+            disabled={isLoading || isRefetching} width={600}>
             <FormProvider {...methods}>
               <FilterForm />
             </FormProvider>

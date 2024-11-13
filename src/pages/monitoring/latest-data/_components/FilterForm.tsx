@@ -7,6 +7,7 @@ import CustomSelect from 'components/form-elements/custom-select/CustomSelect';
 import useOptions from 'hooks/api/useOptions';
 import { Controller, useFieldArray, useFormContext } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
+import CustomRadioButtons from 'components/form-elements/custom-radio-buttons/CustomRadioButtons';
 
 const FilterForm = () => {
   const { t } = useTranslation();
@@ -100,7 +101,24 @@ const FilterForm = () => {
       </Col>
       <Col span={24}>
         <Form.Item label={t('Tags', { ns: 'monitoring' })} required={false}>
-          <Row gutter={[10, 10]}>
+          <Row gutter={[10, 20]}>
+            <Col span={24}>
+              <Form.Item required={true}>
+                <Controller
+                  name={'evaltype'}
+                  control={control}
+                  render={({ field }) => (
+                    <CustomRadioButtons
+                      {...field}
+                      options={[
+                        { label: t('And/Or'), value: '0' },
+                        { label: t('Or'), value: '2' }
+                      ]}
+                    />
+                  )}
+                />
+              </Form.Item>
+            </Col>
             {tagFields.map((item, index) => {
               return (
                 <React.Fragment key={`${JSON.stringify(item)}`}>

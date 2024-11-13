@@ -1,13 +1,15 @@
-import { Col, Form, Row } from 'antd';
+import { Col, Flex, Form, Row } from 'antd';
 import { HostGroupMethods, TemplateMethods } from 'api/Methods';
+import CustomButton from 'components/atoms/custom-button/CustomButton';
 import CustomCheckboxGroup from 'components/form-elements/custom-checkbox-group/CustomCheckboxGroup';
 import CustomInput from 'components/form-elements/custom-input/CustomInput';
 import CustomRadioButtons from 'components/form-elements/custom-radio-buttons/CustomRadioButtons';
 import CustomSelect from 'components/form-elements/custom-select/CustomSelect';
 import useOptions from 'hooks/api/useOptions';
 import useSeverity from 'hooks/options/useSeverity';
-import { Controller, useFormContext } from 'react-hook-form';
+import { Controller, useFieldArray, useFormContext } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
+import React from 'react';
 
 const FilterForm = () => {
   const { t } = useTranslation();
@@ -48,6 +50,42 @@ const FilterForm = () => {
     }
   ];
 
+  const {
+    fields: tagFields,
+    append: appendTag,
+    remove: removeTag
+  } = useFieldArray({
+    control,
+    name: 'tags'
+  });
+
+  const TAG_OPERATORS_OPTIONS = [
+    {
+      label: t('Exists'),
+      value: '4'
+    },
+    {
+      label: t('Equals'),
+      value: '1'
+    },
+    {
+      label: t('Contains'),
+      value: '0'
+    },
+    {
+      label: t('Does not exists'),
+      value: '5'
+    },
+    {
+      label: t('Does not equals'),
+      value: '3'
+    },
+    {
+      label: t('Does not contains'),
+      value: '2'
+    }
+  ];
+
   return (
     <Row gutter={[16, 16]}>
       <Col span={24}>
@@ -77,7 +115,7 @@ const FilterForm = () => {
           />
         </Form.Item>
       </Col>
-      <Col span={24}>
+      <Col span={12}>
         <Form.Item label={t('Name', { ns: 'monitoring' })} required={false}>
           <Controller
             name="name"
@@ -88,7 +126,7 @@ const FilterForm = () => {
           />
         </Form.Item>
       </Col>
-      <Col span={24}>
+      <Col span={12}>
         <Form.Item label={t('IP', { ns: 'monitoring' })} required={false}>
           <Controller
             name="ip"
@@ -99,7 +137,7 @@ const FilterForm = () => {
           />
         </Form.Item>
       </Col>
-      <Col span={24}>
+      <Col span={12}>
         <Form.Item label={t('DNS', { ns: 'monitoring' })} required={false}>
           <Controller
             name="dns"
@@ -110,7 +148,7 @@ const FilterForm = () => {
           />
         </Form.Item>
       </Col>
-      <Col span={24}>
+      <Col span={12}>
         <Form.Item label={t('Port', { ns: 'monitoring' })} required={false}>
           <Controller
             name="port"
@@ -160,6 +198,89 @@ const FilterForm = () => {
             control={control}
             render={({ field }) => <CustomCheckboxGroup {...field} options={SEVERITY_OPTIONS} />}
           />
+        </Form.Item>
+      </Col>
+      <Col span={24}>
+        <Form.Item label={t('Tags', { ns: 'monitoring' })} required={false}>
+          <Row gutter={[10, 20]}>
+            <Col span={24}>
+              <Form.Item required={true}>
+                <Controller
+                  name={'evaltype'}
+                  control={control}
+                  render={({ field }) => (
+                    <CustomRadioButtons
+                      {...field}
+                      options={[
+                        { label: t('And/Or'), value: '0' },
+                        { label: t('Or'), value: '2' }
+                      ]}
+                    />
+                  )}
+                />
+              </Form.Item>
+            </Col>
+            {tagFields.map((item, index) => {
+              return (
+                <React.Fragment key={`${JSON.stringify(item)}`}>
+                  <Col span={8}>
+                    <Form.Item required={true}>
+                      <Controller
+                        name={`tags.${index}.tag`}
+                        control={control}
+                        render={({ field }) => (
+                          <CustomInput {...field} placeholder={t('Tag', { ns: 'monitoring' })} />
+                        )}
+                      />
+                    </Form.Item>
+                  </Col>
+                  <Col span={6}>
+                    <Form.Item required={true}>
+                      <Controller
+                        name={`tags.${index}.operator`}
+                        control={control}
+                        render={({ field }) => (
+                          <CustomSelect options={TAG_OPERATORS_OPTIONS} {...field} />
+                        )}
+                      />
+                    </Form.Item>
+                  </Col>
+                  <Col span={6}>
+                    <Form.Item required={true}>
+                      <Controller
+                        name={`tags.${index}.value`}
+                        control={control}
+                        render={({ field }) => (
+                          <CustomInput {...field} placeholder={t('value', { ns: 'monitoring' })} />
+                        )}
+                      />
+                    </Form.Item>
+                  </Col>
+                  {tagFields.length !== 1 && (
+                    <Col span={4}>
+                      <Flex align="center" style={{ height: '100%' }}>
+                        <CustomButton
+                          style={{ width: ' 100%' }}
+                          danger
+                          size="small"
+                          onClick={() => removeTag(index)}>
+                          {t('Remove')}
+                        </CustomButton>
+                      </Flex>
+                    </Col>
+                  )}
+                </React.Fragment>
+              );
+            })}
+            <Col span={24}>
+              <CustomButton
+                type="primary"
+                size="small"
+                onClick={() => appendTag({ tag: '', value: '', operator: '0' })}>
+                {t('Add')}
+              </CustomButton>
+            </Col>
+          </Row>
         </Form.Item>
       </Col>
     </Row>

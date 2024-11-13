@@ -25,6 +25,8 @@ type FilterFormData = {
   hostids: string[];
   groupids: string[];
   name: string;
+  evaltype: string;
+  tags: { tag: string; value: string; operator: string }[];
 };
 
 const LatestDataPage = () => {
@@ -39,6 +41,7 @@ const LatestDataPage = () => {
       ? JSON.parse(String(searchParams.get('groupids')))
       : null,
     hostids: searchParams.get('hostids') ? JSON.parse(String(searchParams.get('hostids'))) : null,
+    evaltype: searchParams.get('evaltype') || '0',
     tags: searchParams.get('tags')
       ? JSON.parse(String(searchParams.get('tags')))
       : [{ tag: '', value: '', operator: '0' }]
@@ -70,7 +73,18 @@ const LatestDataPage = () => {
     }),
 
     ...(get(filterFields, 'tags') && {
-      tags: isEmpty(get(filterFields, 'tags')) ? null : get(filterFields, 'tags')
+      tags:
+        get(filterFields, 'tags').filter(
+          (tag: { tag: string; value: string }) => tag.tag !== '' || tag.value !== ''
+        ).length > 0 // tag yoki value bo'sh bo'lmasligi kerak // faqat bo'sh emas elementlar qolsa
+          ? get(filterFields, 'tags').filter(
+              (tag: { tag: string; value: string }) => tag.tag !== '' || tag.value !== ''
+            ) // filtrlash
+          : null // agar bo'sh bo'lsa, null o'rnatiladi
+    }),
+
+    ...(get(filterFields, 'evaltype') && {
+      evaltype: get(filterFields, 'evaltype')
     }),
 
     search: {
@@ -189,8 +203,7 @@ const LatestDataPage = () => {
             onReset={onReset}
             loading={isLoading}
             disabled={isLoading || isRefetching}
-            width={600}
-            >
+            width={600}>
             <FormProvider {...methods}>
               <FilterForm />
             </FormProvider>
