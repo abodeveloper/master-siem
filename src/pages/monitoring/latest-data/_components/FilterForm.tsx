@@ -1,9 +1,11 @@
-import { Col, Form, Row } from 'antd';
+import { Col, Flex, Form, Row } from 'antd';
+import React from 'react';
 import { HostGroupMethods, HostMethods } from 'api/Methods';
+import CustomButton from 'components/atoms/custom-button/CustomButton';
 import CustomInput from 'components/form-elements/custom-input/CustomInput';
 import CustomSelect from 'components/form-elements/custom-select/CustomSelect';
 import useOptions from 'hooks/api/useOptions';
-import { Controller, useFormContext } from 'react-hook-form';
+import { Controller, useFieldArray, useFormContext } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
 const FilterForm = () => {
@@ -24,6 +26,42 @@ const FilterForm = () => {
     params: {},
     options: { label: 'name', value: 'hostid' }
   });
+
+  const {
+    fields: tagFields,
+    append: appendTag,
+    remove: removeTag
+  } = useFieldArray({
+    control,
+    name: 'tags'
+  });
+
+  const TAG_OPERATORS_OPTIONS = [
+    {
+      label: t('Exists'),
+      value: '4'
+    },
+    {
+      label: t('Equals'),
+      value: '1'
+    },
+    {
+      label: t('Contains'),
+      value: '0'
+    },
+    {
+      label: t('Does not exists'),
+      value: '5'
+    },
+    {
+      label: t('Does not equals'),
+      value: '3'
+    },
+    {
+      label: t('Does not contains'),
+      value: '2'
+    }
+  ];
 
   return (
     <Row gutter={[16, 16]}>
@@ -58,6 +96,72 @@ const FilterForm = () => {
               <CustomSelect {...field} options={hostsOptions} mode="multiple" />
             )}
           />
+        </Form.Item>
+      </Col>
+      <Col span={24}>
+        <Form.Item label={t('Tags', { ns: 'monitoring' })} required={false}>
+          <Row gutter={[10, 10]}>
+            {tagFields.map((item, index) => {
+              return (
+                <React.Fragment key={`${JSON.stringify(item)}`}>
+                  <Col span={8}>
+                    <Form.Item required={true}>
+                      <Controller
+                        name={`tags.${index}.tag`}
+                        control={control}
+                        render={({ field }) => (
+                          <CustomInput {...field} placeholder={t('Tag', { ns: 'monitoring' })} />
+                        )}
+                      />
+                    </Form.Item>
+                  </Col>
+                  <Col span={6}>
+                    <Form.Item required={true}>
+                      <Controller
+                        name={`tags.${index}.operator`}
+                        control={control}
+                        render={({ field }) => (
+                          <CustomSelect options={TAG_OPERATORS_OPTIONS} {...field} />
+                        )}
+                      />
+                    </Form.Item>
+                  </Col>
+                  <Col span={6}>
+                    <Form.Item required={true}>
+                      <Controller
+                        name={`tags.${index}.value`}
+                        control={control}
+                        render={({ field }) => (
+                          <CustomInput {...field} placeholder={t('value', { ns: 'monitoring' })} />
+                        )}
+                      />
+                    </Form.Item>
+                  </Col>
+                  {tagFields.length !== 1 && (
+                    <Col span={4}>
+                      <Flex align="center" style={{ height: '100%' }}>
+                        <CustomButton
+                          style={{ width: ' 100%' }}
+                          danger
+                          size="small"
+                          onClick={() => removeTag(index)}>
+                          {t('Remove')}
+                        </CustomButton>
+                      </Flex>
+                    </Col>
+                  )}
+                </React.Fragment>
+              );
+            })}
+            <Col span={24}>
+              <CustomButton
+                type="primary"
+                size="small"
+                onClick={() => appendTag({ tag: '', value: '', operator: '0' })}>
+                {t('Add')}
+              </CustomButton>
+            </Col>
+          </Row>
         </Form.Item>
       </Col>
     </Row>

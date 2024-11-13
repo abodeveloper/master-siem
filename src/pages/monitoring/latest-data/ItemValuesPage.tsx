@@ -1,16 +1,21 @@
 import { RiDashboard3Fill } from '@remixicon/react';
-import { Card, Col, Flex, Row, Tabs } from 'antd';
+import { Card, Col, Flex, Form, Row, Tabs } from 'antd';
 import ApiService from 'api/ApiService';
 import CustomBreadCrumb from 'components/atoms/custom-breadcrumb/CustomBreadCrumb';
 import CustomTabs from 'components/atoms/custom-tabs/CustomTabs';
 import CustomDateRangePicker from 'components/form-elements/custom-date-range-picker/CustomDateRangePicker';
+import CustomInputNumber from 'components/form-elements/custom-input-number/CustomInputNumber';
+import CustomInput from 'components/form-elements/custom-input/CustomInput';
 import CustomDataTable from 'components/molecules/custom-data-table/CustomDataTable';
+import CustomFilterDrawer from 'components/molecules/custom-filter-drawer/CustomFilterDrawer';
 import CustomTitle from 'components/molecules/custom-title/CustomTitle';
+import FilterButton from 'components/molecules/filter-button/FilterButton';
 import ItemGraph from 'components/siem-graphs/ItemGraph';
 import dayjs, { Dayjs } from 'dayjs';
 import useItemData from 'hooks/api/useItemData';
 import { get, isEmpty } from 'lodash';
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { Controller, FormProvider, useForm, useFormContext } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { useQuery } from 'react-query';
 import { NavLink, useLocation, useParams, useSearchParams } from 'react-router-dom';
@@ -23,6 +28,11 @@ import { formatDateTime } from 'utils/time-formatter';
 
 const StyledPage = styled.div``;
 
+type FilterFormData = {
+  value: string;
+  all_limit: string;
+};
+
 const ItemValuesPage = () => {
   const { t } = useTranslation();
   const { id } = useParams();
@@ -30,6 +40,7 @@ const ItemValuesPage = () => {
     settings: { period_default }
   } = useSettingsStore();
 
+  const [filterOpen, setFilterOpen] = useState(false);
   const { search } = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -47,6 +58,8 @@ const ItemValuesPage = () => {
   );
 
   const filterFields = {
+    value: searchParams.get('value') || '',
+    all_limit: searchParams.get('all_limit') || '',
     time_from: searchParams.get('time_from')
       ? String(searchParams.get('time_from'))
       : String(getUnixTimeFromInterval(period_default)),
@@ -69,6 +82,16 @@ const ItemValuesPage = () => {
       time_till: isEmpty(get(filterFields, 'time_till'))
         ? null
         : Number(get(filterFields, 'time_till'))
+    }),
+
+    search: {
+      ...(get(filterFields, 'value') && {
+        value: get(filterFields, 'value')
+      })
+    },
+
+    ...(get(filterFields, 'all_limit') && {
+      all_limit: get(filterFields, 'all_limit')
     }),
 
     // pagination
@@ -101,6 +124,48 @@ const ItemValuesPage = () => {
   useEffect(() => {
     refetch();
   }, [search]);
+
+  const methods = useForm<FilterFormData>({
+    defaultValues: filterFields as Partial<FilterFormData>
+  });
+
+  const { handleSubmit, reset } = methods;
+
+  useEffect(() => {
+    reset(filterFields);
+  }, [search]);
+
+  const onReset = () => {
+    setSearchParams((params) => {
+      // Create a new URLSearchParams object to preserve only necessary parameters
+      const preservedParams = new URLSearchParams();
+
+      // Preserve the 'page' parameter if it exists
+      if (params.has('page')) {
+        preservedParams.set('page', String(params.get('page')));
+      }
+
+      // Preserve the 'limit' parameter or set it to the default value
+      preservedParams.set('limit', params.get('limit') || String(config.DEFAULT_PAGE_SIZE));
+
+      return preservedParams;
+    });
+    reset();
+  };
+
+  const onSubmit = async (values: FilterFormData): Promise<void> => {
+    for (const [key, value] of Object.entries(values)) {
+      if (value !== undefined && value !== null) {
+        if (Array.isArray(value)) {
+          searchParams.set(key, JSON.stringify(value));
+        } else {
+          searchParams.set(key, String(value));
+        }
+      }
+    }
+    searchParams.set('page', '1');
+    setSearchParams(searchParams);
+  };
 
   const DATA_COLUMNS = useMemo(
     () => [
@@ -205,6 +270,7 @@ const ItemValuesPage = () => {
                 ]}
                 onChange={handleDateChange}
               />
+              <FilterButton onClick={() => setFilterOpen(true)} />
             </Flex>
           </Flex>
         </Col>
@@ -236,6 +302,17 @@ const ItemValuesPage = () => {
                   total: TOTAL_COUNT
                 }}
               />
+              <CustomFilterDrawer
+                open={filterOpen}
+                onClose={() => setFilterOpen(false)}
+                onFinish={handleSubmit(onSubmit)}
+                onReset={onReset}
+                loading={isLoading}
+                disabled={isLoading || isRefetching}>
+                <FormProvider {...methods}>
+                  <FilterForm value_type={item_value_type} />
+                </FormProvider>
+              </CustomFilterDrawer>
             </Tabs.TabPane>
           </CustomTabs>
         </Col>
@@ -245,3 +322,37 @@ const ItemValuesPage = () => {
 };
 
 export default ItemValuesPage;
+
+const FilterForm = ({ value_type }: { value_type: string }) => {
+  const { t } = useTranslation();
+  const {
+    control,
+    formState: { errors }
+  } = useFormContext();
+
+  return (
+    <Row gutter={[16, 16]}>
+      {(value_type === '1' || value_type === '2' || value_type === '4') && (
+        <Col span={24}>
+          <Form.Item label={t('Value', { ns: 'monitoring' })} required={false}>
+            <Controller
+              name="value"
+              control={control}
+              render={({ field }) => <CustomInput {...field} />}
+            />
+          </Form.Item>
+        </Col>
+      )}
+
+      <Col span={24}>
+        <Form.Item label={t('Limit', { ns: 'monitoring' })} required={false}>
+          <Controller
+            name="all_limit"
+            control={control}
+            render={({ field }) => <CustomInputNumber {...field} />}
+          />
+        </Form.Item>
+      </Col>
+    </Row>
+  );
+};

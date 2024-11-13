@@ -38,7 +38,10 @@ const LatestDataPage = () => {
     groupids: searchParams.get('groupids')
       ? JSON.parse(String(searchParams.get('groupids')))
       : null,
-    hostids: searchParams.get('hostids') ? JSON.parse(String(searchParams.get('hostids'))) : null
+    hostids: searchParams.get('hostids') ? JSON.parse(String(searchParams.get('hostids'))) : null,
+    tags: searchParams.get('tags')
+      ? JSON.parse(String(searchParams.get('tags')))
+      : [{ tag: '', value: '', operator: '0' }]
   };
 
   const { data: hostidsData } = useQuery({
@@ -64,6 +67,10 @@ const LatestDataPage = () => {
     hostids: hostidsData,
     ...(get(filterFields, 'hostids') && {
       hostids: isEmpty(get(filterFields, 'hostids')) ? null : get(filterFields, 'hostids')
+    }),
+
+    ...(get(filterFields, 'tags') && {
+      tags: isEmpty(get(filterFields, 'tags')) ? null : get(filterFields, 'tags')
     }),
 
     search: {
@@ -181,7 +188,9 @@ const LatestDataPage = () => {
             onFinish={handleSubmit(onSubmit)}
             onReset={onReset}
             loading={isLoading}
-            disabled={isLoading || isRefetching}>
+            disabled={isLoading || isRefetching}
+            width={600}
+            >
             <FormProvider {...methods}>
               <FilterForm />
             </FormProvider>
