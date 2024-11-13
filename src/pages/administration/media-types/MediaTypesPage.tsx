@@ -25,7 +25,7 @@ const StyledPage = styled.div``;
 
 type FilterFormData = {
   name: string;
-  status: string | number;
+  status: string;
 };
 
 const MediaTypesPage = () => {
@@ -36,7 +36,7 @@ const MediaTypesPage = () => {
 
   const filterFields = {
     name: searchParams.get('name') || '',
-    status: searchParams.get('status') ? JSON.parse(String(searchParams.get('status'))) : '-1'
+    status: searchParams.get('status') ? searchParams.get('status') : '-1'
   };
 
   const defaultFilters = {
@@ -54,7 +54,7 @@ const MediaTypesPage = () => {
 
     filter: {
       ...(get(filterFields, 'status') &&
-        get(filterFields, 'status') != -1 && {
+        get(filterFields, 'status') !== '-1' && {
           status: get(filterFields, 'status')
         })
     },

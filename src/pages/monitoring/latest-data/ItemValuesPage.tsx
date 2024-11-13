@@ -182,6 +182,8 @@ const ItemValuesPage = () => {
     filterFields
   );
 
+  const item_value_type = get(itemData[0], 'value_type');
+
   return (
     <StyledPage>
       <Row gutter={[14, 14]}>
@@ -211,11 +213,17 @@ const ItemValuesPage = () => {
         </Col>
         <Col span={24} style={{ marginTop: '20px' }}>
           <CustomTabs activeKey={activeTab} onChange={handleTabChange}>
-            <Tabs.TabPane tab={t('Graph', { ns: 'monitoring' })} key="1">
-              <Card>
-                <ItemGraph data={itemValueData} gridHeight={400} isLoading={itemValueDataLoading} />
-              </Card>
-            </Tabs.TabPane>
+            {(item_value_type === '0' || item_value_type === '3') && (
+              <Tabs.TabPane tab={t('Graph', { ns: 'monitoring' })} key="1">
+                <Card>
+                  <ItemGraph
+                    data={itemValueData}
+                    gridHeight={400}
+                    isLoading={itemValueDataLoading}
+                  />
+                </Card>
+              </Tabs.TabPane>
+            )}
             <Tabs.TabPane tab={t('Values', { ns: 'monitoring' })} key="2">
               <CustomDataTable
                 rowKey={'clock'}

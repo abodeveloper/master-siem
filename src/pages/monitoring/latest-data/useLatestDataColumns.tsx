@@ -80,11 +80,19 @@ export const useLatestDataColumns = ({ defaultFilters }: any): ColumnsType => {
       {
         title: <Trans ns="monitoring"></Trans>,
         dataIndex: 'name',
-        render: (name, row) => (
-          <Link to={`/monitoring/latest-data/${get(row, 'itemid')}?activeTab=1`}>
-            <Trans ns="monitoring">Graph</Trans>
-          </Link>
-        )
+        render: (name, row) => {
+          const value_type = get(row, 'value_type');
+
+          if (value_type == '0' || value_type == '3') {
+            return (
+              <Link to={`/monitoring/latest-data/${get(row, 'itemid')}?activeTab=1`}>
+                <Trans ns="monitoring">Graph</Trans>
+              </Link>
+            );
+          } else {
+            return null;
+          }
+        }
       },
       {
         title: <Trans ns="monitoring">Info</Trans>,

@@ -25,7 +25,7 @@ const StyledPage = styled.div``;
 
 type FilterFormData = {
   name: string;
-  scope: string | number;
+  scope: string;
 };
 
 const ScriptsPage = () => {
@@ -36,7 +36,7 @@ const ScriptsPage = () => {
 
   const filterFields = {
     name: searchParams.get('name') || '',
-    scope: searchParams.get('scope') ? JSON.parse(String(searchParams.get('scope'))) : '-1'
+    scope: searchParams.get('scope') ? searchParams.get('scope') : '-1'
   };
 
   const defaultFilters = {
