@@ -23,7 +23,7 @@ import useSettingsStore from 'store/useSettingsStore';
 import styled from 'styled-components';
 import config from 'utils/config';
 import { findSortOrderIndex, getUnixTimeFromInterval } from 'utils/helper';
-import { renderItemWithLoading } from 'utils/helper-return-tsx';
+import { formatString, renderItemWithLoading } from 'utils/helper-return-tsx';
 import { formatDateTime } from 'utils/time-formatter';
 
 const StyledPage = styled.div``;
@@ -167,6 +167,8 @@ const ItemValuesPage = () => {
     setSearchParams(searchParams);
   };
 
+  const item_value_type = get(itemData[0], 'value_type');
+
   const DATA_COLUMNS = useMemo(
     () => [
       {
@@ -182,14 +184,19 @@ const ItemValuesPage = () => {
       {
         title: t('Value', { ns: 'monitoring' }),
         dataIndex: 'value',
-        render: (value: string, row: any) => (
-          <>
-            {value} {get(itemData[0], 'units')}
-          </>
-        )
+        render: (value: string) => {
+          if (item_value_type == '0' || item_value_type == '3') {
+            return (
+              <>
+                {value} {get(itemData[0], 'units')}
+              </>
+            );
+          }
+          return <>{formatString(value)}</>;
+        }
       }
     ],
-    [search]
+    [search, itemData, item_value_type]
   );
 
   const BREADCRUMB_ITEMS = useMemo(
@@ -246,8 +253,6 @@ const ItemValuesPage = () => {
     60,
     filterFields
   );
-
-  const item_value_type = get(itemData[0], 'value_type');
 
   return (
     <StyledPage>

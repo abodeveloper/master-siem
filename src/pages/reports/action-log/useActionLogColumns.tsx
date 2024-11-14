@@ -4,6 +4,7 @@ import { get } from 'lodash';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router-dom';
+import { formatString } from 'utils/helper-return-tsx';
 import { formatDateTime } from 'utils/time-formatter';
 
 type ColumnsType = TableProps['columns'];
@@ -57,23 +58,8 @@ export const useActionLogColumns = ({ defaultFilters }: any): ColumnsType => {
       {
         title: t('Message', { ns: 'reports' }),
         dataIndex: 'message',
-        render: (message, row) => {
-          const problemString = message;
-
-          const lines = problemString.split('\r\n');
-
-          return (
-            <div>
-              <Typography.Title level={5}>{t('Subject:')}</Typography.Title>
-              <p>{get(row, 'subject', '').replaceAll(/Zabbix|ZABBIX|zabbix/g, 'SIEM')}</p>
-              <Typography.Title level={5}>{t('Message:')}</Typography.Title>
-              <div>
-                {lines?.map((line: any, index: number) => (
-                  <p key={index}>{line.replaceAll(/Zabbix|ZABBIX|zabbix/g, 'SIEM')}</p>
-                ))}
-              </div>
-            </div>
-          );
+        render: (message) => {
+          return <Typography.Text>{formatString(message)}</Typography.Text>;
         }
       },
       {

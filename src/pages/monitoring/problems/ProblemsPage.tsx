@@ -58,6 +58,7 @@ const ProblemsPage = () => {
     output: 'extend',
     selectHosts: 'extend',
     selectTags: 'extend',
+    selectTriggers: 'extend',
     selectInheritedTags: 'extend',
 
     ...(get(filterFields, 'recent') && {

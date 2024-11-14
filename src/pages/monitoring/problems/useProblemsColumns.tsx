@@ -3,7 +3,7 @@ import useSeverityInfo from 'hooks/helpers/useSeverityInfo';
 import { get } from 'lodash';
 import { useEffect, useMemo, useState } from 'react';
 import { Trans } from 'react-i18next';
-import { useLocation } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
 import { findSortOrderIndex } from 'utils/helper';
 import { durationCounter, formatDateTime } from 'utils/time-formatter';
 
@@ -31,7 +31,11 @@ export const useProblemsColumns = ({ defaultFilters }: any): ColumnsType => {
           | 'descend'
           | undefined,
         // sortOrder: `${findSortOrderIndex('clock', filters)}` as 'ascend' | 'descend' | undefined,
-        render: (clock) => <>{formatDateTime(clock)}</>
+        render: (clock, row) => (
+          <NavLink to={`/monitoring/problems/${get(row, 'eventid')}/${get(row, 'objectid')}`}>
+            {formatDateTime(clock)}
+          </NavLink>
+        )
       },
       {
         title: <Trans ns="monitoring">Severity</Trans>,

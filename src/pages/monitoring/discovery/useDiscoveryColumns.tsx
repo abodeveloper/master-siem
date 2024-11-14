@@ -32,8 +32,8 @@ export const useDiscoveoryColumns = ({ defaultFilters }: any): ColumnsType => {
       },
       {
         title: t('Monitored host', { ns: 'monitoring' }),
-        dataIndex: 'dhosts',
-        render: (value) => <>{get(value[0], 'name')}</>
+        dataIndex: 'hosts',
+        render: (value) => <>{get(value[0], 'host')}</>
       },
       {
         title: t('IP', { ns: 'monitoring' }),

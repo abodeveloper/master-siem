@@ -20,6 +20,7 @@ const DashboardDetailPage = lazy(
   () => import('pages/monitoring/custom-dashboard/detail/DashboardDetailPage')
 );
 const ProblemsPage = lazy(() => import('pages/monitoring/problems/ProblemsPage'));
+const ProblemDetailsPage = lazy(() => import('pages/monitoring/problems/ProblemDetailsPage'));
 const LatestDataPage = lazy(() => import('pages/monitoring/latest-data/LatestDataPage'));
 const ItemValuesPage = lazy(() => import('pages/monitoring/latest-data/ItemValuesPage'));
 const MapsPage = lazy(() => import('pages/monitoring/maps/MapsPage'));
@@ -230,7 +231,10 @@ const Router = () => {
                   </Route>
                 </Route>
 
-                <Route path={'problems'} element={<ProblemsPage />} />
+                <Route path="problems">
+                  <Route index element={<ProblemsPage />} />
+                  <Route path={`:eventID/:triggerID`} element={<ProblemDetailsPage />} />
+                </Route>
 
                 <Route path="latest-data">
                   <Route index element={<LatestDataPage />} />
