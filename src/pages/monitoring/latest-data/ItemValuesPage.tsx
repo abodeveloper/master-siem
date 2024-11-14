@@ -2,10 +2,12 @@ import { RiDashboard3Fill } from '@remixicon/react';
 import { Card, Col, Flex, Form, Row, Tabs } from 'antd';
 import ApiService from 'api/ApiService';
 import CustomBreadCrumb from 'components/atoms/custom-breadcrumb/CustomBreadCrumb';
+import CustomButton from 'components/atoms/custom-button/CustomButton';
 import CustomTabs from 'components/atoms/custom-tabs/CustomTabs';
 import CustomDateRangePicker from 'components/form-elements/custom-date-range-picker/CustomDateRangePicker';
 import CustomInputNumber from 'components/form-elements/custom-input-number/CustomInputNumber';
 import CustomInput from 'components/form-elements/custom-input/CustomInput';
+import BackButton from 'components/molecules/back-button/BackButton';
 import CustomDataTable from 'components/molecules/custom-data-table/CustomDataTable';
 import CustomFilterDrawer from 'components/molecules/custom-filter-drawer/CustomFilterDrawer';
 import CustomTitle from 'components/molecules/custom-title/CustomTitle';
@@ -276,6 +278,7 @@ const ItemValuesPage = () => {
                 onChange={handleDateChange}
               />
               <FilterButton onClick={() => setFilterOpen(true)} />
+              <BackButton/>
             </Flex>
           </Flex>
         </Col>
