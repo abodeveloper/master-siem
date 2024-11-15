@@ -21,6 +21,8 @@ import { useLatestDataColumns } from './useLatestDataColumns';
 
 const StyledPage = styled.div``;
 
+const LOCAL_STORAGE_KEY_FILTER = 'monitoring-latest-data-filters';
+
 type FilterFormData = {
   hostids: string[];
   groupids: string[];
@@ -37,7 +39,7 @@ const LatestDataPage = () => {
 
   // Sahifa yuklanganda filterlarni localStorage dan o'qib olish
   useEffect(() => {
-    const savedFilters = localStorage.getItem('latestDataFilters');
+    const savedFilters = localStorage.getItem(LOCAL_STORAGE_KEY_FILTER);
     if (savedFilters) {
       const parsedFilters = JSON.parse(savedFilters);
       for (const [key, value] of Object.entries(parsedFilters)) {
@@ -141,7 +143,7 @@ const LatestDataPage = () => {
   }, [search]);
 
   const onReset = () => {
-    localStorage.removeItem('latestDataFilters');
+    localStorage.removeItem(LOCAL_STORAGE_KEY_FILTER);
     setSearchParams((params) => {
       const preservedParams = new URLSearchParams();
       if (params.has('page')) {
@@ -168,7 +170,7 @@ const LatestDataPage = () => {
     }
     searchParams.set('page', '1');
     setSearchParams(searchParams);
-    localStorage.setItem('latestDataFilters', JSON.stringify(filtersToSave));
+    localStorage.setItem(LOCAL_STORAGE_KEY_FILTER, JSON.stringify(filtersToSave));
   };
 
   const DATA_COLUMNS = useLatestDataColumns({ defaultFilters });
