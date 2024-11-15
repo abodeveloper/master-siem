@@ -2,7 +2,6 @@ import { RiDashboard3Fill } from '@remixicon/react';
 import { Card, Col, Flex, Form, Row, Tabs } from 'antd';
 import ApiService from 'api/ApiService';
 import CustomBreadCrumb from 'components/atoms/custom-breadcrumb/CustomBreadCrumb';
-import CustomButton from 'components/atoms/custom-button/CustomButton';
 import CustomTabs from 'components/atoms/custom-tabs/CustomTabs';
 import CustomDateRangePicker from 'components/form-elements/custom-date-range-picker/CustomDateRangePicker';
 import CustomInputNumber from 'components/form-elements/custom-input-number/CustomInputNumber';
@@ -29,6 +28,8 @@ import { formatString, renderItemWithLoading } from 'utils/helper-return-tsx';
 import { formatDateTime } from 'utils/time-formatter';
 
 const StyledPage = styled.div``;
+
+const LOCAL_STORAGE_KEY_FILTER = 'monitoring-item-values-filters';
 
 type FilterFormData = {
   value: string;
@@ -59,6 +60,19 @@ const ItemValuesPage = () => {
     }
   );
 
+  useEffect(() => {
+    const savedFilters = localStorage.getItem(LOCAL_STORAGE_KEY_FILTER);
+    if (savedFilters) {
+      const parsedFilters = JSON.parse(savedFilters);
+      for (const [key, value] of Object.entries(parsedFilters)) {
+        if (value !== undefined && value !== null) {
+          searchParams.set(key, Array.isArray(value) ? JSON.stringify(value) : String(value));
+        }
+      }
+      setSearchParams(searchParams);
+    }
+  }, []);
+
   const filterFields = {
     value: searchParams.get('value') || '',
     all_limit: searchParams.get('all_limit') || '',
@@ -69,6 +83,8 @@ const ItemValuesPage = () => {
       ? String(searchParams.get('time_till'))
       : String(dayjs().unix())
   };
+
+  console.log(filterFields);
 
   const defaultFilters = {
     output: 'extend',
@@ -138,35 +154,34 @@ const ItemValuesPage = () => {
   }, [search]);
 
   const onReset = () => {
+    localStorage.removeItem(LOCAL_STORAGE_KEY_FILTER);
     setSearchParams((params) => {
-      // Create a new URLSearchParams object to preserve only necessary parameters
       const preservedParams = new URLSearchParams();
-
-      // Preserve the 'page' parameter if it exists
       if (params.has('page')) {
         preservedParams.set('page', String(params.get('page')));
       }
-
-      // Preserve the 'limit' parameter or set it to the default value
       preservedParams.set('limit', params.get('limit') || String(config.DEFAULT_PAGE_SIZE));
-
       return preservedParams;
     });
     reset();
   };
 
   const onSubmit = async (values: FilterFormData): Promise<void> => {
+    const filtersToSave: Record<string, unknown> = {}; // Tipni yangiladik
     for (const [key, value] of Object.entries(values)) {
       if (value !== undefined && value !== null) {
         if (Array.isArray(value)) {
           searchParams.set(key, JSON.stringify(value));
+          filtersToSave[key] = value;
         } else {
           searchParams.set(key, String(value));
+          filtersToSave[key] = value;
         }
       }
     }
     searchParams.set('page', '1');
     setSearchParams(searchParams);
+    localStorage.setItem(LOCAL_STORAGE_KEY_FILTER, JSON.stringify(filtersToSave));
   };
 
   const item_value_type = get(itemData[0], 'value_type');
@@ -233,12 +248,25 @@ const ItemValuesPage = () => {
     dateStrings: [string, string]
   ) => {
     if (dates && !isEmpty(dates)) {
+      // Avvalgi saqlangan filtrlarni olish
+      const savedFilters = localStorage.getItem(LOCAL_STORAGE_KEY_FILTER);
+      const filtersToSave = savedFilters ? JSON.parse(savedFilters) : {};
+
+      // time_from va time_till uchun o'zgartirishlarni qo'shish
       if (dates[0]) {
-        searchParams.set('time_from', dates[0].toString());
+        const time_from = dates[0].toString();
+        searchParams.set('time_from', time_from);
+        filtersToSave.time_from = time_from;
       }
+
       if (dates[1]) {
-        searchParams.set('time_till', dates[1].toString());
+        const time_till = dates[1].toString();
+        searchParams.set('time_till', time_till);
+        filtersToSave.time_till = time_till;
       }
+
+      // Yangilangan filtrlarni localStorage'ga saqlash
+      localStorage.setItem(LOCAL_STORAGE_KEY_FILTER, JSON.stringify(filtersToSave));
     }
     setSearchParams(searchParams);
   };
@@ -267,7 +295,7 @@ const ItemValuesPage = () => {
             </CustomTitle>
             <Flex gap="middle">
               <CustomDateRangePicker
-                defaultValue={[
+                value={[
                   get(filterFields, 'time_from')
                     ? dayjs.unix(Number(get(filterFields, 'time_from')))
                     : null,
@@ -277,8 +305,9 @@ const ItemValuesPage = () => {
                 ]}
                 onChange={handleDateChange}
               />
+
               <FilterButton onClick={() => setFilterOpen(true)} />
-              <BackButton/>
+              <BackButton />
             </Flex>
           </Flex>
         </Col>
