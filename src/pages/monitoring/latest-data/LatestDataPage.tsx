@@ -1,6 +1,6 @@
 import { Col, Flex, Row } from 'antd';
 import ApiService from 'api/ApiService';
-import { HostMethods, ItemMethods, ProblemMethods } from 'api/Methods';
+import { HostMethods, ItemMethods } from 'api/Methods';
 import CustomBreadCrumb from 'components/atoms/custom-breadcrumb/CustomBreadCrumb';
 import CustomDataTable from 'components/molecules/custom-data-table/CustomDataTable';
 import CustomFilterDrawer from 'components/molecules/custom-filter-drawer/CustomFilterDrawer';
@@ -35,6 +35,20 @@ const LatestDataPage = () => {
   const { search } = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
 
+  // Sahifa yuklanganda filterlarni localStorage dan o'qib olish
+  useEffect(() => {
+    const savedFilters = localStorage.getItem('latestDataFilters');
+    if (savedFilters) {
+      const parsedFilters = JSON.parse(savedFilters);
+      for (const [key, value] of Object.entries(parsedFilters)) {
+        if (value !== undefined && value !== null) {
+          searchParams.set(key, Array.isArray(value) ? JSON.stringify(value) : String(value));
+        }
+      }
+      setSearchParams(searchParams);
+    }
+  }, []);
+
   const filterFields = {
     name: searchParams.get('name') || '',
     groupids: searchParams.get('groupids')
@@ -63,7 +77,6 @@ const LatestDataPage = () => {
     selectHosts: 'extend',
     selectTags: 'extend',
     selectInheritedTags: 'extend',
-
     ...(get(filterFields, 'groupids') && {
       groupids: isEmpty(get(filterFields, 'groupids')) ? null : get(filterFields, 'groupids')
     }),
@@ -71,33 +84,26 @@ const LatestDataPage = () => {
     ...(get(filterFields, 'hostids') && {
       hostids: isEmpty(get(filterFields, 'hostids')) ? null : get(filterFields, 'hostids')
     }),
-
     ...(get(filterFields, 'tags') && {
       tags:
         get(filterFields, 'tags').filter(
           (tag: { tag: string; value: string }) => tag.tag !== '' || tag.value !== ''
-        ).length > 0 // tag yoki value bo'sh bo'lmasligi kerak // faqat bo'sh emas elementlar qolsa
+        ).length > 0
           ? get(filterFields, 'tags').filter(
               (tag: { tag: string; value: string }) => tag.tag !== '' || tag.value !== ''
-            ) // filtrlash
-          : null // agar bo'sh bo'lsa, null o'rnatiladi
+            )
+          : null
     }),
-
     ...(get(filterFields, 'evaltype') && {
       evaltype: get(filterFields, 'evaltype')
     }),
-
     search: {
       ...(get(filterFields, 'name') && {
         name: get(filterFields, 'name')
       })
     },
-
-    //pagination
     page: searchParams.get('page') ? searchParams.get('page') : 1,
     limit: searchParams.get('limit') ? searchParams.get('limit') : config.DEFAULT_PAGE_SIZE,
-
-    // sort
     sortfield: searchParams.get('sortfield')
       ? JSON.parse(String(searchParams.get('sortfield')))
       : ['name'],
@@ -135,35 +141,34 @@ const LatestDataPage = () => {
   }, [search]);
 
   const onReset = () => {
+    localStorage.removeItem('latestDataFilters');
     setSearchParams((params) => {
-      // Create a new URLSearchParams object to preserve only necessary parameters
       const preservedParams = new URLSearchParams();
-
-      // Preserve the 'page' parameter if it exists
       if (params.has('page')) {
         preservedParams.set('page', String(params.get('page')));
       }
-
-      // Preserve the 'limit' parameter or set it to the default value
       preservedParams.set('limit', params.get('limit') || String(config.DEFAULT_PAGE_SIZE));
-
       return preservedParams;
     });
     reset();
   };
 
   const onSubmit = async (values: FilterFormData): Promise<void> => {
+    const filtersToSave: Record<string, unknown> = {}; // Tipni yangiladik
     for (const [key, value] of Object.entries(values)) {
       if (value !== undefined && value !== null) {
         if (Array.isArray(value)) {
           searchParams.set(key, JSON.stringify(value));
+          filtersToSave[key] = value;
         } else {
           searchParams.set(key, String(value));
+          filtersToSave[key] = value;
         }
       }
     }
     searchParams.set('page', '1');
     setSearchParams(searchParams);
+    localStorage.setItem('latestDataFilters', JSON.stringify(filtersToSave));
   };
 
   const DATA_COLUMNS = useLatestDataColumns({ defaultFilters });
