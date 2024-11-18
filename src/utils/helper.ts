@@ -3,6 +3,40 @@ import { get, set } from 'lodash';
 import { FieldErrors } from 'react-hook-form';
 import toast from 'services/notification/toast';
 
+export const syncFiltersToSearchParams = (
+  storedFilters: Record<string, any>,
+  searchParams: URLSearchParams,
+  setSearchParams: (params: URLSearchParams) => void
+) => {
+  if (storedFilters) {
+    Object.entries(storedFilters).forEach(([key, value]) => {
+      if (value !== undefined && value !== null && value !== '') {
+        searchParams.set(key, Array.isArray(value) ? JSON.stringify(value) : String(value));
+      }
+    });
+    setSearchParams(searchParams);
+  }
+};
+
+export const syncSearchParamsToFilters = (
+  search: string,
+  setPageFilters: (key: string, filters: Record<string, any>) => void,
+  pageKey: string
+) => {
+  const queryParams = new URLSearchParams(search);
+  const allParams: Record<string, string | string[]> = {};
+
+  queryParams.forEach((value, key) => {
+    try {
+      allParams[key] = value.startsWith('[') && value.endsWith(']') ? JSON.parse(value) : value;
+    } catch {
+      allParams[key] = value;
+    }
+  });
+
+  setPageFilters(pageKey, allParams);
+};
+
 export function scrollToTop() {
   window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
 }
@@ -127,7 +161,10 @@ export function getUnixTimeFromInterval(interval: string): number {
   return timestamp.unix();
 }
 
-export const getLabelFromValue = (options: { label: string; value: string }[], value: string): string => {
+export const getLabelFromValue = (
+  options: { label: string; value: string }[],
+  value: string
+): string => {
   const item = options.find((i) => i.value === value);
   return get(item, 'label', '');
 };

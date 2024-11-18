@@ -1,13 +1,13 @@
 import type { TimeRangePickerProps } from 'antd';
 import { DatePicker } from 'antd';
 import dayjs, { Dayjs } from 'dayjs';
-import React from 'react';
+import React, { useMemo, useState } from 'react';
 import styled from 'styled-components';
 
 const { RangePicker } = DatePicker;
 
 export interface CustomDateRangePickerProps extends TimeRangePickerProps {
-  showTime: boolean;
+  showTime?: boolean;
 }
 
 const StyledElement = styled(RangePicker)`
@@ -91,6 +91,13 @@ const CustomDateRangePicker: React.FC<CustomDateRangePickerProps> = ({
   onChange,
   ...rest
 }) => {
+  const [activePreset, setActivePreset] = useState<string | null>(null);
+
+  const onPresetClick = (label: string, value: [Dayjs, Dayjs]) => {
+    setActivePreset(label); // Aktiv presetni belgilash
+    console.log('Selected Preset:', label, value); // Kerak bo'lsa boshqa logikani qo'shish
+  };
+
   const onRangeChange = (dates: null | (Dayjs | null)[], dateStrings: [string, string]) => {
     if (onChange && dates) {
       const unixDates = dates.map((date) => (date ? date.unix() : null)) as [
@@ -101,12 +108,32 @@ const CustomDateRangePicker: React.FC<CustomDateRangePickerProps> = ({
     }
   };
 
+  const memoizedPresets = useMemo(
+    () =>
+      rangePresets.map((preset) => ({
+        ...preset,
+        label: (
+          <span
+            style={{
+              fontWeight: activePreset === preset.label ? 'bold' : 'normal',
+              textDecoration: activePreset === preset.label ? 'underline' : 'none',
+              cursor: 'pointer'
+            }}
+            onClick={() => onPresetClick(preset.label, preset.value)}>
+            {preset.label}
+          </span>
+        )
+      })),
+    [activePreset, rangePresets]
+  );
+
   return (
     <StyledElement
       showTime={showTime}
-      presets={rangePresets}
+      //presets={rangePresets}
       format={format}
       onChange={onRangeChange}
+      presets={memoizedPresets}
       {...rest}
     />
   );

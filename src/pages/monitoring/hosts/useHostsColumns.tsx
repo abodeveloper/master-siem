@@ -33,6 +33,8 @@ export const useHostsColumns = ({ defaultFilters }: any): ColumnsType => {
 
   const { t } = useTranslation();
 
+  const { getFilters, setPageFilters, clearFilters } = useFilterStore();
+
   useEffect(() => {
     setFilters(defaultFilters);
   }, [search]);
@@ -267,7 +269,11 @@ export const useHostsColumns = ({ defaultFilters }: any): ColumnsType => {
                   to={{
                     pathname: '/monitoring/latest-data',
                     search: `?hostids=${JSON.stringify([item.hostid])}`
-                  }}>
+                  }}
+                  onClick={() =>
+                    setPageFilters('monitoring-latest-data', {})
+                  }
+                  >
                   {t('Latest Data', { ns: 'monitoring' })} {items?.length}
                 </Link>
               )}
@@ -458,6 +464,7 @@ const SeverityButton = ({
 
 import { Modal } from 'antd';
 import CustomButton from 'components/atoms/custom-button/CustomButton';
+import useFilterStore from 'store/useFilterStore';
 
 const ScriptComponent = ({ hostid, name }: { hostid: string; name: string }) => {
   const { t } = useTranslation();

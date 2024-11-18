@@ -15,12 +15,13 @@ import { useQuery } from 'react-query';
 import { useLocation, useSearchParams } from 'react-router-dom';
 import styled from 'styled-components';
 import config from 'utils/config';
-import { paramsStrToObj } from 'utils/helper';
+import { paramsStrToObj, syncFiltersToSearchParams, syncSearchParamsToFilters } from 'utils/helper';
 import FilterForm from './_components/FilterForm';
 import ImportHosts from './_components/ImportHosts';
 import { useListBreadcrumbItems } from './breadcrumbs/useListBreadcrumbItems';
 import useFooterElements from './useFooterElements';
 import { useHostsColumns } from './useHostsColumns';
+import useFilterStore from 'store/useFilterStore';
 
 const StyledPage = styled.div``;
 
@@ -38,11 +39,25 @@ type FilterFormData = {
   tags: { tag: string; value: string; operator: string }[];
 };
 
+const PAGE_KEY = 'monitoring-hosts';
+
 const HostsPage = () => {
   const { t } = useTranslation();
   const [filterOpen, setFilterOpen] = useState(false);
   const { search } = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
+
+  const { getFilters, setPageFilters } = useFilterStore();
+  const storedFilters = getFilters(PAGE_KEY);
+
+  // Search Paramsdan filterlarni filter storega saqlash
+  useEffect(() => {
+    syncFiltersToSearchParams(storedFilters, searchParams, setSearchParams);
+  }, [storedFilters]);
+
+  useEffect(() => {
+    syncSearchParamsToFilters(search, setPageFilters, PAGE_KEY);
+  }, [searchParams]);
 
   const filterFields = {
     name: searchParams.get('name') || '',
@@ -171,17 +186,9 @@ const HostsPage = () => {
 
   const onReset = () => {
     setSearchParams((params) => {
-      // Create a new URLSearchParams object to preserve only necessary parameters
       const preservedParams = new URLSearchParams();
-
-      // Preserve the 'page' parameter if it exists
-      if (params.has('page')) {
-        preservedParams.set('page', String(params.get('page')));
-      }
-
-      // Preserve the 'limit' parameter or set it to the default value
+      preservedParams.set('page', '1');
       preservedParams.set('limit', params.get('limit') || String(config.DEFAULT_PAGE_SIZE));
-
       return preservedParams;
     });
     reset();
@@ -189,7 +196,7 @@ const HostsPage = () => {
 
   const onSubmit = async (values: FilterFormData): Promise<void> => {
     for (const [key, value] of Object.entries(values)) {
-      if (value !== undefined && value !== null) {
+      if (value !== undefined && value !== null && value !== '') {
         if (Array.isArray(value)) {
           searchParams.set(key, JSON.stringify(value));
         } else {

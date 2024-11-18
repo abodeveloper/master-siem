@@ -12,16 +12,15 @@ import { FormProvider, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { useQuery } from 'react-query';
 import { useLocation, useSearchParams } from 'react-router-dom';
+import useFilterStore from 'store/useFilterStore';
 import styled from 'styled-components';
 import config from 'utils/config';
-import { paramsStrToObj } from 'utils/helper';
+import { paramsStrToObj, syncFiltersToSearchParams, syncSearchParamsToFilters } from 'utils/helper';
 import FilterForm from './_components/FilterForm';
 import { useListBreadcrumbItems } from './breadcrumbs/useListBreadcrumbItems';
 import { useLatestDataColumns } from './useLatestDataColumns';
 
 const StyledPage = styled.div``;
-
-const LOCAL_STORAGE_KEY_FILTER = 'monitoring-latest-data-filters';
 
 type FilterFormData = {
   hostids: string[];
@@ -31,25 +30,25 @@ type FilterFormData = {
   tags: { tag: string; value: string; operator: string }[];
 };
 
+const PAGE_KEY = 'monitoring-latest-data';
+
 const LatestDataPage = () => {
   const { t } = useTranslation();
   const [filterOpen, setFilterOpen] = useState(false);
   const { search } = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
 
-  // Sahifa yuklanganda filterlarni localStorage dan o'qib olish
+  const { getFilters, setPageFilters } = useFilterStore();
+  const storedFilters = getFilters(PAGE_KEY);
+
+  // Search Paramsdan filterlarni filter storega saqlash
   useEffect(() => {
-    const savedFilters = localStorage.getItem(LOCAL_STORAGE_KEY_FILTER);
-    if (savedFilters) {
-      const parsedFilters = JSON.parse(savedFilters);
-      for (const [key, value] of Object.entries(parsedFilters)) {
-        if (value !== undefined && value !== null) {
-          searchParams.set(key, Array.isArray(value) ? JSON.stringify(value) : String(value));
-        }
-      }
-      setSearchParams(searchParams);
-    }
-  }, []);
+    syncFiltersToSearchParams(storedFilters, searchParams, setSearchParams);
+  }, [storedFilters]);
+
+  useEffect(() => {
+    syncSearchParamsToFilters(search, setPageFilters, PAGE_KEY);
+  }, [searchParams]);
 
   const filterFields = {
     name: searchParams.get('name') || '',
@@ -143,12 +142,12 @@ const LatestDataPage = () => {
   }, [search]);
 
   const onReset = () => {
-    localStorage.removeItem(LOCAL_STORAGE_KEY_FILTER);
     setSearchParams((params) => {
       const preservedParams = new URLSearchParams();
-      if (params.has('page')) {
-        preservedParams.set('page', String(params.get('page')));
-      }
+      // if (params.has('page')) {
+      //   preservedParams.set('page', String(params.get('page')));
+      // }
+      preservedParams.set('page', '1');
       preservedParams.set('limit', params.get('limit') || String(config.DEFAULT_PAGE_SIZE));
       return preservedParams;
     });
@@ -156,21 +155,14 @@ const LatestDataPage = () => {
   };
 
   const onSubmit = async (values: FilterFormData): Promise<void> => {
-    const filtersToSave: Record<string, unknown> = {}; // Tipni yangiladik
+    const filtersToSet = new URLSearchParams();
     for (const [key, value] of Object.entries(values)) {
       if (value !== undefined && value !== null) {
-        if (Array.isArray(value)) {
-          searchParams.set(key, JSON.stringify(value));
-          filtersToSave[key] = value;
-        } else {
-          searchParams.set(key, String(value));
-          filtersToSave[key] = value;
-        }
+        filtersToSet.set(key, Array.isArray(value) ? JSON.stringify(value) : String(value));
       }
     }
-    searchParams.set('page', '1');
-    setSearchParams(searchParams);
-    localStorage.setItem(LOCAL_STORAGE_KEY_FILTER, JSON.stringify(filtersToSave));
+    filtersToSet.set('page', '1');
+    setSearchParams(filtersToSet);
   };
 
   const DATA_COLUMNS = useLatestDataColumns({ defaultFilters });

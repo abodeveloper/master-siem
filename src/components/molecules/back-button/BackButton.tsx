@@ -8,18 +8,28 @@ import { useNavigate } from 'react-router-dom';
 // Define props interface
 interface MyButtonProps extends ButtonProps {
   label?: React.ReactNode;
+  path?: string;
 }
 
-const BackButton: React.FC<MyButtonProps> = ({ label, ...rest }) => {
+const BackButton: React.FC<MyButtonProps> = ({ label, path, ...rest }) => {
   const { t } = useTranslation();
-  const navigate = useNavigate();
 
   const title = label || t('Back', { ns: 'common' });
+
+  const navigate = useNavigate();
+
+  const goBack = () => {
+    if (path) {
+      navigate(path);
+    } else {
+      navigate(-1);
+    }
+  };
 
   return (
     <CustomButton
       icon={<ArrowLeftOutlined />}
-      onClick={() => navigate(-1)}
+      onClick={goBack}
       type="default"
       size="large"
       {...rest}>

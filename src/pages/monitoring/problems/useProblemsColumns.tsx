@@ -32,7 +32,7 @@ export const useProblemsColumns = ({ defaultFilters }: any): ColumnsType => {
           | undefined,
         // sortOrder: `${findSortOrderIndex('clock', filters)}` as 'ascend' | 'descend' | undefined,
         render: (clock, row) => (
-          <NavLink to={`/monitoring/problems/${get(row, 'eventid')}/${get(row, 'objectid')}`}>
+          <NavLink to={`/monitoring/problems/${get(row, 'eventid')}`}>
             {formatDateTime(clock)}
           </NavLink>
         )

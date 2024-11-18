@@ -9,8 +9,9 @@ import { get } from 'lodash';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useQuery } from 'react-query';
-import { useParams } from 'react-router-dom';
+import { NavLink, useParams } from 'react-router-dom';
 import styled from 'styled-components';
+import { formatString } from 'utils/helper-return-tsx';
 import { durationCounter, formatDateTime } from 'utils/time-formatter';
 import { useDetailBreadcrumbItems } from './breadcrumbs/useDetailBreadcrumbItems';
 
@@ -18,7 +19,7 @@ const StyledPage = styled.div``;
 
 const ProblemDetailsPage = () => {
   const { t } = useTranslation();
-  const { eventID, triggerID } = useParams();
+  const { eventID } = useParams();
 
   const params = {
     output: 'extend',
@@ -44,7 +45,7 @@ const ProblemDetailsPage = () => {
           return response[0];
         }
       },
-      enabled: !!triggerID && !!eventID
+      enabled: !!eventID
     }
   );
 
@@ -70,13 +71,14 @@ const ProblemDetailsPage = () => {
         <Col span={12}>
           <EventDetails data={itemData} isLoading={isLoading} />
         </Col>
-        <Col span={12}>
+        <Col span={24}>
           <Actions
             triggerid={get(itemData, 'objectid')}
+            eventid={get(itemData, 'eventid')}
             hostid={get(itemData, 'hosts[0].hostid')}
           />
         </Col>
-        <Col span={12}>
+        <Col span={24}>
           <EventList
             triggerid={get(itemData, 'objectid')}
             hostid={get(itemData, 'hosts[0].hostid')}
@@ -265,16 +267,27 @@ const EventDetails = ({ data, isLoading }: { data: any; isLoading?: boolean }) =
   );
 };
 
-const Actions = ({ triggerid, hostid }: { triggerid: string; hostid: string }) => {
+const Actions = ({
+  triggerid,
+  eventid,
+  hostid
+}: {
+  triggerid: string;
+  eventid: string;
+  hostid: string;
+}) => {
   const { t } = useTranslation();
 
   const { data, isLoading, isError, isSuccess, ...rest } = useQuery(
     ['actions-data', { triggerid, hostid }],
     () =>
-      ApiService.AnyRequest('action.get', {
-        //triggerids: triggerid,
-        //hostids: hostid,
-        selectHosts: 'extend'
+      ApiService.AnyRequest('alert.get', {
+        eventids: eventid,
+        objectids: triggerid,
+        hostids: hostid,
+        selectHosts: 'extend',
+        selectMediatypes: 'extend',
+        selectUsers: 'extend'
       }),
     {
       enabled: !!triggerid && !!hostid
@@ -288,31 +301,22 @@ const Actions = ({ triggerid, hostid }: { triggerid: string; hostid: string }) =
         dataIndex: 'clock',
         render: (clock: string) => <>{formatDateTime(clock)}</>
       },
+
       {
-        title: t('Type', { ns: 'monitoring' }),
-        dataIndex: 'mediatype'
+        title: t('User / Recipient', { ns: 'monitoring' }),
+        dataIndex: 'users',
+        render: (users: any[]) => <>{get(users[0], 'username')}</>
       },
       {
-        title: t('Action', { ns: 'monitoring' }),
-        dataIndex: ['alert', 'name'],
-        render: (value: string) => <>{value}</>
+        title: t('Media type', { ns: 'monitoring' }),
+        dataIndex: ['mediatypes'],
+        render: (value: any[]) => <>{get(value[0], 'name')}</>
       },
       {
-        title: t('Recipient', { ns: 'monitoring' }),
-        dataIndex: ['user'],
-        render: (user: object) => <>{get(user, 'username')}</>
-      },
-      {
-        title: t('Message', { ns: 'reports' }),
+        title: t('Message / Command', { ns: 'reports' }),
         dataIndex: 'message',
         render: (message: string, row: object) => {
-          
-
-          return (
-            <div>
-              
-            </div>
-          );
+          return <Typography.Text>{formatString(message)}</Typography.Text>;
         }
       },
       {
@@ -400,7 +404,11 @@ const EventList = ({ triggerid, hostid }: { triggerid: string; hostid: string })
       {
         title: t('Time', { ns: 'monitoring' }),
         dataIndex: 'clock',
-        render: (clock: string) => <>{formatDateTime(clock)}</>
+        render: (clock: string, row: object) => (
+          <NavLink to={`/monitoring/problems/${get(row, 'eventid')}`}>
+            {formatDateTime(clock)}
+          </NavLink>
+        )
       },
       {
         title: t('Duration', { ns: 'monitoring' }),

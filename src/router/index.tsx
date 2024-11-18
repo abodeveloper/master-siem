@@ -233,7 +233,7 @@ const Router = () => {
 
                 <Route path="problems">
                   <Route index element={<ProblemsPage />} />
-                  <Route path={`:eventID/:triggerID`} element={<ProblemDetailsPage />} />
+                  <Route path={`:eventID`} element={<ProblemDetailsPage />} />
                 </Route>
 
                 <Route path="latest-data">
