@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  updive-siem-ui:
+    build:
+      context: ./
+      dockerfile: docker/Dockerfile
+    image: updive-siem-ui
+    container_name: updive-siem-ui
+    restart: always
+    ports:
+      - "8083:80"
+    working_dir: /home/siem-ui
