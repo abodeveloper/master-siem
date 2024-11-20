@@ -270,9 +270,7 @@ export const useHostsColumns = ({ defaultFilters }: any): ColumnsType => {
                     pathname: '/monitoring/latest-data',
                     search: `?hostids=${JSON.stringify([item.hostid])}`
                   }}
-                  // onClick={() =>
-                  //   setPageFilters('MONITORING_LATEST_DATA', { hostids: [item.hostid] })
-                  // }
+                  
                 >
                   {t('Latest Data', { ns: 'monitoring' })} {items?.length}
                 </Link>
@@ -323,11 +321,9 @@ export const useHostsColumns = ({ defaultFilters }: any): ColumnsType => {
                 {!isEmpty(problems) && (
                   <Link
                     to={{
-                      pathname: '/monitoring/problems'
-                    }}
-                    onClick={() =>
-                      setPageFilters('MONITORING_PROBLEMS', { hostids: [item.hostid] })
-                    }>
+                      pathname: '/monitoring/problems',
+                      search: `?hostids=${JSON.stringify([item.hostid])}`
+                    }}>
                     {t('Problems', { ns: 'monitoring' })} {problems?.length}
                   </Link>
                 )}
@@ -456,7 +452,9 @@ const SeverityButton = ({
       <Button
         style={{ backgroundColor: severityColor }}
         onClick={() => {
-          navigate('/monitoring/problems');
+          navigate(
+            `/monitoring/problems?hostids=${JSON.stringify([hostid])}&severities=${JSON.stringify([severity])}`
+          );
           setPageFilters('MONITORING_PROBLEMS', { hostids: [hostid], severities: [severity] });
         }}>
         {count}
