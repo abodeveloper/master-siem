@@ -33,7 +33,7 @@ export const useHostsColumns = ({ defaultFilters }: any): ColumnsType => {
 
   const { t } = useTranslation();
 
-  const { getFilters, setPageFilters, clearFilters } = useFilterStore();
+  const { setPageFilters } = useFilterStore();
 
   useEffect(() => {
     setFilters(defaultFilters);
@@ -268,12 +268,10 @@ export const useHostsColumns = ({ defaultFilters }: any): ColumnsType => {
                 <Link
                   to={{
                     pathname: '/monitoring/latest-data',
-                    search: `?hostids=${JSON.stringify([item.hostid])}`
                   }}
                   onClick={() =>
-                    setPageFilters('monitoring-latest-data', {})
-                  }
-                  >
+                    setPageFilters('MONITORING_LATEST_DATA', { hostids: [item.hostid] })
+                  }>
                   {t('Latest Data', { ns: 'monitoring' })} {items?.length}
                 </Link>
               )}
@@ -323,9 +321,11 @@ export const useHostsColumns = ({ defaultFilters }: any): ColumnsType => {
                 {!isEmpty(problems) && (
                   <Link
                     to={{
-                      pathname: '/monitoring/problems',
-                      search: `?hostids=${JSON.stringify([item.hostid])}`
-                    }}>
+                      pathname: '/monitoring/problems'
+                    }}
+                    onClick={() =>
+                      setPageFilters('MONITORING_PROBLEMS', { hostids: [item.hostid] })
+                    }>
                     {t('Problems', { ns: 'monitoring' })} {problems?.length}
                   </Link>
                 )}
@@ -447,15 +447,16 @@ const SeverityButton = ({
 
   const navigate = useNavigate();
 
+  const { setPageFilters } = useFilterStore();
+
   return (
     <Tooltip title={severityName}>
       <Button
         style={{ backgroundColor: severityColor }}
-        onClick={() =>
-          navigate(
-            `/monitoring/problems?hostids=${JSON.stringify([hostid])}&severities=${JSON.stringify([severity])}`
-          )
-        }>
+        onClick={() => {
+          navigate('/monitoring/problems');
+          setPageFilters('MONITORING_PROBLEMS', { hostids: [hostid], severities: [severity] });
+        }}>
         {count}
       </Button>
     </Tooltip>

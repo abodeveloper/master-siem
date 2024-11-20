@@ -1,5 +1,5 @@
 import { RiDashboard3Fill } from '@remixicon/react';
-import { Card, Col, Flex, Form, Row, Tabs } from 'antd';
+import { Card, Col, Flex, Form, Popover, Row, Tabs } from 'antd';
 import ApiService from 'api/ApiService';
 import CustomBreadCrumb from 'components/atoms/custom-breadcrumb/CustomBreadCrumb';
 import CustomTabs from 'components/atoms/custom-tabs/CustomTabs';
@@ -30,12 +30,12 @@ import {
   syncFiltersToSearchParams,
   syncSearchParamsToFilters
 } from 'utils/helper';
-import { formatString, renderItemWithLoading } from 'utils/helper-return-tsx';
+import { renderItemWithLoading } from 'utils/helper-return-tsx';
 import { formatDateTime } from 'utils/time-formatter';
 
 const StyledPage = styled.div``;
 
-const PAGE_KEY = 'monitoring-item-values';
+const PAGE_KEY = 'MONITORING_ITEM_VALUES';
 
 type FilterFormData = {
   value: string;
@@ -63,7 +63,7 @@ const ItemValuesPage = () => {
 
   useEffect(() => {
     syncSearchParamsToFilters(search, setPageFilters, PAGE_KEY);
-  }, [searchParams]);
+  }, [search]);
 
   const { data: itemData = [], isLoading: isLoadingItemData } = useQuery(
     ['item-data', id],
@@ -129,7 +129,7 @@ const ItemValuesPage = () => {
   };
 
   const { data, isLoading, isError, isFetching, refetch, isRefetching, ...rest } = useQuery(
-    ['history-data', { ...defaultFilters }],
+    ['history-data', defaultFilters],
     () => ApiService.AnyRequest('history.get_with_pagination', defaultFilters),
     {
       select: (response) => {
@@ -187,6 +187,7 @@ const ItemValuesPage = () => {
       {
         title: t('Timestamp', { ns: 'monitoring' }),
         dataIndex: 'clock',
+        width: 200,
         sorter: true,
         defaultSortOrder: `${findSortOrderIndex('clock', defaultFilters)}` as
           | 'ascend'
@@ -198,14 +199,30 @@ const ItemValuesPage = () => {
         title: t('Value', { ns: 'monitoring' }),
         dataIndex: 'value',
         render: (value: string) => {
-          if (item_value_type == '0' || item_value_type == '3') {
+          if (item_value_type === '0' || item_value_type === '3') {
             return (
               <>
                 {value} {get(itemData[0], 'units')}
               </>
             );
+          } else {
+            const displayText = String(value).slice(0, 30);
+            const isTruncated = String(value).length > 30;
+
+            return isTruncated ? (
+              <Popover
+                key={value}
+                content={
+                  <div style={{ width: '400px', maxHeight: '400px', overflow: 'auto' }}>
+                    {value}
+                  </div>
+                }>
+                {displayText}...
+              </Popover>
+            ) : (
+              <>{value}</>
+            );
           }
-          return <>{formatString(value)}</>;
         }
       }
     ],
@@ -245,8 +262,7 @@ const ItemValuesPage = () => {
   ) => {
     if (dates && !isEmpty(dates)) {
       // Avvalgi saqlangan filtrlarni olish
-      const savedFilters = localStorage.getItem(LOCAL_STORAGE_KEY_FILTER);
-      const filtersToSave = savedFilters ? JSON.parse(savedFilters) : {};
+      const filtersToSave = storedFilters ? storedFilters : {};
 
       // time_from va time_till uchun o'zgartirishlarni qo'shish
       if (dates[0]) {
@@ -261,8 +277,7 @@ const ItemValuesPage = () => {
         filtersToSave.time_till = time_till;
       }
 
-      // Yangilangan filtrlarni localStorage'ga saqlash
-      localStorage.setItem(LOCAL_STORAGE_KEY_FILTER, JSON.stringify(filtersToSave));
+      setPageFilters(PAGE_KEY, filtersToSave);
     }
     setSearchParams(searchParams);
   };
@@ -302,7 +317,7 @@ const ItemValuesPage = () => {
                 onChange={handleDateChange}
               />
               <FilterButton onClick={() => setFilterOpen(true)} />
-              <BackButton path='/monitoring/latest-data'/>
+              <BackButton path="/monitoring/latest-data" />
             </Flex>
           </Flex>
         </Col>

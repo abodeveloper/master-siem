@@ -51,11 +51,11 @@ export const useProblemsColumns = ({ defaultFilters }: any): ColumnsType => {
         title: <Trans ns="monitoring">Problem</Trans>,
         dataIndex: 'name',
         key: 'name',
-        sorter: true,
-        defaultSortOrder: `${findSortOrderIndex('name', filters)}` as
-          | 'ascend'
-          | 'descend'
-          | undefined,
+        // sorter: true,
+        // defaultSortOrder: `${findSortOrderIndex('name', filters)}` as
+        //   | 'ascend'
+        //   | 'descend'
+        //   | undefined,
         render: (name) => <>{name}</>
       },
       {

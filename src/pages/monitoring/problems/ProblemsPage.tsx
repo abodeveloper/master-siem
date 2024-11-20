@@ -12,9 +12,10 @@ import { FormProvider, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { useQuery } from 'react-query';
 import { useLocation, useSearchParams } from 'react-router-dom';
+import useFilterStore from 'store/useFilterStore';
 import styled from 'styled-components';
 import config from 'utils/config';
-import { paramsStrToObj } from 'utils/helper';
+import { syncFiltersToSearchParams, syncSearchParamsToFilters } from 'utils/helper';
 import FilterForm from './_components/FilterForm';
 import { useListBreadcrumbItems } from './breadcrumbs/useListBreadcrumbItems';
 import { useProblemsColumns } from './useProblemsColumns';
@@ -31,11 +32,25 @@ type FilterFormData = {
   tags: { tag: string; value: string; operator: string }[];
 };
 
+const PAGE_KEY = 'MONITORING_PROBLEMS';
+
 const ProblemsPage = () => {
   const { t } = useTranslation();
   const [filterOpen, setFilterOpen] = useState(false);
   const { search } = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
+
+  const { getFilters, setPageFilters } = useFilterStore();
+  const storedFilters = getFilters(PAGE_KEY);
+
+  // Search Paramsdan filterlarni filter storega saqlash
+  useEffect(() => {
+    syncFiltersToSearchParams(storedFilters, searchParams, setSearchParams);
+  }, [storedFilters]);
+
+  useEffect(() => {
+    syncSearchParamsToFilters(search, setPageFilters, PAGE_KEY);
+  }, [search]);
 
   const filterFields = {
     name: searchParams.get('name') || '',
@@ -113,7 +128,7 @@ const ProblemsPage = () => {
   };
 
   const { data, isLoading, isError, isFetching, refetch, isRefetching, ...rest } = useQuery({
-    queryKey: ['problems', paramsStrToObj(search)],
+    queryKey: ['problems', defaultFilters],
     queryFn: () => ApiService.AnyRequest(ProblemMethods.problemGetWithPagination, defaultFilters),
     select: (response) => {
       return {
@@ -139,17 +154,9 @@ const ProblemsPage = () => {
 
   const onReset = () => {
     setSearchParams((params) => {
-      // Create a new URLSearchParams object to preserve only necessary parameters
       const preservedParams = new URLSearchParams();
-
-      // Preserve the 'page' parameter if it exists
-      if (params.has('page')) {
-        preservedParams.set('page', String(params.get('page')));
-      }
-
-      // Preserve the 'limit' parameter or set it to the default value
+      preservedParams.set('page', '1');
       preservedParams.set('limit', params.get('limit') || String(config.DEFAULT_PAGE_SIZE));
-
       return preservedParams;
     });
     reset();
@@ -157,7 +164,7 @@ const ProblemsPage = () => {
 
   const onSubmit = async (values: FilterFormData): Promise<void> => {
     for (const [key, value] of Object.entries(values)) {
-      if (value !== undefined && value !== null) {
+      if (value !== undefined && value !== null && value !== '') {
         if (Array.isArray(value)) {
           searchParams.set(key, JSON.stringify(value));
         } else {

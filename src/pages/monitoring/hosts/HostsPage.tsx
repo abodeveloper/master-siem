@@ -13,15 +13,15 @@ import { FormProvider, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { useQuery } from 'react-query';
 import { useLocation, useSearchParams } from 'react-router-dom';
+import useFilterStore from 'store/useFilterStore';
 import styled from 'styled-components';
 import config from 'utils/config';
-import { paramsStrToObj, syncFiltersToSearchParams, syncSearchParamsToFilters } from 'utils/helper';
+import { syncFiltersToSearchParams, syncSearchParamsToFilters } from 'utils/helper';
 import FilterForm from './_components/FilterForm';
 import ImportHosts from './_components/ImportHosts';
 import { useListBreadcrumbItems } from './breadcrumbs/useListBreadcrumbItems';
 import useFooterElements from './useFooterElements';
 import { useHostsColumns } from './useHostsColumns';
-import useFilterStore from 'store/useFilterStore';
 
 const StyledPage = styled.div``;
 
@@ -39,7 +39,7 @@ type FilterFormData = {
   tags: { tag: string; value: string; operator: string }[];
 };
 
-const PAGE_KEY = 'monitoring-hosts';
+const PAGE_KEY = 'MONITORING_HOSTS';
 
 const HostsPage = () => {
   const { t } = useTranslation();
@@ -57,7 +57,7 @@ const HostsPage = () => {
 
   useEffect(() => {
     syncSearchParamsToFilters(search, setPageFilters, PAGE_KEY);
-  }, [searchParams]);
+  }, [search]);
 
   const filterFields = {
     name: searchParams.get('name') || '',
@@ -65,7 +65,7 @@ const HostsPage = () => {
     dns: searchParams.get('dns') || '',
     port: searchParams.get('port') || '',
     type: searchParams.get('type') || null,
-    status: searchParams.get('status') ? searchParams.get('status') : -1,
+    status: searchParams.get('status') ? searchParams.get('status') : '-1',
     severities: searchParams.get('severities')
       ? JSON.parse(String(searchParams.get('severities')))
       : null,
@@ -160,7 +160,7 @@ const HostsPage = () => {
   };
 
   const { data, isLoading, isError, isFetching, refetch, isRefetching, ...rest } = useQuery({
-    queryKey: ['hosts', paramsStrToObj(search)],
+    queryKey: ['hosts', defaultFilters],
     queryFn: () => ApiService.AnyRequest(HostMethods.hostGetWithPagination, defaultFilters),
     select: (response) => {
       return {

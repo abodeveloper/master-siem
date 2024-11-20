@@ -1,5 +1,5 @@
 import { RiErrorWarningFill } from '@remixicon/react';
-import { Tag, type TableProps, Tooltip } from 'antd';
+import { Popover, Tag, Tooltip, type TableProps } from 'antd';
 import { get } from 'lodash';
 import { useEffect, useMemo, useState } from 'react';
 import { Trans } from 'react-i18next';
@@ -48,20 +48,50 @@ export const useLatestDataColumns = ({ defaultFilters }: any): ColumnsType => {
       {
         title: <Trans ns="monitoring">Last value</Trans>,
         dataIndex: 'lastvalue',
-        render: (value, row) => (
-          <>
-            {value} {row.units}
-          </>
-        )
+        render: (value, row) => {
+          const value_type = get(row, 'value_type');
+          if (value_type === '0' || value_type === '3') {
+            return (
+              <>
+                {value} {row.units}
+              </>
+            );
+          } else {
+            const displayText = String(value).slice(0, 30);
+            const isTruncated = String(value).length > 30;
+
+            return isTruncated ? (
+              <Popover
+                key={value}
+                content={
+                  <div style={{ width: '400px', maxHeight: '400px', overflow: 'auto' }}>
+                    {value}
+                  </div>
+                }>
+                {displayText}...
+              </Popover>
+            ) : (
+              <>{value}</>
+            );
+          }
+        }
       },
       {
         title: <Trans ns="monitoring">Change</Trans>,
         dataIndex: 'prevvalue',
-        render: (value, row) => (
-          <>
-            {get(row, 'lastvalue') - value} {row.units}
-          </>
-        )
+        render: (value, row) => {
+          const value_type = get(row, 'value_type');
+
+          if (value_type === '0' || value_type === '3') {
+            return (
+              <>
+                {get(row, 'lastvalue') - value} {row.units}
+              </>
+            );
+          } else {
+            return null;
+          }
+        }
       },
       {
         title: <Trans ns="problems">Tags</Trans>,

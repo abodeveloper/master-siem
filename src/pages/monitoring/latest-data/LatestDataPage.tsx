@@ -15,7 +15,7 @@ import { useLocation, useSearchParams } from 'react-router-dom';
 import useFilterStore from 'store/useFilterStore';
 import styled from 'styled-components';
 import config from 'utils/config';
-import { paramsStrToObj, syncFiltersToSearchParams, syncSearchParamsToFilters } from 'utils/helper';
+import { syncFiltersToSearchParams, syncSearchParamsToFilters } from 'utils/helper';
 import FilterForm from './_components/FilterForm';
 import { useListBreadcrumbItems } from './breadcrumbs/useListBreadcrumbItems';
 import { useLatestDataColumns } from './useLatestDataColumns';
@@ -30,7 +30,7 @@ type FilterFormData = {
   tags: { tag: string; value: string; operator: string }[];
 };
 
-const PAGE_KEY = 'monitoring-latest-data';
+const PAGE_KEY = 'MONITORING_LATEST_DATA';
 
 const LatestDataPage = () => {
   const { t } = useTranslation();
@@ -48,7 +48,7 @@ const LatestDataPage = () => {
 
   useEffect(() => {
     syncSearchParamsToFilters(search, setPageFilters, PAGE_KEY);
-  }, [searchParams]);
+  }, [search]);
 
   const filterFields = {
     name: searchParams.get('name') || '',
@@ -114,7 +114,7 @@ const LatestDataPage = () => {
   };
 
   const { data, isLoading, isError, isFetching, refetch, isRefetching, ...rest } = useQuery(
-    ['latest-data', { ...paramsStrToObj(search), hostids: hostidsData }],
+    ['latest-data', { defaultFilters, hostids: hostidsData }],
     () => ApiService.AnyRequest(ItemMethods.itemGetWithPagination, defaultFilters),
     {
       select: (response) => {
@@ -144,9 +144,6 @@ const LatestDataPage = () => {
   const onReset = () => {
     setSearchParams((params) => {
       const preservedParams = new URLSearchParams();
-      // if (params.has('page')) {
-      //   preservedParams.set('page', String(params.get('page')));
-      // }
       preservedParams.set('page', '1');
       preservedParams.set('limit', params.get('limit') || String(config.DEFAULT_PAGE_SIZE));
       return preservedParams;

@@ -99,7 +99,7 @@ const FilterForm = () => {
                 options={[
                   {
                     label: t('Any', { ns: 'monitoring' }),
-                    value: -1
+                    value: '-1'
                   },
                   {
                     label: t('Enabled', { ns: 'monitoring' }),
