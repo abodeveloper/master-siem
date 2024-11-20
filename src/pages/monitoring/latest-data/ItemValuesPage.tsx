@@ -14,7 +14,7 @@ import FilterButton from 'components/molecules/filter-button/FilterButton';
 import ItemGraph from 'components/siem-graphs/ItemGraph';
 import dayjs, { Dayjs } from 'dayjs';
 import useItemData from 'hooks/api/useItemData';
-import { get, isEmpty } from 'lodash';
+import { get, isEmpty, replace } from 'lodash';
 import { useEffect, useMemo, useState } from 'react';
 import { Controller, FormProvider, useForm, useFormContext } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
@@ -158,12 +158,15 @@ const ItemValuesPage = () => {
   }, [search]);
 
   const onReset = () => {
-    setSearchParams((params) => {
-      const preservedParams = new URLSearchParams();
-      preservedParams.set('page', '1');
-      preservedParams.set('limit', params.get('limit') || String(config.DEFAULT_PAGE_SIZE));
-      return preservedParams;
-    });
+    setSearchParams(
+      (params) => {
+        const preservedParams = new URLSearchParams();
+        preservedParams.set('page', '1');
+        preservedParams.set('limit', params.get('limit') || String(config.DEFAULT_PAGE_SIZE));
+        return preservedParams;
+      },
+      { replace: true }
+    );
     reset();
   };
 
@@ -178,7 +181,7 @@ const ItemValuesPage = () => {
       }
     }
     searchParams.set('page', '1');
-    setSearchParams(searchParams);
+    setSearchParams(searchParams, { replace: true });
   };
 
   const item_value_type = get(itemData[0], 'value_type');
@@ -276,7 +279,7 @@ const ItemValuesPage = () => {
 
   const handleTabChange = (key: string) => {
     searchParams.set('activeTab', key);
-    setSearchParams(searchParams);
+    setSearchParams(searchParams, { replace: true });
   };
 
   const activeTab = searchParams.get('activeTab') || '1';
@@ -310,7 +313,7 @@ const ItemValuesPage = () => {
                 selectedPreset={'Last 7 Days'}
               />
               <FilterButton onClick={() => setFilterOpen(true)} />
-              <BackButton path="/monitoring/latest-data" />
+              <BackButton />
             </Flex>
           </Flex>
         </Col>
