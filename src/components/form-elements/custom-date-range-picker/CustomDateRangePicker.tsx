@@ -1,17 +1,17 @@
 import type { TimeRangePickerProps } from 'antd';
 import { DatePicker } from 'antd';
 import dayjs, { Dayjs } from 'dayjs';
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import styled from 'styled-components';
-
 const { RangePicker } = DatePicker;
 
 export interface CustomDateRangePickerProps extends TimeRangePickerProps {
   showTime?: boolean;
+  selectedPreset?: string | null;
 }
 
 const StyledElement = styled(RangePicker)`
-  /* Stil qoshishingiz mumkin, hozircha bo'sh qoldirilgan */
+  /* Stil qo'shishingiz mumkin, hozircha bo'sh qoldirilgan */
 `;
 
 const rangePresets: TimeRangePickerProps['presets'] = [
@@ -89,16 +89,40 @@ const CustomDateRangePicker: React.FC<CustomDateRangePickerProps> = ({
   showTime = true,
   format = showTime ? 'YYYY/MM/DD HH:mm' : 'YYYY/MM/DD',
   onChange,
+  selectedPreset = null,
+  value = [],
   ...rest
 }) => {
-  const [activePreset, setActivePreset] = useState<string | null>(null);
+  const [activePreset, setActivePreset] = useState<string | null>(selectedPreset);
+  const [dates, setDates] = useState<[Dayjs | null, Dayjs | null]>([]);
+
+  useEffect(() => {
+    // Agar selectedPreset bor bo'lsa, presetga mos qiymatni belgilash
+    if (selectedPreset) {
+      const preset = rangePresets.find((preset) => preset.label === selectedPreset);
+      if (preset) {
+        setDates(preset.value);
+      } else {
+        setDates(value);
+      }
+    }
+  }, [selectedPreset]);
 
   const onPresetClick = (label: string, value: [Dayjs, Dayjs]) => {
-    setActivePreset(label); // Aktiv presetni belgilash
-    console.log('Selected Preset:', label, value); // Kerak bo'lsa boshqa logikani qo'shish
+    setActivePreset(label);
+    if (onChange) {
+      const unixDates = value.map((date) => date.unix()) as [number, number];
+      onChange(unixDates as unknown as [Dayjs, Dayjs], [
+        value[0].format(format),
+        value[1].format(format)
+      ]);
+    }
   };
 
   const onRangeChange = (dates: null | (Dayjs | null)[], dateStrings: [string, string]) => {
+    setActivePreset(null);
+    setDates(dates as [Dayjs | null, Dayjs | null]);
+
     if (onChange && dates) {
       const unixDates = dates.map((date) => (date ? date.unix() : null)) as [
         number | null,
@@ -114,6 +138,7 @@ const CustomDateRangePicker: React.FC<CustomDateRangePickerProps> = ({
         ...preset,
         label: (
           <span
+            key={preset.label}
             style={{
               fontWeight: activePreset === preset.label ? 'bold' : 'normal',
               textDecoration: activePreset === preset.label ? 'underline' : 'none',
@@ -124,16 +149,16 @@ const CustomDateRangePicker: React.FC<CustomDateRangePickerProps> = ({
           </span>
         )
       })),
-    [activePreset, rangePresets]
+    [activePreset]
   );
 
   return (
     <StyledElement
       showTime={showTime}
-      //presets={rangePresets}
       format={format}
-      onChange={onRangeChange}
+      value={dates}
       presets={memoizedPresets}
+      onChange={onRangeChange}
       {...rest}
     />
   );

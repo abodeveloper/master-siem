@@ -11,7 +11,7 @@ import { useEffect, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { useQuery } from 'react-query';
-import { useLocation, useSearchParams } from 'react-router-dom';
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import useFilterStore from 'store/useFilterStore';
 import styled from 'styled-components';
 import config from 'utils/config';
@@ -38,17 +38,19 @@ const LatestDataPage = () => {
   const { search } = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
 
+  const navigate = useNavigate();
+
   const { getFilters, setPageFilters } = useFilterStore();
   const storedFilters = getFilters(PAGE_KEY);
-
-  // Search Paramsdan filterlarni filter storega saqlash
-  useEffect(() => {
-    syncFiltersToSearchParams(storedFilters, searchParams, setSearchParams);
-  }, [storedFilters]);
 
   useEffect(() => {
     syncSearchParamsToFilters(search, setPageFilters, PAGE_KEY);
   }, [search]);
+
+  useEffect(() => {
+    const params = new URLSearchParams(searchParams);
+    syncFiltersToSearchParams(storedFilters, params, navigate);
+  }, [storedFilters]);
 
   const filterFields = {
     name: searchParams.get('name') || '',
@@ -142,12 +144,17 @@ const LatestDataPage = () => {
   }, [search]);
 
   const onReset = () => {
-    setSearchParams((params) => {
-      const preservedParams = new URLSearchParams();
-      preservedParams.set('page', '1');
-      preservedParams.set('limit', params.get('limit') || String(config.DEFAULT_PAGE_SIZE));
-      return preservedParams;
-    });
+    setSearchParams(
+      (params) => {
+        const preservedParams = new URLSearchParams();
+        // Default qiymatlar saqlanadi
+        preservedParams.set('page', '1');
+        preservedParams.set('limit', params.get('limit') || String(config.DEFAULT_PAGE_SIZE));
+
+        return preservedParams;
+      },
+      { replace: true }
+    );
     reset();
   };
 
@@ -159,7 +166,7 @@ const LatestDataPage = () => {
       }
     }
     filtersToSet.set('page', '1');
-    setSearchParams(filtersToSet);
+    setSearchParams(filtersToSet, { replace: true });
   };
 
   const DATA_COLUMNS = useLatestDataColumns({ defaultFilters });

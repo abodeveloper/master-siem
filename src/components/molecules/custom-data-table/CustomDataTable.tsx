@@ -64,7 +64,7 @@ const CustomDataTable: React.FC<CustomDataTableProps> = ({
         }
       }
       return params;
-    });
+    }, {replace: true});
   };
 
   const onSelectChange = (newSelectedRowKeys: React.Key[]) => {

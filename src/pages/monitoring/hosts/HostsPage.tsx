@@ -12,7 +12,7 @@ import { useEffect, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { useQuery } from 'react-query';
-import { useLocation, useSearchParams } from 'react-router-dom';
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import useFilterStore from 'store/useFilterStore';
 import styled from 'styled-components';
 import config from 'utils/config';
@@ -47,17 +47,19 @@ const HostsPage = () => {
   const { search } = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
 
+  const navigate = useNavigate();
+
   const { getFilters, setPageFilters } = useFilterStore();
   const storedFilters = getFilters(PAGE_KEY);
-
-  // Search Paramsdan filterlarni filter storega saqlash
-  useEffect(() => {
-    syncFiltersToSearchParams(storedFilters, searchParams, setSearchParams);
-  }, [storedFilters]);
 
   useEffect(() => {
     syncSearchParamsToFilters(search, setPageFilters, PAGE_KEY);
   }, [search]);
+
+  useEffect(() => {
+    const params = new URLSearchParams(searchParams);
+    syncFiltersToSearchParams(storedFilters, params, navigate);
+  }, [storedFilters]);
 
   const filterFields = {
     name: searchParams.get('name') || '',

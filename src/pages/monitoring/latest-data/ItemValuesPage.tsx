@@ -19,7 +19,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Controller, FormProvider, useForm, useFormContext } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { useQuery } from 'react-query';
-import { NavLink, useLocation, useParams, useSearchParams } from 'react-router-dom';
+import { NavLink, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import useFilterStore from 'store/useFilterStore';
 import useSettingsStore from 'store/useSettingsStore';
 import styled from 'styled-components';
@@ -52,18 +52,19 @@ const ItemValuesPage = () => {
   const [filterOpen, setFilterOpen] = useState(false);
   const { search } = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
+  const navigate = useNavigate();
 
   const { getFilters, setPageFilters } = useFilterStore();
   const storedFilters = getFilters(PAGE_KEY);
 
-  // Search Paramsdan filterlarni filter storega saqlash
-  useEffect(() => {
-    syncFiltersToSearchParams(storedFilters, searchParams, setSearchParams);
-  }, [storedFilters]);
-
   useEffect(() => {
     syncSearchParamsToFilters(search, setPageFilters, PAGE_KEY);
   }, [search]);
+
+  useEffect(() => {
+    const params = new URLSearchParams(searchParams);
+    syncFiltersToSearchParams(storedFilters, params, navigate);
+  }, [storedFilters]);
 
   const { data: itemData = [], isLoading: isLoadingItemData } = useQuery(
     ['item-data', id],
@@ -261,23 +262,14 @@ const ItemValuesPage = () => {
     dateStrings: [string, string]
   ) => {
     if (dates && !isEmpty(dates)) {
-      // Avvalgi saqlangan filtrlarni olish
-      const filtersToSave = storedFilters ? storedFilters : {};
-
-      // time_from va time_till uchun o'zgartirishlarni qo'shish
       if (dates[0]) {
         const time_from = dates[0].toString();
         searchParams.set('time_from', time_from);
-        filtersToSave.time_from = time_from;
       }
-
       if (dates[1]) {
         const time_till = dates[1].toString();
         searchParams.set('time_till', time_till);
-        filtersToSave.time_till = time_till;
       }
-
-      setPageFilters(PAGE_KEY, filtersToSave);
     }
     setSearchParams(searchParams);
   };
@@ -315,6 +307,7 @@ const ItemValuesPage = () => {
                     : null
                 ]}
                 onChange={handleDateChange}
+                selectedPreset={'Last 7 Days'}
               />
               <FilterButton onClick={() => setFilterOpen(true)} />
               <BackButton path="/monitoring/latest-data" />

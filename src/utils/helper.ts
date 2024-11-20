@@ -3,10 +3,12 @@ import { get, set } from 'lodash';
 import { FieldErrors } from 'react-hook-form';
 import toast from 'services/notification/toast';
 
+import { NavigateFunction } from 'react-router-dom';
+
 export const syncFiltersToSearchParams = (
   storedFilters: Record<string, any>,
   searchParams: URLSearchParams,
-  setSearchParams: (params: URLSearchParams) => void
+  navigate: NavigateFunction
 ) => {
   if (storedFilters) {
     Object.entries(storedFilters).forEach(([key, value]) => {
@@ -14,7 +16,9 @@ export const syncFiltersToSearchParams = (
         searchParams.set(key, Array.isArray(value) ? JSON.stringify(value) : String(value));
       }
     });
-    setSearchParams(searchParams);
+
+    // Tarixga yangi yozuv qo'shmaslik uchun `replace: true` opsiyasidan foydalanamiz
+    navigate(`?${searchParams.toString()}`, { replace: true });
   }
 };
 
@@ -23,18 +27,20 @@ export const syncSearchParamsToFilters = (
   setPageFilters: (key: string, filters: Record<string, any>) => void,
   pageKey: string
 ) => {
-  const queryParams = new URLSearchParams(search);
-  const allParams: Record<string, string | string[]> = {};
+  if (search) {
+    const queryParams = new URLSearchParams(search);
+    const allParams: Record<string, string | string[]> = {};
 
-  queryParams.forEach((value, key) => {
-    try {
-      allParams[key] = value.startsWith('[') && value.endsWith(']') ? JSON.parse(value) : value;
-    } catch {
-      allParams[key] = value;
-    }
-  });
+    queryParams.forEach((value, key) => {
+      try {
+        allParams[key] = value.startsWith('[') && value.endsWith(']') ? JSON.parse(value) : value;
+      } catch {
+        allParams[key] = value;
+      }
+    });
 
-  setPageFilters(pageKey, allParams);
+    setPageFilters(pageKey, allParams);
+  }
 };
 
 export function scrollToTop() {

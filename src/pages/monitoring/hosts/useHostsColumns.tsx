@@ -268,10 +268,12 @@ export const useHostsColumns = ({ defaultFilters }: any): ColumnsType => {
                 <Link
                   to={{
                     pathname: '/monitoring/latest-data',
+                    search: `?hostids=${JSON.stringify([item.hostid])}`
                   }}
-                  onClick={() =>
-                    setPageFilters('MONITORING_LATEST_DATA', { hostids: [item.hostid] })
-                  }>
+                  // onClick={() =>
+                  //   setPageFilters('MONITORING_LATEST_DATA', { hostids: [item.hostid] })
+                  // }
+                >
                   {t('Latest Data', { ns: 'monitoring' })} {items?.length}
                 </Link>
               )}
