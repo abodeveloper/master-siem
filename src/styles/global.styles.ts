@@ -156,6 +156,24 @@ export default createGlobalStyle`
       }
     }
   }
+
+  .ant-picker-presets {
+
+    .ant-picker-presets-container{
+      background-color: yellow !important;
+    }
+
+    .ant-picker-presets-item {
+  
+      border-radius: 4px;
+      padding: 4px 8px; 
+
+      &.active {
+        background: ${({ theme }) => theme.colors.colorPrimary};
+        color: #fff;
+      }
+    }
+  }
   
    @font-face {
     font-family: 'Inter';

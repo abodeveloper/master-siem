@@ -12,9 +12,9 @@ import CustomFilterDrawer from 'components/molecules/custom-filter-drawer/Custom
 import CustomTitle from 'components/molecules/custom-title/CustomTitle';
 import FilterButton from 'components/molecules/filter-button/FilterButton';
 import ItemGraph from 'components/siem-graphs/ItemGraph';
-import dayjs, { Dayjs } from 'dayjs';
+import dayjs from 'dayjs';
 import useItemData from 'hooks/api/useItemData';
-import { get, isEmpty, replace } from 'lodash';
+import { get, isEmpty } from 'lodash';
 import { useEffect, useMemo, useState } from 'react';
 import { Controller, FormProvider, useForm, useFormContext } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
@@ -58,7 +58,7 @@ const ItemValuesPage = () => {
   const storedFilters = getFilters(PAGE_KEY);
 
   useEffect(() => {
-    syncSearchParamsToFilters(search, setPageFilters, PAGE_KEY);
+    syncSearchParamsToFilters(search, setPageFilters, PAGE_KEY, filterFields);
   }, [search]);
 
   useEffect(() => {
@@ -82,6 +82,7 @@ const ItemValuesPage = () => {
   const filterFields = {
     value: searchParams.get('value') || '',
     all_limit: searchParams.get('all_limit') || '',
+    time_interval: searchParams.get('time_interval') ? searchParams.get('time_interval') : 'CUSTOM',
     time_from: searchParams.get('time_from')
       ? String(searchParams.get('time_from'))
       : String(getUnixTimeFromInterval(period_default)),
@@ -161,12 +162,20 @@ const ItemValuesPage = () => {
     setSearchParams(
       (params) => {
         const preservedParams = new URLSearchParams();
-        preservedParams.set('page', '1');
-        preservedParams.set('limit', params.get('limit') || String(config.DEFAULT_PAGE_SIZE));
+
+        // Faqat filterFields kalitlaridan tashqari parametrlarni saqlab qoladi
+        const filterKeys = Object.keys(filterFields);
+        params.forEach((value, key) => {
+          if (!filterKeys.includes(key)) {
+            preservedParams.set(key, value);
+          }
+        });
+
         return preservedParams;
       },
       { replace: true }
     );
+
     reset();
   };
 
@@ -260,29 +269,12 @@ const ItemValuesPage = () => {
 
   const TOTAL_COUNT = get(data, 'pagination.total_count', 0);
 
-  const handleDateChange = (
-    dates: [Dayjs | null, Dayjs | null] | null,
-    dateStrings: [string, string]
-  ) => {
-    if (dates && !isEmpty(dates)) {
-      if (dates[0]) {
-        const time_from = dates[0].toString();
-        searchParams.set('time_from', time_from);
-      }
-      if (dates[1]) {
-        const time_till = dates[1].toString();
-        searchParams.set('time_till', time_till);
-      }
-    }
-    setSearchParams(searchParams);
-  };
-
   const handleTabChange = (key: string) => {
     searchParams.set('activeTab', key);
     setSearchParams(searchParams, { replace: true });
   };
 
-  const activeTab = searchParams.get('activeTab') || '1';
+  const activeTab = searchParams.get('activeTab') || '2';
 
   const { data: itemValueData, isLoading: itemValueDataLoading } = useItemData(
     Number(id),
@@ -302,15 +294,10 @@ const ItemValuesPage = () => {
             <Flex gap="middle">
               <CustomDateRangePicker
                 value={[
-                  get(filterFields, 'time_from')
-                    ? dayjs.unix(Number(get(filterFields, 'time_from')))
-                    : null,
-                  get(filterFields, 'time_till')
-                    ? dayjs.unix(Number(get(filterFields, 'time_till')))
-                    : null
+                  Number(get(filterFields, 'time_from', null)),
+                  Number(get(filterFields, 'time_till', null))
                 ]}
-                onChange={handleDateChange}
-                selectedPreset={'Last 7 Days'}
+                timeInterval={String(get(filterFields, 'time_interval'))}
               />
               <FilterButton onClick={() => setFilterOpen(true)} />
               <BackButton />

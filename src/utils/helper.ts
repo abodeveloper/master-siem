@@ -25,21 +25,27 @@ export const syncFiltersToSearchParams = (
 export const syncSearchParamsToFilters = (
   search: string,
   setPageFilters: (key: string, filters: Record<string, any>) => void,
-  pageKey: string
+  pageKey: string,
+  filterFields: Record<string, any> // Filterlar uchun yuboriladigan object
 ) => {
   if (search) {
     const queryParams = new URLSearchParams(search);
     const allParams: Record<string, string | string[]> = {};
 
-    queryParams.forEach((value, key) => {
-      try {
-        allParams[key] = value.startsWith('[') && value.endsWith(']') ? JSON.parse(value) : value;
-      } catch {
-        allParams[key] = value;
-      }
-    });
+    // filterFields ichidagi kalitlar search ichida borligini tekshiradi
+    const hasAllFilterKeys = Object.keys(filterFields).some((key) => queryParams.has(key));
 
-    setPageFilters(pageKey, allParams);
+    if (hasAllFilterKeys) {
+      queryParams.forEach((value, key) => {
+        try {
+          allParams[key] = value.startsWith('[') && value.endsWith(']') ? JSON.parse(value) : value;
+        } catch {
+          allParams[key] = value;
+        }
+      });
+
+      setPageFilters(pageKey, allParams);
+    }
   }
 };
 

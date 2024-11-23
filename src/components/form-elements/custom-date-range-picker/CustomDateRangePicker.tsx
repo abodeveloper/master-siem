@@ -1,20 +1,24 @@
 import type { TimeRangePickerProps } from 'antd';
 import { DatePicker } from 'antd';
 import dayjs, { Dayjs } from 'dayjs';
-import React, { useEffect, useMemo, useState } from 'react';
+import { isEmpty } from 'lodash';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import styled from 'styled-components';
 const { RangePicker } = DatePicker;
 
-export interface CustomDateRangePickerProps extends TimeRangePickerProps {
+export interface CustomDateRangePickerProps
+  extends Omit<TimeRangePickerProps, 'onChange' | 'value'> {
   showTime?: boolean;
-  selectedPreset?: string | null;
+  value: [number | null, number | null];
+  timeInterval?: string;
 }
 
 const StyledElement = styled(RangePicker)`
   /* Stil qo'shishingiz mumkin, hozircha bo'sh qoldirilgan */
 `;
 
-const rangePresets: TimeRangePickerProps['presets'] = [
+const rangePresets: { label: string; value: [Dayjs, Dayjs] }[] = [
   { label: 'Last 1 Day', value: [dayjs().subtract(1, 'day'), dayjs()] as [Dayjs, Dayjs] },
   { label: 'Last 2 Days', value: [dayjs().subtract(2, 'day'), dayjs()] as [Dayjs, Dayjs] },
   { label: 'Last 7 Days', value: [dayjs().subtract(7, 'day'), dayjs()] as [Dayjs, Dayjs] },
@@ -88,68 +92,106 @@ const rangePresets: TimeRangePickerProps['presets'] = [
 const CustomDateRangePicker: React.FC<CustomDateRangePickerProps> = ({
   showTime = true,
   format = showTime ? 'YYYY/MM/DD HH:mm' : 'YYYY/MM/DD',
-  onChange,
-  selectedPreset = null,
+  timeInterval = 'CUSTOM',
   value = [],
   ...rest
 }) => {
-  const [activePreset, setActivePreset] = useState<string | null>(selectedPreset);
-  const [dates, setDates] = useState<[Dayjs | null, Dayjs | null]>([]);
+  const activePresetRef = useRef(timeInterval);
+  const [dates, setDates] = useState<[Dayjs | null, Dayjs | null] | null>();
 
-  useEffect(() => {
-    // Agar selectedPreset bor bo'lsa, presetga mos qiymatni belgilash
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const handleDateChange = (
+    dates: [number | null, number | null] | null,
+    selectedPreset?: string
+  ) => {
     if (selectedPreset) {
-      const preset = rangePresets.find((preset) => preset.label === selectedPreset);
-      if (preset) {
-        setDates(preset.value);
-      } else {
-        setDates(value);
-      }
+      searchParams.set('time_interval', selectedPreset);
+    } else {
+      searchParams.delete('time_interval');
     }
-  }, [selectedPreset]);
 
-  const onPresetClick = (label: string, value: [Dayjs, Dayjs]) => {
-    setActivePreset(label);
-    if (onChange) {
-      const unixDates = value.map((date) => date.unix()) as [number, number];
-      onChange(unixDates as unknown as [Dayjs, Dayjs], [
-        value[0].format(format),
-        value[1].format(format)
-      ]);
+    if (dates && !isEmpty(dates)) {
+      if (dates[0]) {
+        const time_from = dates[0].toString();
+        searchParams.set('time_from', time_from);
+      }
+      if (dates[1]) {
+        const time_till = dates[1].toString();
+        searchParams.set('time_till', time_till);
+      }
+    } else {
+      searchParams.delete('time_from');
+      searchParams.delete('time_till');
     }
+    setSearchParams(searchParams, { replace: true });
   };
 
-  const onRangeChange = (dates: null | (Dayjs | null)[], dateStrings: [string, string]) => {
-    setActivePreset(null);
-    setDates(dates as [Dayjs | null, Dayjs | null]);
+  useEffect(() => {
+    if (timeInterval) {
+      const preset = rangePresets.find((preset) => preset.label === timeInterval);
+      if (preset) {
+        const unixDates: [number | null, number | null] = [
+          preset.value[0] ? preset.value[0].unix() : null,
+          preset.value[1] ? preset.value[1].unix() : null
+        ];
+        activePresetRef.current = timeInterval;
+        setDates(preset.value);
+        handleDateChange(unixDates, timeInterval);
+      } else {
+        const dates: [Dayjs | null, Dayjs | null] = [
+          value[0] ? dayjs.unix(value[0]) : null,
+          value[1] ? dayjs.unix(value[1]) : null
+        ];
+        activePresetRef.current = 'CUSTOM';
+        setDates(dates);
+        handleDateChange(value, activePresetRef.current);
+      }
+    } 
+  }, [timeInterval]);
 
-    if (onChange && dates) {
-      const unixDates = dates.map((date) => (date ? date.unix() : null)) as [
-        number | null,
-        number | null
+  const handlePresetClick = (label: string, value: [Dayjs, Dayjs]) => {
+    activePresetRef.current = label;
+    setDates(value);
+    const unixDates: [number | null, number | null] = [
+      value[0]?.unix() || null,
+      value[1]?.unix() || null
+    ];
+    handleDateChange(unixDates, activePresetRef.current);
+  };
+
+  const handleRangeChange = (selectedDates: [Dayjs | null, Dayjs | null] | null) => {
+    if (selectedDates) {
+      activePresetRef.current = 'CUSTOM';
+      const unixDates: [number | null, number | null] = [
+        selectedDates[0]?.unix() || null,
+        selectedDates[1]?.unix() || null
       ];
-      onChange(unixDates as unknown as [Dayjs, Dayjs], dateStrings);
+      setDates(selectedDates);
+      handleDateChange(unixDates, activePresetRef.current);
     }
   };
 
   const memoizedPresets = useMemo(
     () =>
-      rangePresets.map((preset) => ({
+      rangePresets.map((preset, index) => ({
         ...preset,
         label: (
-          <span
-            key={preset.label}
-            style={{
-              fontWeight: activePreset === preset.label ? 'bold' : 'normal',
-              textDecoration: activePreset === preset.label ? 'underline' : 'none',
-              cursor: 'pointer'
-            }}
-            onClick={() => onPresetClick(preset.label, preset.value)}>
+          <div
+            key={index}
+            className={`ant-picker-presets-item  ${
+              activePresetRef.current === preset.label ? 'active' : ''
+            }`}
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              handlePresetClick(preset.label, preset.value);
+            }}>
             {preset.label}
-          </span>
+          </div>
         )
       })),
-    [activePreset]
+    [activePresetRef.current]
   );
 
   return (
@@ -158,7 +200,7 @@ const CustomDateRangePicker: React.FC<CustomDateRangePickerProps> = ({
       format={format}
       value={dates}
       presets={memoizedPresets}
-      onChange={onRangeChange}
+      onChange={handleRangeChange}
       {...rest}
     />
   );
