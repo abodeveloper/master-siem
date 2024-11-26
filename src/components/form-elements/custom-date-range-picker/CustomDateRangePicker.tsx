@@ -3,7 +3,8 @@ import { DatePicker } from 'antd';
 import dayjs, { Dayjs } from 'dayjs';
 import { isEmpty } from 'lodash';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Trans } from 'react-i18next';
+import { useLocation, useSearchParams } from 'react-router-dom';
 import styled from 'styled-components';
 const { RangePicker } = DatePicker;
 
@@ -18,75 +19,170 @@ const StyledElement = styled(RangePicker)`
   /* Stil qo'shishingiz mumkin, hozircha bo'sh qoldirilgan */
 `;
 
-const rangePresets: { label: string; value: [Dayjs, Dayjs] }[] = [
-  { label: 'Last 1 Day', value: [dayjs().subtract(1, 'day'), dayjs()] as [Dayjs, Dayjs] },
-  { label: 'Last 2 Days', value: [dayjs().subtract(2, 'day'), dayjs()] as [Dayjs, Dayjs] },
-  { label: 'Last 7 Days', value: [dayjs().subtract(7, 'day'), dayjs()] as [Dayjs, Dayjs] },
-  { label: 'Last 30 Days', value: [dayjs().subtract(30, 'day'), dayjs()] as [Dayjs, Dayjs] },
-  { label: 'Last 3 Months', value: [dayjs().subtract(3, 'month'), dayjs()] as [Dayjs, Dayjs] },
-  { label: 'Last 6 Months', value: [dayjs().subtract(6, 'month'), dayjs()] as [Dayjs, Dayjs] },
-  { label: 'Last 1 Year', value: [dayjs().subtract(1, 'year'), dayjs()] as [Dayjs, Dayjs] },
-  { label: 'Last 2 Years', value: [dayjs().subtract(2, 'year'), dayjs()] as [Dayjs, Dayjs] },
+const rangePresets: { label: JSX.Element; value: [Dayjs, Dayjs]; key: string }[] = [
   {
-    label: 'Yesterday',
+    label: <Trans>Last 1 Hour</Trans>,
+    value: [dayjs().subtract(1, 'hour'), dayjs()] as [Dayjs, Dayjs],
+    key: '1h'
+  },
+  {
+    label: <Trans>Last 3 Hours</Trans>,
+    value: [dayjs().subtract(3, 'hour'), dayjs()] as [Dayjs, Dayjs],
+    key: '3h'
+  },
+  {
+    label: <Trans>Last 6 Hours</Trans>,
+    value: [dayjs().subtract(6, 'hour'), dayjs()] as [Dayjs, Dayjs],
+    key: '6h'
+  },
+  {
+    label: <Trans>Last 12 Hours</Trans>,
+    value: [dayjs().subtract(12, 'hour'), dayjs()] as [Dayjs, Dayjs],
+    key: '12h'
+  },
+  {
+    label: <Trans>Last 1 Day</Trans>,
+    value: [dayjs().subtract(1, 'day'), dayjs()] as [Dayjs, Dayjs],
+    key: '1d'
+  },
+  {
+    label: <Trans>Last 2 Days</Trans>,
+    value: [dayjs().subtract(2, 'day'), dayjs()] as [Dayjs, Dayjs],
+    key: '2d'
+  },
+  {
+    label: <Trans>Last 7 Days</Trans>,
+    value: [dayjs().subtract(7, 'day'), dayjs()] as [Dayjs, Dayjs],
+    key: '7d'
+  },
+  {
+    label: <Trans>Last 30 Days</Trans>,
+    value: [dayjs().subtract(30, 'day'), dayjs()] as [Dayjs, Dayjs],
+    key: '30d'
+  },
+  {
+    label: <Trans>Last 3 Months</Trans>,
+    value: [dayjs().subtract(3, 'month'), dayjs()] as [Dayjs, Dayjs],
+    key: '3m'
+  },
+  {
+    label: <Trans>Last 6 Months</Trans>,
+    value: [dayjs().subtract(6, 'month'), dayjs()] as [Dayjs, Dayjs],
+    key: '6m'
+  },
+  {
+    label: <Trans>Last 1 Year</Trans>,
+    value: [dayjs().subtract(1, 'year'), dayjs()] as [Dayjs, Dayjs],
+    key: '1y'
+  },
+  {
+    label: <Trans>Last 2 Years</Trans>,
+    value: [dayjs().subtract(2, 'year'), dayjs()] as [Dayjs, Dayjs],
+    key: '2y'
+  },
+  {
+    label: <Trans>Yesterday</Trans>,
     value: [dayjs().subtract(1, 'day').startOf('day'), dayjs().subtract(1, 'day').endOf('day')] as [
       Dayjs,
       Dayjs
-    ]
+    ],
+    key: 'yesterday'
   },
   {
-    label: 'Day Before Yesterday',
+    label: <Trans>Day Before Yesterday</Trans>,
     value: [dayjs().subtract(2, 'day').startOf('day'), dayjs().subtract(2, 'day').endOf('day')] as [
       Dayjs,
       Dayjs
-    ]
+    ],
+    key: 'day_before_yesterday'
   },
   {
-    label: 'This Day Last Week',
+    label: <Trans>This Day Last Week</Trans>,
     value: [
       dayjs().subtract(1, 'week').startOf('day'),
       dayjs().subtract(1, 'week').endOf('day')
-    ] as [Dayjs, Dayjs]
+    ] as [Dayjs, Dayjs],
+    key: 'this_day_last_week'
   },
   {
-    label: 'Previous Week',
+    label: <Trans>Previous Week</Trans>,
     value: [
       dayjs().subtract(1, 'week').startOf('week'),
       dayjs().subtract(1, 'week').endOf('week')
-    ] as [Dayjs, Dayjs]
+    ] as [Dayjs, Dayjs],
+    key: 'previous_week'
   },
   {
-    label: 'Previous Month',
+    label: <Trans>Previous Month</Trans>,
     value: [
       dayjs().subtract(1, 'month').startOf('month'),
       dayjs().subtract(1, 'month').endOf('month')
-    ] as [Dayjs, Dayjs]
+    ] as [Dayjs, Dayjs],
+    key: 'previous_month'
   },
   {
-    label: 'Previous Year',
+    label: <Trans>Previous Year</Trans>,
     value: [
       dayjs().subtract(1, 'year').startOf('year'),
       dayjs().subtract(1, 'year').endOf('year')
-    ] as [Dayjs, Dayjs]
+    ] as [Dayjs, Dayjs],
+    key: 'previous_year'
   },
-  { label: 'Today', value: [dayjs().startOf('day'), dayjs().endOf('day')] as [Dayjs, Dayjs] },
-  { label: 'Today So Far', value: [dayjs().startOf('day'), dayjs()] as [Dayjs, Dayjs] },
-  { label: 'This Week', value: [dayjs().startOf('week'), dayjs().endOf('week')] as [Dayjs, Dayjs] },
-  { label: 'This Week So Far', value: [dayjs().startOf('week'), dayjs()] as [Dayjs, Dayjs] },
   {
-    label: 'This Month',
-    value: [dayjs().startOf('month'), dayjs().endOf('month')] as [Dayjs, Dayjs]
+    label: <Trans>Today</Trans>,
+    value: [dayjs().startOf('day'), dayjs().endOf('day')] as [Dayjs, Dayjs],
+    key: 'today'
   },
-  { label: 'This Month So Far', value: [dayjs().startOf('month'), dayjs()] as [Dayjs, Dayjs] },
-  { label: 'This Year', value: [dayjs().startOf('year'), dayjs().endOf('year')] as [Dayjs, Dayjs] },
-  { label: 'This Year So Far', value: [dayjs().startOf('year'), dayjs()] as [Dayjs, Dayjs] },
-  { label: 'Last 5 Minutes', value: [dayjs().subtract(5, 'minute'), dayjs()] as [Dayjs, Dayjs] },
-  { label: 'Last 15 Minutes', value: [dayjs().subtract(15, 'minute'), dayjs()] as [Dayjs, Dayjs] },
-  { label: 'Last 30 Minutes', value: [dayjs().subtract(30, 'minute'), dayjs()] as [Dayjs, Dayjs] },
-  { label: 'Last 1 Hour', value: [dayjs().subtract(1, 'hour'), dayjs()] as [Dayjs, Dayjs] },
-  { label: 'Last 3 Hours', value: [dayjs().subtract(3, 'hour'), dayjs()] as [Dayjs, Dayjs] },
-  { label: 'Last 6 Hours', value: [dayjs().subtract(6, 'hour'), dayjs()] as [Dayjs, Dayjs] },
-  { label: 'Last 12 Hours', value: [dayjs().subtract(12, 'hour'), dayjs()] as [Dayjs, Dayjs] }
+  {
+    label: <Trans>Today So Far</Trans>,
+    value: [dayjs().startOf('day'), dayjs()] as [Dayjs, Dayjs],
+    key: 'today_so_far'
+  },
+  {
+    label: <Trans>This Week</Trans>,
+    value: [dayjs().startOf('week'), dayjs().endOf('week')] as [Dayjs, Dayjs],
+    key: 'this_week'
+  },
+  {
+    label: <Trans>This Week So Far</Trans>,
+    value: [dayjs().startOf('week'), dayjs()] as [Dayjs, Dayjs],
+    key: 'this_week_so_far'
+  },
+  {
+    label: <Trans>This Month</Trans>,
+    value: [dayjs().startOf('month'), dayjs().endOf('month')] as [Dayjs, Dayjs],
+    key: 'this_month'
+  },
+  {
+    label: <Trans>This Month So Far</Trans>,
+    value: [dayjs().startOf('month'), dayjs()] as [Dayjs, Dayjs],
+    key: 'this_month_so_far'
+  },
+  {
+    label: <Trans>This Year</Trans>,
+    value: [dayjs().startOf('year'), dayjs().endOf('year')] as [Dayjs, Dayjs],
+    key: 'this_year'
+  },
+  {
+    label: <Trans>This Year So Far</Trans>,
+    value: [dayjs().startOf('year'), dayjs()] as [Dayjs, Dayjs],
+    key: 'this_year_so_far'
+  },
+  {
+    label: <Trans>Last 5 Minutes</Trans>,
+    value: [dayjs().subtract(5, 'minute'), dayjs()] as [Dayjs, Dayjs],
+    key: '5m'
+  },
+  {
+    label: <Trans>Last 15 Minutes</Trans>,
+    value: [dayjs().subtract(15, 'minute'), dayjs()] as [Dayjs, Dayjs],
+    key: '15m'
+  },
+  {
+    label: <Trans>Last 30 Minutes</Trans>,
+    value: [dayjs().subtract(30, 'minute'), dayjs()] as [Dayjs, Dayjs],
+    key: '30m'
+  }
 ];
 
 const CustomDateRangePicker: React.FC<CustomDateRangePickerProps> = ({
@@ -99,37 +195,52 @@ const CustomDateRangePicker: React.FC<CustomDateRangePickerProps> = ({
   const activePresetRef = useRef(timeInterval);
   const [dates, setDates] = useState<[Dayjs | null, Dayjs | null] | null>();
 
+  const isPresetClickRef = useRef(false);
+
   const [searchParams, setSearchParams] = useSearchParams();
 
   const handleDateChange = (
     dates: [number | null, number | null] | null,
     selectedPreset?: string
   ) => {
-    if (selectedPreset) {
-      searchParams.set('time_interval', selectedPreset);
-    } else {
-      searchParams.delete('time_interval');
-    }
+    setSearchParams(
+      (params) => {
+        // `time_interval`ni sozlash yoki o'chirish
+        if (selectedPreset) {
+          params.set('time_interval', selectedPreset);
+        } else {
+          //params.delete('time_interval');
+        }
 
-    if (dates && !isEmpty(dates)) {
-      if (dates[0]) {
-        const time_from = dates[0].toString();
-        searchParams.set('time_from', time_from);
-      }
-      if (dates[1]) {
-        const time_till = dates[1].toString();
-        searchParams.set('time_till', time_till);
-      }
-    } else {
-      searchParams.delete('time_from');
-      searchParams.delete('time_till');
-    }
-    setSearchParams(searchParams, { replace: true });
+        // `time_from` va `time_till`ni sozlash yoki o'chirish
+        if (dates && !isEmpty(dates)) {
+          if (dates[0]) {
+            params.set('time_from', dates[0].toString());
+          } else {
+            //params.delete('time_from');
+          }
+
+          if (dates[1]) {
+            params.set('time_till', dates[1].toString());
+          } else {
+            //params.delete('time_till');
+          }
+        } else {
+          //params.delete('time_from');
+          //params.delete('time_till');
+        }
+
+        // Mavjud boshqa parametrlarni o'zgarmagan holda qoldirish
+        return params;
+      },
+      { replace: true }
+    );
   };
 
   useEffect(() => {
     if (timeInterval) {
-      const preset = rangePresets.find((preset) => preset.label === timeInterval);
+      isPresetClickRef.current = true;
+      const preset = rangePresets.find((preset) => preset.key === timeInterval);
       if (preset) {
         const unixDates: [number | null, number | null] = [
           preset.value[0] ? preset.value[0].unix() : null,
@@ -147,20 +258,29 @@ const CustomDateRangePicker: React.FC<CustomDateRangePickerProps> = ({
         setDates(dates);
         handleDateChange(value, activePresetRef.current);
       }
-    } 
+      setTimeout(() => {
+        isPresetClickRef.current = false;
+      }, 0);
+    }
   }, [timeInterval]);
 
-  const handlePresetClick = (label: string, value: [Dayjs, Dayjs]) => {
-    activePresetRef.current = label;
+  const handlePresetClick = (key: string, value: [Dayjs, Dayjs]) => {
+    isPresetClickRef.current = true; // Preset bosilganini belgilaymiz
+    activePresetRef.current = key;
     setDates(value);
     const unixDates: [number | null, number | null] = [
       value[0]?.unix() || null,
       value[1]?.unix() || null
     ];
     handleDateChange(unixDates, activePresetRef.current);
+    // Qisqa fursatga flagni qayta o'chiramiz
+    setTimeout(() => {
+      isPresetClickRef.current = false;
+    }, 0);
   };
 
   const handleRangeChange = (selectedDates: [Dayjs | null, Dayjs | null] | null) => {
+    if (isPresetClickRef.current) return; // Agar preset bosilgan bo'lsa, hech narsa qilmaymiz
     if (selectedDates) {
       activePresetRef.current = 'CUSTOM';
       const unixDates: [number | null, number | null] = [
@@ -180,12 +300,10 @@ const CustomDateRangePicker: React.FC<CustomDateRangePickerProps> = ({
           <div
             key={index}
             className={`ant-picker-presets-item  ${
-              activePresetRef.current === preset.label ? 'active' : ''
+              activePresetRef.current === preset.key ? 'active' : ''
             }`}
             onClick={(e) => {
-              e.preventDefault();
-              e.stopPropagation();
-              handlePresetClick(preset.label, preset.value);
+              handlePresetClick(preset.key, preset.value);
             }}>
             {preset.label}
           </div>

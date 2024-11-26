@@ -26,26 +26,48 @@ export const syncSearchParamsToFilters = (
   search: string,
   setPageFilters: (key: string, filters: Record<string, any>) => void,
   pageKey: string,
-  filterFields: Record<string, any> // Filterlar uchun yuboriladigan object
+  storedFilters: Record<string, any>,
+  filterFields: Record<string, any> // Filtrlar uchun yuboriladigan object
 ) => {
-  if (search) {
-    const queryParams = new URLSearchParams(search);
-    const allParams: Record<string, string | string[]> = {};
+  const queryParams = new URLSearchParams(search);
+  const allParams: Record<string, string | string[]> = {};
 
-    // filterFields ichidagi kalitlar search ichida borligini tekshiradi
-    const hasAllFilterKeys = Object.keys(filterFields).some((key) => queryParams.has(key));
+  // FILTER_FIELDS ni tayyorlash
+  const FILTER_FIELDS = [...Object.keys(filterFields)];
 
-    if (hasAllFilterKeys) {
-      queryParams.forEach((value, key) => {
-        try {
-          allParams[key] = value.startsWith('[') && value.endsWith(']') ? JSON.parse(value) : value;
-        } catch {
-          allParams[key] = value;
+  // FILTER_FIELDS ichidagi kalitlarni tekshirish
+  FILTER_FIELDS.forEach((key) => {
+    if (queryParams.has(key)) {
+      const value = queryParams.get(key)!;
+      try {
+        // JSON formatdagi stringlarni parse qilish
+        const parsedValue =
+          value.startsWith('[') && value.endsWith(']') ? JSON.parse(value) : value;
+
+        // Bo'sh massiv bo'lmagan qiymatni qo'shish
+        if (!(Array.isArray(parsedValue) && parsedValue.length === 0)) {
+          allParams[key] = parsedValue;
         }
-      });
-
-      setPageFilters(pageKey, allParams);
+      } catch {
+        allParams[key] = value;
+      }
     }
+    // Agar `queryParams`da yo'q bo'lsa va `filterFields`da mavjud bo'lsa
+    else if (
+      key in filterFields &&
+      filterFields[key] !== undefined &&
+      (!storedFilters || Object.keys(storedFilters || {}).length === 0)
+    ) {
+      const defaultValue = filterFields[key];
+      if (!(Array.isArray(defaultValue) && defaultValue.length === 0)) {
+        allParams[key] = defaultValue;
+      }
+    }
+  });
+
+  // Agar `allParams` bo'sh bo'lmasa, `setPageFilters`ni chaqirish
+  if (Object.keys(allParams).length > 0) {
+    setPageFilters(pageKey, allParams);
   }
 };
 

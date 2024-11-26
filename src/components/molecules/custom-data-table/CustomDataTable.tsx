@@ -1,5 +1,5 @@
 import { Empty, Flex, Space, TableProps } from 'antd';
-import { get, isEmpty } from 'lodash';
+import { get } from 'lodash';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router-dom';

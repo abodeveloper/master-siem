@@ -1,9 +1,11 @@
-import React from 'react';
-import styled from 'styled-components';
-import { Col, Divider, Drawer, Flex, Form, Row } from 'antd';
-import { useTranslation } from 'react-i18next';
+import { Col, Drawer, Form, Row } from 'antd';
 import CustomButton from 'components/atoms/custom-button/CustomButton';
 import CustomDivider from 'components/atoms/custom-divider/CustomDivider';
+import React from 'react';
+import { useFormContext } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
+import { useSearchParams } from 'react-router-dom';
+import styled from 'styled-components';
 
 const StyledCustomFilterDrawer = styled(Drawer)`
   position: relative;
@@ -43,8 +45,8 @@ interface Props {
   loading?: boolean;
   disabled?: boolean;
   onClose: () => void;
-  onFinish: () => void;
-  onReset: () => void;
+  DEFAULT_FILTER_FORM_VALUES?: Record<string, any>;
+  width?: number | string
 }
 
 // Create your component
@@ -53,12 +55,63 @@ const CustomFilterDrawer: React.FC<Props> = ({
   loading = false,
   disabled = false,
   onClose,
-  onFinish,
-  onReset,
+  DEFAULT_FILTER_FORM_VALUES = {},
   children,
   ...rest
 }) => {
   const { t } = useTranslation();
+  const { handleSubmit, reset } = useFormContext();
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const onSubmit = async (values: any) => {
+    for (const [key, value] of Object.entries(values)) {
+      if (
+        value !== undefined &&
+        value !== null &&
+        value !== '' &&
+        !(Array.isArray(value) && value.length === 0) // Bo'sh massivni qo'shmaslik
+      ) {
+        if (Array.isArray(value)) {
+          searchParams.set(key, JSON.stringify(value));
+        } else {
+          searchParams.set(key, String(value));
+        }
+      } else {
+        searchParams.delete(key);
+      }
+    }
+    searchParams.set('page', '1');
+    setSearchParams(searchParams, { replace: true });
+  };
+
+  const onReset = async () => {
+    const filterKeys = Object.keys(DEFAULT_FILTER_FORM_VALUES); // Default filter form keys
+    const preservedParams = new URLSearchParams(window.location.search); // Hozirgi URL search parametrlari
+
+    // DEFAULT_FILTER_FORM_VALUES ni tekshirib, faqat bor qiymatlarni saqlaymiz
+    for (const key of filterKeys) {
+      const value = DEFAULT_FILTER_FORM_VALUES[key];
+
+      if (
+        value !== undefined &&
+        value !== null &&
+        value !== '' &&
+        !(Array.isArray(value) && value.length === 0) // Bo'sh massivni qo'shmaslik
+      ) {
+        if (Array.isArray(value)) {
+          preservedParams.set(key, JSON.stringify(value)); // Agar massiv bo'lsa, string formatida saqlash
+        } else {
+          preservedParams.set(key, String(value)); // Aks holda, string formatida saqlash
+        }
+      } else {
+        // Qiymat bo'sh yoki undefined bo'lsa, saqlanmasin
+        preservedParams.delete(key); // Bu yerda faqat DEFAULT_FILTER_FORM_VALUES dagi qiymatlarni o'chirish
+      }
+    }
+
+    // searchParams yangilash
+    setSearchParams(preservedParams, { replace: true });
+  };
 
   return (
     <StyledCustomFilterDrawer
@@ -72,7 +125,7 @@ const CustomFilterDrawer: React.FC<Props> = ({
         className="filter-form"
         name="filter-form"
         size="small"
-        onFinish={onFinish}>
+        onFinish={handleSubmit(onSubmit)}>
         <>{children}</>
         <CustomDivider style={{ marginTop: '40px ' }} />
         <Row gutter={[16, 16]} className="buttons">

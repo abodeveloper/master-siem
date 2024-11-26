@@ -8,7 +8,7 @@ import CustomFilterDrawer from 'components/molecules/custom-filter-drawer/Custom
 import CustomTitle from 'components/molecules/custom-title/CustomTitle';
 import FilterButton from 'components/molecules/filter-button/FilterButton';
 import { get, isEmpty } from 'lodash';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { useQuery } from 'react-query';
@@ -26,9 +26,9 @@ import { useHostsColumns } from './useHostsColumns';
 const StyledPage = styled.div``;
 
 type FilterFormData = {
-  severities: string[];
-  groupids: string[];
-  templateids: string[];
+  severities: string[] | null;
+  groupids: string[] | null;
+  templateids: string[] | null;
   name: string;
   ip: string;
   dns: string;
@@ -46,43 +46,56 @@ const HostsPage = () => {
   const [filterOpen, setFilterOpen] = useState(false);
   const { search } = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
-
   const navigate = useNavigate();
-
   const { getFilters, setPageFilters } = useFilterStore();
   const storedFilters = getFilters(PAGE_KEY);
 
+  const DEFAULT_FILTER_FORM_VALUES = {
+    name: '',
+    ip: '',
+    dns: '',
+    port: '',
+    status: '-1',
+    type: '',
+    severities: null,
+    groupids: null,
+    templateids: null,
+    evaltype: '0',
+    tags: [{ tag: '', value: '', operator: '0' }]
+  };
+
+  const DEFAULT_TABLE_VALUES = {
+    page: 1,
+    limit: config.DEFAULT_PAGE_SIZE,
+    sortfield: ['name'],
+    sortorder: ['ASC']
+  };
+
+  const FILTER_FIELDS = useMemo(() => {
+    if (!DEFAULT_FILTER_FORM_VALUES) {
+      throw new Error('DEFAULT_FILTER_FORM_VALUES is not defined');
+    }
+    const safeStoredFilters = storedFilters || {};
+    return Object.keys(DEFAULT_FILTER_FORM_VALUES).reduce((acc, key) => {
+      acc[key as keyof FilterFormData] =
+        safeStoredFilters[key as keyof FilterFormData] ??
+        DEFAULT_FILTER_FORM_VALUES[key as keyof FilterFormData];
+      return acc;
+    }, {} as FilterFormData);
+  }, [storedFilters]);
+
+
   useEffect(() => {
-    syncSearchParamsToFilters(search, setPageFilters, PAGE_KEY);
+    syncSearchParamsToFilters(search, setPageFilters, PAGE_KEY, storedFilters, {
+      ...DEFAULT_FILTER_FORM_VALUES,
+      ...DEFAULT_TABLE_VALUES
+    });
   }, [search]);
 
   useEffect(() => {
     const params = new URLSearchParams(searchParams);
     syncFiltersToSearchParams(storedFilters, params, navigate);
   }, [storedFilters]);
-
-  const filterFields = {
-    name: searchParams.get('name') || '',
-    ip: searchParams.get('ip') || '',
-    dns: searchParams.get('dns') || '',
-    port: searchParams.get('port') || '',
-    type: searchParams.get('type') || null,
-    status: searchParams.get('status') ? searchParams.get('status') : '-1',
-    severities: searchParams.get('severities')
-      ? JSON.parse(String(searchParams.get('severities')))
-      : null,
-    groupids: searchParams.get('groupids')
-      ? JSON.parse(String(searchParams.get('groupids')))
-      : null,
-    templateids: searchParams.get('templateids')
-      ? JSON.parse(String(searchParams.get('templateids')))
-      : null,
-
-    evaltype: searchParams.get('evaltype') || '0',
-    tags: searchParams.get('tags')
-      ? JSON.parse(String(searchParams.get('tags')))
-      : [{ tag: '', value: '', operator: '0' }]
-  };
 
   const defaultFilters = {
     output: 'extend',
@@ -96,69 +109,65 @@ const HostsPage = () => {
     selectHttpTests: 'extend',
 
     //filters
-    ...(get(filterFields, 'severities') && {
-      severities: isEmpty(get(filterFields, 'severities')) ? null : get(filterFields, 'severities')
-    }),
-    ...(get(filterFields, 'groupids') && {
-      groupids: isEmpty(get(filterFields, 'groupids')) ? null : get(filterFields, 'groupids')
-    }),
-    ...(get(filterFields, 'templateids') && {
-      templateids: isEmpty(get(filterFields, 'templateids'))
+    ...(get(FILTER_FIELDS, 'severities') && {
+      severities: isEmpty(get(FILTER_FIELDS, 'severities'))
         ? null
-        : get(filterFields, 'templateids')
+        : get(FILTER_FIELDS, 'severities')
+    }),
+    ...(get(FILTER_FIELDS, 'groupids') && {
+      groupids: isEmpty(get(FILTER_FIELDS, 'groupids')) ? null : get(FILTER_FIELDS, 'groupids')
+    }),
+    ...(get(FILTER_FIELDS, 'templateids') && {
+      templateids: isEmpty(get(FILTER_FIELDS, 'templateids'))
+        ? null
+        : get(FILTER_FIELDS, 'templateids')
     }),
 
-    ...(get(filterFields, 'tags') && {
+    ...(get(FILTER_FIELDS, 'tags') && {
       tags:
-        get(filterFields, 'tags').filter(
+        get(FILTER_FIELDS, 'tags').filter(
           (tag: { tag: string; value: string }) => tag.tag !== '' || tag.value !== ''
         ).length > 0 // tag yoki value bo'sh bo'lmasligi kerak // faqat bo'sh emas elementlar qolsa
-          ? get(filterFields, 'tags').filter(
+          ? get(FILTER_FIELDS, 'tags').filter(
               (tag: { tag: string; value: string }) => tag.tag !== '' || tag.value !== ''
             ) // filtrlash
           : null // agar bo'sh bo'lsa, null o'rnatiladi
     }),
 
-    ...(get(filterFields, 'evaltype') && {
-      evaltype: get(filterFields, 'evaltype')
+    ...(get(FILTER_FIELDS, 'evaltype') && {
+      evaltype: get(FILTER_FIELDS, 'evaltype')
     }),
 
     search: {
-      ...(get(filterFields, 'name') && {
-        name: get(filterFields, 'name')
+      ...(get(FILTER_FIELDS, 'name') && {
+        name: get(FILTER_FIELDS, 'name')
       }),
-      ...(get(filterFields, 'ip') && {
-        ip: get(filterFields, 'ip')
+      ...(get(FILTER_FIELDS, 'ip') && {
+        ip: get(FILTER_FIELDS, 'ip')
       }),
-      ...(get(filterFields, 'dns') && {
-        dns: get(filterFields, 'dns')
+      ...(get(FILTER_FIELDS, 'dns') && {
+        dns: get(FILTER_FIELDS, 'dns')
       })
     },
 
     filter: {
-      ...(get(filterFields, 'port') && {
-        port: get(filterFields, 'port')
+      ...(get(FILTER_FIELDS, 'port') && {
+        port: get(FILTER_FIELDS, 'port')
       }),
-      ...(get(filterFields, 'status') &&
-        get(filterFields, 'status') != -1 && {
-          status: get(filterFields, 'status')
+      ...(get(FILTER_FIELDS, 'status') &&
+        get(FILTER_FIELDS, 'status') != '-1' && {
+          status: get(FILTER_FIELDS, 'status')
         }),
-      ...(get(filterFields, 'type') && {
-        type: get(filterFields, 'type')
+      ...(get(FILTER_FIELDS, 'type') && {
+        type: get(FILTER_FIELDS, 'type')
       })
     },
 
-    //pagination
-    page: searchParams.get('page') ? searchParams.get('page') : 1,
-    limit: searchParams.get('limit') ? searchParams.get('limit') : config.DEFAULT_PAGE_SIZE,
+    page: get(storedFilters, 'page', DEFAULT_TABLE_VALUES.page),
+    limit: get(storedFilters, 'limit', DEFAULT_TABLE_VALUES.limit),
 
-    // sort
-    sortfield: searchParams.get('sortfield')
-      ? JSON.parse(String(searchParams.get('sortfield')))
-      : ['name'],
-    sortorder: searchParams.get('sortorder')
-      ? JSON.parse(String(searchParams.get('sortorder')))
-      : ['DESC']
+    sortfield: get(storedFilters, 'sortfield', DEFAULT_TABLE_VALUES.sortfield),
+    sortorder: get(storedFilters, 'sortorder', DEFAULT_TABLE_VALUES.sortorder)
   };
 
   const { data, isLoading, isError, isFetching, refetch, isRefetching, ...rest } = useQuery({
@@ -172,43 +181,15 @@ const HostsPage = () => {
     }
   });
 
-  useEffect(() => {
-    refetch();
-  }, [search]);
-
   const methods = useForm<FilterFormData>({
-    defaultValues: filterFields as Partial<FilterFormData>
+    defaultValues: DEFAULT_FILTER_FORM_VALUES as Partial<FilterFormData>
   });
 
-  const { handleSubmit, reset } = methods;
+  const { reset } = methods;
 
   useEffect(() => {
-    reset(filterFields);
-  }, [search]);
-
-  const onReset = () => {
-    setSearchParams((params) => {
-      const preservedParams = new URLSearchParams();
-      preservedParams.set('page', '1');
-      preservedParams.set('limit', params.get('limit') || String(config.DEFAULT_PAGE_SIZE));
-      return preservedParams;
-    });
-    reset();
-  };
-
-  const onSubmit = async (values: FilterFormData): Promise<void> => {
-    for (const [key, value] of Object.entries(values)) {
-      if (value !== undefined && value !== null && value !== '') {
-        if (Array.isArray(value)) {
-          searchParams.set(key, JSON.stringify(value));
-        } else {
-          searchParams.set(key, String(value));
-        }
-      }
-    }
-    searchParams.set('page', '1');
-    setSearchParams(searchParams);
-  };
+    reset(FILTER_FIELDS);
+  }, [FILTER_FIELDS]);
 
   const DATA_COLUMNS = useHostsColumns({ defaultFilters });
   const BREADCRUMB_ITEMS = useListBreadcrumbItems();
@@ -248,18 +229,16 @@ const HostsPage = () => {
             setSelectedRowKeys={setSelectedRowKeys}
             selectedRowKeys={selectedRowKeys}
           />
-          <CustomFilterDrawer
-            open={filterOpen}
-            onClose={() => setFilterOpen(false)}
-            onFinish={handleSubmit(onSubmit)}
-            onReset={onReset}
-            loading={isLoading}
-            disabled={isLoading || isRefetching}
-            width={600}>
-            <FormProvider {...methods}>
+          <FormProvider {...methods}>
+            <CustomFilterDrawer
+              open={filterOpen}
+              onClose={() => setFilterOpen(false)}
+              loading={isLoading}
+              disabled={isLoading || isRefetching}
+              width={600}>
               <FilterForm />
-            </FormProvider>
-          </CustomFilterDrawer>
+            </CustomFilterDrawer>
+          </FormProvider>
         </Col>
       </Row>
     </StyledPage>

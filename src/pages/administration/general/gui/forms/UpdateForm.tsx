@@ -127,6 +127,24 @@ const UpdateForm: React.FC<MainFormInterface<SettingsFormInterface>> = ({
     }
   ];
 
+  const rangePresets: { label: string; value: string }[] = [
+    { label: t('Last 1 Hour'), value: '1h' },
+    { label: t('Last 3 Hours'), value: '3h' },
+    { label: t('Last 6 Hours'), value: '6h' },
+    { label: t('Last 12 Hours'), value: '12h' },
+    { label: t('Last 1 Day'), value: '1d' },
+    { label: t('Last 2 Days'), value: '2d' },
+    { label: t('Last 7 Days'), value: '7d' },
+    { label: t('Last 30 Days'), value: '30d' },
+    { label: t('Last 3 Months'), value: '3m' },
+    { label: t('Last 6 Months'), value: '6m' },
+    { label: t('Last 1 Year'), value: '1y' },
+    { label: t('Last 2 Years'), value: '2y' },
+    { label: t('Last 5 Minutes'), value: '5m' },
+    { label: t('Last 15 Minutes'), value: '15m' },
+    { label: t('Last 30 Minutes'), value: '30m' }
+  ];
+
   return (
     <Form
       layout="vertical"
@@ -212,7 +230,14 @@ const UpdateForm: React.FC<MainFormInterface<SettingsFormInterface>> = ({
                   <Controller
                     name="period_default"
                     control={control}
-                    render={({ field }) => <CustomInput {...field} disabled={readOnly} />}
+                    render={({ field }) => (
+                      <CustomSelect
+                        {...field}
+                        options={rangePresets}
+                        showSearch={false}
+                        disabled={readOnly}
+                      />
+                    )}
                   />
                 </Form.Item>
               </Col>

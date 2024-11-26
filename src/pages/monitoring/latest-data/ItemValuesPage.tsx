@@ -57,8 +57,43 @@ const ItemValuesPage = () => {
   const { getFilters, setPageFilters } = useFilterStore();
   const storedFilters = getFilters(PAGE_KEY);
 
+  const DEFAULT_FILTER_FORM_VALUES = {
+    value: '',
+    all_limit: '50'
+  };
+
+  const DEFAULT_FILTER_TIME_VALUES = {
+    time_interval: period_default,
+    time_from: String(getUnixTimeFromInterval(period_default)),
+    time_till: String(dayjs().unix())
+  };
+
+  const DEFAULT_TABLE_VALUES = {
+    page: 1,
+    limit: config.DEFAULT_PAGE_SIZE,
+    sortfield: ['clock'],
+    sortorder: ['DESC']
+  };
+
+  const FILTER_FIELDS = useMemo(() => {
+    if (!DEFAULT_FILTER_FORM_VALUES) {
+      throw new Error('DEFAULT_FILTER_FORM_VALUES is not defined');
+    }
+    const safeStoredFilters = storedFilters || {};
+    return Object.keys(DEFAULT_FILTER_FORM_VALUES).reduce((acc, key) => {
+      acc[key as keyof FilterFormData] =
+        safeStoredFilters[key as keyof FilterFormData] ??
+        DEFAULT_FILTER_FORM_VALUES[key as keyof FilterFormData];
+      return acc;
+    }, {} as FilterFormData);
+  }, [storedFilters]);
+
   useEffect(() => {
-    syncSearchParamsToFilters(search, setPageFilters, PAGE_KEY, filterFields);
+    syncSearchParamsToFilters(search, setPageFilters, PAGE_KEY, storedFilters, {
+      ...DEFAULT_FILTER_FORM_VALUES,
+      ...DEFAULT_FILTER_TIME_VALUES,
+      ...DEFAULT_TABLE_VALUES
+    });
   }, [search]);
 
   useEffect(() => {
@@ -79,55 +114,37 @@ const ItemValuesPage = () => {
     }
   );
 
-  const filterFields = {
-    value: searchParams.get('value') || '',
-    all_limit: searchParams.get('all_limit') || '',
-    time_interval: searchParams.get('time_interval') ? searchParams.get('time_interval') : 'CUSTOM',
-    time_from: searchParams.get('time_from')
-      ? String(searchParams.get('time_from'))
-      : String(getUnixTimeFromInterval(period_default)),
-    time_till: searchParams.get('time_till')
-      ? String(searchParams.get('time_till'))
-      : String(dayjs().unix())
-  };
-
   const defaultFilters = {
     output: 'extend',
     itemids: get(itemData[0], 'itemid'),
     history: get(itemData[0], 'value_type'),
     // filters
-    ...(get(filterFields, 'time_from') && {
-      time_from: isEmpty(get(filterFields, 'time_from'))
+    ...(get(storedFilters, 'time_from') && {
+      time_from: isEmpty(get(storedFilters, 'time_from'))
         ? null
-        : Number(get(filterFields, 'time_from'))
+        : Number(get(storedFilters, 'time_from'))
     }),
-    ...(get(filterFields, 'time_till') && {
-      time_till: isEmpty(get(filterFields, 'time_till'))
+    ...(get(storedFilters, 'time_till') && {
+      time_till: isEmpty(get(storedFilters, 'time_till'))
         ? null
-        : Number(get(filterFields, 'time_till'))
+        : Number(get(storedFilters, 'time_till'))
     }),
 
     search: {
-      ...(get(filterFields, 'value') && {
-        value: get(filterFields, 'value')
+      ...(get(FILTER_FIELDS, 'value') && {
+        value: get(storedFilters, 'value')
       })
     },
 
-    ...(get(filterFields, 'all_limit') && {
-      all_limit: get(filterFields, 'all_limit')
+    ...(get(FILTER_FIELDS, 'all_limit') && {
+      all_limit: get(FILTER_FIELDS, 'all_limit')
     }),
 
-    // pagination
-    page: searchParams.get('page') ? Number(searchParams.get('page')) : 1,
-    limit: searchParams.get('limit') ? Number(searchParams.get('limit')) : config.DEFAULT_PAGE_SIZE,
+    page: get(storedFilters, 'page', DEFAULT_TABLE_VALUES.page),
+    limit: get(storedFilters, 'limit', DEFAULT_TABLE_VALUES.limit),
 
-    // sort
-    sortfield: searchParams.get('sortfield')
-      ? JSON.parse(String(searchParams.get('sortfield')))
-      : ['clock'],
-    sortorder: searchParams.get('sortorder')
-      ? JSON.parse(String(searchParams.get('sortorder')))
-      : ['DESC']
+    sortfield: get(storedFilters, 'sortfield', DEFAULT_TABLE_VALUES.sortfield),
+    sortorder: get(storedFilters, 'sortorder', DEFAULT_TABLE_VALUES.sortorder)
   };
 
   const { data, isLoading, isError, isFetching, refetch, isRefetching, ...rest } = useQuery(
@@ -140,58 +157,19 @@ const ItemValuesPage = () => {
           pagination: get(response, 'pagination', {})
         };
       },
-      enabled: !!itemData
+      enabled: !!itemData && !!storedFilters
     }
   );
 
-  useEffect(() => {
-    refetch();
-  }, [search]);
-
   const methods = useForm<FilterFormData>({
-    defaultValues: filterFields as Partial<FilterFormData>
+    defaultValues: DEFAULT_FILTER_FORM_VALUES as Partial<FilterFormData>
   });
 
-  const { handleSubmit, reset } = methods;
+  const { reset } = methods;
 
   useEffect(() => {
-    reset(filterFields);
-  }, [search]);
-
-  const onReset = () => {
-    setSearchParams(
-      (params) => {
-        const preservedParams = new URLSearchParams();
-
-        // Faqat filterFields kalitlaridan tashqari parametrlarni saqlab qoladi
-        const filterKeys = Object.keys(filterFields);
-        params.forEach((value, key) => {
-          if (!filterKeys.includes(key)) {
-            preservedParams.set(key, value);
-          }
-        });
-
-        return preservedParams;
-      },
-      { replace: true }
-    );
-
-    reset();
-  };
-
-  const onSubmit = async (values: FilterFormData): Promise<void> => {
-    for (const [key, value] of Object.entries(values)) {
-      if (value !== undefined && value !== null && value !== '') {
-        if (Array.isArray(value)) {
-          searchParams.set(key, JSON.stringify(value));
-        } else {
-          searchParams.set(key, String(value));
-        }
-      }
-    }
-    searchParams.set('page', '1');
-    setSearchParams(searchParams, { replace: true });
-  };
+    reset(FILTER_FIELDS);
+  }, [FILTER_FIELDS]);
 
   const item_value_type = get(itemData[0], 'value_type');
 
@@ -241,7 +219,6 @@ const ItemValuesPage = () => {
     ],
     [search, itemData, item_value_type]
   );
-
   const BREADCRUMB_ITEMS = useMemo(
     () => [
       {
@@ -266,7 +243,6 @@ const ItemValuesPage = () => {
     ],
     [itemData, isLoadingItemData]
   );
-
   const TOTAL_COUNT = get(data, 'pagination.total_count', 0);
 
   const handleTabChange = (key: string) => {
@@ -279,7 +255,7 @@ const ItemValuesPage = () => {
   const { data: itemValueData, isLoading: itemValueDataLoading } = useItemData(
     Number(id),
     60,
-    filterFields
+    storedFilters
   );
 
   return (
@@ -294,10 +270,10 @@ const ItemValuesPage = () => {
             <Flex gap="middle">
               <CustomDateRangePicker
                 value={[
-                  Number(get(filterFields, 'time_from', null)),
-                  Number(get(filterFields, 'time_till', null))
+                  Number(get(storedFilters, 'time_from', null)),
+                  Number(get(storedFilters, 'time_till', null))
                 ]}
-                timeInterval={String(get(filterFields, 'time_interval'))}
+                timeInterval={String(get(storedFilters, 'time_interval'))}
               />
               <FilterButton onClick={() => setFilterOpen(true)} />
               <BackButton />
@@ -332,19 +308,18 @@ const ItemValuesPage = () => {
                   total: TOTAL_COUNT
                 }}
               />
-              <CustomFilterDrawer
-                open={filterOpen}
-                onClose={() => setFilterOpen(false)}
-                onFinish={handleSubmit(onSubmit)}
-                onReset={onReset}
-                loading={isLoading}
-                disabled={isLoading || isRefetching}>
-                <FormProvider {...methods}>
-                  <FilterForm value_type={item_value_type} />
-                </FormProvider>
-              </CustomFilterDrawer>
             </Tabs.TabPane>
           </CustomTabs>
+          <FormProvider {...methods}>
+            <CustomFilterDrawer
+              open={filterOpen}
+              onClose={() => setFilterOpen(false)}
+              DEFAULT_FILTER_FORM_VALUES={DEFAULT_FILTER_FORM_VALUES}
+              loading={isLoading}
+              disabled={isLoading || isRefetching}>
+              <FilterForm value_type={item_value_type} />
+            </CustomFilterDrawer>
+          </FormProvider>
         </Col>
       </Row>
     </StyledPage>
