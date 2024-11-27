@@ -46,7 +46,7 @@ interface Props {
   disabled?: boolean;
   onClose: () => void;
   DEFAULT_FILTER_FORM_VALUES?: Record<string, any>;
-  width?: number | string
+  width?: number | string;
 }
 
 // Create your component
@@ -93,9 +93,9 @@ const CustomFilterDrawer: React.FC<Props> = ({
       const value = DEFAULT_FILTER_FORM_VALUES[key];
 
       if (
-        value !== undefined &&
-        value !== null &&
-        value !== '' &&
+        value !== undefined ||
+        value !== null ||
+        value !== '' ||
         !(Array.isArray(value) && value.length === 0) // Bo'sh massivni qo'shmaslik
       ) {
         if (Array.isArray(value)) {
@@ -106,11 +106,13 @@ const CustomFilterDrawer: React.FC<Props> = ({
       } else {
         // Qiymat bo'sh yoki undefined bo'lsa, saqlanmasin
         preservedParams.delete(key); // Bu yerda faqat DEFAULT_FILTER_FORM_VALUES dagi qiymatlarni o'chirish
+        alert(1);
       }
     }
 
     // searchParams yangilash
     setSearchParams(preservedParams, { replace: true });
+    //reset(DEFAULT_FILTER_FORM_VALUES)
   };
 
   return (

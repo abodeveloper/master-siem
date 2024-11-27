@@ -1,38 +1,33 @@
 import { RiErrorWarningFill } from '@remixicon/react';
 import { Popover, Tag, Tooltip, type TableProps } from 'antd';
 import { get } from 'lodash';
-import { useEffect, useMemo, useState } from 'react';
-import { Trans } from 'react-i18next';
-import { Link, useLocation } from 'react-router-dom';
+import { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 import { findSortOrderIndex } from 'utils/helper';
 import { durationCounter } from 'utils/time-formatter';
 
 type ColumnsType = TableProps['columns'];
 
-export const useLatestDataColumns = ({ defaultFilters }: any): ColumnsType => {
-  const [filters, setFilters] = useState();
+export const useLatestDataColumns = ({ defaultFilters }: Record<string, any>): ColumnsType => {
 
-  const { search } = useLocation();
-
-  useEffect(() => {
-    setFilters(defaultFilters);
-  }, [search]);
+  const {t} = useTranslation();
 
   return useMemo(
     () => [
       {
-        title: <Trans ns="monitoring">Host</Trans>,
+        title: t('Host', { ns: 'monitoring' }),
         dataIndex: 'hosts',
         render: (hosts) => <>{get(hosts[0], 'name', '')}</>
       },
       {
-        title: <Trans ns="monitoring">Name</Trans>,
+        title: t('Name', { ns: 'monitoring' }),
         dataIndex: 'name',
         key: 'name',
         sorter: {
           multiple: 1
         },
-        defaultSortOrder: `${findSortOrderIndex('name', filters)}` as
+        defaultSortOrder: `${findSortOrderIndex('name', defaultFilters)}` as
           | 'ascend'
           | 'descend'
           | undefined,
@@ -41,12 +36,12 @@ export const useLatestDataColumns = ({ defaultFilters }: any): ColumnsType => {
         )
       },
       {
-        title: <Trans ns="monitoring">Last check</Trans>,
+        title: t('Last check', { ns: 'monitoring' }),
         dataIndex: 'lastclock',
         render: (value, row) => <>{durationCounter(value)}</>
       },
       {
-        title: <Trans ns="monitoring">Last value</Trans>,
+        title: t('Last value', { ns: 'monitoring' }),
         dataIndex: 'lastvalue',
         render: (value, row) => {
           const value_type = get(row, 'value_type');
@@ -77,7 +72,7 @@ export const useLatestDataColumns = ({ defaultFilters }: any): ColumnsType => {
         }
       },
       {
-        title: <Trans ns="monitoring">Change</Trans>,
+        title: t('Change', { ns: 'monitoring' }),
         dataIndex: 'prevvalue',
         render: (value, row) => {
           const value_type = get(row, 'value_type');
@@ -94,7 +89,7 @@ export const useLatestDataColumns = ({ defaultFilters }: any): ColumnsType => {
         }
       },
       {
-        title: <Trans ns="problems">Tags</Trans>,
+        title: t('Tags', { ns: 'monitoring' }),
         dataIndex: 'tags',
         width: 400,
         render: (tags) => (
@@ -108,7 +103,7 @@ export const useLatestDataColumns = ({ defaultFilters }: any): ColumnsType => {
         )
       },
       {
-        title: <Trans ns="monitoring"></Trans>,
+        title: '',
         dataIndex: 'name',
         render: (name, row) => {
           const value_type = get(row, 'value_type');
@@ -116,7 +111,7 @@ export const useLatestDataColumns = ({ defaultFilters }: any): ColumnsType => {
           if (value_type == '0' || value_type == '3') {
             return (
               <Link to={`/monitoring/latest-data/${get(row, 'itemid')}?activeTab=1`}>
-                <Trans ns="monitoring">Graph</Trans>
+                {t("Graph", {ns: 'monitoring'})}
               </Link>
             );
           } else {
@@ -125,7 +120,7 @@ export const useLatestDataColumns = ({ defaultFilters }: any): ColumnsType => {
         }
       },
       {
-        title: <Trans ns="monitoring">Info</Trans>,
+        title: t('Info', { ns: 'monitoring' }),
         dataIndex: 'error',
         render: (error) => (
           <>
@@ -138,6 +133,6 @@ export const useLatestDataColumns = ({ defaultFilters }: any): ColumnsType => {
         )
       }
     ],
-    [filters, search]
+    [defaultFilters]
   );
 };

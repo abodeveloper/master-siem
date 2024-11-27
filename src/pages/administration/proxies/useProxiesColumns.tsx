@@ -8,8 +8,8 @@ import { durationCounter } from 'utils/time-formatter';
 
 type ColumnsType = TableProps['columns'];
 
-export const useProxiesColumns = ({ defaultFilters }: any): ColumnsType => {
-  const [filters, setFilters] = useState();
+export const useProxiesColumns = ({ defaultFilters }: Record<string, any>): ColumnsType => {
+  const [filters, setFilters] = useState(defaultFilters);
 
   const { search } = useLocation();
 
@@ -17,7 +17,7 @@ export const useProxiesColumns = ({ defaultFilters }: any): ColumnsType => {
 
   useEffect(() => {
     setFilters(defaultFilters);
-  }, [search]);
+  }, [search, defaultFilters]);
 
   return useMemo(
     () => [

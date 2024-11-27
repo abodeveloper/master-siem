@@ -57,9 +57,9 @@ const HostsPage = () => {
     port: '',
     status: '-1',
     type: '',
-    severities: null,
-    groupids: null,
-    templateids: null,
+    severities: [],
+    groupids: [],
+    templateids: [],
     evaltype: '0',
     tags: [{ tag: '', value: '', operator: '0' }]
   };
@@ -67,7 +67,7 @@ const HostsPage = () => {
   const DEFAULT_TABLE_VALUES = {
     page: 1,
     limit: config.DEFAULT_PAGE_SIZE,
-    sortfield: ['name'],
+    sortfield: ['host'],
     sortorder: ['ASC']
   };
 
@@ -235,6 +235,7 @@ const HostsPage = () => {
               onClose={() => setFilterOpen(false)}
               loading={isLoading}
               disabled={isLoading || isRefetching}
+              DEFAULT_FILTER_FORM_VALUES={DEFAULT_FILTER_FORM_VALUES}
               width={600}>
               <FilterForm />
             </CustomFilterDrawer>

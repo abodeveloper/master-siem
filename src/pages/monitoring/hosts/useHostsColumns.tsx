@@ -18,26 +18,17 @@ import { HostInterfaceTypeEnum } from 'enums/host-interface-type.enum';
 import useOptions from 'hooks/api/useOptions';
 import useSeverityInfo from 'hooks/helpers/useSeverityInfo';
 import { get, isEmpty } from 'lodash';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useMutation } from 'react-query';
-import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { findSortOrderIndex } from 'utils/helper';
 
 type ColumnsType = TableProps['columns'];
 
-export const useHostsColumns = ({ defaultFilters }: any): ColumnsType => {
-  const [filters, setFilters] = useState();
+export const useHostsColumns = ({ defaultFilters }: Record<string, any>): ColumnsType => {
 
-  const { search } = useLocation();
-
-  const { t } = useTranslation();
-
-  const { setPageFilters } = useFilterStore();
-
-  useEffect(() => {
-    setFilters(defaultFilters);
-  }, [search]);
+  const {t} = useTranslation();
 
   return useMemo(
     () => [
@@ -47,7 +38,7 @@ export const useHostsColumns = ({ defaultFilters }: any): ColumnsType => {
         sorter: {
           multiple: 1
         },
-        defaultSortOrder: `${findSortOrderIndex('name', filters)}` as
+        defaultSortOrder: `${findSortOrderIndex('host', defaultFilters)}` as
           | 'ascend'
           | 'descend'
           | undefined,
@@ -269,9 +260,7 @@ export const useHostsColumns = ({ defaultFilters }: any): ColumnsType => {
                   to={{
                     pathname: '/monitoring/latest-data',
                     search: `?hostids=${JSON.stringify([item.hostid])}`
-                  }}
-                  
-                >
+                  }}>
                   {t('Latest Data', { ns: 'monitoring' })} {items?.length}
                 </Link>
               )}
@@ -428,7 +417,7 @@ export const useHostsColumns = ({ defaultFilters }: any): ColumnsType => {
         }
       }
     ],
-    [filters, search]
+    [defaultFilters]
   );
 };
 

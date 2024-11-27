@@ -6,17 +6,23 @@ import CustomDataTable from 'components/molecules/custom-data-table/CustomDataTa
 import CustomFilterDrawer from 'components/molecules/custom-filter-drawer/CustomFilterDrawer';
 import CustomTitle from 'components/molecules/custom-title/CustomTitle';
 import FilterButton from 'components/molecules/filter-button/FilterButton';
-import dayjs, { Dayjs } from 'dayjs';
+import dayjs from 'dayjs';
 import { get, isEmpty } from 'lodash';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { useQuery } from 'react-query';
-import { useLocation, useSearchParams } from 'react-router-dom';
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import useFilterStore from 'store/useFilterStore';
 import useSettingsStore from 'store/useSettingsStore';
 import styled from 'styled-components';
 import config from 'utils/config';
-import { getUnixTimeFromInterval, paramsStrToObj } from 'utils/helper';
+import {
+  getUnixTimeFromInterval,
+  paramsStrToObj,
+  syncFiltersToSearchParams,
+  syncSearchParamsToFilters
+} from 'utils/helper';
 import CveReport from './_components/CveReport';
 import FilterForm from './_components/FilterForm';
 import { useListBreadcrumbItems } from './breadcrumbs/useListBreadcrumbItems';
@@ -29,67 +35,104 @@ type FilterFormData = {
   port?: string;
   hostname?: string;
   host_ip?: string;
-  date_from?: string;
-  date_to?: string;
 };
+
+const PAGE_KEY = 'MONITORING_VULNERS_CVES';
 
 const CvesPage = () => {
   const { t } = useTranslation();
   const {
     settings: { period_default }
   } = useSettingsStore();
+
   const [filterOpen, setFilterOpen] = useState(false);
   const { search } = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
+  const navigate = useNavigate();
 
-  const filterFields = {
-    level: searchParams.get('level') || '',
-    port: searchParams.get('port') || '',
-    hostname: searchParams.get('hostname') || '',
-    host_ip: searchParams.get('host_ip') || '',
+  const { getFilters, setPageFilters } = useFilterStore();
+  const storedFilters = getFilters(PAGE_KEY);
 
-    date_from: searchParams.get('date_from')
-      ? String(searchParams.get('date_from'))
-      : String(getUnixTimeFromInterval(period_default)),
-    date_to: searchParams.get('date_to')
-      ? String(searchParams.get('date_to'))
-      : String(dayjs().unix())
+  const DEFAULT_FILTER_FORM_VALUES = {
+    level: '',
+    port: '',
+    hostname: '',
+    host_ip: ''
   };
+
+  const DEFAULT_FILTER_TIME_VALUES = {
+    time_interval: period_default,
+    time_from: String(getUnixTimeFromInterval(period_default)),
+    time_till: String(dayjs().unix())
+  };
+
+  const DEFAULT_TABLE_VALUES = {
+    page: 1,
+    limit: config.DEFAULT_PAGE_SIZE
+    // sortfield: ['clock'],
+    // sortorder: ['DESC']
+  };
+
+  const FILTER_FIELDS = useMemo(() => {
+    if (!DEFAULT_FILTER_FORM_VALUES) {
+      throw new Error('DEFAULT_FILTER_FORM_VALUES is not defined');
+    }
+    const safeStoredFilters = storedFilters || {};
+    return Object.keys(DEFAULT_FILTER_FORM_VALUES).reduce((acc, key) => {
+      acc[key as keyof FilterFormData] =
+        safeStoredFilters[key as keyof FilterFormData] ??
+        DEFAULT_FILTER_FORM_VALUES[key as keyof FilterFormData];
+      return acc;
+    }, {} as FilterFormData);
+  }, [storedFilters]);
+
+  useEffect(() => {
+    syncSearchParamsToFilters(search, setPageFilters, PAGE_KEY, storedFilters, {
+      ...DEFAULT_FILTER_FORM_VALUES,
+      ...DEFAULT_FILTER_TIME_VALUES,
+      ...DEFAULT_TABLE_VALUES
+    });
+  }, [search]);
+
+  useEffect(() => {
+    const params = new URLSearchParams(searchParams);
+    syncFiltersToSearchParams(storedFilters, params, navigate);
+  }, [storedFilters]);
 
   const defaultFilters = {
     output: 'extend',
 
     // filters
-    ...(get(filterFields, 'date_from') && {
-      date_from: isEmpty(get(filterFields, 'date_from'))
+    ...(get(storedFilters, 'time_from') && {
+      time_from: isEmpty(get(storedFilters, 'time_from'))
         ? null
-        : dayjs.unix(Number(get(filterFields, 'date_from'))).format('YYYY-MM-DD')
+        : Number(get(storedFilters, 'time_from'))
     }),
-    ...(get(filterFields, 'date_to') && {
-      date_to: isEmpty(get(filterFields, 'date_to'))
+    ...(get(storedFilters, 'time_till') && {
+      time_till: isEmpty(get(storedFilters, 'time_till'))
         ? null
-        : dayjs.unix(Number(get(filterFields, 'date_to'))).format('YYYY-MM-DD')
+        : Number(get(storedFilters, 'time_till'))
     }),
 
-    ...(get(filterFields, 'level') && {
-      level: get(filterFields, 'level')
+    ...(get(FILTER_FIELDS, 'level') && {
+      level: get(FILTER_FIELDS, 'level')
     }),
 
-    ...(get(filterFields, 'port') && {
-      port: get(filterFields, 'port')
+    ...(get(FILTER_FIELDS, 'port') && {
+      port: get(FILTER_FIELDS, 'port')
     }),
 
-    ...(get(filterFields, 'hostname') && {
-      hostname: get(filterFields, 'hostname')
+    ...(get(FILTER_FIELDS, 'hostname') && {
+      hostname: get(FILTER_FIELDS, 'hostname')
     }),
 
-    ...(get(filterFields, 'host_ip') && {
-      host_ip: get(filterFields, 'host_ip')
+    ...(get(FILTER_FIELDS, 'host_ip') && {
+      host_ip: get(FILTER_FIELDS, 'host_ip')
     }),
 
     // pagination
-    page: searchParams.get('page') ? Number(searchParams.get('page')) : 1,
-    limit: searchParams.get('limit') ? Number(searchParams.get('limit')) : config.DEFAULT_PAGE_SIZE
+    page: get(storedFilters, 'page', DEFAULT_TABLE_VALUES.page),
+    limit: get(storedFilters, 'limit', DEFAULT_TABLE_VALUES.limit)
   };
 
   const { data, isLoading, isError, isFetching, refetch, isRefetching, ...rest } = useQuery({
@@ -103,70 +146,19 @@ const CvesPage = () => {
     }
   });
 
-  useEffect(() => {
-    refetch();
-  }, [search]);
-
   const methods = useForm<FilterFormData>({
-    defaultValues: filterFields as Partial<FilterFormData>
+    defaultValues: DEFAULT_FILTER_FORM_VALUES as Partial<FilterFormData>
   });
 
-  const { handleSubmit, reset } = methods;
+  const { reset } = methods;
 
   useEffect(() => {
-    reset(filterFields);
-  }, [search]);
-
-  const onReset = () => {
-    setSearchParams((params) => {
-      // Create a new URLSearchParams object to preserve only necessary parameters
-      const preservedParams = new URLSearchParams();
-
-      // Preserve the 'page' parameter if it exists
-      if (params.has('page')) {
-        preservedParams.set('page', String(params.get('page')));
-      }
-
-      // Preserve the 'limit' parameter or set it to the default value
-      preservedParams.set('limit', params.get('limit') || String(config.DEFAULT_PAGE_SIZE));
-
-      return preservedParams;
-    });
-    reset();
-  };
-
-  const onSubmit = async (values: FilterFormData): Promise<void> => {
-    for (const [key, value] of Object.entries(values)) {
-      if (value !== undefined && value !== null) {
-        if (Array.isArray(value)) {
-          searchParams.set(key, JSON.stringify(value));
-        } else {
-          searchParams.set(key, String(value));
-        }
-      }
-    }
-    searchParams.set('page', '1');
-    setSearchParams(searchParams);
-  };
+    reset(FILTER_FIELDS);
+  }, [FILTER_FIELDS]);
 
   const DATA_COLUMNS = useCveColumns({ defaultFilters });
   const BREADCRUMB_ITEMS = useListBreadcrumbItems();
   const TOTAL_COUNT = get(data, 'pagination.total_count', 0);
-
-  const handleDateChange = (
-    dates: [Dayjs | null, Dayjs | null] | null,
-    dateStrings: [string, string]
-  ) => {
-    if (dates && !isEmpty(dates)) {
-      if (dates[0]) {
-        searchParams.set('date_from', dates[0].toString());
-      }
-      if (dates[1]) {
-        searchParams.set('date_till', dates[1].toString());
-      }
-    }
-    setSearchParams(searchParams);
-  };
 
   return (
     <StyledPage>
@@ -178,16 +170,11 @@ const CvesPage = () => {
             </CustomTitle>
             <Flex gap="middle">
               <CustomDateRangePicker
-                showTime={false}
-                defaultValue={[
-                  get(filterFields, 'date_from')
-                    ? dayjs.unix(Number(get(filterFields, 'date_from')))
-                    : null,
-                  get(filterFields, 'date_to')
-                    ? dayjs.unix(Number(get(filterFields, 'date_to')))
-                    : null
+                value={[
+                  Number(get(storedFilters, 'time_from', null)),
+                  Number(get(storedFilters, 'time_till', null))
                 ]}
-                onChange={handleDateChange}
+                timeInterval={String(get(storedFilters, 'time_interval'))}
               />
               <CveReport DATA_COLUMNS={DATA_COLUMNS} defaultFilters={defaultFilters} />
               <FilterButton onClick={() => setFilterOpen(true)} />
@@ -209,17 +196,16 @@ const CvesPage = () => {
               total: TOTAL_COUNT
             }}
           />
-          <CustomFilterDrawer
-            open={filterOpen}
-            onClose={() => setFilterOpen(false)}
-            onFinish={handleSubmit(onSubmit)}
-            onReset={onReset}
-            loading={isLoading}
-            disabled={isLoading || isRefetching}>
-            <FormProvider {...methods}>
+          <FormProvider {...methods}>
+            <CustomFilterDrawer
+              open={filterOpen}
+              onClose={() => setFilterOpen(false)}
+              loading={isLoading}
+              disabled={isLoading || isRefetching}
+              DEFAULT_FILTER_FORM_VALUES={DEFAULT_FILTER_FORM_VALUES}>
               <FilterForm />
-            </FormProvider>
-          </CustomFilterDrawer>
+            </CustomFilterDrawer>
+          </FormProvider>
         </Col>
       </Row>
     </StyledPage>

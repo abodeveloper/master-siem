@@ -1,22 +1,15 @@
 import { RiCheckFill, RiErrorWarningLine } from '@remixicon/react';
 import { Flex, type TableProps } from 'antd';
 import { get } from 'lodash';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 
 type ColumnsType = TableProps['columns'];
 
-export const useCveColumns = ({ defaultFilters }: any): ColumnsType => {
-  const [filters, setFilters] = useState();
-
-  const { search } = useLocation();
-
+export const useCveColumns = ({ defaultFilters }: Record<string, any>): ColumnsType => {
+  
   const { t } = useTranslation();
-
-  useEffect(() => {
-    setFilters(defaultFilters);
-  }, [search]);
 
   return useMemo(
     () => [
@@ -162,6 +155,6 @@ export const useCveColumns = ({ defaultFilters }: any): ColumnsType => {
         dataIndex: 'updated_at'
       }
     ],
-    [filters, search]
+    [defaultFilters]
   );
 };

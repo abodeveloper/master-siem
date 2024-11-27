@@ -1,32 +1,26 @@
 import { Tag, type TableProps } from 'antd';
 import useSeverityInfo from 'hooks/helpers/useSeverityInfo';
 import { get } from 'lodash';
-import { useEffect, useMemo, useState } from 'react';
-import { Trans } from 'react-i18next';
-import { NavLink, useLocation } from 'react-router-dom';
+import { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
+import { NavLink } from 'react-router-dom';
 import { findSortOrderIndex } from 'utils/helper';
 import { durationCounter, formatDateTime } from 'utils/time-formatter';
 
 type ColumnsType = TableProps['columns'];
 
-export const useProblemsColumns = ({ defaultFilters }: any): ColumnsType => {
-  const [filters, setFilters] = useState();
-
-  const { search } = useLocation();
-
-  useEffect(() => {
-    setFilters(defaultFilters);
-  }, [search]);
+export const useProblemsColumns = ({ defaultFilters }: Record<string, any>): ColumnsType => {
+  const { t } = useTranslation();
 
   return useMemo(
     () => [
       {
-        title: <Trans ns="monitoring">Time</Trans>,
+        title: t('Time', { ns: 'monitoring' }),
         dataIndex: 'clock',
         key: 'clock',
         width: '10%',
         sorter: true,
-        defaultSortOrder: `${findSortOrderIndex('clock', filters)}` as
+        defaultSortOrder: `${findSortOrderIndex('clock', defaultFilters)}` as
           | 'ascend'
           | 'descend'
           | undefined,
@@ -38,17 +32,17 @@ export const useProblemsColumns = ({ defaultFilters }: any): ColumnsType => {
         )
       },
       {
-        title: <Trans ns="monitoring">Severity</Trans>,
+        title: t('Severity', { ns: 'monitoring' }),
         dataIndex: 'severity',
         render: (severity) => <SeverityTag severity={severity} />
       },
       {
-        title: <Trans ns="monitoring">Host</Trans>,
+        title: t('Host', { ns: 'monitoring' }),
         dataIndex: 'hosts',
         render: (hosts) => <>{get(hosts[0], 'name', '')}</>
       },
       {
-        title: <Trans ns="monitoring">Problem</Trans>,
+        title: t('Problem', { ns: 'monitoring' }),
         dataIndex: 'name',
         key: 'name',
         // sorter: true,
@@ -59,12 +53,12 @@ export const useProblemsColumns = ({ defaultFilters }: any): ColumnsType => {
         render: (name) => <>{name}</>
       },
       {
-        title: <Trans ns="monitoring">Duration</Trans>,
+        title: t('Duration', { ns: 'monitoring' }),
         dataIndex: 'status',
         render: (value, row) => <>{durationCounter(row.clock)}</>
       },
       {
-        title: <Trans ns="monitoring">Tags</Trans>,
+        title: t('Tags', { ns: 'monitoring' }),
         dataIndex: 'tags',
         width: 400,
         render: (tags) => (
@@ -78,7 +72,7 @@ export const useProblemsColumns = ({ defaultFilters }: any): ColumnsType => {
         )
       }
     ],
-    [filters, search]
+    [defaultFilters]
   );
 };
 

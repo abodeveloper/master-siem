@@ -1,27 +1,14 @@
-import type { MenuProps } from 'antd';
-import { Dropdown, Flex, Spin, Tag, Typography, type TableProps } from 'antd';
-import ApiService from 'api/ApiService';
-import { ScriptMethods } from 'api/Methods';
-import useOptions from 'hooks/api/useOptions';
+import { Tag, type TableProps } from 'antd';
 import { get } from 'lodash';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useMutation } from 'react-query';
-import { Link, NavLink, useLocation } from 'react-router-dom';
 import { findSortOrderIndex } from 'utils/helper';
+import { durationCounter } from 'utils/time-formatter';
 
 type ColumnsType = TableProps['columns'];
 
-export const useDiscoveoryColumns = ({ defaultFilters }: any): ColumnsType => {
-  const [filters, setFilters] = useState();
-
-  const { search } = useLocation();
-
+export const useDiscoveoryColumns = ({ defaultFilters }: Record<string, any>): ColumnsType => {
   const { t } = useTranslation();
-
-  useEffect(() => {
-    setFilters(defaultFilters);
-  }, [search]);
 
   return useMemo(
     () => [
@@ -42,7 +29,7 @@ export const useDiscoveoryColumns = ({ defaultFilters }: any): ColumnsType => {
         sorter: {
           multiple: 1
         },
-        defaultSortOrder: `${findSortOrderIndex('ip', filters)}` as
+        defaultSortOrder: `${findSortOrderIndex('ip', defaultFilters)}` as
           | 'ascend'
           | 'descend'
           | undefined,
@@ -76,8 +63,6 @@ export const useDiscoveoryColumns = ({ defaultFilters }: any): ColumnsType => {
         }
       }
     ],
-    [filters, search]
+    [defaultFilters]
   );
 };
-
-import { durationCounter } from 'utils/time-formatter';

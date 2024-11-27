@@ -1,26 +1,26 @@
 import { Flex, type TableProps } from 'antd';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { NavLink, useLocation } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
+import { findSortOrderIndex } from 'utils/helper';
 
 type ColumnsType = TableProps['columns'];
 
-export const useMapsColumns = ({ defaultFilters }: any): ColumnsType => {
-  const [filters, setFilters] = useState();
-
-  const { search } = useLocation();
-
+export const useMapsColumns = ({ defaultFilters }: Record<string, any>): ColumnsType => {
   const { t } = useTranslation();
-
-  useEffect(() => {
-    setFilters(defaultFilters);
-  }, [search]);
 
   return useMemo(
     () => [
       {
         title: t('Name', { ns: 'monitoring' }),
         dataIndex: 'name',
+        sorter: {
+          multiple: 1
+        },
+        defaultSortOrder: `${findSortOrderIndex('name', defaultFilters)}` as
+          | 'ascend'
+          | 'descend'
+          | undefined,
         width: '10%',
         render: (value, item, index) => {
           return (
@@ -55,6 +55,6 @@ export const useMapsColumns = ({ defaultFilters }: any): ColumnsType => {
         }
       }
     ],
-    [filters, search]
+    [defaultFilters]
   );
 };
