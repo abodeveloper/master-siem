@@ -40,17 +40,17 @@ const ITEMS: MenuItem[] = [
       { key: '/monitoring/discovery', label: 'Discovery' }
     ]
   },
-  {
-    key: 'services',
-    label: 'Services',
-    icon: <RiServerFill size={20} />,
-    children: [
-      // { key: '/services/services', label: 'Services' },
-      // { key: '/services/service-actions', label: 'Service actions' },
-      // { key: '/services/sla', label: 'SLA' },
-      // { key: '/services/sla-report', label: 'SLA report' }
-    ]
-  },
+  // {
+  //   key: 'services',
+  //   label: 'Services',
+  //   icon: <RiServerFill size={20} />,
+  //   children: [
+  //     // { key: '/services/services', label: 'Services' },
+  //     // { key: '/services/service-actions', label: 'Service actions' },
+  //     // { key: '/services/sla', label: 'SLA' },
+  //     // { key: '/services/sla-report', label: 'SLA report' }
+  //   ]
+  // },
   {
     key: 'inventory',
     label: 'Inventory',
