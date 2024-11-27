@@ -70,7 +70,7 @@ const FilterForm = () => {
       <Col span={24}>
         <Form.Item label={t('Show', { ns: 'monitoring' })} required={false}>
           <Controller
-            name="recent"
+            name="show"
             control={control}
             render={({ field }) => (
               <CustomRadioButtons
@@ -78,11 +78,15 @@ const FilterForm = () => {
                 options={[
                   {
                     label: t('Recent problems', { ns: 'monitoring' }),
-                    value: false
+                    value: '1'
                   },
                   {
                     label: t('Problem', { ns: 'monitoring' }),
-                    value: true
+                    value: '2'
+                  },
+                  {
+                    label: t('History', { ns: 'monitoring' }),
+                    value: '3'
                   }
                 ]}
               />

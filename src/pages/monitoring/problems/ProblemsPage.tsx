@@ -26,7 +26,7 @@ type FilterFormData = {
   severities: string[] | null;
   groupids: string[] | null;
   hostids: string[] | null;
-  //recent: boolean;
+  show: string;
   name: string;
   evaltype: string;
   tags: { tag: string; value: string; operator: string }[];
@@ -45,7 +45,7 @@ const ProblemsPage = () => {
   const storedFilters = getFilters(PAGE_KEY);
 
   const DEFAULT_FILTER_FORM_VALUES = {
-    //recent: null,
+    show: '1',
     name: '',
     severities: [],
     groupids: [],
@@ -93,9 +93,9 @@ const ProblemsPage = () => {
     selectTriggers: 'extend',
     selectInheritedTags: 'extend',
 
-    // ...(get(FILTER_FIELDS, 'recent') && {
-    //   recent: get(FILTER_FIELDS, 'recent')
-    // }),
+    ...(get(FILTER_FIELDS, 'show') && {
+      show: Number(get(FILTER_FIELDS, 'show'))
+    }),
     ...(get(FILTER_FIELDS, 'severities') && {
       severities: isEmpty(get(FILTER_FIELDS, 'severities'))
         ? null
