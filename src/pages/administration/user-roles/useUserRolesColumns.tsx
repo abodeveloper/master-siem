@@ -1,22 +1,14 @@
 import { type TableProps } from 'antd';
 import { get, isEmpty } from 'lodash';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { findSortOrderIndex } from 'utils/helper';
 
 type ColumnsType = TableProps['columns'];
 
-export const useUserRolesColumns = ({ defaultFilters }: any): ColumnsType => {
-  const [filters, setFilters] = useState();
-
-  const { search } = useLocation();
-
+export const useUserRolesColumns = ({ defaultFilters }: Record<string, any>): ColumnsType => {
   const { t } = useTranslation();
-
-  useEffect(() => {
-    setFilters(defaultFilters);
-  }, [search]);
 
   return useMemo(
     () => [
@@ -26,11 +18,10 @@ export const useUserRolesColumns = ({ defaultFilters }: any): ColumnsType => {
         sorter: {
           multiple: 1
         },
-        defaultSortOrder: `${findSortOrderIndex('name', filters)}` as
+        defaultSortOrder: `${findSortOrderIndex('name', defaultFilters)}` as
           | 'ascend'
           | 'descend'
           | undefined,
-        width: '10%',
         render: (name, item, index) => {
           return (
             <Link
@@ -89,6 +80,6 @@ export const useUserRolesColumns = ({ defaultFilters }: any): ColumnsType => {
         }
       }
     ],
-    [filters, search]
+    [defaultFilters]
   );
 };

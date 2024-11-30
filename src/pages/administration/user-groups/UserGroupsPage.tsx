@@ -8,14 +8,15 @@ import CustomFilterDrawer from 'components/molecules/custom-filter-drawer/Custom
 import CustomTitle from 'components/molecules/custom-title/CustomTitle';
 import FilterButton from 'components/molecules/filter-button/FilterButton';
 import { get } from 'lodash';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { useQuery } from 'react-query';
-import { useLocation, useSearchParams } from 'react-router-dom';
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import useFilterStore from 'store/useFilterStore';
 import styled from 'styled-components';
 import config from 'utils/config';
-import { paramsStrToObj } from 'utils/helper';
+import { syncFiltersToSearchParams, syncSearchParamsToFilters } from 'utils/helper';
 import FilterForm from './_components/FilterForm';
 import { useListBreadcrumbItems } from './breadcrumbs/useListBreadcrumbItems';
 import useFooterElements from './useFooterElements';
@@ -28,18 +29,53 @@ type FilterFormData = {
   users_status: string | number;
 };
 
+const PAGE_KEY = 'ADMINISTRATION_USER_GROUPS';
+
 const UserGroupsPage = () => {
   const { t } = useTranslation();
   const [filterOpen, setFilterOpen] = useState(false);
   const { search } = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
+  const navigate = useNavigate();
+  const { getFilters, setPageFilters } = useFilterStore();
+  const storedFilters = getFilters(PAGE_KEY);
 
-  const filterFields = {
-    name: searchParams.get('name') || '',
-    users_status: searchParams.get('users_status')
-      ? JSON.parse(String(searchParams.get('users_status')))
-      : -1
+  const DEFAULT_FILTER_FORM_VALUES = {
+    name: '',
+    users_status: '-1'
   };
+
+  const DEFAULT_TABLE_VALUES = {
+    page: 1,
+    limit: config.DEFAULT_PAGE_SIZE,
+    sortfield: ['name'],
+    sortorder: ['DESC']
+  };
+
+  const FILTER_FIELDS = useMemo(() => {
+    if (!DEFAULT_FILTER_FORM_VALUES) {
+      throw new Error('DEFAULT_FILTER_FORM_VALUES is not defined');
+    }
+    const safeStoredFilters = storedFilters || {};
+    return Object.keys(DEFAULT_FILTER_FORM_VALUES).reduce((acc, key) => {
+      acc[key as keyof FilterFormData] =
+        safeStoredFilters[key as keyof FilterFormData] ??
+        DEFAULT_FILTER_FORM_VALUES[key as keyof FilterFormData];
+      return acc;
+    }, {} as FilterFormData);
+  }, [storedFilters]);
+
+  useEffect(() => {
+    syncSearchParamsToFilters(search, setPageFilters, PAGE_KEY, storedFilters, {
+      ...DEFAULT_FILTER_FORM_VALUES,
+      ...DEFAULT_TABLE_VALUES
+    });
+  }, [search]);
+
+  useEffect(() => {
+    const params = new URLSearchParams(searchParams);
+    syncFiltersToSearchParams(storedFilters, params, navigate);
+  }, [storedFilters]);
 
   const defaultFilters = {
     output: 'extend',
@@ -50,33 +86,27 @@ const UserGroupsPage = () => {
     //filters
 
     search: {
-      ...(get(filterFields, 'name') && {
-        name: get(filterFields, 'name')
+      ...(get(FILTER_FIELDS, 'name') && {
+        name: get(FILTER_FIELDS, 'name')
       })
     },
 
     filter: {
-      ...(get(filterFields, 'users_status') &&
-        get(filterFields, 'users_status') != -1 && {
-          users_status: get(filterFields, 'users_status')
+      ...(get(FILTER_FIELDS, 'users_status') &&
+        get(FILTER_FIELDS, 'users_status') != '-1' && {
+          users_status: get(FILTER_FIELDS, 'users_status')
         })
     },
 
-    //pagination
-    page: searchParams.get('page') ? searchParams.get('page') : 1,
-    limit: searchParams.get('limit') ? searchParams.get('limit') : config.DEFAULT_PAGE_SIZE,
+    page: get(storedFilters, 'page', DEFAULT_TABLE_VALUES.page),
+    limit: get(storedFilters, 'limit', DEFAULT_TABLE_VALUES.limit),
 
-    // sort
-    sortfield: searchParams.get('sortfield')
-      ? JSON.parse(String(searchParams.get('sortfield')))
-      : ['name'],
-    sortorder: searchParams.get('sortorder')
-      ? JSON.parse(String(searchParams.get('sortorder')))
-      : ['DESC']
+    sortfield: get(storedFilters, 'sortfield', DEFAULT_TABLE_VALUES.sortfield),
+    sortorder: get(storedFilters, 'sortorder', DEFAULT_TABLE_VALUES.sortorder)
   };
 
   const { data, isLoading, isError, isFetching, refetch, isRefetching, ...rest } = useQuery({
-    queryKey: ['user-groups', paramsStrToObj(search)],
+    queryKey: ['user-groups', defaultFilters],
     queryFn: () =>
       ApiService.AnyRequest(UserGroupMethods.userGroupGetWithPagination, defaultFilters),
     select: (response) => {
@@ -87,51 +117,15 @@ const UserGroupsPage = () => {
     }
   });
 
-  useEffect(() => {
-    refetch();
-  }, [search]);
-
   const methods = useForm<FilterFormData>({
-    defaultValues: filterFields as Partial<FilterFormData>
+    defaultValues: DEFAULT_FILTER_FORM_VALUES as Partial<FilterFormData>
   });
 
-  const { handleSubmit, reset } = methods;
+  const { reset } = methods;
 
   useEffect(() => {
-    reset(filterFields);
-  }, [search]);
-
-  const onReset = () => {
-    setSearchParams((params) => {
-      // Create a new URLSearchParams object to preserve only necessary parameters
-      const preservedParams = new URLSearchParams();
-
-      // Preserve the 'page' parameter if it exists
-      if (params.has('page')) {
-        preservedParams.set('page', String(params.get('page')));
-      }
-
-      // Preserve the 'limit' parameter or set it to the default value
-      preservedParams.set('limit', params.get('limit') || String(config.DEFAULT_PAGE_SIZE));
-
-      return preservedParams;
-    });
-    reset();
-  };
-
-  const onSubmit = async (values: FilterFormData): Promise<void> => {
-    for (const [key, value] of Object.entries(values)) {
-      if (value !== undefined && value !== null) {
-        if (Array.isArray(value)) {
-          searchParams.set(key, JSON.stringify(value));
-        } else {
-          searchParams.set(key, String(value));
-        }
-      }
-    }
-    searchParams.set('page', '1');
-    setSearchParams(searchParams);
-  };
+    reset(FILTER_FIELDS);
+  }, [FILTER_FIELDS]);
 
   const DATA_COLUMNS = useUserGroupsColumns({ defaultFilters });
   const BREADCRUMB_ITEMS = useListBreadcrumbItems();
@@ -170,17 +164,16 @@ const UserGroupsPage = () => {
             setSelectedRowKeys={setSelectedRowKeys}
             selectedRowKeys={selectedRowKeys}
           />
-          <CustomFilterDrawer
-            open={filterOpen}
-            onClose={() => setFilterOpen(false)}
-            onFinish={handleSubmit(onSubmit)}
-            onReset={onReset}
-            loading={isLoading}
-            disabled={isLoading || isRefetching}>
-            <FormProvider {...methods}>
+          <FormProvider {...methods}>
+            <CustomFilterDrawer
+              open={filterOpen}
+              onClose={() => setFilterOpen(false)}
+              loading={isLoading}
+              disabled={isLoading || isRefetching}
+              DEFAULT_FILTER_FORM_VALUES={DEFAULT_FILTER_FORM_VALUES}>
               <FilterForm />
-            </FormProvider>
-          </CustomFilterDrawer>
+            </CustomFilterDrawer>
+          </FormProvider>
         </Col>
       </Row>
     </StyledPage>

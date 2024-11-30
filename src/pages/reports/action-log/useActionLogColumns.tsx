@@ -1,24 +1,15 @@
 import { RiErrorWarningFill } from '@remixicon/react';
-import { Typography, type TableProps, Tooltip, Tag } from 'antd';
+import { Tag, Tooltip, Typography, type TableProps } from 'antd';
 import { get } from 'lodash';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useLocation } from 'react-router-dom';
 import { formatString } from 'utils/helper-return-tsx';
 import { formatDateTime } from 'utils/time-formatter';
 
 type ColumnsType = TableProps['columns'];
 
-export const useActionLogColumns = ({ defaultFilters }: any): ColumnsType => {
-  const [filters, setFilters] = useState();
-
-  const { search } = useLocation();
-
+export const useActionLogColumns = ({ defaultFilters }: Record<string, any>): ColumnsType => {
   const { t } = useTranslation();
-
-  useEffect(() => {
-    setFilters(defaultFilters);
-  }, [search]);
 
   return useMemo(
     () => [
@@ -100,6 +91,6 @@ export const useActionLogColumns = ({ defaultFilters }: any): ColumnsType => {
         )
       }
     ],
-    [filters, search]
+    [defaultFilters]
   );
 };

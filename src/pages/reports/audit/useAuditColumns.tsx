@@ -1,25 +1,16 @@
 import { type TableProps } from 'antd';
 import useAuditResource from 'hooks/options/useAuditResourcesAndActions';
 import { get } from 'lodash';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useLocation } from 'react-router-dom';
 import { formatDateTime } from 'utils/time-formatter';
 
 type ColumnsType = TableProps['columns'];
 
-export const useAuditColumns = ({ defaultFilters }: any): ColumnsType => {
-  const [filters, setFilters] = useState();
-
-  const { search } = useLocation();
-
+export const useAuditColumns = ({ defaultFilters }: Record<string, any>): ColumnsType => {
   const { t } = useTranslation();
 
   const { RESOURCE_TYPES, ACTIONS } = useAuditResource();
-
-  useEffect(() => {
-    setFilters(defaultFilters);
-  }, [search]);
 
   return useMemo(
     () => [
@@ -77,6 +68,6 @@ export const useAuditColumns = ({ defaultFilters }: any): ColumnsType => {
         dataIndex: 'details'
       }
     ],
-    [filters, search]
+    [defaultFilters]
   );
 };

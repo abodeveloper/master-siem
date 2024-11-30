@@ -2,23 +2,23 @@ import { Typography, type TableProps } from 'antd';
 import ApiService from 'api/ApiService';
 import { MediaTypeMethods } from 'api/Methods';
 import { get } from 'lodash';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useMutation } from 'react-query';
-import { Link, useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { findSortOrderIndex } from 'utils/helper';
 import { formatString } from 'utils/helper-return-tsx';
 
 type ColumnsType = TableProps['columns'];
 
-export const useScriptColumns = ({ defaultFilters, refetch }: any): ColumnsType => {
-  const [filters, setFilters] = useState();
-  const { search } = useLocation();
+export const useScriptColumns = ({
+  defaultFilters,
+  refetch
+}: {
+  defaultFilters: Record<string, any>;
+  refetch: any;
+}): ColumnsType => {
   const { t } = useTranslation();
-
-  useEffect(() => {
-    setFilters(defaultFilters);
-  }, [search]);
 
   const getActionsHtml = (actions: any, mediatypeid: string) => {
     if (!actions || actions.length === 0) {
@@ -54,7 +54,7 @@ export const useScriptColumns = ({ defaultFilters, refetch }: any): ColumnsType 
         sorter: {
           multiple: 1
         },
-        defaultSortOrder: `${findSortOrderIndex('name', filters)}` as
+        defaultSortOrder: `${findSortOrderIndex('name', defaultFilters)}` as
           | 'ascend'
           | 'descend'
           | undefined,
@@ -173,6 +173,6 @@ export const useScriptColumns = ({ defaultFilters, refetch }: any): ColumnsType 
         }
       }
     ],
-    [filters, search, t]
+    [defaultFilters]
   );
 };

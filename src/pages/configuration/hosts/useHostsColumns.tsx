@@ -1,26 +1,16 @@
-import { Tag, type TableProps, Dropdown, Button, Tooltip, Flex, Table, Popover } from 'antd';
+import { Flex, Popover, Table, Tag, type TableProps } from 'antd';
 import { HostInterfaceAvailableEnum } from 'enums/host-interface-available.enum';
 import { HostInterfaceTypeEnum } from 'enums/host-interface-type.enum';
 import { get, isEmpty } from 'lodash';
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { findSortOrderIndex } from 'utils/helper';
-import type { MenuProps } from 'antd';
-import useSeverityInfo from 'hooks/helpers/useSeverityInfo';
 
 type ColumnsType = TableProps['columns'];
 
-export const useHostsColumns = ({ defaultFilters }: any): ColumnsType => {
-  const [filters, setFilters] = useState();
-
-  const { search } = useLocation();
-
+export const useHostsColumns = ({ defaultFilters }: Record<string, any>): ColumnsType => {
   const { t } = useTranslation();
-
-  useEffect(() => {
-    setFilters(defaultFilters);
-  }, [search]);
 
   return useMemo(
     () => [
@@ -30,7 +20,7 @@ export const useHostsColumns = ({ defaultFilters }: any): ColumnsType => {
         sorter: {
           multiple: 1
         },
-        defaultSortOrder: `${findSortOrderIndex('name', filters)}` as
+        defaultSortOrder: `${findSortOrderIndex('name', defaultFilters)}` as
           | 'ascend'
           | 'descend'
           | undefined,
@@ -397,6 +387,6 @@ export const useHostsColumns = ({ defaultFilters }: any): ColumnsType => {
         )
       }
     ],
-    [filters, search]
+    [defaultFilters]
   );
 };

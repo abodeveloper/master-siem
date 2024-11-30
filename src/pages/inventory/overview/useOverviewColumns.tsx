@@ -1,20 +1,11 @@
 import { type TableProps } from 'antd';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useLocation } from 'react-router-dom';
 
 type ColumnsType = TableProps['columns'];
 
-export const useOverviewColumns = ({ defaultFilters }: any): ColumnsType => {
-  const [filters, setFilters] = useState();
-
-  const { search } = useLocation();
-
+export const useOverviewColumns = ({ defaultFilters }: Record<string, any>): ColumnsType => {
   const { t } = useTranslation();
-
-  useEffect(() => {
-    setFilters(defaultFilters);
-  }, [search]);
 
   return useMemo(
     () => [
@@ -27,6 +18,6 @@ export const useOverviewColumns = ({ defaultFilters }: any): ColumnsType => {
         dataIndex: 'host_count'
       }
     ],
-    [filters, search]
+    [defaultFilters]
   );
 };

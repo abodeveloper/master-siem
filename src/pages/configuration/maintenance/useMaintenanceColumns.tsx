@@ -1,23 +1,15 @@
 import { Tag, type TableProps } from 'antd';
 import { get } from 'lodash';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { findSortOrderIndex } from 'utils/helper';
 import { formatDateTime } from 'utils/time-formatter';
 
 type ColumnsType = TableProps['columns'];
 
-export const useMaintenanceColumns = ({ defaultFilters }: any): ColumnsType => {
-  const [filters, setFilters] = useState();
-
-  const { search } = useLocation();
-
+export const useMaintenanceColumns = ({ defaultFilters }: Record<string, any>): ColumnsType => {
   const { t } = useTranslation();
-
-  useEffect(() => {
-    setFilters(defaultFilters);
-  }, [search]);
 
   return useMemo(
     () => [
@@ -27,7 +19,7 @@ export const useMaintenanceColumns = ({ defaultFilters }: any): ColumnsType => {
         sorter: {
           multiple: 1
         },
-        defaultSortOrder: `${findSortOrderIndex('name', filters)}` as
+        defaultSortOrder: `${findSortOrderIndex('name', defaultFilters)}` as
           | 'ascend'
           | 'descend'
           | undefined,
@@ -63,7 +55,7 @@ export const useMaintenanceColumns = ({ defaultFilters }: any): ColumnsType => {
         sorter: {
           multiple: 2
         },
-        defaultSortOrder: `${findSortOrderIndex('active_since', filters)}` as
+        defaultSortOrder: `${findSortOrderIndex('active_since', defaultFilters)}` as
           | 'ascend'
           | 'descend'
           | undefined,
@@ -76,7 +68,7 @@ export const useMaintenanceColumns = ({ defaultFilters }: any): ColumnsType => {
         sorter: {
           multiple: 3
         },
-        defaultSortOrder: `${findSortOrderIndex('active_till', filters)}` as
+        defaultSortOrder: `${findSortOrderIndex('active_till', defaultFilters)}` as
           | 'ascend'
           | 'descend'
           | undefined,
@@ -105,6 +97,6 @@ export const useMaintenanceColumns = ({ defaultFilters }: any): ColumnsType => {
         render: (value) => <>{value}</>
       }
     ],
-    [filters, search]
+    [defaultFilters]
   );
 };

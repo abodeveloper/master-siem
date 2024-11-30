@@ -3,24 +3,18 @@ import { UserMethods } from 'api/Methods';
 import useOptions from 'hooks/api/useOptions';
 import useScheduledReportOptions from 'hooks/options/useScheduledReportOptions';
 import { get } from 'lodash';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link, useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { findSortOrderIndex } from 'utils/helper';
 import { formatDateTime } from 'utils/time-formatter';
 
 type ColumnsType = TableProps['columns'];
 
-export const useScheduledReportsColumns = ({ defaultFilters }: any): ColumnsType => {
-  const [filters, setFilters] = useState();
-
-  const { search } = useLocation();
-
+export const useScheduledReportsColumns = ({
+  defaultFilters
+}: Record<string, any>): ColumnsType => {
   const { t } = useTranslation();
-
-  useEffect(() => {
-    setFilters(defaultFilters);
-  }, [search]);
 
   const { CYCLE_OPTIONS, PERIOD_OPTONS } = useScheduledReportOptions();
 
@@ -38,7 +32,7 @@ export const useScheduledReportsColumns = ({ defaultFilters }: any): ColumnsType
         sorter: {
           multiple: 1
         },
-        defaultSortOrder: `${findSortOrderIndex('name', filters)}` as
+        defaultSortOrder: `${findSortOrderIndex('name', defaultFilters)}` as
           | 'ascend'
           | 'descend'
           | undefined,
@@ -106,6 +100,6 @@ export const useScheduledReportsColumns = ({ defaultFilters }: any): ColumnsType
         dataIndex: 'info'
       }
     ],
-    [filters, search, userData]
+    [defaultFilters, userData]
   );
 };

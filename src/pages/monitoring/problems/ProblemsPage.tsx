@@ -96,16 +96,14 @@ const ProblemsPage = () => {
     ...(get(FILTER_FIELDS, 'show') && {
       show: Number(get(FILTER_FIELDS, 'show'))
     }),
-    ...(get(FILTER_FIELDS, 'severities') && {
-      severities: isEmpty(get(FILTER_FIELDS, 'severities'))
-        ? null
-        : get(FILTER_FIELDS, 'severities')
+    ...(!isEmpty(get(FILTER_FIELDS, 'severities')) && {
+      severities: get(FILTER_FIELDS, 'severities')
     }),
-    ...(get(FILTER_FIELDS, 'groupids') && {
-      groupids: isEmpty(get(FILTER_FIELDS, 'groupids')) ? null : get(FILTER_FIELDS, 'groupids')
+    ...(!isEmpty(get(FILTER_FIELDS, 'groupids')) && {
+      groupids: get(FILTER_FIELDS, 'groupids')
     }),
-    ...(get(FILTER_FIELDS, 'hostids') && {
-      hostids: isEmpty(get(FILTER_FIELDS, 'hostids')) ? null : get(FILTER_FIELDS, 'hostids')
+    ...(!isEmpty(get(FILTER_FIELDS, 'hostids')) && {
+      hostids: get(FILTER_FIELDS, 'hostids')
     }),
 
     ...(get(FILTER_FIELDS, 'tags') && {

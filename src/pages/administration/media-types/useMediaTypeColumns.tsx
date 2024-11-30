@@ -2,22 +2,21 @@ import { Typography, type TableProps } from 'antd';
 import ApiService from 'api/ApiService';
 import { MediaTypeMethods } from 'api/Methods';
 import { get } from 'lodash';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useMutation } from 'react-query';
-import { Link, useLocation } from 'react-router-dom';
-import { findSortOrderIndex } from 'utils/helper';
+import { Link } from 'react-router-dom';
 
 type ColumnsType = TableProps['columns'];
 
-export const useMediaTypeColumns = ({ defaultFilters, refetch }: any): ColumnsType => {
-  const [filters, setFilters] = useState();
-  const { search } = useLocation();
+export const useMediaTypeColumns = ({
+  defaultFilters,
+  refetch
+}: {
+  defaultFilters: Record<string, any>;
+  refetch: any;
+}): ColumnsType => {
   const { t } = useTranslation();
-
-  useEffect(() => {
-    setFilters(defaultFilters);
-  }, [search]);
 
   const getDetailsHtml = (item: any) => {
     switch (item.type) {
@@ -179,6 +178,6 @@ export const useMediaTypeColumns = ({ defaultFilters, refetch }: any): ColumnsTy
         }
       }
     ],
-    [filters, search, t]
+    [defaultFilters]
   );
 };

@@ -98,12 +98,12 @@ const LatestDataPage = () => {
     selectHosts: 'extend',
     selectTags: 'extend',
     selectInheritedTags: 'extend',
-    ...(get(FILTER_FIELDS, 'groupids') && {
-      groupids: isEmpty(get(FILTER_FIELDS, 'groupids')) ? null : get(FILTER_FIELDS, 'groupids')
+
+    ...(!isEmpty(get(FILTER_FIELDS, 'groupids')) && {
+      groupids: get(FILTER_FIELDS, 'groupids')
     }),
-    hostids: hostidsData,
-    ...(get(FILTER_FIELDS, 'hostids') && {
-      hostids: isEmpty(get(FILTER_FIELDS, 'hostids')) ? null : get(FILTER_FIELDS, 'hostids')
+    ...(!isEmpty(get(FILTER_FIELDS, 'hostids')) && {
+      hostids: get(FILTER_FIELDS, 'hostids')
     }),
     ...(get(FILTER_FIELDS, 'tags') && {
       tags:

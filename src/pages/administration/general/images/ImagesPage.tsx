@@ -7,13 +7,14 @@ import CustomFilterDrawer from 'components/molecules/custom-filter-drawer/Custom
 import CustomTitle from 'components/molecules/custom-title/CustomTitle';
 import FilterButton from 'components/molecules/filter-button/FilterButton';
 import { get } from 'lodash';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { useQuery } from 'react-query';
-import { NavLink, useLocation, useSearchParams } from 'react-router-dom';
+import { NavLink, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import useFilterStore from 'store/useFilterStore';
 import styled from 'styled-components';
-import { paramsStrToObj } from 'utils/helper';
+import { syncFiltersToSearchParams, syncSearchParamsToFilters } from 'utils/helper';
 import FilterForm from './_components/FilterForm';
 import { useListBreadcrumbItems } from './breadcrumbs/useListBreadcrumbItems';
 
@@ -23,15 +24,47 @@ type FilterFormData = {
   imagetype: string;
 };
 
+const PAGE_KEY = 'ADMINISTRATION_GUI_IMAGES';
+
 const ImagesPage = () => {
   const { t } = useTranslation();
   const [filterOpen, setFilterOpen] = useState(false);
   const { search } = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
+  const navigate = useNavigate();
+  const { getFilters, setPageFilters } = useFilterStore();
+  const storedFilters = getFilters(PAGE_KEY);
 
-  const filterFields = {
-    imagetype: searchParams.get('imagetype') ? searchParams.get('imagetype') : '1'
+  const DEFAULT_FILTER_FORM_VALUES = {
+    imagetype: '1'
   };
+
+  const DEFAULT_TABLE_VALUES = {};
+
+  const FILTER_FIELDS = useMemo(() => {
+    if (!DEFAULT_FILTER_FORM_VALUES) {
+      throw new Error('DEFAULT_FILTER_FORM_VALUES is not defined');
+    }
+    const safeStoredFilters = storedFilters || {};
+    return Object.keys(DEFAULT_FILTER_FORM_VALUES).reduce((acc, key) => {
+      acc[key as keyof FilterFormData] =
+        safeStoredFilters[key as keyof FilterFormData] ??
+        DEFAULT_FILTER_FORM_VALUES[key as keyof FilterFormData];
+      return acc;
+    }, {} as FilterFormData);
+  }, [storedFilters]);
+
+  useEffect(() => {
+    syncSearchParamsToFilters(search, setPageFilters, PAGE_KEY, storedFilters, {
+      ...DEFAULT_FILTER_FORM_VALUES,
+      ...DEFAULT_TABLE_VALUES
+    });
+  }, [search]);
+
+  useEffect(() => {
+    const params = new URLSearchParams(searchParams);
+    syncFiltersToSearchParams(storedFilters, params, navigate);
+  }, [storedFilters]);
 
   const defaultFilters = {
     output: 'extend',
@@ -40,14 +73,14 @@ const ImagesPage = () => {
     sortorder: 'ASC',
 
     filter: {
-      ...(get(filterFields, 'imagetype') && {
-        imagetype: get(filterFields, 'imagetype')
+      ...(get(FILTER_FIELDS, 'imagetype') && {
+        imagetype: get(FILTER_FIELDS, 'imagetype')
       })
     }
   };
 
   const { data, isLoading, isError, isFetching, refetch, isRefetching, ...rest } = useQuery({
-    queryKey: ['images', paramsStrToObj(search)],
+    queryKey: ['images', defaultFilters],
     queryFn: () => ApiService.AnyRequest(ImageMethods.imageGet, defaultFilters),
     select: (response) => {
       return {
@@ -56,33 +89,15 @@ const ImagesPage = () => {
     }
   });
 
-  useEffect(() => {
-    refetch();
-  }, [search]);
-
   const methods = useForm<FilterFormData>({
-    defaultValues: filterFields as Partial<FilterFormData>
+    defaultValues: DEFAULT_FILTER_FORM_VALUES as Partial<FilterFormData>
   });
 
-  const { handleSubmit, reset } = methods;
+  const { reset } = methods;
 
   useEffect(() => {
-    reset(filterFields);
-  }, [search]);
-
-  const onReset = () => {
-    setSearchParams(new URLSearchParams());
-    reset();
-  };
-
-  const onSubmit = async (values: FilterFormData): Promise<void> => {
-    for (const [key, value] of Object.entries(values)) {
-      if (value !== undefined && value !== null) {
-        searchParams.set(key, String(value));
-      }
-    }
-    setSearchParams(searchParams);
-  };
+    reset(FILTER_FIELDS);
+  }, [FILTER_FIELDS]);
 
   const BREADCRUMB_ITEMS = useListBreadcrumbItems();
 
@@ -146,17 +161,16 @@ const ImagesPage = () => {
                   ))}
             </Row>
           </Image.PreviewGroup>
-          <CustomFilterDrawer
-            open={filterOpen}
-            onClose={() => setFilterOpen(false)}
-            onFinish={handleSubmit(onSubmit)}
-            onReset={onReset}
-            loading={isLoading}
-            disabled={isLoading || isRefetching}>
-            <FormProvider {...methods}>
+          <FormProvider {...methods}>
+            <CustomFilterDrawer
+              open={filterOpen}
+              onClose={() => setFilterOpen(false)}
+              loading={isLoading}
+              disabled={isLoading || isRefetching}
+              DEFAULT_FILTER_FORM_VALUES={DEFAULT_FILTER_FORM_VALUES}>
               <FilterForm />
-            </FormProvider>
-          </CustomFilterDrawer>
+            </CustomFilterDrawer>
+          </FormProvider>
         </Col>
       </Row>
     </StyledPage>

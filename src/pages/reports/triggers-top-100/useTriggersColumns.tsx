@@ -1,22 +1,13 @@
 import { Tag, type TableProps } from 'antd';
 import useSeverityInfo from 'hooks/helpers/useSeverityInfo';
 import { get } from 'lodash';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useLocation } from 'react-router-dom';
 
 type ColumnsType = TableProps['columns'];
 
-export const useTriggersColumns = ({ defaultFilters }: any): ColumnsType => {
-  const [filters, setFilters] = useState();
-
-  const { search } = useLocation();
-
+export const useTriggersColumns = ({ defaultFilters }: Record<string, any>): ColumnsType => {
   const { t } = useTranslation();
-
-  useEffect(() => {
-    setFilters(defaultFilters);
-  }, [search]);
 
   return useMemo(
     () => [
@@ -44,7 +35,7 @@ export const useTriggersColumns = ({ defaultFilters }: any): ColumnsType => {
         dataIndex: 'cnt_event'
       }
     ],
-    [filters, search]
+    [defaultFilters]
   );
 };
 

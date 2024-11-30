@@ -109,18 +109,14 @@ const HostsPage = () => {
     selectHttpTests: 'extend',
 
     //filters
-    ...(get(FILTER_FIELDS, 'severities') && {
-      severities: isEmpty(get(FILTER_FIELDS, 'severities'))
-        ? null
-        : get(FILTER_FIELDS, 'severities')
+    ...(!isEmpty(get(FILTER_FIELDS, 'severities')) && {
+      severities: get(FILTER_FIELDS, 'severities')
     }),
-    ...(get(FILTER_FIELDS, 'groupids') && {
-      groupids: isEmpty(get(FILTER_FIELDS, 'groupids')) ? null : get(FILTER_FIELDS, 'groupids')
+    ...(!isEmpty(get(FILTER_FIELDS, 'groupids')) && {
+      groupids: get(FILTER_FIELDS, 'groupids')
     }),
-    ...(get(FILTER_FIELDS, 'templateids') && {
-      templateids: isEmpty(get(FILTER_FIELDS, 'templateids'))
-        ? null
-        : get(FILTER_FIELDS, 'templateids')
+    ...(!isEmpty(get(FILTER_FIELDS, 'templateids')) && {
+      templateids: get(FILTER_FIELDS, 'templateids')
     }),
 
     ...(get(FILTER_FIELDS, 'tags') && {

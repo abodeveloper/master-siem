@@ -1,20 +1,13 @@
 import { Typography, type TableProps } from 'antd';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useLocation } from 'react-router-dom';
 
 type ColumnsType = TableProps['columns'];
 
-export const useAvailabilityReportColumns = ({ defaultFilters }: any): ColumnsType => {
-  const [filters, setFilters] = useState();
-
-  const { search } = useLocation();
-
+export const useAvailabilityReportColumns = ({
+  defaultFilters
+}: Record<string, any>): ColumnsType => {
   const { t } = useTranslation();
-
-  useEffect(() => {
-    setFilters(defaultFilters);
-  }, [search]);
 
   return useMemo(
     () => [
@@ -51,6 +44,6 @@ export const useAvailabilityReportColumns = ({ defaultFilters }: any): ColumnsTy
         }
       }
     ],
-    [filters, search]
+    [defaultFilters]
   );
 };
