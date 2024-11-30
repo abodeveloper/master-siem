@@ -81,8 +81,8 @@ const DiscoveryPage = () => {
 
     //filters
 
-    ...(get(FILTER_FIELDS, 'druleids') && {
-      druleids: isEmpty(get(FILTER_FIELDS, 'druleids')) ? null : get(FILTER_FIELDS, 'druleids')
+    ...(!isEmpty(get(FILTER_FIELDS, 'druleids')) && {
+      druleids: get(FILTER_FIELDS, 'druleids')
     }),
 
     page: get(storedFilters, 'page', DEFAULT_TABLE_VALUES.page),
@@ -93,7 +93,7 @@ const DiscoveryPage = () => {
   };
 
   const { data, isLoading, isError, isFetching, refetch, isRefetching, ...rest } = useQuery({
-    queryKey: ['discovery-service', paramsStrToObj(search)],
+    queryKey: ['discovery-service', defaultFilters],
     queryFn: () => ApiService.AnyRequest('dservice.get_with_pagination', defaultFilters),
     select: (response) => {
       return {

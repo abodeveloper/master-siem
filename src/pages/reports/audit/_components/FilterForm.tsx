@@ -28,7 +28,7 @@ const FilterForm = () => {
       <Col span={24}>
         <Form.Item label={t('Users', { ns: 'reports' })} required={false}>
           <Controller
-            name="userid"
+            name="userids"
             control={control}
             render={({ field }) => (
               <CustomSelect {...field} options={usersOptions} mode="multiple" />
@@ -60,17 +60,6 @@ const FilterForm = () => {
             name="recordsetid"
             control={control}
             render={({ field }) => <CustomInput {...field} />}
-          />
-        </Form.Item>
-      </Col>
-      <Col span={24}>
-        <Form.Item label={t('Users', { ns: 'reports' })} required={false}>
-          <Controller
-            name="userid"
-            control={control}
-            render={({ field }) => (
-              <CustomSelect {...field} options={usersOptions} mode="multiple" />
-            )}
           />
         </Form.Item>
       </Col>

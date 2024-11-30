@@ -35,15 +35,15 @@ const FilterForm = () => {
                 options={[
                   {
                     label: t('Any', { ns: 'reports' }),
-                    value: null
+                    value: '-1'
                   },
                   {
                     label: t('Enabled', { ns: 'reports' }),
-                    value: 1
+                    value: '1'
                   },
                   {
                     label: t('Disabeld', { ns: 'reports' }),
-                    value: 0
+                    value: '0'
                   }
                 ]}
               />

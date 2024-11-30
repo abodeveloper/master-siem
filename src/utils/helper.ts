@@ -38,18 +38,24 @@ export const syncSearchParamsToFilters = (
   // FILTER_FIELDS ichidagi kalitlarni tekshirish
   FILTER_FIELDS.forEach((key) => {
     if (queryParams.has(key)) {
-      const value = queryParams.get(key)!;
-      try {
-        // JSON formatdagi stringlarni parse qilish
-        const parsedValue =
-          value.startsWith('[') && value.endsWith(']') ? JSON.parse(value) : value;
+      const value = queryParams.get(key);
 
-        // Bo'sh massiv bo'lmagan qiymatni qo'shish
-        if (!(Array.isArray(parsedValue) && parsedValue.length === 0)) {
-          allParams[key] = parsedValue;
+      if (value === null) {
+        // Agar `value` null bo'lsa
+        allParams[key] = null;
+      } else {
+        try {
+          // JSON formatdagi stringlarni parse qilish
+          const parsedValue =
+            value.startsWith('[') && value.endsWith(']') ? JSON.parse(value) : value;
+
+          // Bo'sh massiv bo'lmagan qiymatni qo'shish
+          if (!(Array.isArray(parsedValue) && parsedValue.length === 0)) {
+            allParams[key] = parsedValue;
+          }
+        } catch {
+          allParams[key] = value;
         }
-      } catch {
-        allParams[key] = value;
       }
     }
     // Agar `queryParams`da yo'q bo'lsa va `filterFields`da mavjud bo'lsa
