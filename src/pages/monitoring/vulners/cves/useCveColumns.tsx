@@ -22,7 +22,7 @@ export const useCveColumns = ({ defaultFilters }: Record<string, any>): ColumnsT
             <>
               <Link
                 to={{
-                  pathname: `/monitoring/vulners/cves/${get(item, 'id')}`
+                  pathname: `/monitoring/vulners/cves/${get(item, 'cve_id')}`
                 }}>
                 {get(hostname[0], 'name')}
               </Link>
