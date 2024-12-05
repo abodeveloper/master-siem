@@ -98,7 +98,7 @@ export const useHostTriggersColumns = ({ defaultFilters }: Record<string, any>):
         width: 200,
         render: (tags) => (
           <>
-            {tags.map((item: any, index: number) => (
+            {tags?.map((item: any, index: number) => (
               <Tag key={index} style={{ marginBottom: '5px' }}>
                 {item.tag}: {item.value}
               </Tag>

@@ -1,10 +1,10 @@
-import { Tag, Typography, type TableProps } from 'antd';
+import { Popover, Table, Tag, Typography, type TableProps } from 'antd';
+import useSeverityInfo from 'hooks/helpers/useSeverityInfo';
 import { get, isEmpty } from 'lodash';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { findSortOrderIndex } from 'utils/helper';
-
 type ColumnsType = TableProps['columns'];
 
 export const useHostItemsColumns = ({ defaultFilters }: Record<string, any>): ColumnsType => {
@@ -47,16 +47,96 @@ export const useHostItemsColumns = ({ defaultFilters }: Record<string, any>): Co
         title: t('Triggers', { ns: 'configuration' }),
         dataIndex: 'triggers',
         render: (items, item) => {
+          const SeverityTag = ({ severity }: { severity: string }) => {
+            const { severityName, severityColor } = useSeverityInfo({ severity });
+            return <Tag color={severityColor}>{severityName}</Tag>;
+          };
+
+          const DATA_COLUMNS = [
+            {
+              title: t('Severity', { ns: 'monitoring' }),
+              dataIndex: 'priority',
+              render: (severity: string) => <SeverityTag severity={severity} />
+            },
+            {
+              title: t('Value', { ns: 'configuration' }),
+              dataIndex: 'value',
+              render: (value: string) => {
+                switch (value) {
+                  case '0':
+                    return (
+                      <Typography.Text type="success">
+                        {t('OK', { ns: 'configuration' })}
+                      </Typography.Text>
+                    );
+                  case '1':
+                    return (
+                      <Typography.Text type="danger">
+                        {t('PROBLEM', { ns: 'configuration' })}
+                      </Typography.Text>
+                    );
+                }
+              }
+            },
+            {
+              title: t('Name', { ns: 'configuration' }),
+              dataIndex: 'description',
+              render: (name: string, item: Record<string, any>) => {
+                return <>{`${name}`}</>;
+              }
+            },
+            {
+              title: t('Expression', { ns: 'configuration' }),
+              dataIndex: 'expression',
+              render: (value: string) => {
+                return <Typography.Text>{value}</Typography.Text>;
+              }
+            },
+            {
+              title: t('Status', { ns: 'configuration' }),
+              dataIndex: 'status',
+              render: (value: string) => {
+                switch (value) {
+                  case '0':
+                    return (
+                      <Typography.Text type="success">
+                        {t('Enabled', { ns: 'configuration' })}
+                      </Typography.Text>
+                    );
+                  case '1':
+                    return (
+                      <Typography.Text type="danger">
+                        {t('Disabled', { ns: 'configuration' })}
+                      </Typography.Text>
+                    );
+                }
+              }
+            }
+          ];
+
+          const tooltipContent = (
+            <Table
+              style={{ width: '100%' }}
+              dataSource={items}
+              columns={DATA_COLUMNS}
+              pagination={false}
+            />
+          );
+
           return (
             <>
               {!isEmpty(items) && (
-                <Link
-                  to={{
-                    pathname: '/configuration/triggers',
-                    search: `?hostids=${JSON.stringify([item.hostid])}`
-                  }}>
-                  {t('Triggers', { ns: 'configuration' })} {items?.length}
-                </Link>
+                <>
+                  <Popover content={tooltipContent}>
+                    <Link
+                      to={{
+                        pathname: '/configuration/triggers',
+                        search: `?hostids=${JSON.stringify([item.hostid])}`
+                      }}>
+                      {t('Triggers', { ns: 'configuration' })} {items?.length}
+                    </Link>
+                  </Popover>
+                </>
               )}
             </>
           );
