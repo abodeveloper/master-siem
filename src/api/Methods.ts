@@ -27,7 +27,10 @@ enum ProblemMethods {
 
 enum ItemMethods {
   itemGet = 'item.get',
-  itemGetWithPagination = 'item.get_with_pagination'
+  itemGetWithPagination = 'item.get_with_pagination',
+  itemCreate = 'item.create',
+  itemUpdate = 'item.update',
+  itemDelete = 'item.delete'
 }
 
 enum GraphMethods {
@@ -156,6 +159,14 @@ enum DiscoveryRuleMethods {
   dRuleCreate = 'drule.create'
 }
 
+enum EventCorrelationMethods {
+  eventCorrelationGet = 'correlation.get',
+  eventCorrelationGetWithPagination = 'correlation.get_with_pagination',
+  eventCorrelationDelete = 'correlation.delete',
+  eventCorrelationUpdate = 'correlation.update',
+  eventCorrelationCreate = 'correlation.create'
+}
+
 enum MaintenanceMethods {
   maintenanceGet = 'maintenance.get',
   maintenanceGetWithPagination = 'maintenance.get_with_pagination',
@@ -166,6 +177,7 @@ enum MaintenanceMethods {
 
 
 export {
+  EventCorrelationMethods,
   HttpTestMethods,
   MaintenanceMethods,
   DiscoveryRuleMethods,

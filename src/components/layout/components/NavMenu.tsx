@@ -84,6 +84,7 @@ const ITEMS: MenuItem[] = [
       { key: '/configuration/hosts', label: 'Hosts' },
       { key: '/configuration/backup', label: 'Backup' },
       { key: '/configuration/maintenance', label: 'Maintenance' },
+      { key: '/configuration/event-correlation', label: 'Event correlation' },
       // {
       //   key: 'actions',
       //   label: 'Actions',
@@ -135,7 +136,7 @@ const ITEMS: MenuItem[] = [
       { key: '/administration/user-roles', label: 'User roles' },
       { key: '/administration/users', label: 'Users' },
       { key: '/administration/media-types', label: 'Media types' },
-      { key: '/administration/scripts', label: 'Scripts' },
+      { key: '/administration/scripts', label: 'Scripts' }
     ]
   }
 ];

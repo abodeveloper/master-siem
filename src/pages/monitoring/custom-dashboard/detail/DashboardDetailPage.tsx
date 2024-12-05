@@ -7,20 +7,28 @@ import CustomTabs from 'components/atoms/custom-tabs/CustomTabs';
 import CustomDateRangePicker from 'components/form-elements/custom-date-range-picker/CustomDateRangePicker';
 import CustomModalConfirm from 'components/molecules/custom-modal-confirm/CustomModalConfirm';
 import CustomTitle from 'components/molecules/custom-title/CustomTitle';
-import dayjs, { Dayjs } from 'dayjs';
+import dayjs from 'dayjs';
 import { get, isArray, isEmpty } from 'lodash';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useMutation, useQuery } from 'react-query';
-import { useParams, useSearchParams } from 'react-router-dom';
+import { useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import useFilterStore from 'store/useFilterStore';
 import useSettingsStore from 'store/useSettingsStore';
 import styled from 'styled-components';
-import { getUnixTimeFromInterval, handleSuccessNotification } from 'utils/helper';
+import {
+  getUnixTimeFromInterval,
+  handleSuccessNotification,
+  syncFiltersToSearchParams,
+  syncSearchParamsToFilters
+} from 'utils/helper';
 import { useDetailBreadcrumbItems } from '../breadcrumbs/useDetailBreadcrumbItems';
 import CreatePage from './_components/CreatePage';
 import CreateWidget from './_components/CreateWidget';
 import EditPage from './_components/EditPage';
 import PageWidgets from './_components/PageWidgets';
+
+const PAGE_KEY = 'MONITORING_DASHBOARD_DETAIL';
 
 const DashboardDetailPage = () => {
   const { t } = useTranslation();
@@ -31,14 +39,36 @@ const DashboardDetailPage = () => {
   } = useSettingsStore();
 
   const [searchParams, setSearchParams] = useSearchParams();
+  const { search } = useLocation();
+  const navigate = useNavigate();
 
-  const rangeDate = {
-    time_from: searchParams.get('time_from')
-      ? String(searchParams.get('time_from'))
-      : String(getUnixTimeFromInterval(period_default)),
-    time_till: searchParams.get('time_till')
-      ? String(searchParams.get('time_till'))
-      : String(dayjs().unix())
+  const { getFilters, setPageFilters } = useFilterStore();
+  const storedFilters = getFilters(PAGE_KEY);
+
+  const DEFAULT_FILTER_TIME_VALUES = {
+    time_interval: period_default,
+    time_from: String(getUnixTimeFromInterval(period_default)),
+    time_till: String(dayjs().unix())
+  };
+
+  useEffect(() => {
+    syncSearchParamsToFilters(search, setPageFilters, PAGE_KEY, storedFilters, {
+      ...DEFAULT_FILTER_TIME_VALUES
+    });
+  }, [search]);
+
+  useEffect(() => {
+    const params = new URLSearchParams(searchParams);
+    syncFiltersToSearchParams(storedFilters, params, navigate);
+  }, [storedFilters]);
+
+  const RANGE_DATE = {
+    time_from: isEmpty(get(storedFilters, 'time_from'))
+      ? ''
+      : Number(get(storedFilters, 'time_from')),
+    time_till: isEmpty(get(storedFilters, 'time_till'))
+      ? ''
+      : Number(get(storedFilters, 'time_till'))
   };
 
   const [dashboard, setDashboard] = useState({});
@@ -113,21 +143,6 @@ const DashboardDetailPage = () => {
     loading: updateElementState.isLoading
   });
 
-  const handleDateChange = (
-    dates: [Dayjs | null, Dayjs | null] | null,
-    dateStrings: [string, string]
-  ) => {
-    if (dates && !isEmpty(dates)) {
-      if (dates[0]) {
-        searchParams.set('time_from', dates[0].toString());
-      }
-      if (dates[1]) {
-        searchParams.set('time_till', dates[1].toString());
-      }
-    }
-    setSearchParams(searchParams);
-  };
-
   return (
     <>
       <Row gutter={[24, 24]}>
@@ -136,15 +151,11 @@ const DashboardDetailPage = () => {
             <CustomTitle>{get(dashboard, 'name')}</CustomTitle>
             <Flex gap="middle">
               <CustomDateRangePicker
-                defaultValue={[
-                  get(rangeDate, 'time_from')
-                    ? dayjs.unix(Number(get(rangeDate, 'time_from')))
-                    : null,
-                  get(rangeDate, 'time_till')
-                    ? dayjs.unix(Number(get(rangeDate, 'time_till')))
-                    : null
+                value={[
+                  Number(get(storedFilters, 'time_from', null)),
+                  Number(get(storedFilters, 'time_till', null))
                 ]}
-                onChange={handleDateChange}
+                timeInterval={String(get(storedFilters, 'time_interval'))}
               />
               {isEdit ? (
                 <>
@@ -226,7 +237,7 @@ const DashboardDetailPage = () => {
                           widgets={get(page, 'widgets', [])}
                           isEdit={isEdit}
                           setIsEdit={setIsEdit}
-                          rangeDate={rangeDate}
+                          rangeDate={RANGE_DATE}
                         />
                       </div>
                     </Flex>

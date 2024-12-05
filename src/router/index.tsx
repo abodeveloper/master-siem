@@ -100,6 +100,7 @@ const BackupPage = lazy(() => import('pages/configuration/backup/BackupPage'));
 
 // Host groups pages
 const HostsConfiguratonPage = lazy(() => import('pages/configuration/hosts/HostsPage'));
+const HostItemsPage = lazy(() => import('pages/configuration/hosts/host-detail/items/HostItemsPage'));
 
 // Discovery rule pages
 const DiscoveryRulePage = lazy(() => import('pages/configuration/discovery/DiscoveryPage'));
@@ -108,6 +109,17 @@ const CreateDiscoveryRulePage = lazy(
 );
 const UpdateDiscoveryRulePage = lazy(
   () => import('pages/configuration/discovery/update/UpdateDiscoveryRulePage')
+);
+
+// Event correlation pages
+const EventCorrelationPage = lazy(
+  () => import('pages/configuration/event-correlation/EventCorrelationPage')
+);
+const CreateEventCorrelationPage = lazy(
+  () => import('pages/configuration/event-correlation/create/CreateEventCorrelationPage')
+);
+const UpdateEventCorrelationPage = lazy(
+  () => import('pages/configuration/event-correlation/update/UpdateEventCorrelationPage')
 );
 
 // Maintenance pages
@@ -256,7 +268,6 @@ const Router = () => {
                   <Route path={`update/:id/`} element={<UpdateHostPage />} />
                   <Route path={`graphs/:id/`} element={<HostGraphsPage />} />
                   <Route path={`dashboards/:id/`} element={<HostDashboardPage />} />
-
                   <Route path={`webs`} element={<WebsPage />} />
                 </Route>
 
@@ -306,6 +317,7 @@ const Router = () => {
                   <Route index element={<HostsConfiguratonPage />} />
                   <Route path={`create`} element={<CreateHostPage />} />
                   <Route path={`update/:id/`} element={<UpdateHostPage />} />
+                  <Route path={`items`} element={<HostItemsPage />} />
                 </Route>
 
                 <Route path="discovery">
@@ -318,6 +330,12 @@ const Router = () => {
                   <Route index element={<MaintenancePage />} />
                   <Route path={`create`} element={<CreateMaintenancePage />} />
                   <Route path={`update/:id/`} element={<UpdateMaintenancePage />} />
+                </Route>
+
+                <Route path="event-correlation">
+                  <Route index element={<EventCorrelationPage />} />
+                  <Route path={`create`} element={<CreateEventCorrelationPage />} />
+                  <Route path={`update/:id/`} element={<UpdateEventCorrelationPage />} />
                 </Route>
               </Route>
 

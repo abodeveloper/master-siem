@@ -19,7 +19,6 @@ import styled from 'styled-components';
 import config from 'utils/config';
 import {
   getUnixTimeFromInterval,
-  paramsStrToObj,
   syncFiltersToSearchParams,
   syncSearchParamsToFilters
 } from 'utils/helper';
@@ -136,7 +135,7 @@ const CvesPage = () => {
   };
 
   const { data, isLoading, isError, isFetching, refetch, isRefetching, ...rest } = useQuery({
-    queryKey: ['nmap-cvss-details', paramsStrToObj(search)],
+    queryKey: ['nmap-cvss-details', defaultFilters],
     queryFn: () => ApiService.AnyRequest('nmap.cvss_details_with_pagination', defaultFilters),
     select: (response) => {
       return {

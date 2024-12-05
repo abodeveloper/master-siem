@@ -97,16 +97,6 @@ const TriggersTop100Page = () => {
 
     //filters
 
-    ...(!isEmpty(get(FILTER_FIELDS, 'severities')) && {
-      severities: get(FILTER_FIELDS, 'severities')
-    }),
-    ...(!isEmpty(get(FILTER_FIELDS, 'groupids')) && {
-      groupids: get(FILTER_FIELDS, 'groupids')
-    }),
-    ...(!isEmpty(get(FILTER_FIELDS, 'hostids')) && {
-      hostids: get(FILTER_FIELDS, 'hostids')
-    }),
-
     filter: {
       ...(get(storedFilters, 'time_from') && {
         from: isEmpty(get(storedFilters, 'time_from'))
@@ -117,6 +107,16 @@ const TriggersTop100Page = () => {
         to: isEmpty(get(storedFilters, 'time_till'))
           ? null
           : Number(get(storedFilters, 'time_till'))
+      }),
+
+      ...(!isEmpty(get(FILTER_FIELDS, 'severities')) && {
+        severities: get(FILTER_FIELDS, 'severities')
+      }),
+      ...(!isEmpty(get(FILTER_FIELDS, 'groupids')) && {
+        groupids: get(FILTER_FIELDS, 'groupids')
+      }),
+      ...(!isEmpty(get(FILTER_FIELDS, 'hostids')) && {
+        hostids: get(FILTER_FIELDS, 'hostids')
       })
     }
   };
