@@ -68,7 +68,7 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
               {!isEmpty(items) ? (
                 <Link
                   to={{
-                    pathname: '/configuration/triggers',
+                    pathname: '/configuration/hosts/triggers',
                     search: `?hostids=${JSON.stringify([item.hostid])}`
                   }}>
                   {t('Triggers', { ns: 'configuration' })} {items?.length}

@@ -33,6 +33,14 @@ enum ItemMethods {
   itemDelete = 'item.delete'
 }
 
+enum TriggerMethods {
+  triggerGet = 'trigger.get',
+  triggerGetWithPagination = 'trigger.get_with_pagination',
+  triggerCreate = 'trigger.create',
+  triggerUpdate = 'trigger.update',
+  triggerDelete = 'trigger.delete'
+}
+
 enum GraphMethods {
   graphGet = 'graph.get',
   graphGetWithPagination = 'graph.get_with_pagination'
@@ -177,6 +185,7 @@ enum MaintenanceMethods {
 
 
 export {
+  TriggerMethods,
   EventCorrelationMethods,
   HttpTestMethods,
   MaintenanceMethods,

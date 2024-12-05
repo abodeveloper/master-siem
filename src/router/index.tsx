@@ -100,7 +100,12 @@ const BackupPage = lazy(() => import('pages/configuration/backup/BackupPage'));
 
 // Host groups pages
 const HostsConfiguratonPage = lazy(() => import('pages/configuration/hosts/HostsPage'));
-const HostItemsPage = lazy(() => import('pages/configuration/hosts/host-detail/items/HostItemsPage'));
+const HostItemsPage = lazy(
+  () => import('pages/configuration/hosts/host-detail/items/HostItemsPage')
+);
+const HostTriggersPage = lazy(
+  () => import('pages/configuration/hosts/host-detail/triggers/HostTriggersPage')
+);
 
 // Discovery rule pages
 const DiscoveryRulePage = lazy(() => import('pages/configuration/discovery/DiscoveryPage'));
@@ -169,12 +174,8 @@ const UpdateUserGroupPage = lazy(
 );
 
 const ProxiesPage = lazy(() => import('pages/administration/proxies/ProxiesPage'));
-const CreateProxyPage = lazy(
-  () => import('pages/administration/proxies/create/CreateProxyPage')
-);
-const UpdateProxyPage = lazy(
-  () => import('pages/administration/proxies/update/UpdateProxyPage')
-);
+const CreateProxyPage = lazy(() => import('pages/administration/proxies/create/CreateProxyPage'));
+const UpdateProxyPage = lazy(() => import('pages/administration/proxies/update/UpdateProxyPage'));
 
 const MediaTypesPage = lazy(() => import('pages/administration/media-types/MediaTypesPage'));
 const CreateMediaTypePage = lazy(
@@ -185,12 +186,8 @@ const UpdateMediaTypePage = lazy(
 );
 
 const ScriptsPage = lazy(() => import('pages/administration/scripts/ScriptsPage'));
-const CreateScriptPage = lazy(
-  () => import('pages/administration/scripts/create/CreateScriptPage')
-);
-const UpdateScriptPage = lazy(
-  () => import('pages/administration/scripts/update/UpdateScriptPage')
-);
+const CreateScriptPage = lazy(() => import('pages/administration/scripts/create/CreateScriptPage'));
+const UpdateScriptPage = lazy(() => import('pages/administration/scripts/update/UpdateScriptPage'));
 
 const UserRolesPage = lazy(() => import('pages/administration/user-roles/UserRolesPage'));
 const CreateUserRolePage = lazy(
@@ -318,6 +315,7 @@ const Router = () => {
                   <Route path={`create`} element={<CreateHostPage />} />
                   <Route path={`update/:id/`} element={<UpdateHostPage />} />
                   <Route path={`items`} element={<HostItemsPage />} />
+                  <Route path={`triggers`} element={<HostTriggersPage />} />
                 </Route>
 
                 <Route path="discovery">

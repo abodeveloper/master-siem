@@ -17,8 +17,8 @@ import useFilterStore from 'store/useFilterStore';
 import styled from 'styled-components';
 import config from 'utils/config';
 import { syncFiltersToSearchParams, syncSearchParamsToFilters } from 'utils/helper';
+import { useFullDetailBreadcrumbItems } from '../../breadcrumbs/useFullDetailBreadcrumbItems';
 import FilterForm from './_components/FilterForm';
-import { useDetailBreadcrumbItems } from './breadcrumbs/useDetailBreadcrumbItems';
 import useFooterElements from './useFooterElements';
 import { useHostItemsColumns } from './useHostItemsColumns';
 
@@ -193,7 +193,7 @@ const HostItemsPage = () => {
       : null;
 
   const DATA_COLUMNS = useHostItemsColumns({ defaultFilters });
-  const BREADCRUMB_ITEMS = useDetailBreadcrumbItems({ id: hostid });
+  const BREADCRUMB_ITEMS = useFullDetailBreadcrumbItems({ id: hostid, page: t('Items') });
   const TOTAL_COUNT = get(data, 'pagination.total_count', 0);
 
   const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);

@@ -9,7 +9,13 @@ import { useQuery } from 'react-query';
 import { NavLink } from 'react-router-dom';
 import { renderItemWithLoading } from 'utils/helper-return-tsx';
 
-export const useDetailBreadcrumbItems = ({ id }: { id?: string | number | null }) => {
+export const useFullDetailBreadcrumbItems = ({
+  id,
+  page
+}: {
+  id?: string | number | null;
+  page: string;
+}) => {
   const { t } = useTranslation();
 
   const { data: apiData, isLoading } = useQuery({
@@ -56,11 +62,19 @@ export const useDetailBreadcrumbItems = ({ id }: { id?: string | number | null }
             <Flex align="center" gap={'large'}>
               <div>{get(apiData, 'host', '')}</div>
               <Flex gap={'large'} align="center" style={{ marginLeft: '20px' }}>
-                <NavLink to={`/configuration/templates/${id}/items`}>
+                <NavLink
+                  to={{
+                    pathname: '/configuration/hosts/items',
+                    search: `?hostids=${JSON.stringify([id])}`
+                  }}>
                   {t('Items', { ns: 'common' })}
                   {!isEmpty(get(apiData, 'items', [])) && ` ${size(get(apiData, 'items', []))}`}
                 </NavLink>
-                <NavLink to={`/configuration/templates/${id}/triggers`}>
+                <NavLink
+                  to={{
+                    pathname: '/configuration/hosts/triggers',
+                    search: `?hostids=${JSON.stringify([id])}`
+                  }}>
                   {t('Triggers', { ns: 'common' })}
                   {!isEmpty(get(apiData, 'triggers', [])) &&
                     ` ${size(get(apiData, 'triggers', []))}`}
@@ -98,7 +112,7 @@ export const useDetailBreadcrumbItems = ({ id }: { id?: string | number | null }
         )
       },
       {
-        title: <>{t('Items', { ns: 'common' })}</>
+        title: <>{page}</>
       }
     ];
   }, [apiData, isLoading, t, id]);
