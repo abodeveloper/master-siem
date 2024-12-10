@@ -33,7 +33,7 @@ const UpdateMaintenancePage = () => {
     queryFn: () =>
       ApiService.AnyRequest(MaintenanceMethods.maintenanceGet, {
         maintenanceids: id,
-        selectHostGroups: 'extend',
+        selectGroups: 'extend',
         selectHosts: 'extend',
         selectTags: 'extend',
         selectTimeperiods: 'extend'

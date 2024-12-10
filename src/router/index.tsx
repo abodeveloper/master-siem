@@ -47,6 +47,9 @@ const HostDashboardPage = lazy(() => import('pages/monitoring/hosts/detail/HostD
 const MonitoringHostWebScenariosPage = lazy(
   () => import('pages/monitoring/hosts/detail/web-scenarios/HostWebScenariosPage')
 );
+const MonitoringHostWebScenarioDetailPage = lazy(
+  () => import('pages/monitoring/hosts/detail/web-scenarios/detail/WebScenarioDetailPage')
+);
 
 const DiscoveryPage = lazy(() => import('pages/monitoring/discovery/DiscoveryPage'));
 
@@ -276,6 +279,11 @@ const Router = () => {
                   <Route path={`graphs/:id/`} element={<HostGraphsPage />} />
                   <Route path={`dashboards/:id/`} element={<HostDashboardPage />} />
                   <Route path={`web-scenarios`} element={<MonitoringHostWebScenariosPage />} />
+
+                  <Route path="web-scenarios">
+                    <Route index element={<MonitoringHostWebScenariosPage />} />
+                    <Route path={`detail/:id/`} element={<MonitoringHostWebScenarioDetailPage />} />
+                  </Route>
                 </Route>
 
                 <Route path={'discovery'} element={<DiscoveryPage />} />

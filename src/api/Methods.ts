@@ -34,7 +34,7 @@ enum ItemMethods {
 }
 
 enum WebScenariosMethods {
-  httpTestGet = ' httptest.get',
+  httpTestGet = 'httptest.get',
   httpTestGetWithPagination = 'httptest.get_with_pagination',
   httpTestCreate = 'httptest.create',
   httpTestUpdate = 'httptest.update',

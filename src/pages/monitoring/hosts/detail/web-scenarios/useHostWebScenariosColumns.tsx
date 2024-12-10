@@ -1,7 +1,8 @@
 import { Tag, Typography, type TableProps } from 'antd';
-import { isEmpty } from 'lodash';
+import { get, isEmpty } from 'lodash';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 import { findSortOrderIndex } from 'utils/helper';
 import { durationCounter } from 'utils/time-formatter';
 type ColumnsType = TableProps['columns'];
@@ -27,13 +28,12 @@ export const useHostWebScenariosColumns = ({
         render: (name, item) => {
           return (
             <>
-              {/* <Link
+              <Link
                 to={{
-                  pathname: `/configuration/hosts/update/${get(item, 'hostid', '')}`
+                  pathname: `/monitoring/hosts/web-scenarios/detail/${get(item, 'httptestid', '')}`
                 }}>
                 {name}
-              </Link> */}
-              {name}
+              </Link>
             </>
           );
         }
@@ -49,11 +49,7 @@ export const useHostWebScenariosColumns = ({
         title: t('Last check', { ns: 'configuration' }),
         dataIndex: 'nextcheck',
         render: (value) => {
-          return (
-            <>
-              {durationCounter(value)} 
-            </>
-          );
+          return <>{durationCounter(value)}</>;
         }
       },
       {
