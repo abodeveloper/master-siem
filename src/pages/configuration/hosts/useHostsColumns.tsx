@@ -89,7 +89,7 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
               {!isEmpty(items) ? (
                 <Link
                   to={{
-                    pathname: '/configuration/graphs',
+                    pathname: '/configuration/hosts/graphs',
                     search: `?hostids=${JSON.stringify([item.hostid])}`
                   }}>
                   {t('Graphs', { ns: 'configuration' })} {items?.length}
@@ -110,7 +110,7 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
               {!isEmpty(items) ? (
                 <Link
                   to={{
-                    pathname: '/configuration/discoveries',
+                    pathname: '/configuration/hosts/discovery-rules',
                     search: `?hostids=${JSON.stringify([item.hostid])}`
                   }}>
                   {t('Discovery', { ns: 'configuration' })} {items?.length}
@@ -131,7 +131,7 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
               {!isEmpty(items) ? (
                 <Link
                   to={{
-                    pathname: '/configuration/web',
+                    pathname: '/configuration/hosts/web-scenarios',
                     search: `?hostids=${JSON.stringify([item.hostid])}`
                   }}>
                   {t('Web', { ns: 'configuration' })} {items?.length}

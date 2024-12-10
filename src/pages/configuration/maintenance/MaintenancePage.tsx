@@ -2,6 +2,7 @@ import { Col, Flex, Row } from 'antd';
 import ApiService from 'api/ApiService';
 import { MaintenanceMethods } from 'api/Methods';
 import CustomBreadCrumb from 'components/atoms/custom-breadcrumb/CustomBreadCrumb';
+import CreateButton from 'components/molecules/create-button/CreateButton';
 import CustomDataTable from 'components/molecules/custom-data-table/CustomDataTable';
 import CustomFilterDrawer from 'components/molecules/custom-filter-drawer/CustomFilterDrawer';
 import CustomTitle from 'components/molecules/custom-title/CustomTitle';
@@ -142,7 +143,7 @@ const MaintenancePage = () => {
             <CustomTitle>{t('Maintenance periods', { ns: 'configuration' })}</CustomTitle>
             <Flex gap="middle">
               <FilterButton onClick={() => setFilterOpen(true)} />
-              {/* <CreateButton label={t('Create discovery rule', { ns: 'configuration' })} /> */}
+              <CreateButton label={t('Create maintenance', { ns: 'configuration' })} />
             </Flex>
           </Flex>
         </Col>

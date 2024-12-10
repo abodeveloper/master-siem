@@ -33,6 +33,22 @@ enum ItemMethods {
   itemDelete = 'item.delete'
 }
 
+enum WebScenariosMethods {
+  httpTestGet = ' httptest.get',
+  httpTestGetWithPagination = 'httptest.get_with_pagination',
+  httpTestCreate = 'httptest.create',
+  httpTestUpdate = 'httptest.update',
+  httpTestDelete = 'httptest.delete'
+}
+
+enum LLDRuleMethods {
+  discoveryRuleGet = 'discoveryrule.get',
+  discoveryRuleGetWithPagination = 'discoveryrule.get_with_pagination',
+  discoveryRuleCreate = 'discoveryrule.create',
+  discoveryRuleUpdate = 'discoveryrule.update',
+  discoveryRuleDelete = 'discoveryrule.delete'
+}
+
 enum TriggerMethods {
   triggerGet = 'trigger.get',
   triggerGetWithPagination = 'trigger.get_with_pagination',
@@ -43,7 +59,10 @@ enum TriggerMethods {
 
 enum GraphMethods {
   graphGet = 'graph.get',
-  graphGetWithPagination = 'graph.get_with_pagination'
+  graphGetWithPagination = 'graph.get_with_pagination',
+  graphCreate = 'graph.create',
+  graphUpdate = 'graph.update',
+  graphDelete = 'graph.delete'
 }
 
 enum HostMethods {
@@ -209,5 +228,7 @@ export {
   TemplateMethods,
   UserGroupMethods,
   UserMacrosMethods,
-  ProxyMethods
+  ProxyMethods,
+  LLDRuleMethods,
+  WebScenariosMethods
 };

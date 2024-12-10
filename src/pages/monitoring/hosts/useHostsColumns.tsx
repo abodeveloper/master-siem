@@ -27,8 +27,7 @@ import { findSortOrderIndex } from 'utils/helper';
 type ColumnsType = TableProps['columns'];
 
 export const useHostsColumns = ({ defaultFilters }: Record<string, any>): ColumnsType => {
-
-  const {t} = useTranslation();
+  const { t } = useTranslation();
 
   return useMemo(
     () => [
@@ -406,7 +405,7 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
               {!isEmpty(httpTests) && (
                 <Link
                   to={{
-                    pathname: `/monitoring/hosts/webs`,
+                    pathname: `/monitoring/hosts/web-scenarios`,
                     search: `?hostids=${JSON.stringify([item.hostid])}`
                   }}>
                   {t('Web', { ns: 'monitoring' })} {httpTests?.length}

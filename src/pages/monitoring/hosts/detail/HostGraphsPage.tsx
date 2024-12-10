@@ -7,36 +7,66 @@ import CustomDateRangePicker from 'components/form-elements/custom-date-range-pi
 import ChartCardWrapper from 'components/molecules/chart-card-wrapper/ChartCardWrapper';
 import CustomTitle from 'components/molecules/custom-title/CustomTitle';
 import SiemGraph from 'components/siem-graphs/SiemGraph';
-import dayjs, { Dayjs } from 'dayjs';
+import dayjs from 'dayjs';
 import useGraphData from 'hooks/api/useGraphData';
 import { get, isEmpty } from 'lodash';
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useQuery } from 'react-query';
-import { NavLink, useParams, useSearchParams } from 'react-router-dom';
+import { NavLink, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import useFilterStore from 'store/useFilterStore';
 import useSettingsStore from 'store/useSettingsStore';
 import styled from 'styled-components';
-import { getUnixTimeFromInterval } from 'utils/helper';
+import {
+  getUnixTimeFromInterval,
+  syncFiltersToSearchParams,
+  syncSearchParamsToFilters
+} from 'utils/helper';
 import { renderItemWithLoading } from 'utils/helper-return-tsx';
 
 const StyledPage = styled.div``;
 
+const PAGE_KEY = 'MONITORING_HOST_GRAPHS';
+
 const HostGraphsPage = () => {
   const { t } = useTranslation();
   const { id } = useParams();
+
   const {
     settings: { period_default }
   } = useSettingsStore();
 
   const [searchParams, setSearchParams] = useSearchParams();
+  const { search } = useLocation();
+  const navigate = useNavigate();
 
-  const rangeDate = {
-    time_from: searchParams.get('time_from')
-      ? String(searchParams.get('time_from'))
-      : String(getUnixTimeFromInterval(period_default)),
-    time_till: searchParams.get('time_till')
-      ? String(searchParams.get('time_till'))
-      : String(dayjs().unix())
+  const { getFilters, setPageFilters } = useFilterStore();
+  const storedFilters = getFilters(PAGE_KEY);
+
+  const DEFAULT_FILTER_TIME_VALUES = {
+    time_interval: period_default,
+    time_from: String(getUnixTimeFromInterval(period_default)),
+    time_till: String(dayjs().unix())
+  };
+
+  useEffect(() => {
+    syncSearchParamsToFilters(search, setPageFilters, PAGE_KEY, storedFilters, {
+      ...DEFAULT_FILTER_TIME_VALUES
+    });
+  }, [search]);
+
+  useEffect(() => {
+    const params = new URLSearchParams(searchParams);
+    syncFiltersToSearchParams(storedFilters, params, navigate);
+  }, [storedFilters]);
+
+  const RANGE_DATE = {
+    time_from: isEmpty(get(storedFilters, 'time_from'))
+      ? ''
+      : Number(get(storedFilters, 'time_from')),
+    time_till: isEmpty(get(storedFilters, 'time_till'))
+      ? ''
+      : Number(get(storedFilters, 'time_till'))
   };
 
   const { data, isLoading, isError, isFetching, refetch, isRefetching, ...rest } = useQuery(
@@ -85,21 +115,6 @@ const HostGraphsPage = () => {
     [data, isLoading]
   );
 
-  const handleDateChange = (
-    dates: [Dayjs | null, Dayjs | null] | null,
-    dateStrings: [string, string]
-  ) => {
-    if (dates && !isEmpty(dates)) {
-      if (dates[0]) {
-        searchParams.set('time_from', dates[0].toString());
-      }
-      if (dates[1]) {
-        searchParams.set('time_till', dates[1].toString());
-      }
-    }
-    setSearchParams(searchParams);
-  };
-
   return (
     <StyledPage>
       <Row gutter={[14, 14]}>
@@ -110,15 +125,11 @@ const HostGraphsPage = () => {
             </CustomTitle>
             <Flex gap="middle">
               <CustomDateRangePicker
-                defaultValue={[
-                  get(rangeDate, 'time_from')
-                    ? dayjs.unix(Number(get(rangeDate, 'time_from')))
-                    : null,
-                  get(rangeDate, 'time_till')
-                    ? dayjs.unix(Number(get(rangeDate, 'time_till')))
-                    : null
+                value={[
+                  Number(get(storedFilters, 'time_from', null)),
+                  Number(get(storedFilters, 'time_till', null))
                 ]}
-                onChange={handleDateChange}
+                timeInterval={String(get(storedFilters, 'time_interval'))}
               />
             </Flex>
           </Flex>
@@ -133,7 +144,7 @@ const HostGraphsPage = () => {
               .reverse()
               .map((item, index) => (
                 <Col span={12} key={index}>
-                  <HostGraphItem graphData={item} rangeDate={rangeDate} />
+                  <HostGraphItem graphData={item} rangeDate={RANGE_DATE} />
                 </Col>
               ))}
           </Row>

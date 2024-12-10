@@ -207,14 +207,14 @@ const HostItemsPage = () => {
             <CustomTitle>{t('Items', { ns: 'monitoring' })}</CustomTitle>
             <Flex gap="middle">
               <FilterButton onClick={() => setFilterOpen(true)} />
-              <CreateButton
+              {/* <CreateButton
                 disabled={!hostid}
                 label={
                   hostid
                     ? t('Create item', { ns: 'monitoring' })
                     : t('Create item (select host first)', { ns: 'monitoring' })
                 }
-              />
+              /> */}
             </Flex>
           </Flex>
         </Col>

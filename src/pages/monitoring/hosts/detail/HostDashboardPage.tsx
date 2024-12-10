@@ -19,30 +19,60 @@ import URL from 'pages/monitoring/custom-dashboard/detail/_components/widgets/UR
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useQuery } from 'react-query';
-import { NavLink, useParams, useSearchParams } from 'react-router-dom';
+import { NavLink, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import useFilterStore from 'store/useFilterStore';
 import useSettingsStore from 'store/useSettingsStore';
 import styled from 'styled-components';
-import { getUnixTimeFromInterval } from 'utils/helper';
+import {
+  getUnixTimeFromInterval,
+  syncFiltersToSearchParams,
+  syncSearchParamsToFilters
+} from 'utils/helper';
 import { renderItemWithLoading } from 'utils/helper-return-tsx';
 
 const StyledPage = styled.div``;
 
+const PAGE_KEY = 'MONITORING_HOST_DASHBOARDS';
+
 const HostDashboardPage = () => {
   const { t } = useTranslation();
   const { id } = useParams();
+
   const {
     settings: { period_default }
   } = useSettingsStore();
 
   const [searchParams, setSearchParams] = useSearchParams();
+  const { search } = useLocation();
+  const navigate = useNavigate();
 
-  const rangeDate = {
-    time_from: searchParams.get('time_from')
-      ? String(searchParams.get('time_from'))
-      : String(getUnixTimeFromInterval(period_default)),
-    time_till: searchParams.get('time_till')
-      ? String(searchParams.get('time_till'))
-      : String(dayjs().unix())
+  const { getFilters, setPageFilters } = useFilterStore();
+  const storedFilters = getFilters(PAGE_KEY);
+
+  const DEFAULT_FILTER_TIME_VALUES = {
+    time_interval: period_default,
+    time_from: String(getUnixTimeFromInterval(period_default)),
+    time_till: String(dayjs().unix())
+  };
+
+  useEffect(() => {
+    syncSearchParamsToFilters(search, setPageFilters, PAGE_KEY, storedFilters, {
+      ...DEFAULT_FILTER_TIME_VALUES
+    });
+  }, [search]);
+
+  useEffect(() => {
+    const params = new URLSearchParams(searchParams);
+    syncFiltersToSearchParams(storedFilters, params, navigate);
+  }, [storedFilters]);
+
+  const RANGE_DATE = {
+    time_from: isEmpty(get(storedFilters, 'time_from'))
+      ? ''
+      : Number(get(storedFilters, 'time_from')),
+    time_till: isEmpty(get(storedFilters, 'time_till'))
+      ? ''
+      : Number(get(storedFilters, 'time_till'))
   };
 
   const { data, isLoading, isError, isFetching, refetch, isRefetching, ...rest } = useQuery(
@@ -104,22 +134,6 @@ const HostDashboardPage = () => {
     ],
     [data, isLoading]
   );
-
-  const handleDateChange = (
-    dates: [Dayjs | null, Dayjs | null] | null,
-    dateStrings: [string, string]
-  ) => {
-    if (dates && !isEmpty(dates)) {
-      if (dates[0]) {
-        searchParams.set('time_from', dates[0].toString());
-      }
-      if (dates[1]) {
-        searchParams.set('time_till', dates[1].toString());
-      }
-    }
-    setSearchParams(searchParams);
-  };
-
   // searchParams dan joriy tanlangan option qiymatini olish yoki birinchisini tanlash
   const selectedDashboard =
     searchParams.get('selected_dashboard') || HOST_DASHBOARDS_OPTIONS[0]?.value;
@@ -160,15 +174,11 @@ const HostDashboardPage = () => {
             </CustomTitle>
             <Flex gap="middle" align="center" justify="end">
               <CustomDateRangePicker
-                defaultValue={[
-                  get(rangeDate, 'time_from')
-                    ? dayjs.unix(Number(get(rangeDate, 'time_from')))
-                    : null,
-                  get(rangeDate, 'time_till')
-                    ? dayjs.unix(Number(get(rangeDate, 'time_till')))
-                    : null
+                value={[
+                  Number(get(storedFilters, 'time_from', null)),
+                  Number(get(storedFilters, 'time_till', null))
                 ]}
-                onChange={handleDateChange}
+                timeInterval={String(get(storedFilters, 'time_interval'))}
               />
               <CustomSelect
                 style={{ width: '200px' }}
@@ -204,7 +214,7 @@ const HostDashboardPage = () => {
                         <Col span={12} key={widgetIndex}>
                           <WidgetManager
                             widgetData={item}
-                            rangeDate={rangeDate}
+                            rangeDate={RANGE_DATE}
                             isLoading={templateDashboardLoading}
                           />
                         </Col>

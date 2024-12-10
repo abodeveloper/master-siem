@@ -44,8 +44,9 @@ const CreateHostPage = lazy(() => import('pages/monitoring/hosts/create/CreateHo
 const UpdateHostPage = lazy(() => import('pages/monitoring/hosts/update/UpdateHostPage'));
 const HostGraphsPage = lazy(() => import('pages/monitoring/hosts/detail/HostGraphsPage'));
 const HostDashboardPage = lazy(() => import('pages/monitoring/hosts/detail/HostDashboardPage'));
-
-const WebsPage = lazy(() => import('pages/monitoring/webs/WebsPage'));
+const MonitoringHostWebScenariosPage = lazy(
+  () => import('pages/monitoring/hosts/detail/web-scenarios/HostWebScenariosPage')
+);
 
 const DiscoveryPage = lazy(() => import('pages/monitoring/discovery/DiscoveryPage'));
 
@@ -106,6 +107,15 @@ const HostItemsPage = lazy(
 const HostTriggersPage = lazy(
   () => import('pages/configuration/hosts/host-detail/triggers/HostTriggersPage')
 );
+const HostGraphsConfigurationPage = lazy(
+  () => import('pages/configuration/hosts/host-detail/graphs/HostGraphsPage')
+);
+const HostDiscoveryRulesPage = lazy(
+  () => import('pages/configuration/hosts/host-detail/discovery-rules/HostDiscoveryRulesPage')
+);
+const HostWebScenariosPage = lazy(
+  () => import('pages/configuration/hosts/host-detail/web-scenarios/HostWebScenariosPage')
+);
 
 // Discovery rule pages
 const DiscoveryRulePage = lazy(() => import('pages/configuration/discovery/DiscoveryPage'));
@@ -130,10 +140,10 @@ const UpdateEventCorrelationPage = lazy(
 // Maintenance pages
 const MaintenancePage = lazy(() => import('pages/configuration/maintenance/MaintenancePage'));
 const CreateMaintenancePage = lazy(
-  () => import('pages/configuration/templates/create/CreateTemplatePage')
+  () => import('pages/configuration/maintenance/create/CreateMaintenancePage')
 );
 const UpdateMaintenancePage = lazy(
-  () => import('pages/configuration/templates/update/UpdateTemplatePage')
+  () => import('pages/configuration/maintenance/update/UpdateMaintenancePage')
 );
 
 // Administration pages
@@ -265,7 +275,7 @@ const Router = () => {
                   <Route path={`update/:id/`} element={<UpdateHostPage />} />
                   <Route path={`graphs/:id/`} element={<HostGraphsPage />} />
                   <Route path={`dashboards/:id/`} element={<HostDashboardPage />} />
-                  <Route path={`webs`} element={<WebsPage />} />
+                  <Route path={`web-scenarios`} element={<MonitoringHostWebScenariosPage />} />
                 </Route>
 
                 <Route path={'discovery'} element={<DiscoveryPage />} />
@@ -316,6 +326,9 @@ const Router = () => {
                   <Route path={`update/:id/`} element={<UpdateHostPage />} />
                   <Route path={`items`} element={<HostItemsPage />} />
                   <Route path={`triggers`} element={<HostTriggersPage />} />
+                  <Route path={`graphs`} element={<HostGraphsConfigurationPage />} />
+                  <Route path={`discovery-rules`} element={<HostDiscoveryRulesPage />} />
+                  <Route path={`web-scenarios`} element={<HostWebScenariosPage />} />
                 </Route>
 
                 <Route path="discovery">

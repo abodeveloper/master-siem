@@ -79,16 +79,19 @@ export const useFullDetailBreadcrumbItems = ({
                   {!isEmpty(get(apiData, 'triggers', [])) &&
                     ` ${size(get(apiData, 'triggers', []))}`}
                 </NavLink>
-                <NavLink to={`/configuration/templates/${id}/graphs`}>
+                <NavLink
+                  to={{
+                    pathname: '/configuration/hosts/graphs',
+                    search: `?hostids=${JSON.stringify([id])}`
+                  }}>
                   {t('Graphs', { ns: 'common' })}
                   {!isEmpty(get(apiData, 'graphs', [])) && ` ${size(get(apiData, 'graphs', []))}`}
                 </NavLink>
-                <NavLink to={`/configuration/templates/${id}/dashboards`}>
-                  {t('Dashboards', { ns: 'common' })}
-                  {!isEmpty(get(apiData, 'dashboards', [])) &&
-                    ` ${size(get(apiData, 'dashboards', []))}`}
-                </NavLink>
-                <NavLink to={`/configuration/templates/${id}/discovery-rules`}>
+                <NavLink
+                  to={{
+                    pathname: '/configuration/hosts/discovery-rules',
+                    search: `?hostids=${JSON.stringify([id])}`
+                  }}>
                   {t('Discovery rules', { ns: 'common' })}
                   {!isEmpty(get(apiData, 'discoveries', [])) &&
                     ` ${size(get(apiData, 'discoveries', []))}`}

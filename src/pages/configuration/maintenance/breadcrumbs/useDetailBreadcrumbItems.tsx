@@ -25,7 +25,7 @@ export const useDetailBreadcrumbItems = ({ data, loading = false }: PropsInterfa
       },
       {
         title: renderItemWithLoading(
-          <NavLink to={'/configuration/discovery'}>{t('Discovery', { ns: 'common' })}</NavLink>,
+          <NavLink to={'/configuration/maintenance'}>{t('Maintenance', { ns: 'common' })}</NavLink>,
           loading
         )
       },

@@ -8,6 +8,7 @@ export interface CustomDatePickerProps extends DatePickerProps<Dayjs> {}
 
 const StyledDatePicker = styled(DatePicker)<CustomDatePickerProps>`
   /* Stil qo'shishingiz mumkin, hozircha bo'sh qoldirilgan */
+  width: 100%;
 `;
 
 const CustomDatePicker: React.FC<CustomDatePickerProps> = ({ format = 'YYYY/MM/DD', ...rest }) => {
