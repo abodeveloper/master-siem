@@ -24,7 +24,8 @@ export const useMapsColumns = ({ defaultFilters }: Record<string, any>): Columns
         width: '10%',
         render: (value, item, index) => {
           return (
-            <NavLink to={`/monitoring/maps/update-map-topology/${item.sysmapid}`}>{value}</NavLink>
+            <>{value}</>
+            //<NavLink to={`/monitoring/maps/update-map-topology/${item.sysmapid}`}>{value}</NavLink>
           );
         }
       },
@@ -44,7 +45,7 @@ export const useMapsColumns = ({ defaultFilters }: Record<string, any>): Columns
         render: (value, item, index) => {
           return (
             <Flex gap={'middle'}>
-              <NavLink to={`/monitoring/maps/${item.sysmapid}`}>
+              <NavLink to={`/monitoring/maps/update/${item.sysmapid}`}>
                 {t('Properties', { ns: 'monitoring' })}
               </NavLink>
               <NavLink to={`/monitoring/maps/${item.sysmapid}`}>
