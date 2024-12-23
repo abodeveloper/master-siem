@@ -13,7 +13,7 @@ import { useTranslation } from 'react-i18next';
 import { getValidationStatus } from 'utils/helper';
 import * as yup from 'yup';
 
-const rgbToHex = (r: number, g: number, b: number) => {
+export const rgbToHex = (r: number, g: number, b: number) => {
   const toHex = (x: any) => {
     const hex = x.toString(16).padStart(2, '0');
     return hex.toUpperCase();
@@ -22,7 +22,7 @@ const rgbToHex = (r: number, g: number, b: number) => {
   return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
 };
 
-const sanitizeColor = (color: any) => {
+export const sanitizeColor = (color: any) => {
   if (isString(color)) {
     return color.startsWith('#') ? color.slice(1) : color;
   } else {

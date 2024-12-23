@@ -48,7 +48,7 @@ export const useMapsColumns = ({ defaultFilters }: Record<string, any>): Columns
               <NavLink to={`/monitoring/maps/update/${item.sysmapid}`}>
                 {t('Properties', { ns: 'monitoring' })}
               </NavLink>
-              <NavLink to={`/monitoring/maps/${item.sysmapid}`}>
+              <NavLink to={`/monitoring/maps/constructor/${item.sysmapid}`}>
                 {t('Constructor', { ns: 'monitoring' })}
               </NavLink>
             </Flex>
