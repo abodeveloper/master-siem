@@ -6,7 +6,7 @@ COPY . .
 
 RUN yarn install
 
-RUN npm install -g npm@latest
+RUN npm install -g npm@10.9.2
 
 RUN npm run build:prod
 
