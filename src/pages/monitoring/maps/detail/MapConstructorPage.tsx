@@ -1,20 +1,26 @@
+import { RiDashboard3Fill } from '@remixicon/react';
 import { Col, Flex, Row, Typography } from 'antd';
 import ApiService from 'api/ApiService';
 import { MapMethods } from 'api/Methods';
+import CustomBreadCrumb from 'components/atoms/custom-breadcrumb/CustomBreadCrumb';
 import CustomButton from 'components/atoms/custom-button/CustomButton';
 import CustomSelect from 'components/form-elements/custom-select/CustomSelect';
+import CustomModalConfirm from 'components/molecules/custom-modal-confirm/CustomModalConfirm';
 import CustomTitle from 'components/molecules/custom-title/CustomTitle';
 import useOptions from 'hooks/api/useOptions';
 import { get, isEmpty } from 'lodash';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useMutation, useQuery } from 'react-query';
-import { useParams } from 'react-router-dom';
-import ReactFlow, { applyNodeChanges, Handle } from 'reactflow';
+import { NavLink, useParams } from 'react-router-dom';
+import ReactFlow, { applyNodeChanges, Handle, Position, ReactFlowProvider } from 'reactflow';
 import 'reactflow/dist/style.css';
+import toast from 'services/notification/toast';
 import styled from 'styled-components';
 import { handleSuccessNotification } from 'utils/helper';
+import { renderItemWithLoading } from 'utils/helper-return-tsx';
 import ElementForm from './components/ElementForm';
+import MassUpdateElementsForm from './components/MassUpdateElementsForm';
 
 const StyledPage = styled.div``;
 
@@ -164,8 +170,8 @@ const ShapeNode = ({ data }) => {
   return (
     <div style={{ position: 'relative' }}>
       {renderShape()}
-      <Handle type="source" position="right" style={{ top: '50%' }} />
-      <Handle type="target" position="left" style={{ top: '50%' }} />
+      <Handle type="source" position={Position.Right} style={{ top: '50%' }} />
+      <Handle type="target" position={Position.Left} style={{ top: '50%' }} />
     </div>
   );
 };
@@ -181,7 +187,7 @@ const MapConstructorPage = () => {
 
   const [mapTopology, setMapTopology] = useState({ selements: [] });
 
-  const [selectedSelement, setSelectedSelement] = useState<object | null>(null);
+  const [selectedSelements, setSelectedSelements] = useState<object[] | null>(null);
 
   const mapState = useQuery(
     ['map-data', id],
@@ -248,8 +254,11 @@ const MapConstructorPage = () => {
   const [edges, setEdges] = useState<any>([]);
 
   const onNodesChange = (changes: any) => {
-    console.log('changes', changes);
     setNodes((nds) => applyNodeChanges(changes, nds));
+  };
+
+  const onEdgesChange = (changes: any) => {
+    setEdges((eds) => applyNodeChanges(changes, eds));
   };
 
   const onNodeDragStop = (event: React.MouseEvent, node: Node) => {
@@ -268,46 +277,82 @@ const MapConstructorPage = () => {
     });
   };
 
-  const onNodeClick = (event: any, node: any) => {
-    const currentNode = mapTopology.selements.find((item) => item.selementid == node.id);
+  // Platformni aniqlash
+  const isMac = navigator.platform.toUpperCase().indexOf('MAC') >= 0;
 
-    setSelectedSelement(currentNode);
+  const onNodeClick = (event: React.MouseEvent, node: any) => {
+    const isCtrlPressed = isMac ? event.metaKey : event.ctrlKey; // Mac uchun Cmd yoki Windows uchun Ctrl
+
+    // Find the corresponding node in mapTopology.selements
+    const currentNode = mapTopology.selements.find((item) => item.selementid === node.id);
+
+    if (!currentNode) return; // Ensure the node exists
+
+    if (isCtrlPressed) {
+      // Handle multi-selection if Ctrl/Cmd is pressed
+      setSelectedSelements((prevSelected) => {
+        // Default prevSelected to an empty array if it's null or undefined
+        const selectedArray = prevSelected || [];
+
+        if (selectedArray.some((element) => element.selementid === currentNode.selementid)) {
+          // If the node is already selected, remove it
+          return selectedArray.filter((element) => element.selementid !== currentNode.selementid);
+        } else {
+          // Otherwise, add the node to the selected list
+          return [...selectedArray, currentNode];
+        }
+      });
+    } else {
+      // If no modifier key is pressed, select only the current node
+      setSelectedSelements([currentNode]);
+    }
   };
 
   const removeElement = () => {
-    if (!selectedSelement) return;
+    if (!selectedSelements?.length) return;
 
-    // Tanlangan node'ni o'chirish
-    setMapTopology((prev) => {
-      const updatedTopology = {
-        ...prev,
-        selements: prev.selements.filter((item) => item.selementid !== selectedSelement.selementid)
-      };
+    setMapTopology((prev) => ({
+      ...prev,
+      selements: prev.selements.filter(
+        (item) => !selectedSelements.some((selected) => selected.selementid === item.selementid)
+      )
+    }));
 
-      return updatedTopology;
-    });
-
-    setSelectedSelement(null); // Node tanlashni to'xtatish
+    // Tanlangan elementlarni tozalash
+    setSelectedSelements(null);
   };
 
-  useEffect(() => {
-    console.log(nodes);
-  }, [nodes]);
+  const removeLink = () => {
+    if (!selectedSelements || selectedSelements.length !== 2) {
+      toast.setDuration(4).setMessage(t('Please select two elements')).setDesc('').error();
+    } else {
+      const [element1, element2] = selectedSelements;
 
-  const onMove = (event: any) => {
+      setMapTopology((prev) => {
+        const updatedTopology = {
+          ...prev,
+          links: prev.links?.filter(
+            (link) =>
+              !(
+                (link.selementid1 === element1.selementid &&
+                  link.selementid2 === element2.selementid) ||
+                (link.selementid1 === element2.selementid &&
+                  link.selementid2 === element1.selementid)
+              )
+          )
+        };
+
+        return updatedTopology;
+      });
+    }
+  };
+
+  const onMove = (event: MouseEvent) => {
     const { offsetX, offsetY } = event;
+    const withinBounds =
+      offsetX >= 0 && offsetY >= 0 && offsetX <= TOPOLOGY_WIDTH && offsetY <= TOPOLOGY_HEIGHT;
 
-    // Maydonning harakatlanishini cheklash
-    if (offsetX < 0) {
-      event.preventDefault();
-    }
-    if (offsetY < 0) {
-      event.preventDefault();
-    }
-    if (offsetX > TOPOLOGY_WIDTH) {
-      event.preventDefault();
-    }
-    if (offsetY > TOPOLOGY_HEIGHT) {
+    if (!withinBounds) {
       event.preventDefault();
     }
   };
@@ -345,13 +390,42 @@ const MapConstructorPage = () => {
     setMapTopology(newMapTopology);
   };
 
-  const handleGridSize = (value: string) => {
-    setMapTopology((prevMapTopology: any) => {
-      return {
-        ...prevMapTopology,
-        grid_size: value
+  const addLink = () => {
+    if (selectedSelements && selectedSelements.length === 2) {
+      // Tanlangan elementlar mavjud va 2 ta bo'lsa
+      const newLink = {
+        linkid: `link-${Math.floor(Math.random() * 1000000)}`, // Har bir link uchun random unikal ID
+        selementid1: selectedSelements[0].selementid, // 1-chi elementning ID sini oling
+        selementid2: selectedSelements[1].selementid, // 2-chi elementning ID sini oling
+        color: '00CC00',
+        drawtype: '0',
+        label: '',
+        linktriggers: []
       };
-    });
+
+      // Hozirgi mapTopology va linklarni qo'shish
+      const existingLinks = get(mapTopology, 'links', []);
+      const newMapTopology = {
+        ...mapTopology,
+        links: [...existingLinks, newLink]
+      };
+
+      setMapTopology(newMapTopology);
+    } else {
+      // Agar 2 ta element tanlanmagan bo'lsa
+      toast
+        .setDuration(4)
+        .setMessage(t('Two map elements should be selected !'))
+        .setDesc('')
+        .error();
+    }
+  };
+
+  const handleGridSize = (value: string) => {
+    setMapTopology((prev) => ({
+      ...prev,
+      grid_size: value
+    }));
   };
 
   const toggleGridShow = () => {
@@ -374,6 +448,12 @@ const MapConstructorPage = () => {
             if (!icon) return null;
 
             const iconSrc = `data:image/png;base64,${icon.image}`;
+
+            // Check if the current element is in the selectedSelements array
+            const isSelected = selectedSelements?.some(
+              (selected) => selected.selementid === element.selementid
+            );
+
             return {
               id: `${element.selementid}`,
               type: 'imageNode',
@@ -383,10 +463,9 @@ const MapConstructorPage = () => {
                 label_location: element.label_location
               },
               position: { x: Number(element.x), y: Number(element.y) },
-              style:
-                selectedSelement?.selementid == `${element.selementid}`
-                  ? { padding: '2px', border: '2px dashed #095FFC' }
-                  : { padding: '2px', border: '2px dashed transparent' } // Tanlangan node uchun border qo'shish
+              style: isSelected
+                ? { padding: '2px', border: '2px dashed #095FFC' } // Border for selected nodes
+                : { padding: '2px', border: '2px dashed transparent' } // Border for non-selected nodes
             };
           })
         );
@@ -442,89 +521,134 @@ const MapConstructorPage = () => {
     };
 
     loadImages();
-  }, [mapTopology, icons, selectedSelement]);
+  }, [mapTopology, icons, selectedSelements]);
+
+  const BREADCRUMB_ITEMS = useMemo(
+    () => [
+      {
+        title: (
+          <>
+            <RiDashboard3Fill />
+            <span>
+              {renderItemWithLoading(t('Monitoring', { ns: 'common' }), mapState.isLoading)}
+            </span>
+          </>
+        )
+      },
+      {
+        title: renderItemWithLoading(
+          <NavLink to={'/monitoring/maps'}>{t('Maps', { ns: 'common' })}</NavLink>,
+          mapState.isLoading
+        )
+      },
+      {
+        title: renderItemWithLoading(<>{get(MAP_DATA, 'name', '')}</>, mapState.isLoading)
+      }
+    ],
+    [MAP_DATA, mapState.isLoading]
+  );
 
   return (
     <StyledPage>
       <Row gutter={[14, 14]}>
         <Col span={24}>
-          <CustomTitle>
-            {t('Network maps')}: {get(MAP_DATA, 'name')}
-          </CustomTitle>
+          <CustomTitle>{t('Network maps')}</CustomTitle>
+        </Col>
+        <Col span={24}>
+          <CustomBreadCrumb items={BREADCRUMB_ITEMS} />
         </Col>
 
         <Col span={24} style={{ marginTop: '20px' }}>
-          <Row gutter={[20, 20]}>
-            <Col span={4}>
-              <Flex align="center" gap={'large'}>
-                <Typography.Text
-                  style={{
-                    fontSize: '16px'
-                  }}>
-                  {t('Map element')}:
-                </Typography.Text>
-                <Flex gap={'middle'} align="center">
-                  <CustomButton onClick={addNode}>{t('Add')}</CustomButton>
-                  <div>/</div>
-                  <CustomButton onClick={removeElement}>{t('Remove')}</CustomButton>
-                </Flex>
+          <Flex align="center" gap={'25px'}>
+            <Flex align="center" gap={'middle'}>
+              <Typography.Text
+                style={{
+                  fontSize: '14px'
+                }}>
+                {t('Map element')}:
+              </Typography.Text>
+              <Flex gap={'middle'} align="center">
+                <CustomButton onClick={addNode}>{t('Add')}</CustomButton>
+                <div>/</div>
+                <CustomButton onClick={removeElement}>{t('Remove')}</CustomButton>
               </Flex>
-            </Col>
-            <Col span={4}>
-              <Flex align="center" gap={'large'}>
-                <Typography.Text style={{ fontSize: '16px' }}>{t('Grid')}:</Typography.Text>
-                <Flex gap={'middle'} align="center">
-                  <CustomButton style={{ width: '60px' }} onClick={toggleGridShow}>
-                    {get(mapTopology, 'grid_show') == '1' ? t('Hidden') : t('Shown')}
-                  </CustomButton>
-                  <CustomSelect
-                    size="middle"
-                    style={{ width: '90px' }}
-                    value={GRID_SIZE}
-                    onChange={(value) => handleGridSize(value)}
-                    options={[
-                      { label: '50x50', value: '50' },
-                      { label: '75x75', value: '75' },
-                      { label: '100x100', value: '100' }
-                    ]}
-                  />
-                </Flex>
+            </Flex>
+            <Flex align="center" gap={'middle'}>
+              <Typography.Text
+                style={{
+                  fontSize: '14px'
+                }}>
+                {t('Link')}:
+              </Typography.Text>
+              <Flex gap={'middle'} align="center">
+                <CustomButton onClick={addLink}>{t('Add')}</CustomButton>
+                <div>/</div>
+                <CustomModalConfirm
+                  quicklyClose={true}
+                  trigger={<CustomButton>{t('Remove', { ns: 'common' })}</CustomButton>}
+                  onOk={() => removeLink()}
+                  content={String(t('Delete links between selected elements ?', { ns: 'common' }))}
+                />
               </Flex>
-            </Col>
-            <Col span={4}>
-              <Flex align="center" gap={'large'} justify="end">
-                <CustomButton type="primary" onClick={saveChanges}>
-                  {t('Update')}
+            </Flex>
+            <Flex align="center" gap={'middle'}>
+              <Typography.Text style={{ fontSize: '14px' }}>{t('Grid')}:</Typography.Text>
+              <Flex gap={'middle'} align="center">
+                <CustomButton style={{ width: '60px' }} onClick={toggleGridShow}>
+                  {get(mapTopology, 'grid_show') == '1' ? t('Hidden') : t('Shown')}
                 </CustomButton>
+                <CustomSelect
+                  size="middle"
+                  style={{ width: '90px' }}
+                  value={GRID_SIZE}
+                  onChange={(value) => handleGridSize(value)}
+                  options={[
+                    { label: '50x50', value: '50' },
+                    { label: '75x75', value: '75' },
+                    { label: '100x100', value: '100' }
+                  ]}
+                />
               </Flex>
-            </Col>
-          </Row>
+            </Flex>
+            <Flex align="center" gap={'middle'} justify="end">
+              <CustomButton type="primary" onClick={saveChanges}>
+                {t('Update')}
+              </CustomButton>
+            </Flex>
+          </Flex>
         </Col>
 
         <Col span={24} style={{ marginTop: '20px' }}>
-          <div
-            style={{
-              width: `${TOPOLOGY_WIDTH}px`,
-              height: `${TOPOLOGY_HEIGHT}px`,
-              position: 'relative'
-            }}>
-            {updateMapTopologyMutation.isLoading || mapState.isLoading || mapState.isRefetching ? (
-              'LOADING'
-            ) : (
-              <>
+          <ReactFlowProvider>
+            <div
+              style={{
+                 width: '100%',
+                //width: `${TOPOLOGY_WIDTH}px`,
+                height: `${TOPOLOGY_HEIGHT}px`
+              }}>
+              {updateMapTopologyMutation.isLoading ||
+              mapState.isLoading ||
+              mapState.isRefetching ? (
+                ''
+              ) : (
                 <ReactFlow
+                  snapToGrid={true}
+                  snapGrid={[1, 1]}
+                  fitView={false}
                   nodes={nodes}
                   edges={edges}
                   nodeTypes={nodeTypes}
                   defaultViewport={{ x: 0, y: 0, zoom: 1 }}
                   onNodesChange={onNodesChange}
+                  onEdgesChange={onEdgesChange}
                   onNodeClick={onNodeClick}
+                  nodesConnectable={false}
                   onNodeDragStop={onNodeDragStop}
                   onMove={onMove}
                   style={{
                     width: `${TOPOLOGY_WIDTH}px`,
                     height: `${TOPOLOGY_HEIGHT}px`,
-                    background: '#efefef'
+                    background: '#ffffff'
                   }}
                   panOnDrag={false}
                   panOnScroll={false}
@@ -544,15 +668,27 @@ const MapConstructorPage = () => {
                     />
                   )}
                 </ReactFlow>
-              </>
-            )}
-          </div>
+              )}
+            </div>
+          </ReactFlowProvider>
         </Col>
       </Row>
 
       <ElementForm
-        selectedSelement={selectedSelement}
-        setSelectedSelement={setSelectedSelement}
+        selectedSelement={
+          selectedSelements && selectedSelements.length === 1 ? selectedSelements[0] : null
+        }
+        setSelectedSelement={setSelectedSelements}
+        removeElement={removeElement}
+        mapTopology={mapTopology}
+        setMapTopology={setMapTopology}
+      />
+
+      <MassUpdateElementsForm
+        selectedSelements={
+          selectedSelements && selectedSelements.length > 1 ? selectedSelements : null
+        }
+        setSelectedSelement={setSelectedSelements}
         removeElement={removeElement}
         mapTopology={mapTopology}
         setMapTopology={setMapTopology}
