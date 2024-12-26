@@ -1,15 +1,34 @@
 import { RiCheckFill, RiErrorWarningLine } from '@remixicon/react';
 import { Flex, type TableProps } from 'antd';
+import ApiService from 'api/ApiService';
+import CustomButton from 'components/atoms/custom-button/CustomButton';
 import { get } from 'lodash';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useMutation } from 'react-query';
 import { Link } from 'react-router-dom';
+import { handleSuccessNotification } from 'utils/helper';
 
 type ColumnsType = TableProps['columns'];
 
 export const useCveColumns = ({ defaultFilters }: Record<string, any>): ColumnsType => {
-  
   const { t } = useTranslation();
+
+  const rescanMutate = useMutation({
+    mutationFn: ({ ip, port }: { ip: string; port: string }) =>
+      ApiService.AnyRequest('nmap.rescan_host_port', { ip, port }),
+    mutationKey: ['rescan-cve'],
+    onSuccess: () => {
+      handleSuccessNotification(t('Please wait, sent for scanning !') as string);
+    },
+    onError: (error: any) => {
+      console.log('Error updating media type status:', error);
+    }
+  });
+
+  const handleRescan = (ip: string, port: string) => {
+    rescanMutate.mutate({ ip, port });
+  };
 
   return useMemo(
     () => [
@@ -153,6 +172,20 @@ export const useCveColumns = ({ defaultFilters }: Record<string, any>): ColumnsT
       {
         title: t('Updated at', { ns: 'monitoring' }),
         dataIndex: 'updated_at'
+      },
+      {
+        title: t('Rescan', { ns: 'monitoring' }),
+        dataIndex: 'cve_id',
+        render: (value: Record<string, any>) => {
+          return (
+            <CustomButton
+              size="middle"
+              loading={rescanMutate.isLoading}
+              onClick={() => handleRescan(get(value, 'host_ip'), get(value, 'port'))}>
+              {t('Rescan')}
+            </CustomButton>
+          );
+        }
       }
     ],
     [defaultFilters]
