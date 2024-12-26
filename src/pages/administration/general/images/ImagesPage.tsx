@@ -109,7 +109,7 @@ const ImagesPage = () => {
             <CustomTitle>{t('Images', { ns: 'administration' })}</CustomTitle>
             <Flex gap="middle">
               <FilterButton onClick={() => setFilterOpen(true)} />
-              <CreateButton label={t('Create icon', { ns: 'administration' })} />
+              <CreateButton label={t('Create image', { ns: 'administration' })} />
             </Flex>
           </Flex>
         </Col>

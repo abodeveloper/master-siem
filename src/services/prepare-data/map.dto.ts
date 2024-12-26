@@ -4,6 +4,7 @@ import { get, isEmpty } from 'lodash';
 export function prepareMapDto(item: MapFormInterface) {
   const userid = get(item, 'userid');
   const name = get(item, 'name');
+  const backgroundid = get(item, 'backgroundid');
 
   const width = get(item, 'width');
   const height = get(item, 'height');
@@ -51,6 +52,7 @@ export function prepareMapDto(item: MapFormInterface) {
 
   return {
     ...(userid && { userid }),
+    ...(backgroundid && { backgroundid }),
     ...(name && { name }),
     ...(width && { width }),
     ...(height && { height }),
@@ -118,6 +120,7 @@ export function prepareMapDto(item: MapFormInterface) {
 
 export function prepareMapForEditDto(item: MapInterface) {
   const name = get(item, 'name');
+  const backgroundid = get(item, 'backgroundid');
 
   const highlight = get(item, 'highlight') == '1' ? true : false;
   const markelements = get(item, 'markelements') == '1' ? true : false;
@@ -129,6 +132,7 @@ export function prepareMapForEditDto(item: MapInterface) {
   return {
     ...item,
     ...(name && { name }),
+    ...(backgroundid && { backgroundid }),
 
     ...{ highlight, markelements, label_format, show_suppressed }
   };

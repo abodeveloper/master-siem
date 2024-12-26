@@ -34,6 +34,18 @@ const MapForm: React.FC<Props> = ({ readOnly }) => {
     options: { label: 'name', value: 'userid' }
   });
 
+  const { options: imageOptions } = useOptions({
+    method: 'image.get',
+    params: {
+      output: 'extend',
+      select_image: true,
+      filter: {
+        imagetype: '2'
+      }
+    },
+    options: { label: 'name', value: 'imageid' }
+  });
+
   const {
     fields: urlFields,
     append: appendUrl,
@@ -108,6 +120,23 @@ const MapForm: React.FC<Props> = ({ readOnly }) => {
           <Row gutter={[20, 20]}>
             <Col span={6}>
               <Form.Item
+                label={t('Background image', { ns: 'monitoring' })}
+                {...getValidationStatus(errors, 'backgroundid')}
+                required={true}>
+                <Controller
+                  name="backgroundid"
+                  control={control}
+                  render={({ field }) => <CustomSelect {...field} options={imageOptions} />}
+                />
+              </Form.Item>
+            </Col>
+          </Row>
+        </Col>
+
+        <Col span={24}>
+          <Row gutter={[20, 20]}>
+            <Col span={6}>
+              <Form.Item
                 label={t('Icon highlight', { ns: 'monitoring' })}
                 {...getValidationStatus(errors, 'highlight')}
                 required={false}>
@@ -135,7 +164,7 @@ const MapForm: React.FC<Props> = ({ readOnly }) => {
 
         <Col span={24}>
           <Row gutter={[20, 20]}>
-            <Col span={12}>
+            <Col span={18}>
               <Form.Item
                 label={t('Display problems', { ns: 'monitoring' })}
                 {...getValidationStatus(errors, 'expandproblem')}

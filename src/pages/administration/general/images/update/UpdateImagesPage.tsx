@@ -50,7 +50,7 @@ const UpdateImagesPage = () => {
       ApiService.AnyRequest(ImageMethods.imageDelete, [value]),
     onSuccess: () => {
       scrollToTop();
-      handleSuccessNotification(t('Icon deleted !') as string);
+      handleSuccessNotification(t('Image deleted !') as string);
       navigate('/administration/general/images');
     },
     onError: (error: unknown) => {
@@ -68,7 +68,7 @@ const UpdateImagesPage = () => {
       ApiService.AnyRequest(ImageMethods.imageCreate, values),
     onSuccess: () => {
       scrollToTop();
-      handleSuccessNotification(t('Icon created !') as string);
+      handleSuccessNotification(t('Image created !') as string);
       navigate('/administration/general/images');
     },
     onError: (error: unknown) => {
@@ -85,7 +85,7 @@ const UpdateImagesPage = () => {
     },
     onSuccess: () => {
       scrollToTop();
-      handleSuccessNotification(t('Icon updated !') as string);
+      handleSuccessNotification(t('Image updated !') as string);
       navigate('/administration/general/images');
       // if (formReset) {
       //   formReset();
@@ -118,8 +118,8 @@ const UpdateImagesPage = () => {
         <Col span={24}>
           <CustomTitle>
             {!isClone
-              ? t('Update icon', { ns: 'administration' })
-              : t('New icon', { ns: 'administration' })}
+              ? t('Update image', { ns: 'administration' })
+              : t('New image', { ns: 'administration' })}
           </CustomTitle>
         </Col>
         <Col span={24}>

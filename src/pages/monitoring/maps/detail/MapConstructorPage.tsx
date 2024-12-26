@@ -548,6 +548,35 @@ const MapConstructorPage = () => {
     [MAP_DATA, mapState.isLoading]
   );
 
+  const getStyles = () => {
+    const backgroundId = get(MAP_DATA, 'backgroundid');
+
+    if (backgroundId === 0) {
+      return {
+        width: `${TOPOLOGY_WIDTH}px`,
+        height: `${TOPOLOGY_HEIGHT}px`,
+        background: '#ffffff',
+        backgroundSize: 'unset',
+        backgroundPosition: 'unset',
+        backgroundRepeat: 'no-repeat'
+      };
+    }
+
+    const backgroundImage = get(
+      icons.find((icon) => get(icon, 'imageid') === backgroundId),
+      'image'
+    );
+
+    return {
+      width: `${TOPOLOGY_WIDTH}px`,
+      height: `${TOPOLOGY_HEIGHT}px`,
+      backgroundImage: `url('data:image/png;base64,${backgroundImage}')`,
+      backgroundRepeat: 'no-repeat',
+      backgroundSize: 'cover',
+      backgroundPosition: 'center'
+    };
+  };
+
   return (
     <StyledPage>
       <Row gutter={[14, 14]}>
@@ -622,8 +651,7 @@ const MapConstructorPage = () => {
           <ReactFlowProvider>
             <div
               style={{
-                 width: '100%',
-                //width: `${TOPOLOGY_WIDTH}px`,
+                width: `${TOPOLOGY_WIDTH}px`,
                 height: `${TOPOLOGY_HEIGHT}px`
               }}>
               {updateMapTopologyMutation.isLoading ||
@@ -645,11 +673,7 @@ const MapConstructorPage = () => {
                   nodesConnectable={false}
                   onNodeDragStop={onNodeDragStop}
                   onMove={onMove}
-                  style={{
-                    width: `${TOPOLOGY_WIDTH}px`,
-                    height: `${TOPOLOGY_HEIGHT}px`,
-                    background: '#ffffff'
-                  }}
+                  style={getStyles()}
                   panOnDrag={false}
                   panOnScroll={false}
                   zoomOnScroll={false}

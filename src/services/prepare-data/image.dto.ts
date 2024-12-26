@@ -3,6 +3,7 @@ import { get } from 'lodash';
 
 export function prepareImageDto(item: ImageFormInterface): Promise<any> {
   const name = get(item, 'name');
+  const imagetype = get(item, 'imagetype');
 
   return new Promise((resolve, reject) => {
     const file = get(item, 'image'); // Tipni tekshirish uchun olib ko‘ramiz
@@ -17,7 +18,7 @@ export function prepareImageDto(item: ImageFormInterface): Promise<any> {
         resolve({
           ...(name && { name }),
           ...(base64Image && { image: base64Image }), // Base64 rasmni qo‘shamiz
-          imagetype: 1 // Masalan, 1 - Icon, 2 - Background
+          ...(imagetype && { imagetype })
         });
       };
 

@@ -24,7 +24,7 @@ const CreateImagesPage = () => {
       ApiService.AnyRequest(ImageMethods.imageCreate, values),
     onSuccess: () => {
       scrollToTop();
-      handleSuccessNotification(t('Icon created!') as string);
+      handleSuccessNotification(t('Image created!') as string);
       navigate('/administration/general/images');
       if (formReset) {
         formReset();
@@ -45,7 +45,7 @@ const CreateImagesPage = () => {
     <StyledPage>
       <Row gutter={[24, 24]}>
         <Col span={24}>
-          <CustomTitle>{t('Create icon', { ns: 'administration' })}</CustomTitle>
+          <CustomTitle>{t('Create image', { ns: 'administration' })}</CustomTitle>
         </Col>
         <Col span={24}>
           <FormWrapper>
