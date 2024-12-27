@@ -1,19 +1,15 @@
 import { RiDashboard3Fill } from '@remixicon/react';
-import { Card, Col, Flex, Form, Popover, Row, Tabs } from 'antd';
+import { Col, Flex, Form, Row } from 'antd';
 import ApiService from 'api/ApiService';
 import CustomBreadCrumb from 'components/atoms/custom-breadcrumb/CustomBreadCrumb';
-import CustomTabs from 'components/atoms/custom-tabs/CustomTabs';
 import CustomDateRangePicker from 'components/form-elements/custom-date-range-picker/CustomDateRangePicker';
-import CustomInputNumber from 'components/form-elements/custom-input-number/CustomInputNumber';
 import CustomInput from 'components/form-elements/custom-input/CustomInput';
 import BackButton from 'components/molecules/back-button/BackButton';
 import CustomDataTable from 'components/molecules/custom-data-table/CustomDataTable';
 import CustomFilterDrawer from 'components/molecules/custom-filter-drawer/CustomFilterDrawer';
 import CustomTitle from 'components/molecules/custom-title/CustomTitle';
 import FilterButton from 'components/molecules/filter-button/FilterButton';
-import ItemGraph from 'components/siem-graphs/ItemGraph';
 import dayjs from 'dayjs';
-import useItemData from 'hooks/api/useItemData';
 import { get, isEmpty } from 'lodash';
 import { useEffect, useMemo, useState } from 'react';
 import { Controller, FormProvider, useForm, useFormContext } from 'react-hook-form';
@@ -30,19 +26,18 @@ import {
   syncFiltersToSearchParams,
   syncSearchParamsToFilters
 } from 'utils/helper';
-import { renderItemWithLoading } from 'utils/helper-return-tsx';
+import { formatString, renderItemWithLoading } from 'utils/helper-return-tsx';
 import { formatDateTime } from 'utils/time-formatter';
 
 const StyledPage = styled.div``;
 
-const PAGE_KEY = 'MONITORING_ITEM_VALUES';
+const PAGE_KEY = 'MONITORING_ITEM_HISTORY_VALUES';
 
 type FilterFormData = {
   value: string;
-  all_limit: string;
 };
 
-const ItemValuesPage = () => {
+const ItemHistoryPage = () => {
   const { t } = useTranslation();
   const { id } = useParams();
   const {
@@ -58,8 +53,7 @@ const ItemValuesPage = () => {
   const storedFilters = getFilters(PAGE_KEY);
 
   const DEFAULT_FILTER_FORM_VALUES = {
-    value: '',
-    all_limit: '50'
+    value: ''
   };
 
   const DEFAULT_FILTER_TIME_VALUES = {
@@ -136,10 +130,6 @@ const ItemValuesPage = () => {
       })
     },
 
-    ...(get(FILTER_FIELDS, 'all_limit') && {
-      all_limit: get(FILTER_FIELDS, 'all_limit')
-    }),
-
     page: get(storedFilters, 'page', DEFAULT_TABLE_VALUES.page),
     limit: get(storedFilters, 'limit', DEFAULT_TABLE_VALUES.limit),
 
@@ -173,52 +163,88 @@ const ItemValuesPage = () => {
 
   const item_value_type = get(itemData[0], 'value_type');
 
-  const DATA_COLUMNS = useMemo(
-    () => [
-      {
-        title: t('Timestamp', { ns: 'monitoring' }),
-        dataIndex: 'clock',
-        width: 200,
-        sorter: true,
-        defaultSortOrder: `${findSortOrderIndex('clock', defaultFilters)}` as
-          | 'ascend'
-          | 'descend'
-          | undefined,
-        render: (clock: string) => <>{formatDateTime(clock)}</>
-      },
-      {
-        title: t('Value', { ns: 'monitoring' }),
-        dataIndex: 'value',
-        render: (value: string) => {
-          if (item_value_type === '0' || item_value_type === '3') {
-            return (
-              <>
-                {value} {get(itemData[0], 'units')}
-              </>
-            );
-          } else {
-            const displayText = String(value).slice(0, 30);
-            const isTruncated = String(value).length > 30;
-
-            return isTruncated ? (
-              <Popover
-                key={value}
-                content={
-                  <div style={{ width: '400px', maxHeight: '400px', overflow: 'auto' }}>
-                    {value}
-                  </div>
-                }>
-                {displayText}...
-              </Popover>
-            ) : (
-              <>{value}</>
-            );
+  const DATA_COLUMNS = useMemo(() => {
+    if (item_value_type === '2') {
+      return [
+        {
+          title: t('Timestamp', { ns: 'monitoring' }),
+          dataIndex: 'clock',
+          width: 200,
+          sorter: true,
+          defaultSortOrder: `${findSortOrderIndex('clock', defaultFilters)}` as
+            | 'ascend'
+            | 'descend'
+            | undefined,
+          render: (clock: string) => <>{formatDateTime(clock, 'YYYY-MM-DD HH:mm:ss')}</>
+        },
+        {
+          title: t('Local time', { ns: 'monitoring' }),
+          dataIndex: 'timestamp',
+          width: 200,
+          render: (clock: string) => <>{formatDateTime(clock, 'YYYY-MM-DD HH:mm:ss')}</>
+        },
+        {
+          title: t('Source', { ns: 'monitoring' }),
+          dataIndex: 'source'
+        },
+        {
+          title: t('Severity', { ns: 'configuration' }),
+          dataIndex: 'severity',
+          render: (value: string) => {
+            switch (value) {
+              case '0':
+                return <>{t('Default', { ns: 'monitoring' })}</>;
+              case '1':
+                return <>{t('Information', { ns: 'monitoring' })}</>;
+              case '2':
+                return <>{t('Warning', { ns: 'monitoring' })}</>;
+              case '4':
+                return <>{t('Error', { ns: 'monitoring' })}</>;
+              case '7':
+                return <>{t('Failure Audit', { ns: 'monitoring' })}</>;
+              case '8':
+                return <>{t('Success Audit', { ns: 'monitoring' })}</>;
+              case '9':
+                return <>{t('Critical', { ns: 'monitoring' })}</>;
+              case '10':
+                return <>{t('Verbose', { ns: 'monitoring' })}</>;
+              default:
+                return <>{t('Unknown', { ns: 'monitoring' })}</>;
+            }
           }
+        },
+        {
+          title: t('Event ID', { ns: 'monitoring' }),
+          dataIndex: 'logeventid'
+        },
+        {
+          title: t('Value', { ns: 'monitoring' }),
+          dataIndex: 'value',
+          render: (value: string) => <>{formatString(value)}</>
         }
-      }
-    ],
-    [search, itemData, item_value_type]
-  );
+      ];
+    } else {
+      return [
+        {
+          title: t('Timestamp', { ns: 'monitoring' }),
+          dataIndex: 'clock',
+          width: 200,
+          sorter: true,
+          defaultSortOrder: `${findSortOrderIndex('clock', defaultFilters)}` as
+            | 'ascend'
+            | 'descend'
+            | undefined,
+          render: (clock: string) => <>{formatDateTime(clock, 'YYYY-MM-DD HH:mm:ss')}</>
+        },
+        {
+          title: t('Value', { ns: 'monitoring' }),
+          dataIndex: 'value',
+          render: (value: string) => <>{formatString(value)}</>
+        }
+      ];
+    }
+  }, [search, itemData, item_value_type]);
+
   const BREADCRUMB_ITEMS = useMemo(
     () => [
       {
@@ -244,19 +270,6 @@ const ItemValuesPage = () => {
     [itemData, isLoadingItemData]
   );
   const TOTAL_COUNT = get(data, 'pagination.total_count', 0);
-
-  const handleTabChange = (key: string) => {
-    searchParams.set('activeTab', key);
-    setSearchParams(searchParams, { replace: true });
-  };
-
-  const activeTab = searchParams.get('activeTab') || '2';
-
-  const { data: itemValueData, isLoading: itemValueDataLoading } = useItemData(
-    Number(id),
-    60,
-    storedFilters
-  );
 
   return (
     <StyledPage>
@@ -284,32 +297,17 @@ const ItemValuesPage = () => {
           <CustomBreadCrumb items={BREADCRUMB_ITEMS} />
         </Col>
         <Col span={24} style={{ marginTop: '20px' }}>
-          <CustomTabs activeKey={activeTab} onChange={handleTabChange}>
-            {(item_value_type === '0' || item_value_type === '3') && (
-              <Tabs.TabPane tab={t('Graph', { ns: 'monitoring' })} key="1">
-                <Card>
-                  <ItemGraph
-                    data={itemValueData}
-                    gridHeight={400}
-                    isLoading={itemValueDataLoading}
-                  />
-                </Card>
-              </Tabs.TabPane>
-            )}
-            <Tabs.TabPane tab={t('Values', { ns: 'monitoring' })} key="2">
-              <CustomDataTable
-                rowKey={'clock'}
-                columns={DATA_COLUMNS}
-                dataSource={get(data, 'data', [])}
-                loading={isLoading || isRefetching}
-                pagination={{
-                  current: defaultFilters.page as number,
-                  pageSize: defaultFilters.limit as number,
-                  total: TOTAL_COUNT
-                }}
-              />
-            </Tabs.TabPane>
-          </CustomTabs>
+          <CustomDataTable
+            rowKey={'clock'}
+            columns={DATA_COLUMNS}
+            dataSource={get(data, 'data', [])}
+            loading={isLoading || isRefetching}
+            pagination={{
+              current: defaultFilters.page as number,
+              pageSize: defaultFilters.limit as number,
+              total: TOTAL_COUNT
+            }}
+          />
           <FormProvider {...methods}>
             <CustomFilterDrawer
               open={filterOpen}
@@ -326,7 +324,7 @@ const ItemValuesPage = () => {
   );
 };
 
-export default ItemValuesPage;
+export default ItemHistoryPage;
 
 const FilterForm = ({ value_type }: { value_type: string }) => {
   const { t } = useTranslation();
@@ -348,16 +346,6 @@ const FilterForm = ({ value_type }: { value_type: string }) => {
           </Form.Item>
         </Col>
       )}
-
-      <Col span={24}>
-        <Form.Item label={t('Limit', { ns: 'monitoring' })} required={false}>
-          <Controller
-            name="all_limit"
-            control={control}
-            render={({ field }) => <CustomInputNumber {...field} />}
-          />
-        </Form.Item>
-      </Col>
     </Row>
   );
 };

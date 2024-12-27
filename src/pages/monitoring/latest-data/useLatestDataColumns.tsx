@@ -5,13 +5,13 @@ import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { findSortOrderIndex } from 'utils/helper';
+import { formatString } from 'utils/helper-return-tsx';
 import { durationCounter } from 'utils/time-formatter';
 
 type ColumnsType = TableProps['columns'];
 
 export const useLatestDataColumns = ({ defaultFilters }: Record<string, any>): ColumnsType => {
-
-  const {t} = useTranslation();
+  const { t } = useTranslation();
 
   return useMemo(
     () => [
@@ -32,7 +32,13 @@ export const useLatestDataColumns = ({ defaultFilters }: Record<string, any>): C
           | 'descend'
           | undefined,
         render: (name, row) => (
-          <Link to={`/monitoring/latest-data/${get(row, 'itemid')}?activeTab=2`}>{name} </Link>
+          <>
+            {get(row, 'value_type') === '2' || get(row, 'value_type') === '4' ? (
+              <Link to={`/monitoring/latest-data/history/${get(row, 'itemid')}`}>{name} </Link>
+            ) : (
+              <Link to={`/monitoring/latest-data/${get(row, 'itemid')}?activeTab=2`}>{name} </Link>
+            )}
+          </>
         )
       },
       {
@@ -60,13 +66,13 @@ export const useLatestDataColumns = ({ defaultFilters }: Record<string, any>): C
                 key={value}
                 content={
                   <div style={{ width: '400px', maxHeight: '400px', overflow: 'auto' }}>
-                    {value}
+                    {formatString(value)}
                   </div>
                 }>
-                {displayText}...
+                {formatString(displayText)}...
               </Popover>
             ) : (
-              <>{value}</>
+              <>{formatString(value)}</>
             );
           }
         }
@@ -111,11 +117,15 @@ export const useLatestDataColumns = ({ defaultFilters }: Record<string, any>): C
           if (value_type == '0' || value_type == '3') {
             return (
               <Link to={`/monitoring/latest-data/${get(row, 'itemid')}?activeTab=1`}>
-                {t("Graph", {ns: 'monitoring'})}
+                {t('Graph', { ns: 'monitoring' })}
               </Link>
             );
           } else {
-            return null;
+            return (
+              <Link to={`/monitoring/latest-data/history/${get(row, 'itemid')}`}>
+                {t('History', { ns: 'monitoring' })}
+              </Link>
+            );
           }
         }
       },

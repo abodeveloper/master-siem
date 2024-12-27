@@ -22,7 +22,8 @@ const DashboardDetailPage = lazy(
 const ProblemsPage = lazy(() => import('pages/monitoring/problems/ProblemsPage'));
 const ProblemDetailsPage = lazy(() => import('pages/monitoring/problems/ProblemDetailsPage'));
 const LatestDataPage = lazy(() => import('pages/monitoring/latest-data/LatestDataPage'));
-const ItemValuesPage = lazy(() => import('pages/monitoring/latest-data/ItemValuesPage'));
+const ItemValuesPage = lazy(() => import('pages/monitoring/latest-data/detail/ItemValuesPage'));
+const ItemHistoryPage = lazy(() => import('pages/monitoring/latest-data/detail/ItemHistoryPage'));
 
 const MapsPage = lazy(() => import('pages/monitoring/maps/MapsPage'));
 const CreateMapPage = lazy(() => import('pages/monitoring/maps/create/CreateMapPage'));
@@ -265,6 +266,7 @@ const Router = () => {
                 <Route path="latest-data">
                   <Route index element={<LatestDataPage />} />
                   <Route path={`:id/`} element={<ItemValuesPage />} />
+                  <Route path={`history/:id/`} element={<ItemHistoryPage />} />
                 </Route>
 
                 <Route path="maps">
