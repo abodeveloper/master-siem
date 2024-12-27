@@ -32,7 +32,7 @@ function createSeverityObject(data: { [key: string]: SeverityData }): SeverityOb
   return severity;
 }
 
-const useVulnerSeverity = (rangeDate?: { from: string; to: string }) => {
+const useVulnerSeverity = (rangeDate?: { time_from: string; time_till: string }) => {
   const {
     data,
     isSuccess,
@@ -41,8 +41,8 @@ const useVulnerSeverity = (rangeDate?: { from: string; to: string }) => {
     method: 'nmap.host_cves.get',
     params: {
       output: 'extend',
-      date_from: dayjs.unix(Number(get(rangeDate, 'from'))).format('YYYY-MM-DD'),
-      date_to: dayjs.unix(Number(get(rangeDate, 'to'))).format('YYYY-MM-DD')
+      date_from: dayjs.unix(Number(get(rangeDate, 'time_from'))).format('YYYY-MM-DD'),
+      date_to: dayjs.unix(Number(get(rangeDate, 'time_till'))).format('YYYY-MM-DD')
     }
   });
 

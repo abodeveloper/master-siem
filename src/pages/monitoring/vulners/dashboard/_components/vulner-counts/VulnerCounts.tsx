@@ -1,14 +1,14 @@
-import { Col, Flex, Row } from 'antd';
+import { Flex } from 'antd';
 import { get } from 'lodash';
-import CountsBox from './CountsBox';
 import { useTranslation } from 'react-i18next';
-import useVulnerSeverity from '../../hooks/useVulnerSeverity';
 import { useNavigate } from 'react-router-dom';
+import useVulnerSeverity from '../../hooks/useVulnerSeverity';
+import CountsBox from './CountsBox';
 
 interface PropsInterface {
   rangeFields: {
-    from: string;
-    to: string;
+    time_from: string;
+    time_till: string;
   };
 }
 
@@ -26,7 +26,7 @@ const VulnerCounts: React.FC<PropsInterface> = ({ rangeFields }) => {
         loading={isLoading}
         onClick={() =>
           navigate(
-            `/monitoring/vulners/cves?level=Critical&date_from=${rangeFields.from}&date_to=${rangeFields.to}`
+            `/monitoring/vulners/cves?level=Critical&date_from=${rangeFields.time_from}&date_to=${rangeFields.time_till}`
           )
         }
       />
@@ -37,7 +37,7 @@ const VulnerCounts: React.FC<PropsInterface> = ({ rangeFields }) => {
         loading={isLoading}
         onClick={() =>
           navigate(
-            `/monitoring/vulners/cves?level=High&date_from=${rangeFields.from}&date_to=${rangeFields.to}`
+            `/monitoring/vulners/cves?level=High&date_from=${rangeFields.time_from}&date_to=${rangeFields.time_till}`
           )
         }
       />
@@ -48,7 +48,7 @@ const VulnerCounts: React.FC<PropsInterface> = ({ rangeFields }) => {
         loading={isLoading}
         onClick={() =>
           navigate(
-            `/monitoring/vulners/cves?level=Medium&date_from=${rangeFields.from}&date_to=${rangeFields.to}`
+            `/monitoring/vulners/cves?level=Medium&date_from=${rangeFields.time_from}&date_to=${rangeFields.time_till}`
           )
         }
       />
@@ -59,7 +59,7 @@ const VulnerCounts: React.FC<PropsInterface> = ({ rangeFields }) => {
         loading={isLoading}
         onClick={() =>
           navigate(
-            `/monitoring/vulners/cves?level=Low&date_from=${rangeFields.from}&date_to=${rangeFields.to}`
+            `/monitoring/vulners/cves?level=Low&date_from=${rangeFields.time_from}&date_to=${rangeFields.time_till}`
           )
         }
       />
@@ -70,7 +70,7 @@ const VulnerCounts: React.FC<PropsInterface> = ({ rangeFields }) => {
         loading={isLoading}
         onClick={() =>
           navigate(
-            `/monitoring/vulners/cves?level=None&date_from=${rangeFields.from}&date_to=${rangeFields.to}`
+            `/monitoring/vulners/cves?level=None&date_from=${rangeFields.time_from}&date_to=${rangeFields.time_till}`
           )
         }
       />

@@ -8,8 +8,8 @@ import useVulnerSeverity from '../hooks/useVulnerSeverity';
 
 interface PropsInterface {
   rangeFields: {
-    from: string;
-    to: string;
+    time_from: string;
+    time_till: string;
   };
 }
 
