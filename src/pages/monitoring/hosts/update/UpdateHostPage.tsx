@@ -39,7 +39,7 @@ const UpdateHostPage = () => {
         // selectGraphs: 'extend',
         selectGroups: 'extend',
         // selectItems: 'extend',
-        // selectParentTemplates: 'extend',
+        selectParentTemplates: 'extend',
         selectMacros: 'extend',
         selectInventory: 'extend',
         selectTemplates: 'extend',

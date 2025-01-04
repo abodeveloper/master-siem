@@ -52,7 +52,7 @@ export function prepareHostForEditDto(item: HostInterface) {
     host: get(item, 'host', ''),
     name: get(item, 'name', ''),
     groups: get(item, 'groups', []).map((item) => item.groupid),
-    templates: get(item, 'templates', []).map((item) => item.templateid),
+    templates: get(item, 'parentTemplates', []).map((item) => item.templateid),
     description: get(item, 'description', ''),
     status: Number(get(item, 'status', 0)) === 1 ? false : true,
     interfaces: get(item, 'interfaces', []).map((item: any) => ({
