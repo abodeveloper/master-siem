@@ -254,6 +254,7 @@ const MapConstructorPage = () => {
   const [edges, setEdges] = useState<any>([]);
 
   const onNodesChange = (changes: any) => {
+    console.log(1);
     setNodes((nds) => applyNodeChanges(changes, nds));
   };
 
@@ -276,6 +277,28 @@ const MapConstructorPage = () => {
       return updatedTopology;
     });
   };
+
+  // const onNodeDragStop = (event: React.MouseEvent, node: Node) => {
+  //   const { id, position, data } = node; // data o'zgaruvchisi orqali type yoki isShape xususiyatini olamiz
+
+  //   if (data?.type === 'shapeNode') {
+  //     // Shape uchun amallar
+  //     setMapTopology((prev) => ({
+  //       ...prev,
+  //       shapes: prev.shapes.map((item) =>
+  //         item.sysmap_shapeid === id ? { ...item, x: position.x, y: position.y } : item
+  //       )
+  //     }));
+  //   } else if (data?.type === 'imageNode') {
+  //     // Selement uchun amallar
+  //     setMapTopology((prev) => ({
+  //       ...prev,
+  //       selements: prev.selements.map((item) =>
+  //         item.selementid === id ? { ...item, x: position.x, y: position.y } : item
+  //       )
+  //     }));
+  //   }
+  // };
 
   // Platformni aniqlash
   const isMac = navigator.platform.toUpperCase().indexOf('MAC') >= 0;
@@ -511,7 +534,27 @@ const MapConstructorPage = () => {
           }))
           .filter((edge) => edge.source && edge.target);
 
-        // Helper function to determine strokeDasharray based on line_type
+        const mapShapesToNodes = get(mapTopology, 'shapes', []).map((shape) => ({
+          id: shape.sysmap_shapeid, // Yagona identifikator
+          type: 'shapeNode', // `ShapeNode` dan foydalanamiz
+          position: { x: Number(shape.x), y: Number(shape.y) }, // `x` va `y` koordinatalari
+          data: {
+            type: shape.type, // 0 - rectangle, 1 - ellipse
+            width: shape.width,
+            height: shape.height,
+            ...shape
+            // text: shape.text,
+            // font_size: shape.font_size,
+            // font_color: shape.font_color,
+            // border_type: shape.border_type,
+            // border_width: shape.border_width,
+            // border_color: shape.border_color,
+            // background_color: shape.background_color,
+            // text_halign: shape.text_halign,
+            // text_valign: shape.text_valign,
+            // zindex: shape.zindex
+          }
+        }));
 
         setNodes([...filteredNodes]); // Shakllarni node'ga qo'shish
         setEdges(edges);
@@ -551,7 +594,7 @@ const MapConstructorPage = () => {
   const getStyles = () => {
     const backgroundId = get(MAP_DATA, 'backgroundid');
 
-    if (backgroundId === 0) {
+    if (backgroundId == 0) {
       return {
         width: `${TOPOLOGY_WIDTH}px`,
         height: `${TOPOLOGY_HEIGHT}px`,

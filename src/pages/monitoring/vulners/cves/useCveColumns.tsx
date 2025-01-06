@@ -43,7 +43,7 @@ export const useCveColumns = ({ defaultFilters }: Record<string, any>): ColumnsT
                 to={{
                   pathname: `/monitoring/vulners/cves/${get(item, 'cve_id')}`
                 }}>
-                {get(hostname[0], 'name')}
+                {get(item, 'cve_id')}
               </Link>
             </>
           );

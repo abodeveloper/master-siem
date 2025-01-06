@@ -4,13 +4,12 @@ import CustomBreadCrumb from 'components/atoms/custom-breadcrumb/CustomBreadCrum
 import CustomDataTable from 'components/molecules/custom-data-table/CustomDataTable';
 import CustomTitle from 'components/molecules/custom-title/CustomTitle';
 import { get } from 'lodash';
+import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useQuery } from 'react-query';
-import { Link, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import styled from 'styled-components';
 import { useDetailBreadcrumbItems } from './breadcrumbs/useDetailBreadcrumbItems';
-import { useCveColumns } from '../cves/useCveColumns';
-import { useMemo } from 'react';
 
 const StyledPage = styled.div``;
 

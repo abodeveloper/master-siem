@@ -40,7 +40,7 @@ const MainForm: React.FC<MainFormInterface<HostFormInterface>> = ({
     tls_connect: '1',
     tls_accept: '1',
     // tags: [{ tag: '', value: '' }],
-    show_inherited_macros: '0'
+    show_inherited_macros: '1'
     // macros: [{}]
   };
 

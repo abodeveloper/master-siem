@@ -33,6 +33,7 @@ const MainForm: React.FC<MainFormInterface<MapFormInterface>> = ({
     height: 600,
     expandproblem: '1',
     show_unack: '0',
+    backgroundid: '0',
     label_location: '0',
     label_type_hostgroup: '2',
     label_type_host: '2',

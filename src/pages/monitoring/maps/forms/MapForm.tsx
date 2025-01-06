@@ -126,7 +126,12 @@ const MapForm: React.FC<Props> = ({ readOnly }) => {
                 <Controller
                   name="backgroundid"
                   control={control}
-                  render={({ field }) => <CustomSelect {...field} options={imageOptions} />}
+                  render={({ field }) => (
+                    <CustomSelect
+                      {...field}
+                      options={[{ label: t('No image'), value: '0' }, ...imageOptions]}
+                    />
+                  )}
                 />
               </Form.Item>
             </Col>
