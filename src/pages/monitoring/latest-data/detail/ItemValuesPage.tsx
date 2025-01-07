@@ -4,7 +4,6 @@ import ApiService from 'api/ApiService';
 import CustomBreadCrumb from 'components/atoms/custom-breadcrumb/CustomBreadCrumb';
 import CustomTabs from 'components/atoms/custom-tabs/CustomTabs';
 import CustomDateRangePicker from 'components/form-elements/custom-date-range-picker/CustomDateRangePicker';
-import CustomInputNumber from 'components/form-elements/custom-input-number/CustomInputNumber';
 import CustomInput from 'components/form-elements/custom-input/CustomInput';
 import BackButton from 'components/molecules/back-button/BackButton';
 import CustomDataTable from 'components/molecules/custom-data-table/CustomDataTable';
@@ -113,34 +112,36 @@ const ItemValuesPage = () => {
     }
   );
 
-  const defaultFilters = {
-    output: 'extend',
-    itemids: get(itemData[0], 'itemid'),
-    history: get(itemData[0], 'value_type'),
-    // filters
-    ...(get(storedFilters, 'time_from') && {
-      time_from: isEmpty(get(storedFilters, 'time_from'))
-        ? null
-        : Number(get(storedFilters, 'time_from'))
-    }),
-    ...(get(storedFilters, 'time_till') && {
-      time_till: isEmpty(get(storedFilters, 'time_till'))
-        ? null
-        : Number(get(storedFilters, 'time_till'))
-    }),
+  const defaultFilters = !isEmpty(itemData)
+    ? {
+        output: 'extend',
+        itemids: get(itemData[0], 'itemid'),
+        history: get(itemData[0], 'value_type'),
+        // filters
+        ...(get(storedFilters, 'time_from') && {
+          time_from: isEmpty(get(storedFilters, 'time_from'))
+            ? null
+            : Number(get(storedFilters, 'time_from'))
+        }),
+        ...(get(storedFilters, 'time_till') && {
+          time_till: isEmpty(get(storedFilters, 'time_till'))
+            ? null
+            : Number(get(storedFilters, 'time_till'))
+        }),
 
-    search: {
-      ...(get(FILTER_FIELDS, 'value') && {
-        value: get(storedFilters, 'value')
-      })
-    },
+        search: {
+          ...(get(FILTER_FIELDS, 'value') && {
+            value: get(storedFilters, 'value')
+          })
+        },
 
-    page: get(storedFilters, 'page', DEFAULT_TABLE_VALUES.page),
-    limit: get(storedFilters, 'limit', DEFAULT_TABLE_VALUES.limit),
+        page: get(storedFilters, 'page', DEFAULT_TABLE_VALUES.page),
+        limit: get(storedFilters, 'limit', DEFAULT_TABLE_VALUES.limit),
 
-    sortfield: get(storedFilters, 'sortfield', DEFAULT_TABLE_VALUES.sortfield),
-    sortorder: get(storedFilters, 'sortorder', DEFAULT_TABLE_VALUES.sortorder)
-  };
+        sortfield: get(storedFilters, 'sortfield', DEFAULT_TABLE_VALUES.sortfield),
+        sortorder: get(storedFilters, 'sortorder', DEFAULT_TABLE_VALUES.sortorder)
+      }
+    : null;
 
   const { data, isLoading, isError, isFetching, refetch, isRefetching, ...rest } = useQuery(
     ['history-data', defaultFilters],
@@ -152,7 +153,7 @@ const ItemValuesPage = () => {
           pagination: get(response, 'pagination', {})
         };
       },
-      enabled: !!itemData && !!storedFilters
+      enabled: !!!isEmpty(itemData) && !!storedFilters
     }
   );
 

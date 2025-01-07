@@ -49,28 +49,71 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
               // type: 'group',
               label: 'HOST',
               children: [
+                // {
+                //   label: <NavLink to={''}>{t('Inventory', { ns: 'monitoring' })}</NavLink>,
+                //   key: '1-1',
+                //   disabled: true
+                // },
                 {
-                  label: <NavLink to={''}>{t('Inventory', { ns: 'monitoring' })}</NavLink>,
-                  key: '1-1'
-                },
-                {
-                  label: <NavLink to={''}>{t('Latest data', { ns: 'monitoring' })}</NavLink>,
+                  label: (
+                    <NavLink
+                      to={{
+                        pathname: '/monitoring/latest-data',
+                        search: `?hostids=${JSON.stringify([item.hostid])}`
+                      }}>
+                      {t('Latest Data', { ns: 'monitoring' })}
+                    </NavLink>
+                  ),
+                  disabled: item?.items.length == 0,
                   key: '1-2'
                 },
                 {
-                  label: <NavLink to={''}>{t('Problems', { ns: 'monitoring' })}</NavLink>,
+                  label: (
+                    <NavLink
+                      to={{
+                        pathname: '/monitoring/problems',
+                        search: `?hostids=${JSON.stringify([item.hostid])}`
+                      }}>
+                      {t('Problems', { ns: 'monitoring' })}
+                    </NavLink>
+                  ),
                   key: '1-3'
                 },
                 {
-                  label: <NavLink to={''}>{t('Graphs', { ns: 'monitoring' })}</NavLink>,
+                  label: (
+                    <NavLink
+                      to={{
+                        pathname: `/monitoring/hosts/graphs/${item.hostid}`
+                      }}>
+                      {t('Graphs', { ns: 'monitoring' })}
+                    </NavLink>
+                  ),
+                  disabled: isEmpty(item?.graphs),
                   key: '1-4'
                 },
                 {
-                  label: <NavLink to={''}>{t('Dashboards', { ns: 'monitoring' })}</NavLink>,
+                  label: (
+                    <NavLink
+                      to={{
+                        pathname: `/monitoring/hosts/dashboards/${item.hostid}`
+                      }}>
+                      {t('Dashboards', { ns: 'monitoring' })}
+                    </NavLink>
+                  ),
+                  disabled: isEmpty(item?.dashboards),
                   key: '1-5'
                 },
                 {
-                  label: <NavLink to={''}>{t('Web', { ns: 'monitoring' })}</NavLink>,
+                  label: (
+                    <NavLink
+                      to={{
+                        pathname: `/monitoring/hosts/web-scenarios`,
+                        search: `?hostids=${JSON.stringify([item.hostid])}`
+                      }}>
+                      {t('Web', { ns: 'monitoring' })}
+                    </NavLink>
+                  ),
+                  disabled: isEmpty(item?.httpTests),
                   key: '1-6'
                 },
                 {

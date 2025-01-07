@@ -108,46 +108,42 @@ const ItemHistoryPage = () => {
     }
   );
 
-  const defaultFilters = {
-    output: 'extend',
-    itemids: get(itemData[0], 'itemid'),
-    history: get(itemData[0], 'value_type'),
-    // filters
-    ...(get(storedFilters, 'time_from') && {
-      time_from: isEmpty(get(storedFilters, 'time_from'))
-        ? null
-        : Number(get(storedFilters, 'time_from'))
-    }),
-    ...(get(storedFilters, 'time_till') && {
-      time_till: isEmpty(get(storedFilters, 'time_till'))
-        ? null
-        : Number(get(storedFilters, 'time_till'))
-    }),
-
-    search: {
-      ...(get(FILTER_FIELDS, 'value') && {
-        value: get(storedFilters, 'value')
-      })
-    },
-
-    page: get(storedFilters, 'page', DEFAULT_TABLE_VALUES.page),
-    limit: get(storedFilters, 'limit', DEFAULT_TABLE_VALUES.limit),
-
-    sortfield: get(storedFilters, 'sortfield', DEFAULT_TABLE_VALUES.sortfield),
-    sortorder: get(storedFilters, 'sortorder', DEFAULT_TABLE_VALUES.sortorder)
-  };
+  const defaultFilters = !isEmpty(itemData)
+    ? {
+        output: 'extend',
+        itemids: get(itemData[0], 'itemid'),
+        history: get(itemData[0], 'value_type'),
+        ...(get(storedFilters, 'time_from') && {
+          time_from: isEmpty(get(storedFilters, 'time_from'))
+            ? null
+            : Number(get(storedFilters, 'time_from'))
+        }),
+        ...(get(storedFilters, 'time_till') && {
+          time_till: isEmpty(get(storedFilters, 'time_till'))
+            ? null
+            : Number(get(storedFilters, 'time_till'))
+        }),
+        search: {
+          ...(get(FILTER_FIELDS, 'value') && {
+            value: get(storedFilters, 'value')
+          })
+        },
+        page: get(storedFilters, 'page', DEFAULT_TABLE_VALUES.page),
+        limit: get(storedFilters, 'limit', DEFAULT_TABLE_VALUES.limit),
+        sortfield: get(storedFilters, 'sortfield', DEFAULT_TABLE_VALUES.sortfield),
+        sortorder: get(storedFilters, 'sortorder', DEFAULT_TABLE_VALUES.sortorder)
+      }
+    : null;
 
   const { data, isLoading, isError, isFetching, refetch, isRefetching, ...rest } = useQuery(
     ['history-data', defaultFilters],
     () => ApiService.AnyRequest('history.get_with_pagination', defaultFilters),
     {
-      select: (response) => {
-        return {
-          data: get(response, 'data', {}),
-          pagination: get(response, 'pagination', {})
-        };
-      },
-      enabled: !!itemData && !!storedFilters
+      select: (response) => ({
+        data: get(response, 'data', {}),
+        pagination: get(response, 'pagination', {})
+      }),
+      enabled: !!!isEmpty(itemData) && !!storedFilters
     }
   );
 
@@ -303,8 +299,8 @@ const ItemHistoryPage = () => {
             dataSource={get(data, 'data', [])}
             loading={isLoading || isRefetching}
             pagination={{
-              current: defaultFilters.page as number,
-              pageSize: defaultFilters.limit as number,
+              current: defaultFilters?.page as number,
+              pageSize: defaultFilters?.limit as number,
               total: TOTAL_COUNT
             }}
           />
