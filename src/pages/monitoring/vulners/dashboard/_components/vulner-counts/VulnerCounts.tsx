@@ -26,7 +26,7 @@ const VulnerCounts: React.FC<PropsInterface> = ({ rangeFields }) => {
         loading={isLoading}
         onClick={() =>
           navigate(
-            `/monitoring/vulners/cves?level=Critical&date_from=${rangeFields.time_from}&date_to=${rangeFields.time_till}`
+            `/monitoring/vulners/cves?level=Critical&time_from=${rangeFields.time_from}&time_till=${rangeFields.time_till}`
           )
         }
       />
@@ -37,7 +37,7 @@ const VulnerCounts: React.FC<PropsInterface> = ({ rangeFields }) => {
         loading={isLoading}
         onClick={() =>
           navigate(
-            `/monitoring/vulners/cves?level=High&date_from=${rangeFields.time_from}&date_to=${rangeFields.time_till}`
+            `/monitoring/vulners/cves?level=High&time_from=${rangeFields.time_from}&time_till=${rangeFields.time_till}`
           )
         }
       />
@@ -48,7 +48,7 @@ const VulnerCounts: React.FC<PropsInterface> = ({ rangeFields }) => {
         loading={isLoading}
         onClick={() =>
           navigate(
-            `/monitoring/vulners/cves?level=Medium&date_from=${rangeFields.time_from}&date_to=${rangeFields.time_till}`
+            `/monitoring/vulners/cves?level=Medium&time_from=${rangeFields.time_from}&time_till=${rangeFields.time_till}`
           )
         }
       />
@@ -59,7 +59,7 @@ const VulnerCounts: React.FC<PropsInterface> = ({ rangeFields }) => {
         loading={isLoading}
         onClick={() =>
           navigate(
-            `/monitoring/vulners/cves?level=Low&date_from=${rangeFields.time_from}&date_to=${rangeFields.time_till}`
+            `/monitoring/vulners/cves?level=Low&time_from=${rangeFields.time_from}&time_till=${rangeFields.time_till}`
           )
         }
       />
@@ -70,7 +70,7 @@ const VulnerCounts: React.FC<PropsInterface> = ({ rangeFields }) => {
         loading={isLoading}
         onClick={() =>
           navigate(
-            `/monitoring/vulners/cves?level=None&date_from=${rangeFields.time_from}&date_to=${rangeFields.time_till}`
+            `/monitoring/vulners/cves?level=None&time_from=${rangeFields.time_from}&time_till=${rangeFields.time_till}`
           )
         }
       />

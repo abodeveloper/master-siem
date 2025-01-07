@@ -3,7 +3,7 @@ import { Flex, type TableProps } from 'antd';
 import ApiService from 'api/ApiService';
 import CustomButton from 'components/atoms/custom-button/CustomButton';
 import { get } from 'lodash';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useMutation } from 'react-query';
 import { Link } from 'react-router-dom';
@@ -14,6 +14,8 @@ type ColumnsType = TableProps['columns'];
 export const useCveColumns = ({ defaultFilters }: Record<string, any>): ColumnsType => {
   const { t } = useTranslation();
 
+  const [loadingId, setLoadingId] = useState<string | null>(null);
+
   const rescanMutate = useMutation({
     mutationFn: ({ ip, port }: { ip: string; port: string }) =>
       ApiService.AnyRequest('nmap.rescan_host_port', { ip, port }),
@@ -23,10 +25,14 @@ export const useCveColumns = ({ defaultFilters }: Record<string, any>): ColumnsT
     },
     onError: (error: any) => {
       console.log('Error updating media type status:', error);
+    },
+    onSettled: () => {
+      setLoadingId(null); // Rescan tugagandan so'ng loadingId ni tozalash
     }
   });
 
-  const handleRescan = (ip: string, port: string) => {
+  const handleRescan = (ip: string, port: string, cveId: string) => {
+    setLoadingId(cveId); // Faol elementni yuklash holatiga o'rnatish
     rescanMutate.mutate({ ip, port });
   };
 
@@ -176,18 +182,23 @@ export const useCveColumns = ({ defaultFilters }: Record<string, any>): ColumnsT
       {
         title: t('Rescan', { ns: 'monitoring' }),
         dataIndex: 'cve_id',
-        render: (value: Record<string, any>) => {
+        render: (cveId: string, item) => {
+          const ip = get(item, 'host_ip');
+          const port = get(item, 'port');
           return (
             <CustomButton
               size="middle"
-              loading={rescanMutate.isLoading}
-              onClick={() => handleRescan(get(value, 'host_ip'), get(value, 'port'))}>
+              type="primary"
+              style={{ width: '80px' }}
+              loading={loadingId === cveId}
+              disabled={loadingId === cveId}
+              onClick={() => handleRescan(ip, port, cveId)}>
               {t('Rescan')}
             </CustomButton>
           );
         }
       }
     ],
-    [defaultFilters]
+    [defaultFilters, loadingId]
   );
 };
