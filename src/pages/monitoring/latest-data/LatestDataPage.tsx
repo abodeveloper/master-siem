@@ -93,43 +93,42 @@ const LatestDataPage = () => {
     }
   });
 
-  const defaultFilters = {
-    output: 'extend',
-    selectHosts: 'extend',
-    selectTags: 'extend',
-    selectInheritedTags: 'extend',
+  const defaultFilters = useMemo(
+    () => ({
+      output: 'extend',
+      selectHosts: 'extend',
+      selectTags: 'extend',
+      selectInheritedTags: 'extend',
 
-    ...(!isEmpty(get(FILTER_FIELDS, 'groupids')) && {
-      groupids: get(FILTER_FIELDS, 'groupids')
-    }),
-    ...(!isEmpty(get(FILTER_FIELDS, 'hostids')) && {
-      hostids: get(FILTER_FIELDS, 'hostids')
-    }),
-    ...(get(FILTER_FIELDS, 'tags') && {
+      groupids: !isEmpty(get(FILTER_FIELDS, 'groupids'))
+        ? get(FILTER_FIELDS, 'groupids')
+        : undefined,
+
+      hostids: !isEmpty(get(FILTER_FIELDS, 'hostids'))
+        ? get(FILTER_FIELDS, 'hostids')
+        : hostidsData,
+
       tags:
-        get(FILTER_FIELDS, 'tags')?.filter(
+        get(FILTER_FIELDS, 'tags') &&
+        get(FILTER_FIELDS, 'tags').filter(
           (tag: { tag: string; value: string }) => tag.tag !== '' || tag.value !== ''
         ).length > 0
           ? get(FILTER_FIELDS, 'tags').filter(
               (tag: { tag: string; value: string }) => tag.tag !== '' || tag.value !== ''
             )
-          : null
-    }),
-    ...(get(FILTER_FIELDS, 'evaltype') && {
-      evaltype: get(FILTER_FIELDS, 'evaltype')
-    }),
-    search: {
-      ...(get(FILTER_FIELDS, 'name') && {
-        name: get(FILTER_FIELDS, 'name')
-      })
-    },
+          : null,
 
-    page: get(storedFilters, 'page', DEFAULT_TABLE_VALUES.page),
-    limit: get(storedFilters, 'limit', DEFAULT_TABLE_VALUES.limit),
-
-    sortfield: get(storedFilters, 'sortfield', DEFAULT_TABLE_VALUES.sortfield),
-    sortorder: get(storedFilters, 'sortorder', DEFAULT_TABLE_VALUES.sortorder)
-  };
+      evaltype: get(FILTER_FIELDS, 'evaltype') || undefined,
+      search: {
+        name: get(FILTER_FIELDS, 'name') || undefined
+      },
+      page: get(storedFilters, 'page', DEFAULT_TABLE_VALUES.page),
+      limit: get(storedFilters, 'limit', DEFAULT_TABLE_VALUES.limit),
+      sortfield: get(storedFilters, 'sortfield', DEFAULT_TABLE_VALUES.sortfield),
+      sortorder: get(storedFilters, 'sortorder', DEFAULT_TABLE_VALUES.sortorder)
+    }),
+    [FILTER_FIELDS, storedFilters, hostidsData]
+  );
 
   const { data, isLoading, isError, isFetching, refetch, isRefetching, ...rest } = useQuery(
     ['latest-data', { defaultFilters, hostids: hostidsData }],
@@ -141,7 +140,7 @@ const LatestDataPage = () => {
           pagination: get(response, 'pagination', {})
         };
       },
-      enabled: !!hostidsData?.length && !!storedFilters
+      enabled: !!!isEmpty(hostidsData) && !!storedFilters
     }
   );
 

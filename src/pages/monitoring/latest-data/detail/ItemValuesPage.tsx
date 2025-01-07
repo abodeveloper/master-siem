@@ -1,5 +1,5 @@
 import { RiDashboard3Fill } from '@remixicon/react';
-import { Card, Col, Flex, Form, Popover, Row, Tabs } from 'antd';
+import { Card, Col, Flex, Form, Row, Tabs } from 'antd';
 import ApiService from 'api/ApiService';
 import CustomBreadCrumb from 'components/atoms/custom-breadcrumb/CustomBreadCrumb';
 import CustomTabs from 'components/atoms/custom-tabs/CustomTabs';
@@ -29,7 +29,7 @@ import {
   syncFiltersToSearchParams,
   syncSearchParamsToFilters
 } from 'utils/helper';
-import { renderItemWithLoading } from 'utils/helper-return-tsx';
+import { formatString, renderItemWithLoading } from 'utils/helper-return-tsx';
 import { formatDateTime } from 'utils/time-formatter';
 
 const StyledPage = styled.div``;
@@ -193,22 +193,7 @@ const ItemValuesPage = () => {
               </>
             );
           } else {
-            const displayText = String(value).slice(0, 30);
-            const isTruncated = String(value).length > 30;
-
-            return isTruncated ? (
-              <Popover
-                key={value}
-                content={
-                  <div style={{ width: '400px', maxHeight: '400px', overflow: 'auto' }}>
-                    {value}
-                  </div>
-                }>
-                {displayText}...
-              </Popover>
-            ) : (
-              <>{value}</>
-            );
+            return <>{formatString(value)}</>;
           }
         }
       }
@@ -299,8 +284,8 @@ const ItemValuesPage = () => {
                 dataSource={get(data, 'data', [])}
                 loading={isLoading || isRefetching}
                 pagination={{
-                  current: defaultFilters.page as number,
-                  pageSize: defaultFilters.limit as number,
+                  current: defaultFilters?.page as number,
+                  pageSize: defaultFilters?.limit as number,
                   total: TOTAL_COUNT
                 }}
               />

@@ -1,4 +1,4 @@
-import { Col, Flex, Form, Row, Space } from 'antd';
+import { Col, Flex, Form, Row, Space, Typography } from 'antd';
 import { UserMacrosMethods } from 'api/Methods';
 import CustomButton from 'components/atoms/custom-button/CustomButton';
 import CustomInput from 'components/form-elements/custom-input/CustomInput';
@@ -9,6 +9,7 @@ import useOptions from 'hooks/api/useOptions';
 import React, { useState } from 'react';
 import { Controller, useFieldArray, useFormContext } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
+import { NavLink } from 'react-router-dom';
 import { getValidationStatus, getValidationStatusForArray } from 'utils/helper';
 
 // Define props interface
@@ -228,7 +229,8 @@ const MacrosForm: React.FC<Props> = ({ readOnly }) => {
             <Col span={6}>{t('Macro')}</Col>
             <Col span={6}>{t('Effective value')}</Col>
             <Col span={6}>{t('Description')}</Col>
-            <Col span={6}>{t('Action')}</Col>
+            <Col span={2}>{t('Action')}</Col>
+            <Col span={4}>{t('Global value')} (<NavLink to={'/administration/general/macros'}>{t("configure")}</NavLink>)</Col>
           </Row>
           <Row gutter={[20, 20]}>
             {userMacrosData.map((item, index) => {
@@ -334,7 +336,7 @@ const MacrosForm: React.FC<Props> = ({ readOnly }) => {
                       />
                     </Form.Item>
                   </Col>
-                  <Col span={6}>
+                  <Col span={2}>
                     <Flex align="center" style={{ height: '100%' }}>
                       {macroIndex == -1 ? (
                         <CustomButton
@@ -360,6 +362,12 @@ const MacrosForm: React.FC<Props> = ({ readOnly }) => {
                         </CustomButton>
                       )}
                     </Flex>
+                  </Col>
+
+                  <Col span={4}>
+                    <Typography.Text>
+                      {item.type != '1' ? <>{`⇐ "${item.value}"`}</> : <>{`⇐ "*******"`}</>}
+                    </Typography.Text>
                   </Col>
                 </React.Fragment>
               );
