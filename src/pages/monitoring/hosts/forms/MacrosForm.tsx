@@ -6,7 +6,7 @@ import CustomPasswordInput from 'components/form-elements/custom-password-input/
 import CustomRadioButtons from 'components/form-elements/custom-radio-buttons/CustomRadioButtons';
 import CustomSelect from 'components/form-elements/custom-select/CustomSelect';
 import useOptions from 'hooks/api/useOptions';
-import React, { useState } from 'react';
+import React from 'react';
 import { Controller, useFieldArray, useFormContext } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { getValidationStatus, getValidationStatusForArray } from 'utils/helper';
@@ -69,27 +69,6 @@ const MacrosForm: React.FC<Props> = ({ readOnly }) => {
       value: '2'
     }
   ];
-
-  const [editableMacros, setEditableMacros] = useState<{ [key: number]: boolean }>({});
-
-  const toggleEditMacro = (index: number) => {
-    setEditableMacros((prev) => ({
-      ...prev,
-      [index]: !prev[index]
-    }));
-  };
-
-  const handleRemoveMacro = (index: number, isGlobalMacro: boolean) => {
-    if (isGlobalMacro) {
-      toggleEditMacro(index); // Disable edit mode
-    } else {
-      removeMacro(index); // Remove non-global macro
-    }
-  };
-
-  // useEffect(() => {
-  //   setValue('macros', userMacrosData);
-  // }, [userMacrosData]);
 
   return (
     <Flex vertical gap={'20px'}>

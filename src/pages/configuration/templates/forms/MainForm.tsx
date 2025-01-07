@@ -28,7 +28,9 @@ const MainForm: React.FC<MainFormInterface<TemplateFormInterface>> = ({
 
   const resolver = yupResolver(validationSchema);
 
-  const mainDefaultValues = {};
+  const mainDefaultValues = {
+    show_inherited_macros: '0'
+  };
 
   const methods = useForm<TemplateFormInterface>({
     defaultValues: { ...mainDefaultValues, ...defaultValues },
