@@ -91,6 +91,8 @@ const TemplatesPage = () => {
     selectTriggers: 'extend',
     selectGraphs: 'extend',
     selectDashboards: 'extend',
+    selectDiscoveries: 'extend',
+    selectHttpTests: 'extend',
 
     //filters
 

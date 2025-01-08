@@ -115,6 +115,9 @@ export const useFullDetailBreadcrumbItems = ({
         )
       },
       {
+        title: <NavLink to={'/configuration/hosts'}>{t('All hosts', { ns: 'common' })}</NavLink>
+      },
+      {
         title: <>{page}</>
       }
     ];

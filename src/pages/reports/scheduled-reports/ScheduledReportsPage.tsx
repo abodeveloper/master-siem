@@ -171,8 +171,7 @@ const ScheduledReportsPage = () => {
               onClose={() => setFilterOpen(false)}
               loading={isLoading}
               disabled={isLoading || isRefetching}
-              DEFAULT_FILTER_FORM_VALUES={DEFAULT_FILTER_FORM_VALUES}
-              width={600}>
+              DEFAULT_FILTER_FORM_VALUES={DEFAULT_FILTER_FORM_VALUES}>
               <FilterForm />
             </CustomFilterDrawer>
           </FormProvider>

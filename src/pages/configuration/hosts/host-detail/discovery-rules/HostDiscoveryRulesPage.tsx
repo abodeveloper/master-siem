@@ -95,6 +95,8 @@ const HostDiscoveryRulesPage = () => {
     selectHostPrototypes: 'extend',
     selectGraphs: 'extend',
 
+    templated: false,
+
     //filters
     ...(!isEmpty(get(FILTER_FIELDS, 'hostids')) && {
       hostids: get(FILTER_FIELDS, 'hostids')

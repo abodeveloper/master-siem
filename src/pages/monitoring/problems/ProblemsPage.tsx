@@ -91,6 +91,7 @@ const ProblemsPage = () => {
     selectHosts: 'extend',
     selectTags: 'extend',
     selectTriggers: 'extend',
+    selectItems: 'extend',
     selectInheritedTags: 'extend',
 
     ...(get(FILTER_FIELDS, 'show') && {

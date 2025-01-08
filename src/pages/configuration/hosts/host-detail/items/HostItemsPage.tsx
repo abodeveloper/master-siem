@@ -2,7 +2,6 @@ import { Col, Flex, Row } from 'antd';
 import ApiService from 'api/ApiService';
 import { ItemMethods } from 'api/Methods';
 import CustomBreadCrumb from 'components/atoms/custom-breadcrumb/CustomBreadCrumb';
-import CreateButton from 'components/molecules/create-button/CreateButton';
 import CustomDataTable from 'components/molecules/custom-data-table/CustomDataTable';
 import CustomFilterDrawer from 'components/molecules/custom-filter-drawer/CustomFilterDrawer';
 import CustomTitle from 'components/molecules/custom-title/CustomTitle';
@@ -104,6 +103,8 @@ const HostItemsPage = () => {
     selectTags: 'extend',
     selectTriggers: 'extend',
     selectGraphs: 'extend',
+
+    templated: false,
 
     //filters
     ...(!isEmpty(get(FILTER_FIELDS, 'hostids')) && {

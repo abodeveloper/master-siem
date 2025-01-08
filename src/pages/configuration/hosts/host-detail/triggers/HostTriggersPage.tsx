@@ -6,7 +6,7 @@ import CustomDataTable from 'components/molecules/custom-data-table/CustomDataTa
 import CustomFilterDrawer from 'components/molecules/custom-filter-drawer/CustomFilterDrawer';
 import CustomTitle from 'components/molecules/custom-title/CustomTitle';
 import FilterButton from 'components/molecules/filter-button/FilterButton';
-import { get, isArray, isEmpty } from 'lodash';
+import { get, isArray, isEmpty, template } from 'lodash';
 import { useEffect, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
@@ -96,6 +96,8 @@ const HostTriggersPage = () => {
     expandComment: 'extend',
     expandDescription: 'extend',
     expandExpression: 'extend',
+
+    templated: false,
 
     //filters
     ...(!isEmpty(get(FILTER_FIELDS, 'hostids')) && {

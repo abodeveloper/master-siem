@@ -57,27 +57,111 @@ export const useTemplatesColumns = ({ defaultFilters }: Record<string, any>): Co
           );
         }
       },
-      // {
-      //   title: t('Items', { ns: 'configuration' }),
-      //   dataIndex: 'items',
-      //   render: (items, item) => {
-      //     return (
-      //       <>
-      //         {!isEmpty(items) ? (
-      //           <Link
-      //             to={{
-      //               pathname: '/configuration/latest-data',
-      //               search: `?hostids=${JSON.stringify([item.hostid])}`
-      //             }}>
-      //             {t('Items', { ns: 'configuration' })} {items?.length}
-      //           </Link>
-      //         ) : (
-      //           <span>{t('Items', { ns: 'configuration' })}</span>
-      //         )}
-      //       </>
-      //     );
-      //   }
-      // },
+      {
+        title: t('Items', { ns: 'configuration' }),
+        dataIndex: 'items',
+        render: (items, item) => {
+          return (
+            <>
+              {!isEmpty(items) ? (
+                <Link
+                  to={{
+                    pathname: '/configuration/templates/items',
+                    search: `?templateids=${JSON.stringify([item.templateid])}`
+                  }}>
+                  {t('Items', { ns: 'configuration' })} {items?.length}
+                </Link>
+              ) : (
+                <span>{t('Items', { ns: 'configuration' })}</span>
+              )}
+            </>
+          );
+        }
+      },
+      {
+        title: t('Triggers', { ns: 'configuration' }),
+        dataIndex: 'triggers',
+        render: (items, item) => {
+          return (
+            <>
+              {!isEmpty(items) ? (
+                <Link
+                  to={{
+                    pathname: '/configuration/templates/triggers',
+                    search: `?templateids=${JSON.stringify([item.templateid])}`
+                  }}>
+                  {t('Triggers', { ns: 'configuration' })} {items?.length}
+                </Link>
+              ) : (
+                <span>{t('Triggers', { ns: 'configuration' })}</span>
+              )}
+            </>
+          );
+        }
+      },
+      {
+        title: t('Graphs', { ns: 'configuration' }),
+        dataIndex: 'graphs',
+        render: (items, item) => {
+          return (
+            <>
+              {!isEmpty(items) ? (
+                <Link
+                  to={{
+                    pathname: '/configuration/templates/graphs',
+                    search: `?templateids=${JSON.stringify([item.templateid])}`
+                  }}>
+                  {t('Graphs', { ns: 'configuration' })} {items?.length}
+                </Link>
+              ) : (
+                <span>{t('Graphs', { ns: 'configuration' })}</span>
+              )}
+            </>
+          );
+        }
+      },
+      {
+        title: t('Discovery', { ns: 'configuration' }),
+        dataIndex: 'discoveries',
+        render: (items, item) => {
+          return (
+            <>
+              {!isEmpty(items) ? (
+                <Link
+                  to={{
+                    pathname: '/configuration/templates/discovery-rules',
+                    search: `?templateids=${JSON.stringify([item.templateid])}`
+                  }}>
+                  {t('Discovery', { ns: 'configuration' })} {items?.length}
+                </Link>
+              ) : (
+                <span>{t('Discovery', { ns: 'configuration' })}</span>
+              )}
+            </>
+          );
+        }
+      },
+      {
+        title: t('Web', { ns: 'configuration' }),
+        dataIndex: 'httpTests',
+        render: (items, item) => {
+          return (
+            <>
+              {!isEmpty(items) ? (
+                <Link
+                  to={{
+                    pathname: '/configuration/templates/web-scenarios',
+                    search: `?templateids=${JSON.stringify([item.templateid])}`
+                  }}>
+                  {t('Web', { ns: 'configuration' })} {items?.length}
+                </Link>
+              ) : (
+                <span>{t('Web', { ns: 'configuration' })}</span>
+              )}
+            </>
+          );
+        }
+      },
       {
         title: t('Tags', { ns: 'configuration' }),
         dataIndex: 'tags',

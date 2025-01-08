@@ -50,7 +50,15 @@ export const useProblemsColumns = ({ defaultFilters }: Record<string, any>): Col
         //   | 'ascend'
         //   | 'descend'
         //   | undefined,
-        render: (name) => <>{name}</>
+        render: (name, item) => (
+          <>
+            {name}
+            {/* <NavLink to={`/monitoring/latest-data/${get(item, 'items[0].itemid')}?activeTab=1`}>
+              {t('Graph', { ns: 'monitoring' })}
+            </NavLink>{' '}
+            {JSON.stringify(item.items)} */}
+          </>
+        )
       },
       {
         title: t('Duration', { ns: 'monitoring' }),

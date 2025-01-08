@@ -103,6 +103,21 @@ const CreateTemplatePage = lazy(
 const UpdateTemplatePage = lazy(
   () => import('pages/configuration/templates/update/UpdateTemplatePage')
 );
+const TemplateItemsPage = lazy(
+  () => import('pages/configuration/templates/template-detail/items/TemplateItemsPage')
+);
+const TemplateTriggersPage = lazy(
+  () => import('pages/configuration/templates/template-detail/triggers/TemplateTriggersPage')
+);
+const TemplateGraphsConfigurationPage = lazy(
+  () => import('pages/configuration/templates/template-detail/graphs/TemplateGraphsPage')
+);
+const TemplateDiscoveryRulesPage = lazy(
+  () => import('pages/configuration/templates/template-detail/discovery-rules/TemplateDiscoveryRulesPage')
+);
+const TemplateWebScenariosPage = lazy(
+  () => import('pages/configuration/templates/template-detail/web-scenarios/TemplateWebScenariosPage')
+);
 
 // Backup
 const BackupPage = lazy(() => import('pages/configuration/backup/BackupPage'));
@@ -332,6 +347,12 @@ const Router = () => {
                   <Route index element={<TemplatesPage />} />
                   <Route path={`create`} element={<CreateTemplatePage />} />
                   <Route path={`update/:id/`} element={<UpdateTemplatePage />} />
+
+                  <Route path={`items`} element={<TemplateItemsPage />} />
+                  <Route path={`triggers`} element={<TemplateTriggersPage />} />
+                  <Route path={`graphs`} element={<TemplateGraphsConfigurationPage />} />
+                  <Route path={`discovery-rules`} element={<TemplateDiscoveryRulesPage />} />
+                  <Route path={`web-scenarios`} element={<TemplateWebScenariosPage />} />
                 </Route>
 
                 <Route path="hosts">

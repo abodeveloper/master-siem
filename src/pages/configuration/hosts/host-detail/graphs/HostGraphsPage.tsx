@@ -2,7 +2,6 @@ import { Col, Flex, Row } from 'antd';
 import ApiService from 'api/ApiService';
 import { GraphMethods } from 'api/Methods';
 import CustomBreadCrumb from 'components/atoms/custom-breadcrumb/CustomBreadCrumb';
-import CreateButton from 'components/molecules/create-button/CreateButton';
 import CustomDataTable from 'components/molecules/custom-data-table/CustomDataTable';
 import CustomFilterDrawer from 'components/molecules/custom-filter-drawer/CustomFilterDrawer';
 import CustomTitle from 'components/molecules/custom-title/CustomTitle';
@@ -81,6 +80,7 @@ const HostGraphsPage = () => {
 
   const defaultFilters = {
     output: 'extend',
+    templated: false,
 
     //filters
     ...(!isEmpty(get(FILTER_FIELDS, 'hostids')) && {
@@ -132,7 +132,7 @@ const HostGraphsPage = () => {
       : null;
 
   const DATA_COLUMNS = useHostGraphsColumns({ defaultFilters });
-  const BREADCRUMB_ITEMS = useFullDetailBreadcrumbItems({ id: hostid, page: t('Items') });
+  const BREADCRUMB_ITEMS = useFullDetailBreadcrumbItems({ id: hostid, page: t('Graphs') });
   const TOTAL_COUNT = get(data, 'pagination.total_count', 0);
 
   const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
