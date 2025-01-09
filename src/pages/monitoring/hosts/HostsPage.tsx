@@ -84,7 +84,6 @@ const HostsPage = () => {
     }, {} as FilterFormData);
   }, [storedFilters]);
 
-
   useEffect(() => {
     syncSearchParamsToFilters(search, setPageFilters, PAGE_KEY, storedFilters, {
       ...DEFAULT_FILTER_FORM_VALUES,
@@ -102,11 +101,11 @@ const HostsPage = () => {
     selectInterfaces: 'extend',
     selectTags: 'extend',
     selectInheritedTags: 'extend',
-    selectItems: 'extend',
-    selectGraphs: 'extend',
-    selectDashboards: 'extend',
-    selectTriggers: 'extend',
-    selectHttpTests: 'extend',
+    selectItems: 'count',
+    selectGraphs: 'count',
+    selectDashboards: 'count',
+    selectTriggers: ['value', 'priority'],
+    selectHttpTests: 'count',
 
     //filters
     ...(!isEmpty(get(FILTER_FIELDS, 'severities')) && {

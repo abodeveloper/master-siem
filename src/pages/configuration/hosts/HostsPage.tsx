@@ -98,15 +98,15 @@ const HostsPage = () => {
   const defaultFilters = {
     output: 'extend',
     selectInterfaces: 'extend',
-    selectItems: 'extend',
+    selectItems: 'count',
     selectTags: 'extend',
-    selectParentTemplates: 'extend',
+    selectParentTemplates: ['name', 'templateid'],
     selectInheritedTags: 'extend',
-    selectGraphs: 'extend',
+    selectGraphs: 'count',
     selectDashboards: 'extend',
-    selectTriggers: 'extend',
-    selectDiscoveries: 'extend',
-    selectHttpTests: 'extend',
+    selectTriggers: 'count',
+    selectDiscoveries: 'count',
+    selectHttpTests: 'count',
 
     //filters
     ...(!isEmpty(get(FILTER_FIELDS, 'severities')) && {

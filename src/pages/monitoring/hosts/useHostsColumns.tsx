@@ -64,7 +64,7 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
                       {t('Latest Data', { ns: 'monitoring' })}
                     </NavLink>
                   ),
-                  disabled: item?.items.length == 0,
+                  disabled: item?.items == 0,
                   key: '1-2'
                 },
                 {
@@ -88,7 +88,7 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
                       {t('Graphs', { ns: 'monitoring' })}
                     </NavLink>
                   ),
-                  disabled: isEmpty(item?.graphs),
+                  disabled: item?.graphs == 0,
                   key: '1-4'
                 },
                 {
@@ -100,7 +100,7 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
                       {t('Dashboards', { ns: 'monitoring' })}
                     </NavLink>
                   ),
-                  disabled: isEmpty(item?.dashboards),
+                  disabled: item?.dashboards == 0,
                   key: '1-5'
                 },
                 {
@@ -113,7 +113,7 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
                       {t('Web', { ns: 'monitoring' })}
                     </NavLink>
                   ),
-                  disabled: isEmpty(item?.httpTests),
+                  disabled: item?.httpTests == 0,
                   key: '1-6'
                 },
                 {
@@ -305,13 +305,13 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
         render: (items, item) => {
           return (
             <>
-              {!isEmpty(items) && (
+              {items > 0 && (
                 <Link
                   to={{
                     pathname: '/monitoring/latest-data',
                     search: `?hostids=${JSON.stringify([item.hostid])}`
                   }}>
-                  {t('Latest Data', { ns: 'monitoring' })} {items?.length}
+                  {t('Latest Data', { ns: 'monitoring' })} {items}
                 </Link>
               )}
             </>
@@ -417,12 +417,12 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
         render: (dashboards, item) => {
           return (
             <>
-              {!isEmpty(dashboards) && (
+              {dashboards > 0 && (
                 <Link
                   to={{
                     pathname: `/monitoring/hosts/dashboards/${item.hostid}`
                   }}>
-                  {t('Dashboards', { ns: 'monitoring' })} {dashboards?.length}
+                  {t('Dashboards', { ns: 'monitoring' })} {dashboards}
                 </Link>
               )}
             </>
@@ -435,12 +435,12 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
         render: (graphs, item) => {
           return (
             <>
-              {!isEmpty(graphs) && (
+              {graphs > 0 && (
                 <Link
                   to={{
                     pathname: `/monitoring/hosts/graphs/${item.hostid}`
                   }}>
-                  {t('Graphs', { ns: 'monitoring' })} {graphs?.length}
+                  {t('Graphs', { ns: 'monitoring' })} {graphs}
                 </Link>
               )}
             </>
@@ -454,13 +454,13 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
         render: (httpTests, item) => {
           return (
             <>
-              {!isEmpty(httpTests) && (
+              {httpTests > 0 && (
                 <Link
                   to={{
                     pathname: `/monitoring/hosts/web-scenarios`,
                     search: `?hostids=${JSON.stringify([item.hostid])}`
                   }}>
-                  {t('Web', { ns: 'monitoring' })} {httpTests?.length}
+                  {t('Web', { ns: 'monitoring' })} {httpTests}
                 </Link>
               )}
             </>

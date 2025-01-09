@@ -93,7 +93,7 @@ export const useHostGroupsColumns = ({ defaultFilters }: Record<string, any>): C
                 key={index}
                 color={item.status == 1 ? 'red' : 'green'}
                 style={{ marginBottom: '5px', cursor: 'pointer' }}>
-                {item.name}: {item.value}
+                {item.name}
               </Tag>
             ))}
             {get(item, 'templates', []).map((item: any, index: number) => (
@@ -101,7 +101,7 @@ export const useHostGroupsColumns = ({ defaultFilters }: Record<string, any>): C
                 onClick={() => navigate(`/configuration/templates/update/${item.templateid}`)}
                 key={index}
                 style={{ marginBottom: '5px', cursor: 'pointer' }}>
-                {item.name}: {item.value}
+                {item.name}
               </Tag>
             ))}
           </>

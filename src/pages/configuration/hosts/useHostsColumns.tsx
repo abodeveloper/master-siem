@@ -1,7 +1,7 @@
 import { Flex, Popover, Table, Tag, type TableProps } from 'antd';
 import { HostInterfaceAvailableEnum } from 'enums/host-interface-available.enum';
 import { HostInterfaceTypeEnum } from 'enums/host-interface-type.enum';
-import { get, isEmpty } from 'lodash';
+import { get } from 'lodash';
 import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
@@ -44,13 +44,13 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
         render: (items, item) => {
           return (
             <>
-              {!isEmpty(items) ? (
+              {items > 0 ? (
                 <Link
                   to={{
                     pathname: '/configuration/hosts/items',
                     search: `?hostids=${JSON.stringify([item.hostid])}`
                   }}>
-                  {t('Items', { ns: 'configuration' })} {items?.length}
+                  {t('Items', { ns: 'configuration' })} {items}
                 </Link>
               ) : (
                 <span>{t('Items', { ns: 'configuration' })}</span>
@@ -65,13 +65,13 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
         render: (items, item) => {
           return (
             <>
-              {!isEmpty(items) ? (
+              {items > 0 ? (
                 <Link
                   to={{
                     pathname: '/configuration/hosts/triggers',
                     search: `?hostids=${JSON.stringify([item.hostid])}`
                   }}>
-                  {t('Triggers', { ns: 'configuration' })} {items?.length}
+                  {t('Triggers', { ns: 'configuration' })} {items}
                 </Link>
               ) : (
                 <span>{t('Triggers', { ns: 'configuration' })}</span>
@@ -86,13 +86,13 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
         render: (items, item) => {
           return (
             <>
-              {!isEmpty(items) ? (
+              {items > 0 ? (
                 <Link
                   to={{
                     pathname: '/configuration/hosts/graphs',
                     search: `?hostids=${JSON.stringify([item.hostid])}`
                   }}>
-                  {t('Graphs', { ns: 'configuration' })} {items?.length}
+                  {t('Graphs', { ns: 'configuration' })} {items}
                 </Link>
               ) : (
                 <span>{t('Graphs', { ns: 'configuration' })}</span>
@@ -107,13 +107,13 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
         render: (items, item) => {
           return (
             <>
-              {!isEmpty(items) ? (
+              {items > 0 ? (
                 <Link
                   to={{
                     pathname: '/configuration/hosts/discovery-rules',
                     search: `?hostids=${JSON.stringify([item.hostid])}`
                   }}>
-                  {t('Discovery', { ns: 'configuration' })} {items?.length}
+                  {t('Discovery', { ns: 'configuration' })} {items}
                 </Link>
               ) : (
                 <span>{t('Discovery', { ns: 'configuration' })}</span>
@@ -128,13 +128,13 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
         render: (items, item) => {
           return (
             <>
-              {!isEmpty(items) ? (
+              {items > 0 ? (
                 <Link
                   to={{
                     pathname: '/configuration/hosts/web-scenarios',
                     search: `?hostids=${JSON.stringify([item.hostid])}`
                   }}>
-                  {t('Web', { ns: 'configuration' })} {items?.length}
+                  {t('Web', { ns: 'configuration' })} {items}
                 </Link>
               ) : (
                 <span>{t('Web', { ns: 'configuration' })}</span>
@@ -144,9 +144,17 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
         }
       },
       {
-        title: t('Interfaces', { ns: 'configuration' }),
+        title: t('Interfaces', { ns: 'monitoring' }),
         dataIndex: 'interfaces',
-        render: (interfaces) => `${get(interfaces[0], 'ip', '')}: ${get(interfaces[0], 'port', '')}`
+        render: (interfaces) => {
+          return (
+            <>
+              {get(interfaces[0], 'ip') &&
+                get(interfaces[0], 'port') &&
+                `${get(interfaces[0], 'ip', '')}: ${get(interfaces[0], 'port', '')}`}
+            </>
+          );
+        }
       },
       {
         title: t('Templates', { ns: 'configuration' }),
@@ -371,7 +379,6 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
           );
         }
       },
-
       {
         title: t('Tags', { ns: 'configuration' }),
         dataIndex: 'tags',

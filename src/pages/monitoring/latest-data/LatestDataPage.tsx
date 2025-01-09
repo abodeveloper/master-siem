@@ -96,7 +96,7 @@ const LatestDataPage = () => {
   const defaultFilters = useMemo(
     () => ({
       output: 'extend',
-      selectHosts: 'extend',
+      selectHosts: ['name', 'hostid'],
       selectTags: 'extend',
       selectInheritedTags: 'extend',
 
