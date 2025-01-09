@@ -174,7 +174,15 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
       {
         title: t('Interfaces', { ns: 'monitoring' }),
         dataIndex: 'interfaces',
-        render: (interfaces) => `${get(interfaces[0], 'ip', '')}: ${get(interfaces[0], 'port', '')}`
+        render: (interfaces) => {
+          return (
+            <>
+              {get(interfaces[0], 'ip') &&
+                get(interfaces[0], 'port') &&
+                `${get(interfaces[0], 'ip', '')}: ${get(interfaces[0], 'port', '')}`}
+            </>
+          );
+        }
       },
       {
         title: t('Availability', { ns: 'configuration' }),

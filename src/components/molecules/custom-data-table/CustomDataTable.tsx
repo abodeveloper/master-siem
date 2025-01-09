@@ -82,6 +82,19 @@ const CustomDataTable: React.FC<CustomDataTableProps> = ({
     })
   };
 
+  const columnsWithStyle = columns?.map((column) => ({
+    ...column,
+    ellipsis: column.ellipsis || false,
+    onCell: () => ({
+      style: {
+        minWidth: '100px', // Min kenglik
+        //maxWidth: '300px', // Max kenglik
+        overflow: 'hidden',
+        textOverflow: 'ellipsis'
+      }
+    })
+  }));
+
   return (
     <Space direction="vertical" size="large" style={{ width: '100%' }}>
       <>
@@ -92,10 +105,12 @@ const CustomDataTable: React.FC<CustomDataTableProps> = ({
             )
           }}
           loading={loading}
-          columns={columns}
+          columns={columnsWithStyle}
           rowKey={rowKey}
           style={{ maxWidth: '100%' }}
-          scroll={{ x: 'max-content', y: footerElements ? '41vh' : '52vh' }}
+          scroll={
+            pagination ? { x: 'max-content', y: footerElements ? '41vh' : '52vh' } : { x: true }
+          }
           dataSource={tableData}
           bordered
           size={size}

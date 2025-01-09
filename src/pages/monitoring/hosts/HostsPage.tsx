@@ -121,7 +121,7 @@ const HostsPage = () => {
 
     ...(get(FILTER_FIELDS, 'tags') && {
       tags:
-        get(FILTER_FIELDS, 'tags').filter(
+        get(FILTER_FIELDS, 'tags')?.filter(
           (tag: { tag: string; value: string }) => tag.tag !== '' || tag.value !== ''
         ).length > 0 // tag yoki value bo'sh bo'lmasligi kerak // faqat bo'sh emas elementlar qolsa
           ? get(FILTER_FIELDS, 'tags').filter(
