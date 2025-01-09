@@ -83,45 +83,46 @@ const MessageTemplates = ({ setValue, defaultData }: { setValue: any; defaultDat
     }
   ];
 
-  const MESSAGE_TYPE_OPTIONS = [
-    {
-      label: t('Problem', { ns: 'administration' }),
-      value: '1',
-      subject: 'Problem: {EVENT.NAME}',
-      message: `Problem started at {EVENT.TIME} on {EVENT.DATE}
+  const MESSAGE_TYPE_OPTIONS = useMemo(
+    () => [
+      {
+        label: t('Problem', { ns: 'administration' }),
+        value: '1',
+        subject: 'Problem: {EVENT.NAME}',
+        message: `Problem started at {EVENT.TIME} on {EVENT.DATE}
 Problem name: {EVENT.NAME}
 Host: {HOST.NAME}
 Severity: {EVENT.SEVERITY}
 Operational data: {EVENT.OPDATA}
 Original problem ID: {EVENT.ID}
 {TRIGGER.URL}`
-    },
-    {
-      label: t('Problem recovery', { ns: 'administration' }),
-      value: '2',
-      subject: 'Resolved in {EVENT.DURATION}: {EVENT.NAME}',
-      message: `Problem has been resolved at {EVENT.RECOVERY.TIME} on {EVENT.RECOVERY.DATE}
+      },
+      {
+        label: t('Problem recovery', { ns: 'administration' }),
+        value: '2',
+        subject: 'Resolved in {EVENT.DURATION}: {EVENT.NAME}',
+        message: `Problem has been resolved at {EVENT.RECOVERY.TIME} on {EVENT.RECOVERY.DATE}
 Problem name: {EVENT.NAME}
 Problem duration: {EVENT.DURATION}
 Host: {HOST.NAME}
 Severity: {EVENT.SEVERITY}
 Original problem ID: {EVENT.ID}
 {TRIGGER.URL}`
-    },
-    {
-      label: t('Problem update', { ns: 'administration' }),
-      value: '3',
-      subject: 'Updated problem in {EVENT.AGE}: {EVENT.NAME}',
-      message: `{USER.FULLNAME} {EVENT.UPDATE.ACTION} problem at {EVENT.UPDATE.DATE} {EVENT.UPDATE.TIME}.
+      },
+      {
+        label: t('Problem update', { ns: 'administration' }),
+        value: '3',
+        subject: 'Updated problem in {EVENT.AGE}: {EVENT.NAME}',
+        message: `{USER.FULLNAME} {EVENT.UPDATE.ACTION} problem at {EVENT.UPDATE.DATE} {EVENT.UPDATE.TIME}.
 {EVENT.UPDATE.MESSAGE}
 
 Current problem status is {EVENT.STATUS}, age is {EVENT.AGE}, acknowledged: {EVENT.ACK.STATUS}.`
-    },
-    {
-      label: t('Service', { ns: 'administration' }),
-      value: '4',
-      subject: 'Service "{SERVICE.NAME}" problem: {EVENT.NAME}',
-      message: `Service problem started at {EVENT.TIME} on {EVENT.DATE}
+      },
+      {
+        label: t('Service', { ns: 'administration' }),
+        value: '4',
+        subject: 'Service "{SERVICE.NAME}" problem: {EVENT.NAME}',
+        message: `Service problem started at {EVENT.TIME} on {EVENT.DATE}
 Service problem name: {EVENT.NAME}
 Service: {SERVICE.NAME}
 Severity: {EVENT.SEVERITY}
@@ -129,33 +130,34 @@ Original problem ID: {EVENT.ID}
 Service description: {SERVICE.DESCRIPTION}
 
 {SERVICE.ROOTCAUSE}`
-    },
-    {
-      label: t('Service recovery', { ns: 'administration' }),
-      value: '5',
-      subject: 'Service "{SERVICE.NAME}" resolved in {EVENT.DURATION}: {EVENT.NAME}',
-      message: `Service "{SERVICE.NAME}" has been resolved at {EVENT.RECOVERY.TIME} on {EVENT.RECOVERY.DATE}
+      },
+      {
+        label: t('Service recovery', { ns: 'administration' }),
+        value: '5',
+        subject: 'Service "{SERVICE.NAME}" resolved in {EVENT.DURATION}: {EVENT.NAME}',
+        message: `Service "{SERVICE.NAME}" has been resolved at {EVENT.RECOVERY.TIME} on {EVENT.RECOVERY.DATE}
 Problem name: {EVENT.NAME}
 Problem duration: {EVENT.DURATION}
 Severity: {EVENT.SEVERITY}
 Original problem ID: {EVENT.ID}
 Service description: {SERVICE.DESCRIPTION}`
-    },
-    {
-      label: t('Service update', { ns: 'administration' }),
-      value: '6',
-      subject: 'Changed "{SERVICE.NAME}" service status to {EVENT.UPDATE.SEVERITY} in {EVENT.AGE}',
-      message: `Changed "{SERVICE.NAME}" service status to {EVENT.UPDATE.SEVERITY} at {EVENT.UPDATE.DATE} {EVENT.UPDATE.TIME}.
+      },
+      {
+        label: t('Service update', { ns: 'administration' }),
+        value: '6',
+        subject:
+          'Changed "{SERVICE.NAME}" service status to {EVENT.UPDATE.SEVERITY} in {EVENT.AGE}',
+        message: `Changed "{SERVICE.NAME}" service status to {EVENT.UPDATE.SEVERITY} at {EVENT.UPDATE.DATE} {EVENT.UPDATE.TIME}.
 Current problem age is {EVENT.AGE}.
 Service description: {SERVICE.DESCRIPTION}
 
 {SERVICE.ROOTCAUSE}`
-    },
-    {
-      label: t('Discovery', { ns: 'administration' }),
-      value: '7',
-      subject: 'Discovery: {DISCOVERY.DEVICE.STATUS} {DISCOVERY.DEVICE.IPADDRESS}',
-      message: `Discovery rule: {DISCOVERY.RULE.NAME}
+      },
+      {
+        label: t('Discovery', { ns: 'administration' }),
+        value: '7',
+        subject: 'Discovery: {DISCOVERY.DEVICE.STATUS} {DISCOVERY.DEVICE.IPADDRESS}',
+        message: `Discovery rule: {DISCOVERY.RULE.NAME}
 
 Device IP: {DISCOVERY.DEVICE.IPADDRESS}
 Device DNS: {DISCOVERY.DEVICE.DNS}
@@ -166,36 +168,44 @@ Device service name: {DISCOVERY.SERVICE.NAME}
 Device service port: {DISCOVERY.SERVICE.PORT}
 Device service status: {DISCOVERY.SERVICE.STATUS}
 Device service uptime: {DISCOVERY.SERVICE.UPTIME}`
-    },
-    {
-      label: t('Autoregistration', { ns: 'administration' }),
-      value: '8',
-      subject: '',
-      message: ''
-    },
-    {
-      label: t('Internal problem', { ns: 'administration' }),
-      value: '9',
-      subject: '',
-      message: ''
-    },
-    {
-      label: t('Internal problem recovery', { ns: 'administration' }),
-      value: '10',
-      subject: '',
-      message: ''
-    }
-  ];
+      },
+      {
+        label: t('Autoregistration', { ns: 'administration' }),
+        value: '8',
+        subject: '',
+        message: ''
+      },
+      {
+        label: t('Internal problem', { ns: 'administration' }),
+        value: '9',
+        subject: '',
+        message: ''
+      },
+      {
+        label: t('Internal problem recovery', { ns: 'administration' }),
+        value: '10',
+        subject: '',
+        message: ''
+      }
+    ],
+    []
+  );
 
   useEffect(() => {
     const updatedData = [...data];
     setValue('message_templates', updatedData);
   }, [data]);
 
-  const filteredOptions = useMemo(
-    () => MESSAGE_TYPE_OPTIONS.filter((item) => !data.some((d) => d.type === item.value)),
-    [MESSAGE_TYPE_OPTIONS, data]
-  );
+  const filteredOptions = useMemo(() => {
+    const editingType = editingIndex !== null ? data[editingIndex].type : null;
+    return MESSAGE_TYPE_OPTIONS.filter((item) => {
+      return item.value === editingType || !data.some((d) => d.type === item.value);
+    });
+  }, [MESSAGE_TYPE_OPTIONS, data, editingIndex]);
+
+  const defaultValues = useMemo(() => {
+    return editingIndex !== null ? data[editingIndex] : null;
+  }, [editingIndex, data]);
 
   return (
     <Flex vertical gap={'large'}>
@@ -220,7 +230,7 @@ Device service uptime: {DISCOVERY.SERVICE.UPTIME}`
         footer={null}
         onCancel={closeAddModal}>
         <TemplateForm
-          defaultValues={editingIndex !== null ? data[editingIndex] : null}
+          defaultValues={defaultValues}
           readOnly={false}
           onSubmit={handleSubmit}
           onCancel={closeAddModal}

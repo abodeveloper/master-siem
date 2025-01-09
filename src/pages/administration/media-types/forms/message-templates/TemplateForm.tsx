@@ -54,7 +54,7 @@ const TemplateForm: React.FC<Props> = ({
   } = methods;
 
   const handleReset = () => {
-    reset({});
+    reset();
   };
 
   const onSubmitHandler: SubmitHandler<any> = (values) => {
@@ -64,13 +64,19 @@ const TemplateForm: React.FC<Props> = ({
 
   useEffect(() => {
     const type = watch('type');
-    const template = MESSAGE_TYPE_OPTIONS.find((item) => item.value === type);
-    setValue('subject', get(template, 'subject'));
-    setValue('message', get(template, 'message'));
+    const template = MESSAGE_TYPE_OPTIONS.find((item) => item.value == type);
+    if (template) {
+      setValue('subject', get(template, 'subject'));
+      setValue('message', get(template, 'message'));
+    }
   }, [watch('type')]);
 
   useEffect(() => {
-    reset(defaultValues);
+    if (defaultValues == null) {
+      reset({ type: '', subject: '', message: '' });
+    } else {
+      reset(defaultValues);
+    }
   }, [defaultValues]);
 
   return (
