@@ -19,7 +19,7 @@ const HostByStatus = () => {
       title={t('Availability of host interface', { ns: 'monitoring' })}
       icon={<RiPieChartLine className="icon" />}
       loading={isLoading}>
-      <PieChart data={chartData} type="nightigale" sizeType="full" />
+      <PieChart data={chartData} type="basic" sizeType="full" />
     </CardWrapper>
   );
 };

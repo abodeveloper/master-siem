@@ -13,15 +13,15 @@ const prepareData = (data: any[], t: (key: string) => string) => {
   const output = [
     {
       name: t('Unknown'),
-      count: getCount('unknown', data) + 3
+      count: getCount('unknown', data) 
     },
     {
       name: t('Unavailable'),
-      count: getCount('unavailable', data) + 7
+      count: getCount('unavailable', data) 
     },
     {
       name: t('Available'),
-      count: getCount('available', data) + 9
+      count: getCount('available', data) 
     }
   ];
 
