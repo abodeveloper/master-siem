@@ -442,6 +442,7 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
       {
         title: t('Web', { ns: 'monitoring' }),
         dataIndex: 'httpTests',
+        width: 100,
         render: (httpTests, item) => {
           return (
             <>

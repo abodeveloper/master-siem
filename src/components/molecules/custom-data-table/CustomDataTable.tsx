@@ -36,35 +36,38 @@ const CustomDataTable: React.FC<CustomDataTableProps> = ({
   }, [loading, dataSource]);
 
   const handleTableChange: TableProps['onChange'] = (pagination, filters, sorter) => {
-    setSearchParams((params) => {
-      params.set('page', String(get(pagination, 'current', '')));
-      params.set('limit', String(get(pagination, 'pageSize', '')));
+    setSearchParams(
+      (params) => {
+        params.set('page', String(get(pagination, 'current', '')));
+        params.set('limit', String(get(pagination, 'pageSize', '')));
 
-      if (sorter && (Array.isArray(sorter) || sorter.field)) {
-        if (Array.isArray(sorter)) {
-          const sortFields = sorter.filter((s) => s.order !== undefined).map((s) => s.field);
-          const sortOrders = sorter
-            .filter((s) => s.order !== undefined)
-            .map((s) => (s.order === 'ascend' ? 'ASC' : 'DESC'));
-          if (sortFields.length > 0 && sortOrders.length > 0) {
-            params.set('sortfield', JSON.stringify(sortFields));
-            params.set('sortorder', JSON.stringify(sortOrders));
+        if (sorter && (Array.isArray(sorter) || sorter.field)) {
+          if (Array.isArray(sorter)) {
+            const sortFields = sorter.filter((s) => s.order !== undefined).map((s) => s.field);
+            const sortOrders = sorter
+              .filter((s) => s.order !== undefined)
+              .map((s) => (s.order === 'ascend' ? 'ASC' : 'DESC'));
+            if (sortFields.length > 0 && sortOrders.length > 0) {
+              params.set('sortfield', JSON.stringify(sortFields));
+              params.set('sortorder', JSON.stringify(sortOrders));
+            } else {
+              params.delete('sortfield');
+              params.delete('sortorder');
+            }
+          } else if (sorter.order !== undefined) {
+            const sortField = [sorter.field];
+            const sortOrder = [sorter.order === 'ascend' ? 'ASC' : 'DESC'];
+            params.set('sortfield', JSON.stringify(sortField));
+            params.set('sortorder', JSON.stringify(sortOrder));
           } else {
             params.delete('sortfield');
             params.delete('sortorder');
           }
-        } else if (sorter.order !== undefined) {
-          const sortField = [sorter.field];
-          const sortOrder = [sorter.order === 'ascend' ? 'ASC' : 'DESC'];
-          params.set('sortfield', JSON.stringify(sortField));
-          params.set('sortorder', JSON.stringify(sortOrder));
-        } else {
-          params.delete('sortfield');
-          params.delete('sortorder');
         }
-      }
-      return params;
-    }, {replace: true});
+        return params;
+      },
+      { replace: true }
+    );
   };
 
   const onSelectChange = (newSelectedRowKeys: React.Key[]) => {
@@ -92,7 +95,7 @@ const CustomDataTable: React.FC<CustomDataTableProps> = ({
           columns={columns}
           rowKey={rowKey}
           style={{ maxWidth: '100%' }}
-          scroll={{ x: true }}
+          scroll={{ x: 'max-content', y: footerElements ? '41vh' : '52vh' }}
           dataSource={tableData}
           bordered
           size={size}
