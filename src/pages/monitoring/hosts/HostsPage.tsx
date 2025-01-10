@@ -97,7 +97,7 @@ const HostsPage = () => {
   }, [storedFilters]);
 
   const defaultFilters = {
-    output: 'extend',
+    output: ['host', 'name', 'hostid', 'status'],
     selectInterfaces: 'extend',
     selectTags: 'extend',
     selectInheritedTags: 'extend',

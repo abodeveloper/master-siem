@@ -103,8 +103,8 @@ const ItemValuesPage = () => {
     ['item-data', id],
     () =>
       ApiService.AnyRequest('item.get', {
-        output: 'extend',
-        selectHosts: 'extend',
+        selectHosts: ['name', 'hostid'],
+        output: ['name', 'value_type'],
         itemids: id
       }),
     {
@@ -115,6 +115,7 @@ const ItemValuesPage = () => {
   const defaultFilters = !isEmpty(itemData)
     ? {
         output: 'extend',
+
         itemids: get(itemData[0], 'itemid'),
         history: get(itemData[0], 'value_type'),
         // filters
