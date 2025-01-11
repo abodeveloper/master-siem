@@ -1,15 +1,15 @@
 import { Col, Flex, Form, Row } from 'antd';
 import { HostGroupMethods, HostMethods } from 'api/Methods';
+import CustomButton from 'components/atoms/custom-button/CustomButton';
 import CustomCheckboxGroup from 'components/form-elements/custom-checkbox-group/CustomCheckboxGroup';
 import CustomInput from 'components/form-elements/custom-input/CustomInput';
 import CustomRadioButtons from 'components/form-elements/custom-radio-buttons/CustomRadioButtons';
 import CustomSelect from 'components/form-elements/custom-select/CustomSelect';
 import useOptions from 'hooks/api/useOptions';
 import useSeverity from 'hooks/options/useSeverity';
+import React from 'react';
 import { Controller, useFieldArray, useFormContext } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import React from 'react';
-import CustomButton from 'components/atoms/custom-button/CustomButton';
 
 const FilterForm = () => {
   const { t } = useTranslation();
@@ -17,14 +17,15 @@ const FilterForm = () => {
     control,
     formState: { errors }
   } = useFormContext();
+
   const { options: hostGroupsOptions } = useOptions({
     method: HostGroupMethods.hostGroupGet,
-    params: {},
+    params: { output: ['name', 'groupid'] },
     options: { label: 'name', value: 'groupid' }
   });
   const { options: hostsOptions } = useOptions({
     method: HostMethods.hostGet,
-    params: {},
+    params: { output: ['name', 'hostid'] },
     options: { label: 'name', value: 'hostid' }
   });
   const SEVERITY_OPTIONS = useSeverity();

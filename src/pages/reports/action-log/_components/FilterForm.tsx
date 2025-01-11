@@ -14,7 +14,7 @@ const FilterForm = () => {
 
   const { options: usersOptions } = useOptions({
     method: UserMethods.userGet,
-    params: {},
+    params: { output: ['username', 'userid'] },
     options: { label: 'username', value: 'userid' }
   });
 

@@ -80,7 +80,15 @@ const MaintenancePage = () => {
   }, [storedFilters]);
 
   const defaultFilters = {
-    output: 'extend',
+    output: [
+      'name',
+      'maintenanceid',
+      'maintenance_type',
+      'active_since',
+      'active_till',
+      'status',
+      'description'
+    ],
     selectTimeperiods: 'extend',
 
     //filters

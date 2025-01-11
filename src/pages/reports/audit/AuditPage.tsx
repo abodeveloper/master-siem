@@ -98,7 +98,18 @@ const AuditPage = () => {
   }, [storedFilters]);
 
   const defaultFilters = {
-    output: 'extend',
+    output: [
+      'clock',
+      'username',
+      'ip',
+      'resourcetype',
+      'resourcename',
+      'resourceid',
+      'userid',
+      'action',
+      'recordsetid',
+      'details'
+    ],
 
     // filters
     ...(get(storedFilters, 'time_from') && {

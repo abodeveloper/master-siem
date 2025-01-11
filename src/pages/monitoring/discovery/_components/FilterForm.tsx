@@ -13,7 +13,7 @@ const FilterForm = () => {
 
   const { options: dRulesOptions } = useOptions({
     method: 'drule.get',
-    params: {},
+    params: { output: ['name', 'druleid'] },
     options: { label: 'name', value: 'druleid' }
   });
 

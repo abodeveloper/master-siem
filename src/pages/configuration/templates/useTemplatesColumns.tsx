@@ -1,5 +1,5 @@
 import { Tag, type TableProps } from 'antd';
-import { get, isEmpty } from 'lodash';
+import { get } from 'lodash';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
@@ -42,13 +42,13 @@ export const useTemplatesColumns = ({ defaultFilters }: Record<string, any>): Co
         render: (items, item) => {
           return (
             <>
-              {!isEmpty(items) ? (
+              {items > 0 ? (
                 <Link
                   to={{
-                    pathname: '/monitoring/hosts',
+                    pathname: '/configuration/hosts',
                     search: `?templateids=${JSON.stringify([item.templateid])}`
                   }}>
-                  {t('Hosts', { ns: 'configuration' })} {items?.length}
+                  {t('Hosts', { ns: 'configuration' })} {items}
                 </Link>
               ) : (
                 <span>{t('Hosts', { ns: 'configuration' })}</span>
@@ -63,13 +63,13 @@ export const useTemplatesColumns = ({ defaultFilters }: Record<string, any>): Co
         render: (items, item) => {
           return (
             <>
-              {!isEmpty(items) ? (
+              {items > 0 ? (
                 <Link
                   to={{
                     pathname: '/configuration/templates/items',
                     search: `?templateids=${JSON.stringify([item.templateid])}`
                   }}>
-                  {t('Items', { ns: 'configuration' })} {items?.length}
+                  {t('Items', { ns: 'configuration' })} {items}
                 </Link>
               ) : (
                 <span>{t('Items', { ns: 'configuration' })}</span>
@@ -84,13 +84,13 @@ export const useTemplatesColumns = ({ defaultFilters }: Record<string, any>): Co
         render: (items, item) => {
           return (
             <>
-              {!isEmpty(items) ? (
+              {items > 0 ? (
                 <Link
                   to={{
                     pathname: '/configuration/templates/triggers',
                     search: `?templateids=${JSON.stringify([item.templateid])}`
                   }}>
-                  {t('Triggers', { ns: 'configuration' })} {items?.length}
+                  {t('Triggers', { ns: 'configuration' })} {items}
                 </Link>
               ) : (
                 <span>{t('Triggers', { ns: 'configuration' })}</span>
@@ -105,13 +105,13 @@ export const useTemplatesColumns = ({ defaultFilters }: Record<string, any>): Co
         render: (items, item) => {
           return (
             <>
-              {!isEmpty(items) ? (
+              {items > 0 ? (
                 <Link
                   to={{
                     pathname: '/configuration/templates/graphs',
                     search: `?templateids=${JSON.stringify([item.templateid])}`
                   }}>
-                  {t('Graphs', { ns: 'configuration' })} {items?.length}
+                  {t('Graphs', { ns: 'configuration' })} {items}
                 </Link>
               ) : (
                 <span>{t('Graphs', { ns: 'configuration' })}</span>
@@ -126,13 +126,13 @@ export const useTemplatesColumns = ({ defaultFilters }: Record<string, any>): Co
         render: (items, item) => {
           return (
             <>
-              {!isEmpty(items) ? (
+              {items > 0 ? (
                 <Link
                   to={{
                     pathname: '/configuration/templates/discovery-rules',
                     search: `?templateids=${JSON.stringify([item.templateid])}`
                   }}>
-                  {t('Discovery', { ns: 'configuration' })} {items?.length}
+                  {t('Discovery', { ns: 'configuration' })} {items}
                 </Link>
               ) : (
                 <span>{t('Discovery', { ns: 'configuration' })}</span>
@@ -147,13 +147,13 @@ export const useTemplatesColumns = ({ defaultFilters }: Record<string, any>): Co
         render: (items, item) => {
           return (
             <>
-              {!isEmpty(items) ? (
+              {items > 0 ? (
                 <Link
                   to={{
                     pathname: '/configuration/templates/web-scenarios',
                     search: `?templateids=${JSON.stringify([item.templateid])}`
                   }}>
-                  {t('Web', { ns: 'configuration' })} {items?.length}
+                  {t('Web', { ns: 'configuration' })} {items}
                 </Link>
               ) : (
                 <span>{t('Web', { ns: 'configuration' })}</span>

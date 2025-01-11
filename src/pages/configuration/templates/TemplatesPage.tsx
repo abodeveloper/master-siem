@@ -83,16 +83,16 @@ const TemplatesPage = () => {
   }, [storedFilters]);
 
   const defaultFilters = {
-    output: 'extend',
-    selectHosts: 'extend',
-    selectItems: 'extend',
+    output: ['name', 'templateid'],
+    selectHosts: 'count',
+    selectItems: 'count',
     selectTags: 'extend',
     selectInheritedTags: 'extend',
-    selectTriggers: 'extend',
-    selectGraphs: 'extend',
-    selectDashboards: 'extend',
-    selectDiscoveries: 'extend',
-    selectHttpTests: 'extend',
+    selectTriggers: 'count',
+    selectGraphs: 'count',
+    selectDashboards: 'count',
+    selectDiscoveries: 'count',
+    selectHttpTests: 'count',
 
     //filters
 

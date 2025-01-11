@@ -7,9 +7,9 @@ import CustomRadioButtons from 'components/form-elements/custom-radio-buttons/Cu
 import CustomSelect from 'components/form-elements/custom-select/CustomSelect';
 import useOptions from 'hooks/api/useOptions';
 import useSeverity from 'hooks/options/useSeverity';
+import React from 'react';
 import { Controller, useFieldArray, useFormContext } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import React from 'react';
 
 const FilterForm = () => {
   const { t } = useTranslation();
@@ -17,15 +17,16 @@ const FilterForm = () => {
     control,
     formState: { errors }
   } = useFormContext();
+
   const { options: hostGroupsOptions } = useOptions({
     method: HostGroupMethods.hostGroupGet,
-    params: {},
+    params: { output: ['name', 'groupid'] },
     options: { label: 'name', value: 'groupid' }
   });
 
   const { options: templatesOptions } = useOptions({
     method: TemplateMethods.templateGet,
-    params: {},
+    params: { output: ['name', 'templateid'] },
     options: { label: 'name', value: 'templateid' }
   });
 

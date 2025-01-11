@@ -16,7 +16,7 @@ const FilterForm = () => {
 
   const { options: hostGroupsOptions } = useOptions({
     method: HostGroupMethods.hostGroupGet,
-    params: {},
+    params: { output: ['name', 'groupid'] },
     options: { label: 'name', value: 'groupid' }
   });
 

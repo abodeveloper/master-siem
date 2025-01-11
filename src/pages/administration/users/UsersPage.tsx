@@ -84,6 +84,17 @@ const UsersPage = () => {
   }, [storedFilters]);
 
   const defaultFilters = {
+    // output: [
+    //   'username',
+    //   'userid',
+    //   'name',
+    //   'surname',
+    //   'role',
+    //   'can_login',
+    //   'gui_access',
+    //   'debug_mode',
+    //   'users_status'
+    // ],
     output: 'extend',
     selectRole: 'extend',
     selectUsrgrps: 'extend',

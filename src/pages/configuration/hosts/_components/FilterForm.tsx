@@ -19,13 +19,13 @@ const FilterForm = () => {
   } = useFormContext();
   const { options: hostGroupsOptions } = useOptions({
     method: HostGroupMethods.hostGroupGet,
-    params: {},
+    params: { output: ['name', 'groupid'] },
     options: { label: 'name', value: 'groupid' }
   });
 
   const { options: templatesOptions } = useOptions({
     method: TemplateMethods.templateGet,
-    params: {},
+    params: { output: ['name', 'templateid'] },
     options: { label: 'name', value: 'templateid' }
   });
 
@@ -80,7 +80,7 @@ const FilterForm = () => {
                 options={[
                   {
                     label: t('Any', { ns: 'monitoring' }),
-                    value: -1
+                    value: '-1'
                   },
                   {
                     label: t('Enabled', { ns: 'monitoring' }),

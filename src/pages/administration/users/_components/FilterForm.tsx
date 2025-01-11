@@ -15,13 +15,13 @@ const FilterForm = () => {
 
   const { options: userRoleOptions } = useOptions({
     method: UserRoleMethods.userRoleGet,
-    params: {},
+    params: { output: ['name', 'roleid'] },
     options: { label: 'name', value: 'roleid' }
   });
 
   const { options: userGroupOptions } = useOptions({
     method: UserGroupMethods.userGroupGet,
-    params: {},
+    params: { output: ['name', 'usrgrpid'] },
     options: { label: 'name', value: 'usrgrpid' }
   });
 

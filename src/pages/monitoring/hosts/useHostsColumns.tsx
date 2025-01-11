@@ -29,6 +29,14 @@ type ColumnsType = TableProps['columns'];
 export const useHostsColumns = ({ defaultFilters }: Record<string, any>): ColumnsType => {
   const { t } = useTranslation();
 
+  const { data: auditLogData } = useOptions({
+    method: 'auditlog.get',
+    params: {
+      output: ['action', 'resourceid', 'username', 'clock'],
+      filter: { resourcetype: '4', action: [0, 1] }
+    }
+  });
+
   return useMemo(
     () => [
       {
@@ -466,9 +474,57 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
             </>
           );
         }
+      },
+      {
+        title: t('Created', { ns: 'monitoring' }),
+        dataIndex: 'hostid',
+        render: (hostid) => {
+          const log = auditLogData.find((item) => item.resourceid == hostid && item.action == 0);
+
+          const clock = get(log, 'clock', 0);
+
+          if (clock > 0) {
+            return (
+              <Flex gap={'middle'} vertical>
+                <Typography.Text>
+                  <Tag bordered={false} color="success">
+                    {get(log, 'username')}
+                  </Tag>
+                </Typography.Text>
+                <Typography.Text>{formatDateTime(clock)}</Typography.Text>
+              </Flex>
+            );
+          } else {
+            return null;
+          }
+        }
+      },
+      {
+        title: t('Updated', { ns: 'monitoring' }),
+        dataIndex: 'hostid',
+        render: (hostid) => {
+          const log = auditLogData.find((item) => item.resourceid == hostid && item.action == 1);
+
+          const clock = get(log, 'clock', 0);
+
+          if (clock > 0) {
+            return (
+              <Flex gap={'middle'} vertical>
+                <Typography.Text>
+                  <Tag bordered={false} color="processing">
+                    {get(log, 'username')}
+                  </Tag>
+                </Typography.Text>
+                <Typography.Text>{formatDateTime(clock)}</Typography.Text>
+              </Flex>
+            );
+          } else {
+            return null;
+          }
+        }
       }
     ],
-    [defaultFilters]
+    [defaultFilters, auditLogData]
   );
 };
 
@@ -506,6 +562,7 @@ const SeverityButton = ({
 import { Modal } from 'antd';
 import CustomButton from 'components/atoms/custom-button/CustomButton';
 import useFilterStore from 'store/useFilterStore';
+import { formatDateTime } from 'utils/time-formatter';
 
 const ScriptComponent = ({ hostid, name }: { hostid: string; name: string }) => {
   const { t } = useTranslation();

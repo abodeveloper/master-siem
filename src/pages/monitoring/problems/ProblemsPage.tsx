@@ -87,8 +87,8 @@ const ProblemsPage = () => {
   }, [storedFilters]);
 
   const defaultFilters = {
-    output: 'extend',
-    selectHosts: 'extend',
+    output: ['clock', 'severity', 'name'],
+    selectHosts: ['name', 'hostid'],
     selectTags: 'extend',
     selectTriggers: 'extend',
     selectItems: 'extend',

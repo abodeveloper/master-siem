@@ -30,7 +30,7 @@ const MapForm: React.FC<Props> = ({ readOnly }) => {
 
   const { options: usersOptions } = useOptions({
     method: UserMethods.userGet,
-    params: {},
+    params: { output: ['name', 'userid'] },
     options: { label: 'name', value: 'userid' }
   });
 

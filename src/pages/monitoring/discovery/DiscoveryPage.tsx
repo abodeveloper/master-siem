@@ -73,7 +73,7 @@ const DiscoveryPage = () => {
   }, [storedFilters]);
 
   const defaultFilters = {
-    output: 'extend',
+    output: ['ip', 'status', 'lastdown', 'lastup'],
     selectTags: 'extend',
     selectHosts: 'extend',
     selectDRules: 'extend',

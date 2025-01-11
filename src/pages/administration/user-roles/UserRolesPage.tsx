@@ -76,7 +76,7 @@ const UserRolesPage = () => {
   }, [storedFilters]);
 
   const defaultFilters = {
-    output: 'extend',
+    output: ['name', 'roleid'],
     selectRules: 'extend',
     selectUsers: 'extend',
 
@@ -163,8 +163,7 @@ const UserRolesPage = () => {
               onClose={() => setFilterOpen(false)}
               loading={isLoading}
               disabled={isLoading || isRefetching}
-              DEFAULT_FILTER_FORM_VALUES={DEFAULT_FILTER_FORM_VALUES}
-              width={600}>
+              DEFAULT_FILTER_FORM_VALUES={DEFAULT_FILTER_FORM_VALUES}>
               <FilterForm />
             </CustomFilterDrawer>
           </FormProvider>

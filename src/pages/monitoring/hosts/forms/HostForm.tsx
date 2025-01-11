@@ -33,13 +33,13 @@ const HostForm: React.FC<Props> = ({ readOnly }) => {
 
   const { options: hostGroupsOptions } = useOptions({
     method: HostGroupMethods.hostGroupGet,
-    params: {},
+    params: { output: ['name', 'groupid'] },
     options: { label: 'name', value: 'groupid' }
   });
 
   const { options: templatesOptions } = useOptions({
     method: TemplateMethods.templateGet,
-    params: {},
+    params: { output: ['name', 'templateid'] },
     options: { label: 'name', value: 'templateid' }
   });
 
@@ -582,7 +582,7 @@ const HostForm: React.FC<Props> = ({ readOnly }) => {
                                                   />
                                                 </Form.Item>
                                               </Col>
-                                              
+
                                               {watch(`interfaces.${index}.details.securitylevel`) ==
                                                 1 && (
                                                 <>

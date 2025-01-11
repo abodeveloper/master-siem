@@ -20,8 +20,7 @@ export const useScheduledReportsColumns = ({
 
   const { data: userData } = useOptions({
     method: UserMethods.userGet,
-    params: {},
-    options: { label: 'username', value: 'userid' }
+    params: {}
   });
 
   return useMemo(

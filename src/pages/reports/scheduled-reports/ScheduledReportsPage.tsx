@@ -78,7 +78,7 @@ const ScheduledReportsPage = () => {
   }, [storedFilters]);
 
   const defaultFilters = {
-    output: 'extend',
+    output: ['name', 'userid', 'period', 'cycle', 'lastsent', 'status', 'info'],
     selectUserGroups: 'extend',
 
     //filters

@@ -76,7 +76,7 @@ const CustomDashboardPage = () => {
   }, [storedFilters]);
 
   const defaultFilters = {
-    output: 'extend',
+    output: ['name', 'dashboardid'],
 
     search: {
       ...(get(FILTER_FIELDS, 'name') && {

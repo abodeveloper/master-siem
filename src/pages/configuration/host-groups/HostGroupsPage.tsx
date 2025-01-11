@@ -76,7 +76,7 @@ const HostGroupsPage = () => {
   }, [storedFilters]);
 
   const defaultFilters = {
-    output: 'extend',
+    output: ['name', 'groupid'],
     selectHosts: ['name', 'hostid'],
     selectTemplates: ['name', 'templateid'],
 

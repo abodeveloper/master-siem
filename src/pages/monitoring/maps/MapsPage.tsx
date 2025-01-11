@@ -77,7 +77,7 @@ const MapsPage = () => {
   }, [storedFilters]);
 
   const defaultFilters = {
-    output: 'extend',
+    output: ['name', 'width', 'height'],
 
     //filters
 

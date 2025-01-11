@@ -14,17 +14,6 @@ const FilterForm = () => {
   return (
     <Row gutter={[16, 16]}>
       <Col span={24}>
-        <Form.Item label={t('Name', { ns: 'reports' })} required={false}>
-          <Controller
-            name="name"
-            control={control}
-            render={({ field }) => (
-              <CustomInput {...field} placeholder={t('Name', { ns: 'reports' })} />
-            )}
-          />
-        </Form.Item>
-      </Col>
-      <Col span={24}>
         <Form.Item label={t('Status', { ns: 'reports' })} required={false}>
           <Controller
             name="status"
@@ -47,6 +36,17 @@ const FilterForm = () => {
                   }
                 ]}
               />
+            )}
+          />
+        </Form.Item>
+      </Col>
+      <Col span={24}>
+        <Form.Item label={t('Name', { ns: 'reports' })} required={false}>
+          <Controller
+            name="name"
+            control={control}
+            render={({ field }) => (
+              <CustomInput {...field} placeholder={t('Name', { ns: 'reports' })} />
             )}
           />
         </Form.Item>

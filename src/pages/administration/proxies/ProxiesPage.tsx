@@ -78,7 +78,16 @@ const ProxiesPage = () => {
   }, [storedFilters]);
 
   const defaultFilters = {
-    output: 'extend',
+    output: [
+      'host',
+      'proxyid',
+      'status',
+      'tls_accept',
+      'tls_connect',
+      'status',
+      'auto_compress',
+      'lastaccess'
+    ],
     selectItems: 'extend',
     selectHosts: 'extend',
 

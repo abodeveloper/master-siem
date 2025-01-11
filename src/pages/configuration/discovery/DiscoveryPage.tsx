@@ -78,7 +78,7 @@ const DiscoveryPage = () => {
   }, [storedFilters]);
 
   const defaultFilters = {
-    output: 'extend',
+    output: ['name', 'druleid', 'iprange', 'delay', 'status'],
     selectDChecks: 'extend',
 
     //filters

@@ -16,12 +16,12 @@ const FilterForm = () => {
 
   const { options: hostGroupsOptions } = useOptions({
     method: HostGroupMethods.hostGroupGet,
-    params: {},
+    params: { output: ['name', 'groupid'] },
     options: { label: 'name', value: 'groupid' }
   });
   const { options: hostsOptions } = useOptions({
     method: HostMethods.hostGet,
-    params: {},
+    params: { output: ['name', 'hostid'] },
     options: { label: 'name', value: 'hostid' }
   });
   const SEVERITY_OPTIONS = useSeverity();

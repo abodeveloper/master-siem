@@ -96,7 +96,7 @@ const HostsPage = () => {
   }, [storedFilters]);
 
   const defaultFilters = {
-    output: 'extend',
+    output: ['name', 'host', 'status', 'tls_accept', 'tls_connect'],
     selectInterfaces: 'extend',
     selectItems: 'count',
     selectTags: 'extend',

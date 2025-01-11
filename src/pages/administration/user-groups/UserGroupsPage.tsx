@@ -78,7 +78,7 @@ const UserGroupsPage = () => {
   }, [storedFilters]);
 
   const defaultFilters = {
-    output: 'extend',
+    output: ['name', 'usrgrpid', 'debug_mode', 'gui_access', 'users_status'],
     selectTagFilters: 'extend',
     selectUsers: 'extend',
     selectRights: 'extend',

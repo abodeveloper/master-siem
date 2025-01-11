@@ -257,7 +257,9 @@ const ItemValuesPage = () => {
                 ]}
                 timeInterval={String(get(storedFilters, 'time_interval'))}
               />
-              <FilterButton onClick={() => setFilterOpen(true)} />
+              {!(item_value_type === '0' || item_value_type === '3') && (
+                <FilterButton onClick={() => setFilterOpen(true)} />
+              )}
               <BackButton />
             </Flex>
           </Flex>

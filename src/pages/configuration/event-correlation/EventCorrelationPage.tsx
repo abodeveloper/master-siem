@@ -78,7 +78,7 @@ const EventCorrelationPage = () => {
   }, [storedFilters]);
 
   const defaultFilters = {
-    output: 'extend',
+    output: ['name', 'correlationid', 'status'],
     selectOperations: 'extend',
     selectFilter: 'extend',
 
