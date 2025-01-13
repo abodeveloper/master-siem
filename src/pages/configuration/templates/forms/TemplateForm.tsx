@@ -39,57 +39,69 @@ const TemplateForm: React.FC<Props> = ({ readOnly }) => {
   return (
     <>
       <Row gutter={[20, 20]}>
-        <Col span={6}>
-          <Form.Item
-            label={t('Template name', { ns: 'configuration' })}
-            {...getValidationStatus(errors, 'host')}
-            required={true}>
-            <Controller
-              name="host"
-              control={control}
-              render={({ field }) => <CustomInput {...field} disabled={readOnly} />}
-            />
-          </Form.Item>
+        <Col span={24}>
+          <Row gutter={[20, 20]}>
+            <Col span={12}>
+              <Form.Item
+                label={t('Template name', { ns: 'configuration' })}
+                {...getValidationStatus(errors, 'host')}
+                required={true}>
+                <Controller
+                  name="host"
+                  control={control}
+                  render={({ field }) => <CustomInput {...field} disabled={readOnly} />}
+                />
+              </Form.Item>
+            </Col>
+          </Row>
         </Col>
-        <Col span={6}>
-          <Form.Item
-            label={t('Templates', { ns: 'configuration' })}
-            {...getValidationStatus(errors, 'templates')}
-            required={false}>
-            <Controller
-              name="templates"
-              control={control}
-              render={({ field }) => (
-                <CustomSelect {...field} options={templatesOptions} mode="multiple" />
-              )}
-            />
-          </Form.Item>
+        <Col span={24}>
+          <Row gutter={[20, 20]}>
+            <Col span={6}>
+              <Form.Item
+                label={t('Templates', { ns: 'configuration' })}
+                {...getValidationStatus(errors, 'templates')}
+                required={false}>
+                <Controller
+                  name="templates"
+                  control={control}
+                  render={({ field }) => (
+                    <CustomSelect {...field} options={templatesOptions} mode="multiple" />
+                  )}
+                />
+              </Form.Item>
+            </Col>
+            <Col span={6}>
+              <Form.Item
+                label={t('Groups', { ns: 'configuration' })}
+                {...getValidationStatus(errors, 'groups')}
+                required={true}>
+                <Controller
+                  name="groups"
+                  control={control}
+                  render={({ field }) => (
+                    <CustomSelect {...field} options={hostGroupsOptions} mode="multiple" />
+                  )}
+                />
+              </Form.Item>
+            </Col>
+          </Row>
         </Col>
-        <Col span={6}>
-          <Form.Item
-            label={t('Groups', { ns: 'configuration' })}
-            {...getValidationStatus(errors, 'groups')}
-            required={true}>
-            <Controller
-              name="groups"
-              control={control}
-              render={({ field }) => (
-                <CustomSelect {...field} options={hostGroupsOptions} mode="multiple" />
-              )}
-            />
-          </Form.Item>
-        </Col>
-        <Col span={6}>
-          <Form.Item
-            label={t('Description', { ns: 'configuration' })}
-            {...getValidationStatus(errors, 'description')}
-            required={false}>
-            <Controller
-              name="description"
-              control={control}
-              render={({ field }) => <CustomTextarea {...field} disabled={readOnly} />}
-            />
-          </Form.Item>
+        <Col span={24}>
+          <Row gutter={[20, 20]}>
+            <Col span={12}>
+              <Form.Item
+                label={t('Description', { ns: 'configuration' })}
+                {...getValidationStatus(errors, 'description')}
+                required={false}>
+                <Controller
+                  name="description"
+                  control={control}
+                  render={({ field }) => <CustomTextarea {...field} disabled={readOnly} />}
+                />
+              </Form.Item>
+            </Col>
+          </Row>
         </Col>
       </Row>
     </>

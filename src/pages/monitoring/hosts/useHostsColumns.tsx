@@ -54,14 +54,16 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
           const items: MenuProps['items'] = [
             {
               key: '1',
-              // type: 'group',
-              label: 'HOST',
+              label: t('HOST'),
               children: [
-                // {
-                //   label: <NavLink to={''}>{t('Inventory', { ns: 'monitoring' })}</NavLink>,
-                //   key: '1-1',
-                //   disabled: true
-                // },
+                {
+                  label: (
+                    <NavLink to={`/inventory/hosts/${get(item, 'hostid')}`}>
+                      {t('Inventory', { ns: 'monitoring' })}
+                    </NavLink>
+                  ),
+                  key: '1-1'
+                },
                 {
                   label: (
                     <NavLink
@@ -140,7 +142,7 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
             {
               key: '2',
               type: 'group',
-              label: 'SCRIPTS',
+              label: t('SCRIPTS'),
               children: [
                 {
                   label: (

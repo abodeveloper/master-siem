@@ -2,6 +2,7 @@ import { type TableProps } from 'antd';
 import { get } from 'lodash';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 
 type ColumnsType = TableProps['columns'];
 
@@ -11,8 +12,21 @@ export const useHostInventoryColumns = ({ defaultFilters }: Record<string, any>)
   return useMemo(
     () => [
       {
-        title: t('Host', { ns: 'inventory' }),
-        dataIndex: 'name'
+        title: t('Host'),
+        dataIndex: 'name',
+        width: '10%',
+        render: (name, item) => {
+          return (
+            <>
+              <Link
+                to={{
+                  pathname: `/inventory/hosts/${get(item, 'hostid', '')}`
+                }}>
+                {name}
+              </Link>
+            </>
+          );
+        }
       },
       {
         title: t('Group', { ns: 'inventory' }),

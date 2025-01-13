@@ -62,6 +62,9 @@ const DiscoveryPage = lazy(() => import('pages/monitoring/discovery/DiscoveryPag
 
 const OverviewPage = lazy(() => import('pages/inventory/overview/OverviewPage'));
 const HostInventoryPage = lazy(() => import('pages/inventory/hosts/HostInventoryPage'));
+const HostInventoryDetailPage = lazy(
+  () => import('pages/inventory/hosts/detail/HostInventoryDetailPage')
+);
 
 // REPORTS pages
 
@@ -113,10 +116,14 @@ const TemplateGraphsConfigurationPage = lazy(
   () => import('pages/configuration/templates/template-detail/graphs/TemplateGraphsPage')
 );
 const TemplateDiscoveryRulesPage = lazy(
-  () => import('pages/configuration/templates/template-detail/discovery-rules/TemplateDiscoveryRulesPage')
+  () =>
+    import(
+      'pages/configuration/templates/template-detail/discovery-rules/TemplateDiscoveryRulesPage'
+    )
 );
 const TemplateWebScenariosPage = lazy(
-  () => import('pages/configuration/templates/template-detail/web-scenarios/TemplateWebScenariosPage')
+  () =>
+    import('pages/configuration/templates/template-detail/web-scenarios/TemplateWebScenariosPage')
 );
 
 // Backup
@@ -299,7 +306,6 @@ const Router = () => {
                   <Route path={`update/:id/`} element={<UpdateHostPage />} />
                   <Route path={`graphs/:id/`} element={<HostGraphsPage />} />
                   <Route path={`dashboards/:id/`} element={<HostDashboardPage />} />
-                  <Route path={`web-scenarios`} element={<MonitoringHostWebScenariosPage />} />
 
                   <Route path="web-scenarios">
                     <Route index element={<MonitoringHostWebScenariosPage />} />
@@ -313,7 +319,11 @@ const Router = () => {
               <Route path={'inventory'}>
                 <Route index element={<Navigate to="/inventory/overview" replace />} />
                 <Route path={'overview'} index element={<OverviewPage />} />
-                <Route path={'hosts'} element={<HostInventoryPage />} />
+
+                <Route path="hosts">
+                  <Route index element={<HostInventoryPage />} />
+                  <Route path={`:id/`} element={<HostInventoryDetailPage />} />
+                </Route>
               </Route>
 
               <Route path={'reports'}>
