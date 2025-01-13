@@ -102,7 +102,8 @@ const MapsPage = () => {
         data: get(response, 'data', {}),
         pagination: get(response, 'pagination', {})
       };
-    }
+    },
+    keepPreviousData: true
   });
 
   const methods = useForm<FilterFormData>({
