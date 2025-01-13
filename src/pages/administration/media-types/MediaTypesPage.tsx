@@ -79,8 +79,6 @@ const MediaTypesPage = () => {
 
   const defaultFilters = {
     output: 'extend',
-    selectItems: 'extend',
-    selectHosts: 'extend',
 
     //filters
 
