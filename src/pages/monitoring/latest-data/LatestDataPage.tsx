@@ -131,7 +131,7 @@ const LatestDataPage = () => {
   );
 
   const { data, isLoading, isError, isFetching, refetch, isRefetching, ...rest } = useQuery(
-    ['latest-data', { defaultFilters, hostids: hostidsData }],
+    ['latest-data', defaultFilters],
     () => ApiService.AnyRequest(ItemMethods.itemGetWithPagination, defaultFilters),
     {
       select: (response) => {
@@ -140,7 +140,7 @@ const LatestDataPage = () => {
           pagination: get(response, 'pagination', {})
         };
       },
-      enabled: !!!isEmpty(hostidsData) && !!storedFilters
+      enabled: !isEmpty(hostidsData) && !!storedFilters
     }
   );
 
@@ -177,7 +177,7 @@ const LatestDataPage = () => {
             rowKey={'itemid'}
             columns={DATA_COLUMNS}
             dataSource={get(data, 'data', [])}
-            loading={isLoading}
+            loading={isFetching}
             pagination={{
               current: defaultFilters.page,
               pageSize: defaultFilters.limit,

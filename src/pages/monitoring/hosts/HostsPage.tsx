@@ -174,7 +174,9 @@ const HostsPage = () => {
         pagination: get(response, 'pagination', {})
       };
     },
-    //keepPreviousData: true
+    
+    keepPreviousData: true,
+    refetchOnMount: false
   });
 
   const methods = useForm<FilterFormData>({
