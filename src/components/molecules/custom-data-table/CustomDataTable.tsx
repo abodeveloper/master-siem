@@ -123,7 +123,7 @@ const CustomDataTable: React.FC<CustomDataTableProps> = ({
         column.onCell ||
         (() => ({
           style: {
-            minWidth: '100px', // Boshqa ustunlar uchun minimal kenglik
+            minWidth: column.width ? column.width : '100px', // Boshqa ustunlar uchun minimal kenglik
             overflow: 'hidden',
             textOverflow: 'ellipsis'
           }

@@ -166,6 +166,7 @@ export const useCveColumns = ({ defaultFilters }: Record<string, any>): ColumnsT
       {
         title: t('Is exploit', { ns: 'monitoring' }),
         dataIndex: 'is_exploit',
+        width: 80,
         render: (value) => {
           switch (value) {
             case true:
@@ -191,7 +192,8 @@ export const useCveColumns = ({ defaultFilters }: Record<string, any>): ColumnsT
       },
       {
         title: t('Port', { ns: 'monitoring' }),
-        dataIndex: 'port'
+        dataIndex: 'port',
+        width: 60
       },
       {
         title: t('Solved', { ns: 'monitoring' }),
@@ -207,11 +209,17 @@ export const useCveColumns = ({ defaultFilters }: Record<string, any>): ColumnsT
       },
       {
         title: t('Created at', { ns: 'monitoring' }),
-        dataIndex: 'created_at'
+        dataIndex: 'created_at',
+        render: (value) => {
+          return <>{value?.slice(0, 16)}</>;
+        }
       },
       {
         title: t('Updated at', { ns: 'monitoring' }),
-        dataIndex: 'updated_at'
+        dataIndex: 'updated_at',
+        render: (value) => {
+          return <>{value?.slice(0, 16)}</>;
+        }
       },
       {
         title: t('Rescan', { ns: 'monitoring' }),
