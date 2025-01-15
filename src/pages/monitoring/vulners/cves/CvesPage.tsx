@@ -22,7 +22,6 @@ import {
   syncFiltersToSearchParams,
   syncSearchParamsToFilters
 } from 'utils/helper';
-import CveReport from './_components/CveReport';
 import FilterForm from './_components/FilterForm';
 import { useListBreadcrumbItems } from './breadcrumbs/useListBreadcrumbItems';
 import { useCveColumns } from './useCveColumns';
@@ -30,6 +29,7 @@ import { useCveColumns } from './useCveColumns';
 const StyledPage = styled.div``;
 
 type FilterFormData = {
+  solved?: string;
   level?: string;
   port?: string;
   hostname?: string;
@@ -53,6 +53,7 @@ const CvesPage = () => {
   const storedFilters = getFilters(PAGE_KEY);
 
   const DEFAULT_FILTER_FORM_VALUES = {
+    solved: '-1',
     level: '',
     port: '',
     hostname: '',
@@ -112,6 +113,11 @@ const CvesPage = () => {
         ? null
         : Number(get(storedFilters, 'time_till'))
     }),
+
+    ...(get(FILTER_FIELDS, 'solved') &&
+      get(FILTER_FIELDS, 'solved') != '-1' && {
+        solved: get(FILTER_FIELDS, 'solved')
+      }),
 
     ...(get(FILTER_FIELDS, 'level') && {
       level: get(FILTER_FIELDS, 'level')
@@ -175,7 +181,7 @@ const CvesPage = () => {
                 ]}
                 timeInterval={String(get(storedFilters, 'time_interval'))}
               />
-              <CveReport DATA_COLUMNS={DATA_COLUMNS} defaultFilters={defaultFilters} />
+              {/* <CveReport DATA_COLUMNS={DATA_COLUMNS} defaultFilters={defaultFilters} /> */}
               <FilterButton onClick={() => setFilterOpen(true)} />
             </Flex>
           </Flex>

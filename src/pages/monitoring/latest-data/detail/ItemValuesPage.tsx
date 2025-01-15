@@ -282,7 +282,7 @@ const ItemValuesPage = () => {
             )}
             <Tabs.TabPane tab={t('Values', { ns: 'monitoring' })} key="2">
               <CustomDataTable
-                rowKey={'clock'}
+                rowKey={(record, index) => `row-${index}-${record.ns}`}
                 columns={DATA_COLUMNS}
                 dataSource={get(data, 'data', [])}
                 loading={isLoading || isRefetching}

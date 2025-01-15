@@ -1,4 +1,5 @@
-import { Col, Flex, Row } from 'antd';
+import { RiCheckFill, RiCloseFill } from '@remixicon/react';
+import { Col, Row, Tag } from 'antd';
 import ApiService from 'api/ApiService';
 import CustomBreadCrumb from 'components/atoms/custom-breadcrumb/CustomBreadCrumb';
 import CustomDataTable from 'components/molecules/custom-data-table/CustomDataTable';
@@ -85,70 +86,46 @@ const VulnerHostDetailPage = () => {
         title: t('Name', { ns: 'monitoring' }),
         dataIndex: 'cve_id',
         width: '15%',
-        render: (value, item) => {
+        render: (value: string) => {
           return <>{value}</>;
         }
       },
       {
         title: t('Severity', { ns: 'monitoring' }),
         dataIndex: 'cvss',
-        render: (value) => {
+        render: (value: string | number) => {
           const CVES = Number(value);
-
-          const Box = ({ color }: { color: string }) => {
-            return <div style={{ padding: '4px', background: color }}></div>;
-          };
 
           switch (true) {
             case CVES == 0:
               return (
-                <Flex align="center" gap={'5px'}>
-                  <Box color="#8B909E" />
-                  <Box color="#8B909E" />
-                  <Box color="#8B909E" />
-                  <Box color="#8B909E" />
-                  <span style={{ marginLeft: '10px' }}>{t('None')}</span>
-                </Flex>
+                <Tag color="#9DC3E6">
+                  {t('None')} - {value}
+                </Tag>
               );
             case CVES > 0 && CVES <= 3.9:
               return (
-                <Flex align="center" gap={'5px'}>
-                  <Box color="#FF0038" />
-                  <Box color="#8B909E" />
-                  <Box color="#8B909E" />
-                  <Box color="#8B909E" />
-                  <span style={{ marginLeft: '10px' }}>{t('Low')}</span>
-                </Flex>
+                <Tag color="#FFFF66">
+                  {t('Low')} - {value}
+                </Tag>
               );
             case CVES > 3.9 && CVES <= 6.9:
               return (
-                <Flex align="center" gap={'5px'}>
-                  <Box color="#FF0038" />
-                  <Box color="#FF0038" />
-                  <Box color="#8B909E" />
-                  <Box color="#8B909E" />
-                  <span style={{ marginLeft: '10px' }}>{t('Medium')}</span>
-                </Flex>
+                <Tag color="#FEC002">
+                  {t('Medium')} - {value}
+                </Tag>
               );
             case CVES > 6.9 && CVES <= 8.9:
               return (
-                <Flex align="center" gap={'5px'}>
-                  <Box color="#FF0038" />
-                  <Box color="#FF0038" />
-                  <Box color="#FF0038" />
-                  <Box color="#8B909E" />
-                  <span style={{ marginLeft: '10px' }}>{t('High')}</span>
-                </Flex>
+                <Tag color="#FF6600">
+                  {t('High')} - {value}
+                </Tag>
               );
             case CVES > 8.9:
               return (
-                <Flex align="center" gap={'5px'}>
-                  <Box color="#FF0038" />
-                  <Box color="#FF0038" />
-                  <Box color="#FF0038" />
-                  <Box color="#FF0038" />
-                  <span style={{ marginLeft: '10px' }}>{t('Critical')}</span>
-                </Flex>
+                <Tag color="#FE0100">
+                  {t('Critical')} - {value}
+                </Tag>
               );
             default:
               return '';
@@ -156,18 +133,19 @@ const VulnerHostDetailPage = () => {
         }
       },
       {
-        title: t('CVSS', { ns: 'monitoring' }),
-        dataIndex: 'cvss'
-      },
-      {
         title: t('Type', { ns: 'monitoring' }),
         dataIndex: 'type'
       },
       {
-        title: t('Is Exploit', { ns: 'monitoring' }),
+        title: t('Is exploit', { ns: 'monitoring' }),
         dataIndex: 'is_exploit',
-        render: (value) => {
-          return <>{value == true ? 'true' : 'false'}</>;
+        render: (value: boolean) => {
+          switch (value) {
+            case true:
+              return <RiCheckFill color="green" size={20} />;
+            case false:
+              return <RiCloseFill color="red" size={20} />;
+          }
         }
       }
     ],
@@ -189,6 +167,8 @@ const VulnerHostDetailPage = () => {
             columns={DATA_COLUMNS}
             dataSource={DATA}
             loading={isLoading}
+            showNumbers={false}
+            showHeader={false}
           />
         </Col>
         <Col span={24} style={{ marginTop: '20px' }}>

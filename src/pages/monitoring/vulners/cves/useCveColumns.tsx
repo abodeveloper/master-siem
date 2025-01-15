@@ -1,7 +1,9 @@
-import { RiCheckFill, RiErrorWarningLine } from '@remixicon/react';
-import { Flex, type TableProps } from 'antd';
+import { RiCheckFill, RiCloseFill } from '@remixicon/react';
+import { Tag, type TableProps } from 'antd';
 import ApiService from 'api/ApiService';
 import CustomButton from 'components/atoms/custom-button/CustomButton';
+import CustomDataTable from 'components/molecules/custom-data-table/CustomDataTable';
+import CustomInfoModal from 'components/molecules/custom-info-modal/CustomInfoModal';
 import { get } from 'lodash';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -43,14 +45,74 @@ export const useCveColumns = ({ defaultFilters }: Record<string, any>): ColumnsT
         dataIndex: 'hostname',
         width: '10%',
         render: (hostname, item) => {
+          const data = get(item, 'cve_info', {});
+
+          const DATA = [
+            {
+              parameter: t('ID', { ns: 'monitoring' }),
+              value: <>{get(data, 'id')}</>
+            },
+            {
+              parameter: t('Name', { ns: 'monitoring' }),
+              value: <>{get(data, 'name')}</>
+            },
+            {
+              parameter: t('Description', { ns: 'monitoring' }),
+              value: <>{get(data, 'description')}</>
+            },
+            {
+              parameter: t('References', { ns: 'monitoring' }),
+              value: <>{get(data, 'references')}</>
+            },
+            {
+              parameter: t('Phase', { ns: 'monitoring' }),
+              value: <>{get(data, 'phase')}</>
+            },
+            {
+              parameter: t('Votes', { ns: 'monitoring' }),
+              value: <>{get(data, 'votes')}</>
+            },
+            {
+              parameter: t('Comments', { ns: 'monitoring' }),
+              value: <>{get(data, 'comments')}</>
+            },
+            {
+              parameter: t('Status', { ns: 'monitoring' }),
+              value: <>{get(data, 'status')}</>
+            }
+          ];
+
+          const DATA_COLUMNS = [
+            {
+              title: t('Parameter', { ns: 'monitoring' }),
+              dataIndex: 'parameter',
+              width: '10%'
+            },
+            {
+              title: t('Value', { ns: 'monitoring' }),
+              dataIndex: 'value'
+            }
+          ];
+
           return (
             <>
-              <Link
-                to={{
-                  pathname: `/monitoring/vulners/cves/${get(item, 'cve_id')}`
-                }}>
-                {get(item, 'cve_id')}
-              </Link>
+              {data ? (
+                <CustomInfoModal
+                  width={1200}
+                  trigger={
+                    <Tag color="processing" style={{ cursor: 'pointer' }}>
+                      {get(item, 'cve_id')}
+                    </Tag>
+                  }
+                  content={
+                    <>
+                      <CustomDataTable rowKey={'id'} columns={DATA_COLUMNS} dataSource={DATA} />
+                    </>
+                  }
+                />
+              ) : (
+                <Tag>{get(item, 'cve_id')}</Tag>
+              )}
             </>
           );
         }
@@ -61,60 +123,36 @@ export const useCveColumns = ({ defaultFilters }: Record<string, any>): ColumnsT
         render: (value) => {
           const CVES = Number(value);
 
-          const Box = ({ color }: { color: string }) => {
-            return <div style={{ padding: '4px', background: color }}></div>;
-          };
-
           switch (true) {
             case CVES == 0:
               return (
-                <Flex align="center" gap={'5px'}>
-                  <Box color="#8B909E" />
-                  <Box color="#8B909E" />
-                  <Box color="#8B909E" />
-                  <Box color="#8B909E" />
-                  <span style={{ marginLeft: '10px' }}>{t('None')}</span>
-                </Flex>
+                <Tag color="#9DC3E6">
+                  {t('None')} - {value}
+                </Tag>
               );
             case CVES > 0 && CVES <= 3.9:
               return (
-                <Flex align="center" gap={'5px'}>
-                  <Box color="#FF0038" />
-                  <Box color="#8B909E" />
-                  <Box color="#8B909E" />
-                  <Box color="#8B909E" />
-                  <span style={{ marginLeft: '10px' }}>{t('Low')}</span>
-                </Flex>
+                <Tag color="#FFFF66">
+                  {t('Low')} - {value}
+                </Tag>
               );
             case CVES > 3.9 && CVES <= 6.9:
               return (
-                <Flex align="center" gap={'5px'}>
-                  <Box color="#FF0038" />
-                  <Box color="#FF0038" />
-                  <Box color="#8B909E" />
-                  <Box color="#8B909E" />
-                  <span style={{ marginLeft: '10px' }}>{t('Medium')}</span>
-                </Flex>
+                <Tag color="#FEC002">
+                  {t('Medium')} - {value}
+                </Tag>
               );
             case CVES > 6.9 && CVES <= 8.9:
               return (
-                <Flex align="center" gap={'5px'}>
-                  <Box color="#FF0038" />
-                  <Box color="#FF0038" />
-                  <Box color="#FF0038" />
-                  <Box color="#8B909E" />
-                  <span style={{ marginLeft: '10px' }}>{t('High')}</span>
-                </Flex>
+                <Tag color="#FF6600">
+                  {t('High')} - {value}
+                </Tag>
               );
             case CVES > 8.9:
               return (
-                <Flex align="center" gap={'5px'}>
-                  <Box color="#FF0038" />
-                  <Box color="#FF0038" />
-                  <Box color="#FF0038" />
-                  <Box color="#FF0038" />
-                  <span style={{ marginLeft: '10px' }}>{t('Critical')}</span>
-                </Flex>
+                <Tag color="#FE0100">
+                  {t('Critical')} - {value}
+                </Tag>
               );
             default:
               return '';
@@ -122,30 +160,26 @@ export const useCveColumns = ({ defaultFilters }: Record<string, any>): ColumnsT
         }
       },
       {
-        title: t('CVSS', { ns: 'monitoring' }),
-        dataIndex: 'cvss'
-      },
-      {
         title: t('Type', { ns: 'monitoring' }),
         dataIndex: 'type'
       },
       {
-        title: t('Is Exploit', { ns: 'monitoring' }),
+        title: t('Is exploit', { ns: 'monitoring' }),
         dataIndex: 'is_exploit',
         render: (value) => {
-          return <>{value == true ? 'true' : 'false'}</>;
+          switch (value) {
+            case true:
+              return <RiCheckFill color="green" size={20} />;
+            case false:
+              return <RiCloseFill color="red" size={20} />;
+          }
         }
       },
       {
         title: t('IP', { ns: 'monitoring' }),
         dataIndex: 'host_ip',
         render: (value, item) => {
-          return (
-            <Link
-              to={`/monitoring/vulner-hosts/${get(item, 'hostname[0].id')}/${get(item, 'port')}`}>
-              {value}
-            </Link>
-          );
+          return <Link to={`/monitoring/vulners/vulner-hosts/?host_ip=${value}`}>{value}</Link>;
         }
       },
       {
@@ -165,9 +199,9 @@ export const useCveColumns = ({ defaultFilters }: Record<string, any>): ColumnsT
         render: (value) => {
           switch (value) {
             case true:
-              return <RiCheckFill color="green" size={20} />;
+              return <Tag color="success">{t('Resolved')}</Tag>;
             case false:
-              return <RiErrorWarningLine color="red" size={20} />;
+              return <Tag color="error">{t('Unresolved')}</Tag>;
           }
         }
       },

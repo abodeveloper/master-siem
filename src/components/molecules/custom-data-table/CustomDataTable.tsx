@@ -1,6 +1,6 @@
 import { Empty, Flex, Space, TableProps } from 'antd';
 import { get } from 'lodash';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router-dom';
 import config from 'utils/config';
@@ -11,6 +11,7 @@ export interface CustomDataTableProps extends TableProps {
   footerElements?: React.ReactNode;
   setSelectedRowKeys?: (keys: React.Key[]) => void;
   selectedRowKeys?: React.Key[];
+  showNumbers?: boolean;
 }
 
 const CustomDataTable: React.FC<CustomDataTableProps> = ({
@@ -23,6 +24,7 @@ const CustomDataTable: React.FC<CustomDataTableProps> = ({
   footerElements,
   setSelectedRowKeys,
   selectedRowKeys,
+  showNumbers = true,
   ...rest
 }) => {
   const { t } = useTranslation();
@@ -82,29 +84,70 @@ const CustomDataTable: React.FC<CustomDataTableProps> = ({
     })
   };
 
-  const columnsWithStyle = columns?.map((column) => ({
-    ...column,
-    ellipsis: column.ellipsis || false,
-    onCell: () => ({
-      style: {
-        minWidth: '100px', // Min kenglik
-        //maxWidth: '300px', // Max kenglik
-        overflow: 'hidden',
-        textOverflow: 'ellipsis'
-      }
-    })
-  }));
+  const columnsWithIndex = useMemo(() => {
+    const baseColumns = [];
+
+    // Agar showNumbers true bo'lsa, # ustunini qo'shish
+    if (showNumbers) {
+      baseColumns.push({
+        title: '#',
+        key: 'index',
+        render: (text: any, record: any, index: number) => {
+          const currentPage = get(pagination, 'current', 1);
+          const pageSize = get(pagination, 'pageSize', config.DEFAULT_PAGE_SIZE);
+          return (currentPage - 1) * pageSize + index + 1;
+        },
+        align: 'center',
+        width: 50,
+        onCell: () => ({
+          style: {
+            minWidth: '60px', // Minimal kenglik
+            maxWidth: '10px',
+            overflow: 'hidden',
+            textOverflow: 'ellipsis'
+          }
+        })
+      });
+    }
+
+    // Asosiy ustunlarni qo'shish
+    return [...baseColumns, ...(columns || [])];
+  }, [pagination, columns, showNumbers]); // showNumbers o'zgarganda qayta hisoblash
+
+  // columnsWithStyle ni useMemo orqali optimallashtirish
+  const columnsWithStyle = useMemo(() => {
+    return columnsWithIndex.map((column) => ({
+      ...column,
+      ellipsis: get(column, 'ellipsis', false),
+      onCell:
+        column.onCell ||
+        (() => ({
+          style: {
+            minWidth: '100px', // Boshqa ustunlar uchun minimal kenglik
+            overflow: 'hidden',
+            textOverflow: 'ellipsis'
+          }
+        }))
+    }));
+  }, [columnsWithIndex]);
 
   return (
     <Space direction="vertical" size="large" style={{ width: '100%' }}>
       <>
         <StyledCustomDataTable
           locale={{
-            emptyText: (
-              <Empty description={t('No data', { ns: 'common' })} style={{ padding: '50px 0' }} />
+            emptyText: loading ? (
+              <Empty
+                description={t('Loading ...')}
+                image={Empty.PRESENTED_IMAGE_SIMPLE}
+                style={{ padding: '50px 0' }}
+              />
+            ) : (
+              <Empty description={t('No data')} style={{ padding: '50px 0' }} />
             )
           }}
           loading={loading}
+          //@ts-ignore
           columns={columnsWithStyle}
           rowKey={rowKey}
           style={{ maxWidth: '100%' }}

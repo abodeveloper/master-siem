@@ -19,7 +19,6 @@ import styled from 'styled-components';
 import config from 'utils/config';
 import {
   getUnixTimeFromInterval,
-  paramsStrToObj,
   syncFiltersToSearchParams,
   syncSearchParamsToFilters
 } from 'utils/helper';
@@ -134,7 +133,7 @@ const ListOfHostPage = () => {
   };
 
   const { data, isLoading, isError, isFetching, refetch, isRefetching, ...rest } = useQuery({
-    queryKey: ['nmap-host-list', paramsStrToObj(search)],
+    queryKey: ['nmap-host-list', defaultFilters],
     queryFn: () => ApiService.AnyRequest('nmap.host_list_with_pagination', defaultFilters),
     select: (response) => {
       return {
@@ -181,7 +180,7 @@ const ListOfHostPage = () => {
         </Col>
         <Col span={24} style={{ marginTop: '20px' }}>
           <CustomDataTable
-            rowKey={'id'}
+            rowKey={''}
             columns={DATA_COLUMNS}
             dataSource={get(data, 'data', [])}
             loading={isLoading || isRefetching}

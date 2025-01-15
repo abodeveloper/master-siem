@@ -107,7 +107,7 @@ const FilterForm = () => {
                     value: '0'
                   },
                   {
-                    label: t('Disabeld', { ns: 'monitoring' }),
+                    label: t('Disabled', { ns: 'monitoring' }),
                     value: '1'
                   }
                 ]}

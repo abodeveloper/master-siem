@@ -294,7 +294,7 @@ const ItemHistoryPage = () => {
         </Col>
         <Col span={24} style={{ marginTop: '20px' }}>
           <CustomDataTable
-            rowKey={'clock'}
+            rowKey={(record, index) => `row-${index}-${record.ns}`}
             columns={DATA_COLUMNS}
             dataSource={get(data, 'data', [])}
             loading={isLoading || isRefetching}

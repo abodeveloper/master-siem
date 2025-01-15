@@ -1,7 +1,6 @@
 import { Col, Form, Row } from 'antd';
 import CustomInput from 'components/form-elements/custom-input/CustomInput';
 import CustomRadioButtons from 'components/form-elements/custom-radio-buttons/CustomRadioButtons';
-import CustomSelect from 'components/form-elements/custom-select/CustomSelect';
 import CustomTextarea from 'components/form-elements/custom-textarea/CustomTextarea';
 import { Controller, useFormContext } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';

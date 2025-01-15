@@ -1,5 +1,6 @@
 import { Col, Form, Row } from 'antd';
 import CustomInput from 'components/form-elements/custom-input/CustomInput';
+import CustomRadioButtons from 'components/form-elements/custom-radio-buttons/CustomRadioButtons';
 import CustomSelect from 'components/form-elements/custom-select/CustomSelect';
 import { Controller, useFormContext } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
@@ -36,6 +37,33 @@ const FilterForm = () => {
 
   return (
     <Row gutter={[16, 16]}>
+      <Col span={24}>
+        <Form.Item label={t('Solved', { ns: 'monitoring' })} required={false}>
+          <Controller
+            name="solved"
+            control={control}
+            render={({ field }) => (
+              <CustomRadioButtons
+                {...field}
+                options={[
+                  {
+                    label: t('Any', { ns: 'monitoring' }),
+                    value: '-1'
+                  },
+                  {
+                    label: t('Resolved', { ns: 'monitoring' }),
+                    value: '1'
+                  },
+                  {
+                    label: t('Unresolved', { ns: 'monitoring' }),
+                    value: '0'
+                  }
+                ]}
+              />
+            )}
+          />
+        </Form.Item>
+      </Col>
       <Col span={24}>
         <Form.Item label={t('Level', { ns: 'monitoring' })} required={false}>
           <Controller
