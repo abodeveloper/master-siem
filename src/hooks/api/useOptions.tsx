@@ -6,6 +6,7 @@ type UseOptionsProps = {
   method: string; // API method
   params?: object;
   options?: { label: string; value: string }; // options object containing label and value keys
+  enabled?: boolean; // enabled parametri
 };
 
 type Option = {
@@ -17,15 +18,22 @@ type UseOptionsResult = {
   loading: boolean;
   error: boolean;
   isSuccess: boolean;
+  isFetching: boolean;
   options?: { label: string; value: string }[];
 };
 
-const useOptions = ({ method, params = {}, options }: UseOptionsProps): UseOptionsResult => {
+const useOptions = ({
+  method,
+  params = {},
+  options,
+  enabled = true // Boshlang'ich holatda true
+}: UseOptionsProps): UseOptionsResult => {
   const {
     data = [],
     isLoading,
     isError,
     isSuccess,
+    isFetching,
     ...rest
   } = useQuery({
     queryKey: [method, params],
@@ -37,7 +45,8 @@ const useOptions = ({ method, params = {}, options }: UseOptionsProps): UseOptio
       }
       // Default to an empty array if response is neither object nor array
       return [];
-    }
+    },
+    enabled // enabled parametri
   });
 
   const formattedOptions = useMemo(() => {
@@ -54,6 +63,7 @@ const useOptions = ({ method, params = {}, options }: UseOptionsProps): UseOptio
   return {
     data,
     loading: isLoading,
+    isFetching: isFetching,
     //@ts-ignore
     error: isError,
     isSuccess: isSuccess,

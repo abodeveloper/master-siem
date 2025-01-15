@@ -25,6 +25,7 @@ import {
 import FilterForm from './_components/FilterForm';
 import { useListBreadcrumbItems } from './breadcrumbs/useListBreadcrumbItems';
 import { useCveColumns } from './useCveColumns';
+import CveReport from './_components/CveReport';
 
 const StyledPage = styled.div``;
 
@@ -181,7 +182,7 @@ const CvesPage = () => {
                 ]}
                 timeInterval={String(get(storedFilters, 'time_interval'))}
               />
-              {/* <CveReport DATA_COLUMNS={DATA_COLUMNS} defaultFilters={defaultFilters} /> */}
+              <CveReport DATA_COLUMNS={DATA_COLUMNS} defaultFilters={defaultFilters} />
               <FilterButton onClick={() => setFilterOpen(true)} />
             </Flex>
           </Flex>

@@ -106,9 +106,10 @@ const CustomFilterDrawer: React.FC<Props> = ({
       } else {
         // Qiymat bo'sh yoki undefined bo'lsa, saqlanmasin
         preservedParams.delete(key); // Bu yerda faqat DEFAULT_FILTER_FORM_VALUES dagi qiymatlarni o'chirish
-        alert(1);
       }
     }
+
+    preservedParams.set('page', '1');
 
     // searchParams yangilash
     setSearchParams(preservedParams, { replace: true });

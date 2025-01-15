@@ -49,8 +49,8 @@ const CustomInfoModal: React.FC<CustomModalConfirmProps> = ({
   const handleOk = () => {
     if (onOk) {
       onOk();
-      setIsModalVisible(false);
     }
+    setIsModalVisible(false);
   };
 
   const handleCancel = () => {
@@ -78,9 +78,6 @@ const CustomInfoModal: React.FC<CustomModalConfirmProps> = ({
         onCancel={handleCancel}
         width={width}
         footer={[
-          <CustomButton key="cancel" onClick={handleCancel}>
-            {t('Cancel', { ns: 'common' })}
-          </CustomButton>,
           <CustomButton
             key="ok"
             type="primary"

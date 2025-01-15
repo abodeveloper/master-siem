@@ -103,12 +103,12 @@ const ListOfHostPage = () => {
     ...(get(storedFilters, 'time_from') && {
       date_from: isEmpty(get(storedFilters, 'time_from'))
         ? null
-        : dayjs.unix(Number(get(storedFilters, 'time_from'))).format('YYYY-MM-DD')
+        : Number(get(storedFilters, 'time_from'))
     }),
     ...(get(storedFilters, 'time_till') && {
       date_till: isEmpty(get(storedFilters, 'time_till'))
         ? null
-        : dayjs.unix(Number(get(storedFilters, 'time_till'))).format('YYYY-MM-DD')
+        : Number(get(storedFilters, 'time_till'))
     }),
 
     ...(get(FILTER_FIELDS, 'state') && {
