@@ -167,10 +167,11 @@ const SystemInformationPage = () => {
         </Col>
         <Col span={24} style={{ marginTop: '20px' }}>
           <CustomDataTable
-            rowKey={'templateid'}
+            rowKey={'value'}
             columns={DATA_COLUMNS}
             dataSource={DATA}
             loading={isLoading || isRefetching}
+            showNumbers={false}
           />
         </Col>
       </Row>

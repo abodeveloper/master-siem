@@ -862,7 +862,13 @@ const Overview = ({ host, isLoading }: any) => {
 
   return (
     <div>
-      <CustomDataTable columns={DATA_COLUMNS} dataSource={DATA} loading={isLoading} />
+      <CustomDataTable
+        columns={DATA_COLUMNS}
+        dataSource={DATA}
+        loading={isLoading}
+        showHeader={false}
+        showNumbers={false}
+      />
     </div>
   );
 };
@@ -894,7 +900,13 @@ const Details = ({ host, isLoading }: any) => {
 
   return (
     <div>
-      <CustomDataTable columns={DATA_COLUMNS} dataSource={DATA} loading={isLoading} />
+      <CustomDataTable
+        columns={DATA_COLUMNS}
+        dataSource={DATA}
+        loading={isLoading}
+        showHeader={false}
+        showNumbers={false}
+      />
     </div>
   );
 };

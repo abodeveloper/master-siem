@@ -188,6 +188,8 @@ const TriggerDetails = ({ triggerid }: { triggerid: string }) => {
             columns={DATA_COLUMNS}
             dataSource={DATA}
             loading={isLoading}
+            showNumbers={false}
+            showHeader={false}
           />
         </Col>
       </Row>
