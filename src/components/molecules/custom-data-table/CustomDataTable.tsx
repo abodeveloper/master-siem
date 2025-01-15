@@ -114,7 +114,6 @@ const CustomDataTable: React.FC<CustomDataTableProps> = ({
     return [...baseColumns, ...(columns || [])];
   }, [pagination, columns, showNumbers]); // showNumbers o'zgarganda qayta hisoblash
 
-  // columnsWithStyle ni useMemo orqali optimallashtirish
   const columnsWithStyle = useMemo(() => {
     return columnsWithIndex.map((column) => ({
       ...column,
@@ -156,6 +155,7 @@ const CustomDataTable: React.FC<CustomDataTableProps> = ({
           }
           dataSource={tableData}
           bordered
+          sticky={true}
           size={size}
           onChange={handleTableChange}
           pagination={

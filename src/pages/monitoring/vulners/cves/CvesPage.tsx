@@ -22,10 +22,10 @@ import {
   syncFiltersToSearchParams,
   syncSearchParamsToFilters
 } from 'utils/helper';
+import CveReport from './_components/CveReport';
 import FilterForm from './_components/FilterForm';
 import { useListBreadcrumbItems } from './breadcrumbs/useListBreadcrumbItems';
 import { useCveColumns } from './useCveColumns';
-import CveReport from './_components/CveReport';
 
 const StyledPage = styled.div``;
 
@@ -105,12 +105,12 @@ const CvesPage = () => {
 
     // filters
     ...(get(storedFilters, 'time_from') && {
-      time_from: isEmpty(get(storedFilters, 'time_from'))
+      date_from: isEmpty(get(storedFilters, 'time_from'))
         ? null
         : Number(get(storedFilters, 'time_from'))
     }),
     ...(get(storedFilters, 'time_till') && {
-      time_till: isEmpty(get(storedFilters, 'time_till'))
+      date_till: isEmpty(get(storedFilters, 'time_till'))
         ? null
         : Number(get(storedFilters, 'time_till'))
     }),
