@@ -1,5 +1,6 @@
 enum AuthMethods {
   login = 'user.login',
+  logout = 'user.logout',
   checkAuthentication = 'user.checkAuthentication'
 }
 

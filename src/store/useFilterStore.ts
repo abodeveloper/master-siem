@@ -6,6 +6,7 @@ type FilterStore = {
   getFilters: (key: string) => any;
   setPageFilters: (key: string, values: any) => void;
   clearFilters: (key: string) => void;
+  clearAllFilters: () => void; // Yangi funksiya
 };
 
 const useFilterStore = create<FilterStore>()(
@@ -25,7 +26,8 @@ const useFilterStore = create<FilterStore>()(
           const updatedFilters = { ...state.filters };
           delete updatedFilters[key];
           return { filters: updatedFilters };
-        })
+        }),
+      clearAllFilters: () => set({ filters: {} }) // Barcha filtrlarni tozalash
     }),
     {
       name: 'filterStore', // LocalStorage'ga saqlash uchun nom

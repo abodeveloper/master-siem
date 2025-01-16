@@ -1,9 +1,13 @@
-import { request } from './request';
 import { AuthMethods, SettingsMethods } from './Methods';
+import { request } from './request';
 
 class ApiService {
   static Login = (data: {}): any => {
     return request.post(AuthMethods.login, { ...data });
+  };
+
+  static Logout = (): any => {
+    return request.post(AuthMethods.logout, {});
   };
 
   static GetMe = (token: string) => {

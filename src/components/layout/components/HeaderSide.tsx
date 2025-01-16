@@ -5,19 +5,22 @@ import {
   RiShieldUserFill
 } from '@remixicon/react';
 import { Dropdown, type MenuProps } from 'antd';
-
+import ApiService from 'api/ApiService';
 import Logo from 'assets/images/Logo.svg';
 import Avatar from 'assets/images/avatar.svg';
 import { LANGUAGES } from 'constants/language.constants';
 import { get } from 'lodash';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import { useMutation } from 'react-query';
 import { useNavigate } from 'react-router-dom';
 import useAuthStore from 'store/useAuthStore';
+import useFilterStore from 'store/useFilterStore';
 import useThemeStore from 'store/useThemeStore';
 import useUserStore from 'store/useUserStore';
 import * as S from '../DashboardLayout.styles';
 import NavMenu from './NavMenu';
+import useSettingsStore from 'store/useSettingsStore';
 
 type HeaderSideProps = {};
 
@@ -29,10 +32,23 @@ const HeaderSide: React.FC<HeaderSideProps> = () => {
   const { setTheme, mode } = useThemeStore();
   const { clearAccessToken } = useAuthStore();
   const { me } = useUserStore();
+  const { clearAllFilters } = useFilterStore();
+  const { clearSettings } = useSettingsStore();
+
+  const logoutMutate = useMutation({
+    mutationFn: ApiService.Logout,
+    mutationKey: ['logout'],
+    onSuccess: async (data: string) => {
+      try {
+        clearAllFilters();
+        clearSettings();
+        clearAccessToken();
+      } catch (error) {}
+    }
+  });
 
   const logout = () => {
-    clearAccessToken();
-    navigate('/login', { replace: true });
+    logoutMutate.mutate();
   };
 
   const toggleTheme = () => {
@@ -69,7 +85,7 @@ const HeaderSide: React.FC<HeaderSideProps> = () => {
       key: '0'
     },
     {
-      label: <div>Settings</div>,
+      label: <>{t('Settings')}</>,
       key: '1',
       icon: <RiSettings5Fill />
     },
@@ -77,10 +93,11 @@ const HeaderSide: React.FC<HeaderSideProps> = () => {
       type: 'divider'
     },
     {
-      label: <div>Logout</div>,
+      label: <>{t('Logout')}</>,
       key: '3',
       icon: <RiLogoutBoxFill />,
-      onClick: logout
+      onClick: logout,
+      disabled: logoutMutate.isLoading
     }
   ];
 

@@ -4,7 +4,7 @@ import dayjs, { Dayjs } from 'dayjs';
 import { isEmpty } from 'lodash';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Trans } from 'react-i18next';
-import { useLocation, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import styled from 'styled-components';
 const { RangePicker } = DatePicker;
 
@@ -19,12 +19,12 @@ const StyledElement = styled(RangePicker)`
   /* Stil qo'shishingiz mumkin, hozircha bo'sh qoldirilgan */
 `;
 
-const rangePresets: { label: JSX.Element; value: [Dayjs, Dayjs]; key: string }[] = [
-  {
-    label: <Trans>Last 5 Seconds</Trans>,
-    value: [dayjs().subtract(2, 'second'), dayjs()] as [Dayjs, Dayjs],
-    key: '2s'
-  },
+export const rangePresets: { label: JSX.Element; value: [Dayjs, Dayjs]; key: string }[] = [
+  // {
+  //   label: <Trans>Last 5 Seconds</Trans>,
+  //   value: [dayjs().subtract(2, 'second'), dayjs()] as [Dayjs, Dayjs],
+  //   key: '2s'
+  // },
   {
     label: <Trans>Last 1 Hour</Trans>,
     value: [dayjs().subtract(1, 'hour'), dayjs()] as [Dayjs, Dayjs],
@@ -215,7 +215,7 @@ const CustomDateRangePicker: React.FC<CustomDateRangePickerProps> = ({
           params.set('time_interval', selectedPreset);
         }
 
-        // `time_from` va `time_till`ni sozlash 
+        // `time_from` va `time_till`ni sozlash
         if (dates && !isEmpty(dates)) {
           if (dates[0]) {
             params.set('time_from', dates[0].toString());

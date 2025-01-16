@@ -95,18 +95,13 @@ const TriggersTop100Page = () => {
   const defaultFilters = {
     output: 'extend',
 
-    //filters
-
+    // Filters
     filter: {
       ...(get(storedFilters, 'time_from') && {
-        from: isEmpty(get(storedFilters, 'time_from'))
-          ? null
-          : Number(get(storedFilters, 'time_from'))
+        from: Number(get(storedFilters, 'time_from'))
       }),
       ...(get(storedFilters, 'time_till') && {
-        to: isEmpty(get(storedFilters, 'time_till'))
-          ? null
-          : Number(get(storedFilters, 'time_till'))
+        to: Number(get(storedFilters, 'time_till'))
       }),
 
       ...(!isEmpty(get(FILTER_FIELDS, 'severities')) && {
@@ -123,8 +118,13 @@ const TriggersTop100Page = () => {
 
   const { data, isLoading, isError, isFetching, refetch, isRefetching, ...rest } = useQuery({
     queryKey: ['triggers-top-100', defaultFilters],
-    queryFn: () => ApiService.AnyRequest('trigger.top100', defaultFilters)
+    queryFn: () => ApiService.AnyRequest('trigger.top100', defaultFilters),
+    onSuccess: async (data: string) => {
+      console.log('AAAA');
+    }
   });
+
+  console.log(storedFilters?.time_from);
 
   const methods = useForm<FilterFormData>({
     defaultValues: DEFAULT_FILTER_FORM_VALUES as Partial<FilterFormData>

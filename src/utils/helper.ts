@@ -3,6 +3,7 @@ import { get, set } from 'lodash';
 import { FieldErrors } from 'react-hook-form';
 import toast from 'services/notification/toast';
 
+import { rangePresets } from 'components/form-elements/custom-date-range-picker/CustomDateRangePicker';
 import { NavigateFunction } from 'react-router-dom';
 
 export const syncFiltersToSearchParams = (
@@ -11,6 +12,20 @@ export const syncFiltersToSearchParams = (
   navigate: NavigateFunction
 ) => {
   if (storedFilters) {
+    // if (storedFilters.time_interval) {
+    //   const preset = rangePresets.find((preset) => preset.key === storedFilters.time_interval);
+
+    //   if (preset) {
+    //     // Agar time_interval preset bo'lsa, time_from va time_till ni hisoblash
+    //     storedFilters.time_from = String(preset.value[0].unix());
+    //     storedFilters.time_till = String(preset.value[1].unix());
+    //   } else {
+    //     // Agar time_interval custom bo'lsa, time_from va time_till ni o'zgartirmaslik
+    //     storedFilters.time_from = storedFilters.time_from;
+    //     storedFilters.time_till = storedFilters.time_till;
+    //   }
+    // }
+
     Object.entries(storedFilters).forEach(([key, value]) => {
       if (value !== undefined && value !== null && value !== '') {
         searchParams.set(key, Array.isArray(value) ? JSON.stringify(value) : String(value));
@@ -70,6 +85,20 @@ export const syncSearchParamsToFilters = (
       }
     }
   });
+
+  if (FILTER_FIELDS.includes('time_interval') && queryParams.has('time_interval')) {
+    const preset = rangePresets.find((preset) => preset.key === queryParams.get('time_interval'));
+
+    if (preset) {
+      // Agar preset topilsa, time_from va time_till ni hisoblash
+      allParams['time_from'] = String(preset.value[0].unix());
+      allParams['time_till'] = String(preset.value[1].unix());
+    } else {
+      // Agar preset topilmasa, time_till va time_from ni queryParams dan olish
+      allParams['time_till'] = String(queryParams.get('time_till'));
+      allParams['time_from'] = String(queryParams.get('time_from'));
+    }
+  }
 
   // Agar `allParams` bo'sh bo'lmasa, `setPageFilters`ni chaqirish
   if (Object.keys(allParams).length > 0) {
