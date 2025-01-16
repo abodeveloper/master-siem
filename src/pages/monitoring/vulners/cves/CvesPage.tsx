@@ -110,7 +110,7 @@ const CvesPage = () => {
         : Number(get(storedFilters, 'time_from'))
     }),
     ...(get(storedFilters, 'time_till') && {
-      date_till: isEmpty(get(storedFilters, 'time_till'))
+      date_to: isEmpty(get(storedFilters, 'time_till'))
         ? null
         : Number(get(storedFilters, 'time_till'))
     }),

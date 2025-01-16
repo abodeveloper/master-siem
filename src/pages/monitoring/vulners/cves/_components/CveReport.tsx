@@ -84,6 +84,7 @@ const CveReport: React.FC<PropsInterface> = ({ DATA_COLUMNS, defaultFilters }) =
         trigger={() => <button style={{ display: 'none' }}>Print</button>}
         content={() => componentRef.current}
         ref={buttonRef} // buttonRef ni ReactToPrint ga ulash
+        onAfterPrint={() => setIsEnabled(false)}
       />
       <div style={{ display: 'none' }}>
         <div

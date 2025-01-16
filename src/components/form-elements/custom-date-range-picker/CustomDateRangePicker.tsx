@@ -21,6 +21,11 @@ const StyledElement = styled(RangePicker)`
 
 const rangePresets: { label: JSX.Element; value: [Dayjs, Dayjs]; key: string }[] = [
   {
+    label: <Trans>Last 5 Seconds</Trans>,
+    value: [dayjs().subtract(2, 'second'), dayjs()] as [Dayjs, Dayjs],
+    key: '2s'
+  },
+  {
     label: <Trans>Last 1 Hour</Trans>,
     value: [dayjs().subtract(1, 'hour'), dayjs()] as [Dayjs, Dayjs],
     key: '1h'
@@ -208,26 +213,18 @@ const CustomDateRangePicker: React.FC<CustomDateRangePickerProps> = ({
         // `time_interval`ni sozlash yoki o'chirish
         if (selectedPreset) {
           params.set('time_interval', selectedPreset);
-        } else {
-          //params.delete('time_interval');
         }
 
-        // `time_from` va `time_till`ni sozlash yoki o'chirish
+        // `time_from` va `time_till`ni sozlash 
         if (dates && !isEmpty(dates)) {
           if (dates[0]) {
             params.set('time_from', dates[0].toString());
-          } else {
-            //params.delete('time_from');
           }
 
           if (dates[1]) {
             params.set('time_till', dates[1].toString());
-          } else {
-            //params.delete('time_till');
           }
         } else {
-          //params.delete('time_from');
-          //params.delete('time_till');
         }
 
         // Mavjud boshqa parametrlarni o'zgarmagan holda qoldirish
@@ -249,6 +246,7 @@ const CustomDateRangePicker: React.FC<CustomDateRangePickerProps> = ({
         activePresetRef.current = timeInterval;
         setDates(preset.value);
         handleDateChange(unixDates, timeInterval);
+        console.log(timeInterval, unixDates);
       } else {
         const dates: [Dayjs | null, Dayjs | null] = [
           value[0] ? dayjs.unix(value[0]) : null,
