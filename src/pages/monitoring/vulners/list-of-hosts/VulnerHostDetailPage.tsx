@@ -10,6 +10,7 @@ import { useTranslation } from 'react-i18next';
 import { useQuery } from 'react-query';
 import { useParams } from 'react-router-dom';
 import styled from 'styled-components';
+import CveInfoModal from '../cves/_components/CveInfoModal';
 import { useDetailBreadcrumbItems } from './breadcrumbs/useDetailBreadcrumbItems';
 
 const StyledPage = styled.div``;
@@ -83,11 +84,15 @@ const VulnerHostDetailPage = () => {
   const DATA_COLUMNS_CVE = useMemo(
     () => [
       {
-        title: t('Name', { ns: 'monitoring' }),
+        title: t('Name'),
         dataIndex: 'cve_id',
-        width: '15%',
-        render: (value: string) => {
-          return <>{value}</>;
+        width: '10%',
+        render: (cve_id: string) => {
+          return (
+            <>
+              <CveInfoModal cve_id={cve_id} />
+            </>
+          );
         }
       },
       {

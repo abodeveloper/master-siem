@@ -103,7 +103,7 @@ const CvesPage = () => {
   const defaultFilters = {
     output: 'extend',
 
-    // filters
+    //filters
     ...(get(storedFilters, 'time_from') && {
       date_from: isEmpty(get(storedFilters, 'time_from'))
         ? null
