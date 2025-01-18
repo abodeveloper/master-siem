@@ -29,6 +29,7 @@ const MapsPage = lazy(() => import('pages/monitoring/maps/MapsPage'));
 const CreateMapPage = lazy(() => import('pages/monitoring/maps/create/CreateMapPage'));
 const UpdateMapPage = lazy(() => import('pages/monitoring/maps/update/UpdateMapPage'));
 const MapConstructorPage = lazy(() => import('pages/monitoring/maps/detail/MapConstructorPage'));
+const MapProblemsPage = lazy(() => import('pages/monitoring/maps/detail/MapProblemsPage'));
 const UpdateMapTopologyPage = lazy(
   () => import('pages/monitoring/maps/update/UpdateMapTopologyPage')
 );
@@ -296,6 +297,7 @@ const Router = () => {
                   <Route path={`create`} element={<CreateMapPage />} />
                   <Route path={`update/:id/`} element={<UpdateMapPage />} />
                   <Route path={`constructor/:id/`} element={<MapConstructorPage />} />
+                  <Route path={`problems/:id/`} element={<MapProblemsPage />} />
                   <Route path={`update-map-topology/:id/`} element={<UpdateMapTopologyPage />} />
                 </Route>
 

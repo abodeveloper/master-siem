@@ -23,10 +23,7 @@ export const useMapsColumns = ({ defaultFilters }: Record<string, any>): Columns
           | undefined,
         width: '10%',
         render: (value, item, index) => {
-          return (
-            <>{value}</>
-            //<NavLink to={`/monitoring/maps/update-map-topology/${item.sysmapid}`}>{value}</NavLink>
-          );
+          return <NavLink to={`/monitoring/maps/problems/${item.sysmapid}`}>{value}</NavLink>;
         }
       },
       {
