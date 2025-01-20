@@ -1,13 +1,14 @@
 import { RiDashboard3Fill } from '@remixicon/react';
-import { Col, Flex, Form, Row, Typography } from 'antd';
+import { Col, Flex, Row, Spin, Typography } from 'antd';
 import CustomBreadCrumb from 'components/atoms/custom-breadcrumb/CustomBreadCrumb';
+import CustomButton from 'components/atoms/custom-button/CustomButton';
 import CustomSelect from 'components/form-elements/custom-select/CustomSelect';
 import CustomTitle from 'components/molecules/custom-title/CustomTitle';
 import useOptions from 'hooks/api/useOptions';
 import { get } from 'lodash';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { NavLink, useParams } from 'react-router-dom';
+import { NavLink, useNavigate, useParams } from 'react-router-dom';
 import ReactFlow, { Handle, Position, ReactFlowProvider } from 'reactflow';
 import 'reactflow/dist/style.css';
 import styled from 'styled-components';
@@ -69,7 +70,11 @@ const ImageNode = ({ data }) => {
   }
 
   return (
-    <div style={{ textAlign: 'center', position: 'relative' }}>
+    <div
+      style={{
+        textAlign: 'center',
+        position: 'relative'
+      }}>
       {data.image && (
         <img src={data.image} alt="Node" style={{ display: 'block', margin: '0 auto' }} />
       )}
@@ -176,12 +181,11 @@ export const nodeTypes = {
 const MapProblemsPage = () => {
   const { t } = useTranslation();
   const { id } = useParams();
+  const navigate = useNavigate();
   const [severity, setSeverity] = useState('1');
 
-  const { nodes, edges, isLoading, TOPOLOGY_WIDTH, TOPOLOGY_HEIGHT, MAP_DATA } = useMapProblems(
-    id,
-    severity
-  );
+  const { nodes, edges, mapIsLoading, isLoading, TOPOLOGY_WIDTH, TOPOLOGY_HEIGHT, MAP_DATA } =
+    useMapProblems(id, severity);
 
   const { data: icons } = useOptions({
     method: 'image.get',
@@ -202,21 +206,21 @@ const MapProblemsPage = () => {
         title: (
           <>
             <RiDashboard3Fill />
-            <span>{renderItemWithLoading(t('Monitoring', { ns: 'common' }), isLoading)}</span>
+            <span>{renderItemWithLoading(t('Monitoring', { ns: 'common' }), mapIsLoading)}</span>
           </>
         )
       },
       {
         title: renderItemWithLoading(
           <NavLink to={'/monitoring/maps'}>{t('Maps', { ns: 'common' })}</NavLink>,
-          isLoading
+          mapIsLoading
         )
       },
       {
-        title: renderItemWithLoading(<>{get(MAP_DATA, 'name', '')}</>, isLoading)
+        title: renderItemWithLoading(<>{get(MAP_DATA, 'name', '')}</>, mapIsLoading)
       }
     ],
-    [MAP_DATA, isLoading]
+    [MAP_DATA, mapIsLoading]
   );
 
   const getStyles = () => {
@@ -248,6 +252,42 @@ const MapProblemsPage = () => {
     };
   };
 
+  const containerRef = useRef<HTMLDivElement>(null);
+  const reactFlowWrapperRef = useRef<HTMLDivElement>(null);
+
+  const handleWheel = (event: any) => {
+    // Agar vertical scroll bo'lsa (y yo'nalishi)
+    if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
+      window.scrollBy({
+        top: event.deltaY, // Vertical scroll
+        behavior: 'auto'
+      });
+    }
+    // Agar horizontal scroll bo'lsa (x yo'nalishi)
+    else if (containerRef.current) {
+      containerRef.current.scrollBy({
+        left: event.deltaX, // Horizontal scroll
+        behavior: 'auto'
+      });
+    }
+
+    // ReactFlow ni scroll qilishini to'xtatish
+    event.preventDefault();
+  };
+
+  useEffect(() => {
+    const reactFlowWrapper = reactFlowWrapperRef.current;
+    if (reactFlowWrapper) {
+      // Wheel hodisasi uchun event listener qo'shish
+      reactFlowWrapper.addEventListener('wheel', handleWheel, { passive: false });
+
+      // Komponent unmount bo'lganda event listener ni olib tashlash
+      return () => {
+        reactFlowWrapper.removeEventListener('wheel', handleWheel);
+      };
+    }
+  }, []);
+
   return (
     <StyledPage>
       <Row gutter={[14, 14]}>
@@ -255,28 +295,38 @@ const MapProblemsPage = () => {
           <Flex align="center" justify="space-between" style={{ height: '100%' }}>
             <CustomTitle>{t('Network maps', { ns: 'monitoring' })}</CustomTitle>
             <Flex align="center" gap={'middle'}>
-              <Typography.Text
-                style={{
-                  fontSize: '14px'
-                }}>
-                {t('Minimum severity')}:
-              </Typography.Text>
-              <Flex gap={'middle'} align="center">
-                <CustomSelect
-                  size="middle"
-                  style={{ width: '120px' }}
-                  value={severity}
-                  onChange={(value) => changeSeverity(value)}
-                  options={[
-                    { label: t('Not classified'), value: '0' }, // Not classified
-                    { label: t('Information'), value: '1' }, // Information
-                    { label: t('Warning'), value: '2' }, // Warning
-                    { label: t('Average'), value: '3' }, // Average
-                    { label: t('High'), value: '4' }, // High
-                    { label: t('Disaster'), value: '5' } // Disaster
-                  ]}
-                />
+              <Flex align="center" gap={'middle'}>
+                <Typography.Text
+                  style={{
+                    fontSize: '14px'
+                  }}>
+                  {t('Minimum severity')}:
+                </Typography.Text>
+                <Flex gap={'middle'} align="center">
+                  <CustomSelect
+                    size="middle"
+                    style={{ width: '120px' }}
+                    value={severity}
+                    onChange={(value) => changeSeverity(value)}
+                    options={[
+                      { label: t('Not classified'), value: '0' }, // Not classified
+                      { label: t('Information'), value: '1' }, // Information
+                      { label: t('Warning'), value: '2' }, // Warning
+                      { label: t('Average'), value: '3' }, // Average
+                      { label: t('High'), value: '4' }, // High
+                      { label: t('Disaster'), value: '5' } // Disaster
+                    ]}
+                  />
+                </Flex>
               </Flex>
+              <CustomButton
+                size="middle"
+                type="primary"
+                onClick={() =>
+                  navigate(`/monitoring/maps/constructor/${get(MAP_DATA, 'sysmapid')}`)
+                }>
+                {t('Edit map')}
+              </CustomButton>
             </Flex>
           </Flex>
         </Col>
@@ -285,18 +335,23 @@ const MapProblemsPage = () => {
         </Col>
 
         <Col span={24} style={{ marginTop: '20px' }}>
-          <ReactFlowProvider>
-            <div
-              style={{
-                width: `${TOPOLOGY_WIDTH}px`,
-                height: `${TOPOLOGY_HEIGHT}px`
-              }}>
-              {isLoading ? (
-                ''
-              ) : (
+          <div
+            style={{
+              width: '100%',
+              overflow: 'auto'
+            }}
+            ref={containerRef}>
+            <ReactFlowProvider>
+              <div
+                style={{
+                  width: `${TOPOLOGY_WIDTH}px`,
+                  height: `${TOPOLOGY_HEIGHT}px`,
+                  visibility: isLoading ? 'hidden' : 'visible',
+                  opacity: isLoading ? '0' : '1'
+                }}
+                ref={reactFlowWrapperRef}>
                 <ReactFlow
-                  snapToGrid={true}
-                  snapGrid={[1, 1]}
+                  snapToGrid={false}
                   fitView={false}
                   nodes={nodes}
                   edges={edges}
@@ -314,9 +369,26 @@ const MapProblemsPage = () => {
                     [TOPOLOGY_WIDTH, TOPOLOGY_HEIGHT]
                   ]}
                 />
-              )}
+              </div>
+            </ReactFlowProvider>
+          </div>
+          {isLoading && (
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                height: '400px',
+                position: 'absolute',
+                width: '100%',
+                top: 0,
+                left: 0,
+                right: 0,
+                bottom: 0
+              }}>
+              <Spin size="large" />
             </div>
-          </ReactFlowProvider>
+          )}
         </Col>
       </Row>
     </StyledPage>

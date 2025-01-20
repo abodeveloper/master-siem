@@ -1,5 +1,5 @@
 import { RiDashboard3Fill } from '@remixicon/react';
-import { Col, Flex, Row, Typography } from 'antd';
+import { Col, Flex, Row, Spin, Typography } from 'antd';
 import ApiService from 'api/ApiService';
 import { MapMethods } from 'api/Methods';
 import CustomBreadCrumb from 'components/atoms/custom-breadcrumb/CustomBreadCrumb';
@@ -9,7 +9,7 @@ import CustomModalConfirm from 'components/molecules/custom-modal-confirm/Custom
 import CustomTitle from 'components/molecules/custom-title/CustomTitle';
 import useOptions from 'hooks/api/useOptions';
 import { get, isEmpty } from 'lodash';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useMutation, useQuery } from 'react-query';
 import { NavLink, useParams } from 'react-router-dom';
@@ -620,6 +620,42 @@ const MapConstructorPage = () => {
     };
   };
 
+  const containerRef = useRef<HTMLDivElement>(null);
+  const reactFlowWrapperRef = useRef<HTMLDivElement>(null);
+
+  const handleWheel = (event: any) => {
+    // Agar vertical scroll bo'lsa (y yo'nalishi)
+    if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
+      window.scrollBy({
+        top: event.deltaY, // Vertical scroll
+        behavior: 'auto'
+      });
+    }
+    // Agar horizontal scroll bo'lsa (x yo'nalishi)
+    else if (containerRef.current) {
+      containerRef.current.scrollBy({
+        left: event.deltaX, // Horizontal scroll
+        behavior: 'auto'
+      });
+    }
+
+    // ReactFlow ni scroll qilishini to'xtatish
+    event.preventDefault();
+  };
+
+  useEffect(() => {
+    const reactFlowWrapper = reactFlowWrapperRef.current;
+    if (reactFlowWrapper) {
+      // Wheel hodisasi uchun event listener qo'shish
+      reactFlowWrapper.addEventListener('wheel', handleWheel, { passive: false });
+
+      // Komponent unmount bo'lganda event listener ni olib tashlash
+      return () => {
+        reactFlowWrapper.removeEventListener('wheel', handleWheel);
+      };
+    }
+  }, []);
+
   return (
     <StyledPage>
       <Row gutter={[14, 14]}>
@@ -691,17 +727,31 @@ const MapConstructorPage = () => {
         </Col>
 
         <Col span={24} style={{ marginTop: '20px' }}>
-          <ReactFlowProvider>
-            <div
-              style={{
-                width: `${TOPOLOGY_WIDTH}px`,
-                height: `${TOPOLOGY_HEIGHT}px`
-              }}>
-              {updateMapTopologyMutation.isLoading ||
-              mapState.isLoading ||
-              mapState.isRefetching ? (
-                ''
-              ) : (
+          <div
+            ref={containerRef}
+            style={{
+              width: '100%',
+              overflow: 'auto'
+            }}>
+            <ReactFlowProvider>
+              <div
+                ref={reactFlowWrapperRef}
+                style={{
+                  width: `${TOPOLOGY_WIDTH}px`,
+                  height: `${TOPOLOGY_HEIGHT}px`,
+                  visibility:
+                    updateMapTopologyMutation.isLoading ||
+                    mapState.isLoading ||
+                    mapState.isRefetching
+                      ? 'hidden'
+                      : 'visible',
+                  opacity:
+                    updateMapTopologyMutation.isLoading ||
+                    mapState.isLoading ||
+                    mapState.isRefetching
+                      ? '0'
+                      : '1'
+                }}>
                 <ReactFlow
                   snapToGrid={true}
                   snapGrid={[1, 1]}
@@ -735,9 +785,28 @@ const MapConstructorPage = () => {
                     />
                   )}
                 </ReactFlow>
-              )}
-            </div>
-          </ReactFlowProvider>
+              </div>
+            </ReactFlowProvider>
+          </div>
+          {updateMapTopologyMutation.isLoading ||
+            mapState.isLoading ||
+            (mapState.isRefetching && (
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  height: '400px',
+                  position: 'absolute',
+                  width: '100%',
+                  top: 0,
+                  left: 0,
+                  right: 0,
+                  bottom: 0
+                }}>
+                <Spin size="large" />
+              </div>
+            ))}
         </Col>
       </Row>
 

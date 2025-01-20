@@ -38,6 +38,8 @@
     "react-dom": "^18.2.0",
     "react-draggable": "^4.4.6",
     "react-flow": "^1.0.3",
+    "react-flow-renderer": "6.2.2",
+    "@easyv/react-flow-renderer": "11.0.7",
     "react-grid-layout": "^1.4.4",
     "react-hook-form": "^7.51.2",
     "react-i18next": "^12.3.1",

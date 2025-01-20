@@ -32,6 +32,79 @@ const httpPostHostProblems = (hostid: string, severity: string) =>
   });
 
 // SeverityTag komponenti
+const ProblemTag = ({ element }: { element: Record<string, any> }) => {
+  const { t } = useTranslation();
+
+  const { severityName, severityColor } = useSeverityInfo({
+    severity: get(element, 'severityCounts.highest_severity', '3')
+  });
+
+  return (
+    <div>
+      {!isEmpty(element.problems) ? (
+        <Popover
+          content={
+            <Flex align="center" justify="center" gap={'0px'}>
+              {get(element, 'severityCounts.not_classified') !== 0 && (
+                <SeverityTag
+                  severity={'0'}
+                  hostid={get(element, 'elements[0].hostid')}
+                  count={get(element, 'severityCounts.not_classified')}
+                />
+              )}
+              {get(element, 'severityCounts.information') !== 0 && (
+                <SeverityTag
+                  severity={'1'}
+                  count={get(element, 'severityCounts.information')}
+                  hostid={get(element, 'elements[0].hostid')}
+                />
+              )}
+              {get(element, 'severityCounts.warning') !== 0 && (
+                <SeverityTag
+                  severity={'2'}
+                  count={get(element, 'severityCounts.warning')}
+                  hostid={get(element, 'elements[0].hostid')}
+                />
+              )}
+              {get(element, 'severityCounts.average') !== 0 && (
+                <SeverityTag
+                  severity={'3'}
+                  count={get(element, 'severityCounts.average')}
+                  hostid={get(element, 'elements[0].hostid')}
+                />
+              )}
+              {get(element, 'severityCounts.high') !== 0 && (
+                <SeverityTag
+                  severity={'4'}
+                  count={get(element, 'severityCounts.high')}
+                  hostid={get(element, 'elements[0].hostid')}
+                />
+              )}
+              {get(element, 'severityCounts.disaster') !== 0 && (
+                <SeverityTag
+                  severity={'5'}
+                  count={get(element, 'severityCounts.disaster')}
+                  hostid={get(element, 'elements[0].hostid')}
+                />
+              )}
+            </Flex>
+          }
+          trigger={'click'}
+          placement="right">
+          <Tooltip title={`${t('Problems')}`} placement="bottom">
+            <Tag color={severityColor}>
+              {get(element, 'severityCounts.total')} {t('problems')}
+            </Tag>
+          </Tooltip>
+        </Popover>
+      ) : (
+        <Tag color={'success'}>{t('OK')}</Tag>
+      )}
+    </div>
+  );
+};
+
+// SeverityTag komponenti
 const SeverityTag = ({
   severity,
   count,
@@ -120,7 +193,8 @@ export const useMapProblems = (id: string, severity: string) => {
               average: 0,
               high: 0,
               disaster: 0,
-              total: 0
+              total: 0,
+              highest_severity: 'none'
             };
 
             problems.forEach((problem) => {
@@ -148,6 +222,22 @@ export const useMapProblems = (id: string, severity: string) => {
               }
               severityCounts.total += 1;
             });
+
+            if (severityCounts.disaster > 0) {
+              severityCounts.highest_severity = '5';
+            } else if (severityCounts.high > 0) {
+              severityCounts.highest_severity = '4';
+            } else if (severityCounts.average > 0) {
+              severityCounts.highest_severity = '3';
+            } else if (severityCounts.warning > 0) {
+              severityCounts.highest_severity = '2';
+            } else if (severityCounts.information > 0) {
+              severityCounts.highest_severity = '1';
+            } else if (severityCounts.not_classified > 0) {
+              severityCounts.highest_severity = '0';
+            } else {
+              severityCounts.highest_severity = 'none'; // Hech qanday muammo yo'q
+            }
 
             // Elementga muammolar va severity hisobini qo'shish
             return {
@@ -192,71 +282,11 @@ export const useMapProblems = (id: string, severity: string) => {
               id: `${element.selementid}`,
               type: 'imageNode',
               data: {
+                ...element,
                 label: (
                   <Flex align="center" vertical gap={'middle'}>
                     <div>{element.label}</div>
-
-                    {element.elementtype === '0' && (
-                      <div>
-                        {!isEmpty(element.problems) ? (
-                          <Popover
-                            content={
-                              <Flex align="center" justify="center" gap={'0px'}>
-                                {get(element, 'severityCounts.not_classified') !== 0 && (
-                                  <SeverityTag
-                                    severity={'0'}
-                                    hostid={get(element, 'elements[0].hostid')}
-                                    count={get(element, 'severityCounts.not_classified')}
-                                  />
-                                )}
-                                {get(element, 'severityCounts.information') !== 0 && (
-                                  <SeverityTag
-                                    severity={'1'}
-                                    count={get(element, 'severityCounts.information')}
-                                    hostid={get(element, 'elements[0].hostid')}
-                                  />
-                                )}
-                                {get(element, 'severityCounts.warning') !== 0 && (
-                                  <SeverityTag
-                                    severity={'2'}
-                                    count={get(element, 'severityCounts.warning')}
-                                    hostid={get(element, 'elements[0].hostid')}
-                                  />
-                                )}
-                                {get(element, 'severityCounts.average') !== 0 && (
-                                  <SeverityTag
-                                    severity={'3'}
-                                    count={get(element, 'severityCounts.average')}
-                                    hostid={get(element, 'elements[0].hostid')}
-                                  />
-                                )}
-                                {get(element, 'severityCounts.high') !== 0 && (
-                                  <SeverityTag
-                                    severity={'4'}
-                                    count={get(element, 'severityCounts.high')}
-                                    hostid={get(element, 'elements[0].hostid')}
-                                  />
-                                )}
-                                {get(element, 'severityCounts.disaster') !== 0 && (
-                                  <SeverityTag
-                                    severity={'5'}
-                                    count={get(element, 'severityCounts.disaster')}
-                                    hostid={get(element, 'elements[0].hostid')}
-                                  />
-                                )}
-                              </Flex>
-                            }
-                            trigger={'click'}
-                            placement="right">
-                            <Tooltip title={`${t('Problems')}`} placement="bottom">
-                              <Tag color={'error'}>{get(element, 'severityCounts.total')}</Tag>
-                            </Tooltip>
-                          </Popover>
-                        ) : (
-                          <Tag color={'success'}>{t('OK')}</Tag>
-                        )}
-                      </div>
-                    )}
+                    {element.elementtype === '0' && <ProblemTag element={element} />}
                   </Flex>
                 ),
                 image: iconSrc,
@@ -326,6 +356,7 @@ export const useMapProblems = (id: string, severity: string) => {
   const isLoading = mapState.isLoading || loading || !icons;
 
   return {
+    mapIsLoading: mapState.isLoading,
     isLoading,
     nodes,
     edges,
