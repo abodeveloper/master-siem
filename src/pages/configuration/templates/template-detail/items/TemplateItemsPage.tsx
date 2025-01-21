@@ -2,6 +2,7 @@ import { Col, Flex, Row } from 'antd';
 import ApiService from 'api/ApiService';
 import { ItemMethods } from 'api/Methods';
 import CustomBreadCrumb from 'components/atoms/custom-breadcrumb/CustomBreadCrumb';
+import CreateButton from 'components/molecules/create-button/CreateButton';
 import CustomDataTable from 'components/molecules/custom-data-table/CustomDataTable';
 import CustomFilterDrawer from 'components/molecules/custom-filter-drawer/CustomFilterDrawer';
 import CustomTitle from 'components/molecules/custom-title/CustomTitle';
@@ -208,14 +209,15 @@ const TemplateItemsPage = () => {
             <CustomTitle>{t('Items', { ns: 'monitoring' })}</CustomTitle>
             <Flex gap="middle">
               <FilterButton onClick={() => setFilterOpen(true)} />
-              {/* <CreateButton
+              <CreateButton
                 disabled={!templateid}
+                path={`/configuration/templates/items/${templateid}/create`}
                 label={
-                  hostid
+                  templateid
                     ? t('Create item', { ns: 'monitoring' })
                     : t('Create item (select template first)', { ns: 'monitoring' })
                 }
-              /> */}
+              />
             </Flex>
           </Flex>
         </Col>

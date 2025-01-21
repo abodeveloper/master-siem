@@ -110,6 +110,9 @@ const UpdateTemplatePage = lazy(
 const TemplateItemsPage = lazy(
   () => import('pages/configuration/templates/template-detail/items/TemplateItemsPage')
 );
+const CreateTemplateItemPage = lazy(
+  () => import('pages/configuration/templates/template-detail/items/create/CreateTemplateItem')
+);
 const TemplateTriggersPage = lazy(
   () => import('pages/configuration/templates/template-detail/triggers/TemplateTriggersPage')
 );
@@ -359,6 +362,11 @@ const Router = () => {
                   <Route index element={<TemplatesPage />} />
                   <Route path={`create`} element={<CreateTemplatePage />} />
                   <Route path={`update/:id/`} element={<UpdateTemplatePage />} />
+
+                  <Route path="items">
+                    <Route index element={<TemplateItemsPage />} />
+                    <Route path={`:templateid/create`} element={<CreateTemplateItemPage />} />
+                  </Route>
 
                   <Route path={`items`} element={<TemplateItemsPage />} />
                   <Route path={`triggers`} element={<TemplateTriggersPage />} />

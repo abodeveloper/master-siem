@@ -29,6 +29,7 @@ import { useListOfHostsColumns } from './useListOfHostsColumns';
 const StyledPage = styled.div``;
 
 type FilterFormData = {
+  has_cve?: string;
   state?: string;
   port?: string;
   hostname?: string;
@@ -52,6 +53,7 @@ const ListOfHostPage = () => {
   const storedFilters = getFilters(PAGE_KEY);
 
   const DEFAULT_FILTER_FORM_VALUES = {
+    has_cve: '1',
     state: '',
     port: '',
     hostname: '',
@@ -110,6 +112,11 @@ const ListOfHostPage = () => {
         ? null
         : Number(get(storedFilters, 'time_till'))
     }),
+
+    ...(get(FILTER_FIELDS, 'has_cve') &&
+      get(FILTER_FIELDS, 'has_cve') !== '-1' && {
+        has_cve: get(FILTER_FIELDS, 'has_cve') == '1' ? true : false
+      }),
 
     ...(get(FILTER_FIELDS, 'state') && {
       state: get(FILTER_FIELDS, 'state')

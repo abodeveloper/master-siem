@@ -2,7 +2,7 @@ import { RiSettings6Fill } from '@remixicon/react';
 import { Flex } from 'antd';
 import ApiService from 'api/ApiService';
 import { TemplateMethods } from 'api/Methods';
-import { get, isArray, isEmpty, size } from 'lodash';
+import { get, isArray, isEmpty } from 'lodash';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useQuery } from 'react-query';
@@ -24,11 +24,11 @@ export const useFullDetailBreadcrumbItems = ({
       id
         ? ApiService.AnyRequest(TemplateMethods.templateGet, {
             templateids: id,
-            selectItems: 'extend',
-            selectTriggers: 'extend',
-            selectGraphs: 'extend',
-            selectDashboards: 'extend',
-            selectDiscoveries: 'extend'
+            selectItems: 'count',
+            selectTriggers: 'count',
+            selectGraphs: 'count',
+            selectDashboards: 'count',
+            selectDiscoveries: 'count'
           })
         : null,
     enabled: !!id, // Hook faqat `id` mavjud bo'lganda ishlaydi
@@ -70,7 +70,7 @@ export const useFullDetailBreadcrumbItems = ({
                     search: `?hostids=${JSON.stringify([id])}`
                   }}>
                   {t('Items', { ns: 'common' })}
-                  {!isEmpty(get(apiData, 'items', [])) && ` ${size(get(apiData, 'items', []))}`}
+                  {get(apiData, 'items', 0) > 0 && ` ${get(apiData, 'items', 0)}`}
                 </NavLink>
                 <NavLink
                   to={{
@@ -78,8 +78,7 @@ export const useFullDetailBreadcrumbItems = ({
                     search: `?hostids=${JSON.stringify([id])}`
                   }}>
                   {t('Triggers', { ns: 'common' })}
-                  {!isEmpty(get(apiData, 'triggers', [])) &&
-                    ` ${size(get(apiData, 'triggers', []))}`}
+                  {get(apiData, 'triggers', 0) > 0 && ` ${get(apiData, 'triggers', 0)}`}
                 </NavLink>
                 <NavLink
                   to={{
@@ -87,7 +86,7 @@ export const useFullDetailBreadcrumbItems = ({
                     search: `?hostids=${JSON.stringify([id])}`
                   }}>
                   {t('Graphs', { ns: 'common' })}
-                  {!isEmpty(get(apiData, 'graphs', [])) && ` ${size(get(apiData, 'graphs', []))}`}
+                  {get(apiData, 'graphs', 0) > 0 && ` ${get(apiData, 'graphs', 0)}`}
                 </NavLink>
                 <NavLink
                   to={{
@@ -95,8 +94,7 @@ export const useFullDetailBreadcrumbItems = ({
                     search: `?hostids=${JSON.stringify([id])}`
                   }}>
                   {t('Discovery rules', { ns: 'common' })}
-                  {!isEmpty(get(apiData, 'discoveries', [])) &&
-                    ` ${size(get(apiData, 'discoveries', []))}`}
+                  {get(apiData, 'discoveries', 0) > 0 && ` ${get(apiData, 'discoveries', 0)}`}
                 </NavLink>
               </Flex>
             </Flex>,

@@ -1,4 +1,4 @@
-import { type TableProps } from 'antd';
+import { Tag, type TableProps } from 'antd';
 import { get } from 'lodash';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -54,7 +54,20 @@ export const useListOfHostsColumns = ({ defaultFilters }: Record<string, any>): 
       },
       {
         title: t('CVE count', { ns: 'monitoring' }),
-        dataIndex: 'cve_count'
+        dataIndex: 'cve_count',
+        render: (value) => {
+          const has_cve = get(defaultFilters, 'has_cve', '-1');
+
+          return (
+            <>
+              {has_cve == '-1' && value > 0 ? (
+                <Tag color={'error'}>{value}</Tag>
+              ) : (
+                <div>{value}</div>
+              )}
+            </>
+          );
+        }
       },
       {
         title: t('Scan date', { ns: 'monitoring' }),

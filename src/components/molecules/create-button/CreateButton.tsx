@@ -8,9 +8,10 @@ import { useNavigate } from 'react-router-dom';
 // Define props interface
 interface MyButtonProps extends ButtonProps {
   label?: React.ReactNode;
+  path?: string;
 }
 
-const CreateButton: React.FC<MyButtonProps> = ({ label, ...rest }) => {
+const CreateButton: React.FC<MyButtonProps> = ({ label, path = 'create', ...rest }) => {
   const { t } = useTranslation();
   const navigate = useNavigate();
 
@@ -21,7 +22,7 @@ const CreateButton: React.FC<MyButtonProps> = ({ label, ...rest }) => {
       icon={<PlusOutlined />}
       type="primary"
       size="large"
-      onClick={() => navigate('create')}
+      onClick={() => navigate(path)}
       {...rest}>
       {title}
     </CustomButton>
