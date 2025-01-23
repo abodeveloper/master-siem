@@ -28,7 +28,7 @@ const CreateTemplateItemPage = () => {
     onSuccess: () => {
       scrollToTop();
       handleSuccessNotification(t('Item created!') as string);
-      navigate(`/configuration/templates/items?templateids=${[templateid]}`);
+      navigate(`/configuration/templates/items?templateids=${JSON.stringify([templateid])}`);
       if (formReset) {
         formReset();
       }

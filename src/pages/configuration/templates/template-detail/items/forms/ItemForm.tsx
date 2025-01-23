@@ -5,9 +5,11 @@ import CustomRadioButtons from 'components/form-elements/custom-radio-buttons/Cu
 import CustomSelect from 'components/form-elements/custom-select/CustomSelect';
 import CustomSwitch from 'components/form-elements/custom-switch/CustomSwitch';
 import CustomTextarea from 'components/form-elements/custom-textarea/CustomTextarea';
+import useOptions from 'hooks/api/useOptions';
 import React from 'react';
 import { Controller, useFieldArray, useFormContext } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
+import { useParams } from 'react-router-dom';
 import { getValidationStatus, getValidationStatusForArray } from 'utils/helper';
 
 // Define props interface
@@ -17,6 +19,7 @@ interface Props {
 
 const ItemForm: React.FC<Props> = ({ readOnly }) => {
   const { t } = useTranslation();
+  const { templateid } = useParams();
 
   const {
     control,
@@ -33,6 +36,40 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
   } = useFieldArray({
     control,
     name: 'parameters'
+  });
+
+  const {
+    fields: queryFields,
+    append: appendQuery,
+    remove: removeQuery
+  } = useFieldArray({
+    control,
+    name: 'query_fields'
+  });
+
+  const {
+    fields: headerFields,
+    append: appendHeader,
+    remove: removeHeader
+  } = useFieldArray({
+    control,
+    name: 'headers'
+  });
+
+  const { data: keysData } = useOptions({
+    method: 'item.get_data',
+    params: { type: 0 }
+  });
+
+  const keysOptions = Object.entries(keysData).map(([key, value]) => ({
+    label: `${key} - ${value.description}`,
+    value: key
+  }));
+
+  const { options: itemOptions } = useOptions({
+    method: 'item.get',
+    params: { templateids: templateid },
+    options: { label: 'name', value: 'itemid' }
   });
 
   return (
@@ -80,9 +117,9 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
                         { label: t('JMX agent'), value: '16' },
                         { label: t('Calculated'), value: '15' },
                         { label: t('Script'), value: '21' },
+                        { label: t('Dependent item'), value: '18' },
 
-                        { label: t('Web item'), value: '9' },
-                        { label: t('Dependent item'), value: '18' }
+                        { label: t('Web item'), value: '9' }
                       ]}
                     />
                   )}
@@ -98,7 +135,7 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
               <Form.Item
                 label={t('Key', { ns: 'monitoring' })}
                 {...getValidationStatus(errors, 'key_')}
-                required={false}>
+                required={true}>
                 <Controller
                   name="key_"
                   control={control}
@@ -117,21 +154,16 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
                   render={({ field }) => (
                     <CustomSelect
                       {...field}
-                      options={[
-                        { label: t('Numberic float'), value: '0' },
-                        { label: t('Character'), value: '1' },
-                        { label: t('Log'), value: '2' },
-                        { label: t('Numeric unsigned'), value: '3' },
-                        { label: t('Text'), value: '4' }
-                      ]}
+                      options={keysOptions}
                       disabled={
+                        watch('type') === '20' ||
                         watch('type') === '2' ||
                         watch('type') === '10' ||
                         watch('type') === '19' ||
                         watch('type') === '13' ||
                         watch('type') === '14' ||
                         watch('type') === '15' ||
-                        watch('type') === '21' 
+                        watch('type') === '21'
                       }
                     />
                   )}
@@ -147,7 +179,7 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
               <Form.Item
                 label={t('Type of information', { ns: 'monitoring' })}
                 {...getValidationStatus(errors, 'value_type')}
-                required={false}>
+                required={true}>
                 <Controller
                   name="value_type"
                   control={control}
@@ -272,7 +304,7 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
           </>
         )}
 
-        {/* Keyinroq */}
+       
         {watch('type') === '19' && (
           <>
             <Col span={24}>
@@ -281,7 +313,7 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
                   <Form.Item
                     label={t('URL', { ns: 'monitoring' })}
                     {...getValidationStatus(errors, 'url')}
-                    required={false}>
+                    required={true}>
                     <Controller
                       name="url"
                       control={control}
@@ -289,13 +321,450 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
                     />
                   </Form.Item>
                 </Col>
+              </Row>
+            </Col>
+
+            <Col span={24}>
+              <Row gutter={[20, 20]}>
+                <Col span={12}>
+                  <Card>
+                    <Form.Item label={t('Query fields', { ns: 'monitoring' })} required={false}>
+                      <Flex vertical gap={'large'} style={{ marginTop: '15px' }}>
+                        <Row gutter={[20, 20]}>
+                          <Col span={10}>{t('Name')}</Col>
+                          <Col span={10}>{t('Value')}</Col>
+                          <Col span={4}>{t('Action')}</Col>
+                        </Row>
+                        <Row gutter={[20, 20]}>
+                          {queryFields.map((item, index) => {
+                            return (
+                              <React.Fragment key={`${JSON.stringify(item)}`}>
+                                <Col span={10}>
+                                  <Form.Item
+                                    {...getValidationStatusForArray(
+                                      errors,
+                                      'query_fields',
+                                      index,
+                                      'name'
+                                    )}
+                                    required={true}>
+                                    <Controller
+                                      name={`query_fields.${index}.name`}
+                                      control={control}
+                                      render={({ field }) => (
+                                        <CustomInput {...field} disabled={readOnly} />
+                                      )}
+                                    />
+                                  </Form.Item>
+                                </Col>
+                                <Col span={10}>
+                                  <Form.Item
+                                    {...getValidationStatusForArray(
+                                      errors,
+                                      'query_fields',
+                                      index,
+                                      'value'
+                                    )}
+                                    required={true}>
+                                    <Controller
+                                      name={`query_fields.${index}.value`}
+                                      control={control}
+                                      render={({ field }) => (
+                                        <CustomInput {...field} disabled={readOnly} />
+                                      )}
+                                    />
+                                  </Form.Item>
+                                </Col>
+
+                                <Col span={4}>
+                                  <Flex align="center" style={{ height: '100%' }}>
+                                    <CustomButton
+                                      danger
+                                      size="small"
+                                      onClick={() => removeQuery(index)}
+                                      disabled={readOnly}>
+                                      {t('Remove')}
+                                    </CustomButton>
+                                  </Flex>
+                                </Col>
+                              </React.Fragment>
+                            );
+                          })}
+                          <Col span={24}>
+                            <CustomButton
+                              type="primary"
+                              size="small"
+                              onClick={() => appendQuery({ name: '', value: '' })}
+                              disabled={readOnly}>
+                              {t('Add')}
+                            </CustomButton>
+                          </Col>
+                        </Row>
+                      </Flex>
+                    </Form.Item>
+                  </Card>
+                </Col>
+              </Row>
+            </Col>
+
+            <Col span={24}>
+              <Row gutter={[20, 20]}>
                 <Col span={6}>
                   <Form.Item
-                    label={t('Password', { ns: 'monitoring' })}
-                    {...getValidationStatus(errors, 'password')}
+                    label={t('Request type', { ns: 'monitoring' })}
+                    {...getValidationStatus(errors, 'request_method')}
                     required={false}>
                     <Controller
-                      name="password"
+                      name="request_method"
+                      control={control}
+                      render={({ field }) => (
+                        <CustomSelect
+                          {...field}
+                          options={[
+                            { label: 'GET', value: '0' },
+                            { label: 'POST', value: '1' },
+                            { label: 'PUT', value: '2' },
+                            { label: 'HEAD', value: '3' }
+                          ]}
+                          disabled={readOnly}
+                        />
+                      )}
+                    />
+                  </Form.Item>
+                </Col>
+                <Col span={6}>
+                  <Form.Item
+                    label={t('Timeout', { ns: 'monitoring' })}
+                    {...getValidationStatus(errors, 'timeout')}
+                    required={true}>
+                    <Controller
+                      name="timeout"
+                      control={control}
+                      render={({ field }) => <CustomInput {...field} disabled={readOnly} />}
+                    />
+                  </Form.Item>
+                </Col>
+              </Row>
+            </Col>
+
+            <Col span={24}>
+              <Row gutter={[20, 20]}>
+                <Col span={12}>
+                  <Form.Item
+                    label={t('Request body type', { ns: 'monitoring' })}
+                    {...getValidationStatus(errors, 'post_type')}
+                    required={false}>
+                    <Controller
+                      name="post_type"
+                      control={control}
+                      render={({ field }) => (
+                        <CustomRadioButtons
+                          {...field}
+                          options={[
+                            { label: t('Raw data'), value: '0' },
+                            { label: t('JSON data'), value: '2' },
+                            { label: t('XML data'), value: '3' }
+                          ]}
+                          disabled={readOnly}
+                        />
+                      )}
+                    />
+                  </Form.Item>
+                </Col>
+              </Row>
+            </Col>
+
+            <Col span={24}>
+              <Row gutter={[20, 20]}>
+                <Col span={12}>
+                  <Form.Item
+                    label={t('Request body', { ns: 'monitoring' })}
+                    {...getValidationStatus(errors, 'posts')}
+                    required={false}>
+                    <Controller
+                      name="posts"
+                      control={control}
+                      render={({ field }) => <CustomTextarea {...field} disabled={readOnly} />}
+                    />
+                  </Form.Item>
+                </Col>
+              </Row>
+            </Col>
+
+            <Col span={24}>
+              <Row gutter={[20, 20]}>
+                <Col span={12}>
+                  <Card>
+                    <Form.Item label={t('Headers', { ns: 'monitoring' })} required={false}>
+                      <Flex vertical gap={'large'} style={{ marginTop: '15px' }}>
+                        <Row gutter={[20, 20]}>
+                          <Col span={10}>{t('Name')}</Col>
+                          <Col span={10}>{t('Value')}</Col>
+                          <Col span={4}>{t('Action')}</Col>
+                        </Row>
+                        <Row gutter={[20, 20]}>
+                          {headerFields.map((item, index) => {
+                            return (
+                              <React.Fragment key={`${JSON.stringify(item)}`}>
+                                <Col span={10}>
+                                  <Form.Item
+                                    {...getValidationStatusForArray(
+                                      errors,
+                                      'headers',
+                                      index,
+                                      'name'
+                                    )}
+                                    required={true}>
+                                    <Controller
+                                      name={`headers.${index}.name`}
+                                      control={control}
+                                      render={({ field }) => (
+                                        <CustomInput {...field} disabled={readOnly} />
+                                      )}
+                                    />
+                                  </Form.Item>
+                                </Col>
+                                <Col span={10}>
+                                  <Form.Item
+                                    {...getValidationStatusForArray(
+                                      errors,
+                                      'headers',
+                                      index,
+                                      'value'
+                                    )}
+                                    required={true}>
+                                    <Controller
+                                      name={`headers.${index}.value`}
+                                      control={control}
+                                      render={({ field }) => (
+                                        <CustomInput {...field} disabled={readOnly} />
+                                      )}
+                                    />
+                                  </Form.Item>
+                                </Col>
+
+                                <Col span={4}>
+                                  <Flex align="center" style={{ height: '100%' }}>
+                                    <CustomButton
+                                      danger
+                                      size="small"
+                                      onClick={() => removeHeader(index)}
+                                      disabled={readOnly}>
+                                      {t('Remove')}
+                                    </CustomButton>
+                                  </Flex>
+                                </Col>
+                              </React.Fragment>
+                            );
+                          })}
+                          <Col span={24}>
+                            <CustomButton
+                              type="primary"
+                              size="small"
+                              onClick={() => appendHeader({ name: '', value: '' })}
+                              disabled={readOnly}>
+                              {t('Add')}
+                            </CustomButton>
+                          </Col>
+                        </Row>
+                      </Flex>
+                    </Form.Item>
+                  </Card>
+                </Col>
+              </Row>
+            </Col>
+
+            <Col span={24}>
+              <Row gutter={[20, 20]}>
+                <Col span={6}>
+                  <Form.Item
+                    label={t('Required status codes', { ns: 'monitoring' })}
+                    {...getValidationStatus(errors, 'status_codes')}
+                    required={false}>
+                    <Controller
+                      name="status_codes"
+                      control={control}
+                      render={({ field }) => <CustomInput {...field} disabled={readOnly} />}
+                    />
+                  </Form.Item>
+                </Col>
+                <Col span={6}>
+                  <Form.Item
+                    label={t('Follow redirects', { ns: 'monitoring' })}
+                    {...getValidationStatus(errors, 'follow_redirects')}
+                    required={false}>
+                    <Controller
+                      name="follow_redirects"
+                      control={control}
+                      render={({ field }) => <CustomSwitch {...field} disabled={readOnly} />}
+                    />
+                  </Form.Item>
+                </Col>
+              </Row>
+            </Col>
+
+            <Col span={24}>
+              <Row gutter={[20, 20]}>
+                <Col span={6}>
+                  <Form.Item
+                    label={t('Retrive mode', { ns: 'monitoring' })}
+                    {...getValidationStatus(errors, 'retrieve_mode')}
+                    required={false}>
+                    <Controller
+                      name="retrieve_mode"
+                      control={control}
+                      render={({ field }) => (
+                        <CustomRadioButtons
+                          {...field}
+                          options={[
+                            { label: t('Body'), value: '0' },
+                            { label: t('Headers'), value: '1' },
+                            { label: t('Body and headers'), value: '2' }
+                          ]}
+                          disabled={readOnly || watch('request_method') == '3'}
+                        />
+                      )}
+                    />
+                  </Form.Item>
+                </Col>
+                <Col span={6}>
+                  <Form.Item
+                    label={t('Convert to JSON', { ns: 'monitoring' })}
+                    {...getValidationStatus(errors, 'output_format')}
+                    required={false}>
+                    <Controller
+                      name="output_format"
+                      control={control}
+                      render={({ field }) => <CustomSwitch {...field} disabled={readOnly} />}
+                    />
+                  </Form.Item>
+                </Col>
+              </Row>
+            </Col>
+
+            <Col span={24}>
+              <Row gutter={[20, 20]}>
+                <Col span={12}>
+                  <Form.Item
+                    label={t('HTTP proxy', { ns: 'monitoring' })}
+                    {...getValidationStatus(errors, 'http_proxy')}
+                    required={false}>
+                    <Controller
+                      name="http_proxy"
+                      control={control}
+                      render={({ field }) => (
+                        <CustomInput
+                          {...field}
+                          placeholder={'[protocol://][user[:password]@]proxy.example.com[:port]'}
+                          disabled={readOnly}
+                        />
+                      )}
+                    />
+                  </Form.Item>
+                </Col>
+              </Row>
+            </Col>
+
+            <Col span={24}>
+              <Row gutter={[20, 20]}>
+                <Col span={6}>
+                  <Form.Item
+                    label={t('HTTP authentication', { ns: 'monitoring' })}
+                    {...getValidationStatus(errors, 'authtype')}
+                    required={false}>
+                    <Controller
+                      name="authtype"
+                      control={control}
+                      render={({ field }) => (
+                        <CustomSelect
+                          {...field}
+                          options={[
+                            { label: t('None'), value: '0' },
+                            { label: t('Basic'), value: '1' },
+                            { label: t('NTLM'), value: '2' },
+                            { label: t('Kerberos'), value: '3' },
+                            { label: t('Digest'), value: '4' }
+                          ]}
+                          disabled={readOnly}
+                        />
+                      )}
+                    />
+                  </Form.Item>
+                </Col>
+              </Row>
+            </Col>
+
+            {watch('authtype') != '0' && (
+              <>
+                <Col span={24}>
+                  <Row gutter={[20, 20]}>
+                    <Col span={6}>
+                      <Form.Item
+                        label={t('Username', { ns: 'monitoring' })}
+                        {...getValidationStatus(errors, 'username')}
+                        required={false}>
+                        <Controller
+                          name="username"
+                          control={control}
+                          render={({ field }) => <CustomInput {...field} disabled={readOnly} />}
+                        />
+                      </Form.Item>
+                    </Col>
+                    <Col span={6}>
+                      <Form.Item
+                        label={t('Password', { ns: 'monitoring' })}
+                        {...getValidationStatus(errors, 'password')}
+                        required={false}>
+                        <Controller
+                          name="password"
+                          control={control}
+                          render={({ field }) => <CustomInput {...field} disabled={readOnly} />}
+                        />
+                      </Form.Item>
+                    </Col>
+                  </Row>
+                </Col>
+              </>
+            )}
+
+            <Col span={24}>
+              <Row gutter={[20, 20]}>
+                <Col span={6}>
+                  <Form.Item
+                    label={t('SSL verify peer', { ns: 'monitoring' })}
+                    {...getValidationStatus(errors, 'verify_peer')}
+                    required={false}>
+                    <Controller
+                      name="verify_peer"
+                      control={control}
+                      render={({ field }) => <CustomSwitch {...field} disabled={readOnly} />}
+                    />
+                  </Form.Item>
+                </Col>
+                <Col span={6}>
+                  <Form.Item
+                    label={t('SSL verify host', { ns: 'monitoring' })}
+                    {...getValidationStatus(errors, 'verify_host')}
+                    required={false}>
+                    <Controller
+                      name="verify_host"
+                      control={control}
+                      render={({ field }) => <CustomSwitch {...field} disabled={readOnly} />}
+                    />
+                  </Form.Item>
+                </Col>
+              </Row>
+            </Col>
+
+            <Col span={24}>
+              <Row gutter={[20, 20]}>
+                <Col span={12}>
+                  <Form.Item
+                    label={t('SSL certificate file', { ns: 'monitoring' })}
+                    {...getValidationStatus(errors, 'ssl_cert_file')}
+                    required={false}>
+                    <Controller
+                      name="ssl_cert_file"
                       control={control}
                       render={({ field }) => <CustomInput {...field} disabled={readOnly} />}
                     />
@@ -307,13 +776,29 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
               <Row gutter={[20, 20]}>
                 <Col span={12}>
                   <Form.Item
-                    label={t('SQL query', { ns: 'monitoring' })}
-                    {...getValidationStatus(errors, 'params')}
-                    required={true}>
+                    label={t('SSL key file', { ns: 'monitoring' })}
+                    {...getValidationStatus(errors, 'ssl_key_file')}
+                    required={false}>
                     <Controller
-                      name="params"
+                      name="ssl_key_file"
                       control={control}
-                      render={({ field }) => <CustomTextarea {...field} disabled={readOnly} />}
+                      render={({ field }) => <CustomInput {...field} disabled={readOnly} />}
+                    />
+                  </Form.Item>
+                </Col>
+              </Row>
+            </Col>
+            <Col span={24}>
+              <Row gutter={[20, 20]}>
+                <Col span={12}>
+                  <Form.Item
+                    label={t('SSL key password', { ns: 'monitoring' })}
+                    {...getValidationStatus(errors, 'ssl_key_password')}
+                    required={false}>
+                    <Controller
+                      name="ssl_key_password"
+                      control={control}
+                      render={({ field }) => <CustomInput {...field} disabled={readOnly} />}
                     />
                   </Form.Item>
                 </Col>
@@ -687,6 +1172,29 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
           </>
         )}
 
+        {watch('type') === '18' && (
+          <>
+            <Col span={24}>
+              <Row gutter={[20, 20]}>
+                <Col span={12}>
+                  <Form.Item
+                    label={t('Master item', { ns: 'monitoring' })}
+                    {...getValidationStatus(errors, 'master_itemid')}
+                    required={true}>
+                    <Controller
+                      name="master_itemid"
+                      control={control}
+                      render={({ field }) => (
+                        <CustomSelect {...field} options={itemOptions} disabled={readOnly} />
+                      )}
+                    />
+                  </Form.Item>
+                </Col>
+              </Row>
+            </Col>
+          </>
+        )}
+
         <Col span={24}>
           <Row gutter={[20, 20]}>
             <Col span={6}>
@@ -701,18 +1209,20 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
                 />
               </Form.Item>
             </Col>
-            <Col span={6}>
-              <Form.Item
-                label={t('Update interal', { ns: 'monitoring' })}
-                {...getValidationStatus(errors, 'delay')}
-                required={true}>
-                <Controller
-                  name="delay"
-                  control={control}
-                  render={({ field }) => <CustomInput {...field} disabled={readOnly} />}
-                />
-              </Form.Item>
-            </Col>
+            {watch('type') !== '18' && watch('type') !== '17' && watch('type') !== '2' && (
+              <Col span={6}>
+                <Form.Item
+                  label={t('Update interal', { ns: 'monitoring' })}
+                  {...getValidationStatus(errors, 'delay')}
+                  required={true}>
+                  <Controller
+                    name="delay"
+                    control={control}
+                    render={({ field }) => <CustomInput {...field} disabled={readOnly} />}
+                  />
+                </Form.Item>
+              </Col>
+            )}
           </Row>
         </Col>
 
@@ -824,6 +1334,45 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
                 </Col>
               </Row>
             </Col>
+          </>
+        )}
+
+        {watch('type') === '19' && (
+          <>
+            <Col span={24}>
+              <Row gutter={[20, 20]}>
+                <Col span={6}>
+                  <Form.Item
+                    label={t('Enable trapping')}
+                    {...getValidationStatus(errors, 'allow_traps')}
+                    required={false}>
+                    <Controller
+                      name="allow_traps"
+                      control={control}
+                      render={({ field }) => <CustomSwitch {...field} disabled={readOnly} />}
+                    />
+                  </Form.Item>
+                </Col>
+              </Row>
+            </Col>
+            {watch('allow_traps') == true && (
+              <Col span={24}>
+                <Row gutter={[20, 20]}>
+                  <Col span={12}>
+                    <Form.Item
+                      label={t('Allow hosts', { ns: 'monitoring' })}
+                      {...getValidationStatus(errors, 'trapper_hosts')}
+                      required={false}>
+                      <Controller
+                        name="trapper_hosts"
+                        control={control}
+                        render={({ field }) => <CustomInput {...field} disabled={readOnly} />}
+                      />
+                    </Form.Item>
+                  </Col>
+                </Row>
+              </Col>
+            )}
           </>
         )}
 

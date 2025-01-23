@@ -14,6 +14,7 @@ import ItemForm from './ItemForm';
 import { prepareItemDto } from 'services/prepare-data/item.dto';
 import { useParams } from 'react-router-dom';
 import TagsForm from './TagsForm';
+import PreprocessingForm from './PreprocessingForm';
 
 const MainForm: React.FC<MainFormInterface<ProxyFormInterface>> = ({
   defaultValues = {},
@@ -28,14 +29,19 @@ const MainForm: React.FC<MainFormInterface<ProxyFormInterface>> = ({
   const { templateid } = useParams();
 
   const validationSchema = yup.object().shape({
-    name: yup.string().required('Field is required !')
+    name: yup.string().required('Field is required !'),
+    type: yup.string().required('Field is required !'),
+    value_type: yup.string().required('Field is required !'),
+    key_: yup.string().required('Field is required !'),
   });
 
   const resolver = yupResolver(validationSchema);
 
   const mainDefaultValues = {
+    value_type: '0',
     history_type: '0',
     trends_type: '0',
+    delay: '1m',
     history: '90d',
     trends: '365d',
     status: true,
@@ -43,7 +49,16 @@ const MainForm: React.FC<MainFormInterface<ProxyFormInterface>> = ({
     authtype: '0',
     jmx_endpoint: 'service:jmx:rmi:///jndi/rmi://{HOST.CONN}:{HOST.PORT}/jmxrmi',
     timeout: '3s',
-    parameters: [{ name: '', value: '' }]
+    request_method: '0',
+    post_type: '0',
+    parameters: [{ name: '', value: '' }],
+    query_fields: [{ name: '', value: '' }],
+    headers: [{ name: '', value: '' }],
+    tags: [{ tag: '', value: '' }],
+    //preprocessing: [{ type: '5', error_handler: '1' }],
+    status_codes: '200',
+    follow_redirects: true,
+    retrieve_mode: '0'
   };
 
   const methods = useForm<ItemFormInterface>({
@@ -82,6 +97,9 @@ const MainForm: React.FC<MainFormInterface<ProxyFormInterface>> = ({
             </Tabs.TabPane>
             <Tabs.TabPane tab={t('Tags', { ns: 'monitoring' })} key="2">
               <TagsForm readOnly={readOnly} />
+            </Tabs.TabPane>
+            <Tabs.TabPane tab={t('Preprocessing', { ns: 'monitoring' })} key="3">
+              <PreprocessingForm readOnly={readOnly} />
             </Tabs.TabPane>
           </CustomTabs>
           {!readOnly && (

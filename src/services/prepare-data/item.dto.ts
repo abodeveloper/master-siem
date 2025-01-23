@@ -36,18 +36,201 @@ export function prepareItemDto(item: ItemFormInterface) {
 
   const params = get(item, 'params');
 
+  // 19 HTTP agent
+  const url = get(item, 'url');
+  const query_fields = get(item, 'query_fields', []).filter(
+    (item: { name: string; value: string }) => item.name !== '' && item.value
+  );
+  const request_method = get(item, 'request_method');
+  const post_type = get(item, 'post_type');
+  const posts = get(item, 'posts');
+  const headers = get(item, 'headers', []).filter(
+    (item: { name: string; value: string }) => item.name !== '' && item.value
+  );
+  const status_codes = get(item, 'status_codes');
+  const follow_redirects = get(item, 'follow_redirects') === true ? '1' : '0';
+  const retrieve_mode = get(item, 'retrieve_mode');
+  const output_format = get(item, 'output_format') === true ? '1' : '0';
+  const http_proxy = get(item, 'http_proxy');
+  const verify_peer = get(item, 'verify_peer') === true ? '1' : '0';
+  const verify_host = get(item, 'verify_host') === true ? '1' : '0';
+  const allow_traps = get(item, 'allow_traps') === true ? '1' : '0';
+  const ssl_cert_file = get(item, 'ssl_cert_file');
+  const ssl_key_file = get(item, 'ssl_key_file');
+  const ssl_key_password = get(item, 'ssl_key_password');
+
   const ipmi_sensor = get(item, 'ipmi_sensor');
 
   const jmx_endpoint = get(item, 'jmx_endpoint');
 
   const timeout = get(item, 'timeout');
+  const master_itemid = get(item, 'master_itemid');
 
   const parameters = get(item, 'parameters', []).filter(
     (item: { name: string; value: string }) => item.name !== '' && item.value
   );
 
+  const preprocessing = get(item, 'preprocessing', []).map(
+    (item: { name: string; value: string }) => {
+      const type = String(get(item, 'type'));
+      const on_fail = get(item, 'on_fail') === true ? '1' : '0';
+      const error_handler = get(item, 'error_handler', '0');
+      const error_handler_params = get(item, 'error_handler_params', '');
+
+      const param1 = get(item, 'param1');
+      const param2 = get(item, 'param2');
+      const param3 = get(item, 'param2');
+      switch (type) {
+        // Regular expression
+        case '5':
+          return {
+            ...(type && { type }),
+            params: `${param1}\n${param2}`,
+            ...(on_fail === '1'
+              ? { on_fail, error_handler, error_handler_params }
+              : { error_handler: '0', error_handler_params: '' })
+          };
+        //Replace
+        case '25':
+          return {
+            ...(type && { type }),
+            params: `${param1}\n${param2}`
+          };
+        // Trim, Right trim, Left trim
+        case '4':
+        case '2':
+        case '3':
+          return {
+            ...(type && { type }),
+            params: `${param1}`
+          };
+        // XML Xpath, JSONPath
+        case '11':
+        case '12':
+          return {
+            ...(type && { type }),
+            params: `${param1}`,
+            ...(on_fail === '1'
+              ? { on_fail, error_handler, error_handler_params }
+              : { error_handler: '0', error_handler_params: '' })
+          };
+        //CSV to JSON
+        case '24':
+          return {
+            ...(type && { type }),
+            params: `${param1}\n${param2}`,
+            ...(on_fail === '1'
+              ? { on_fail, error_handler, error_handler_params }
+              : { error_handler: '0', error_handler_params: '' })
+          };
+        // XML to JSON
+        case '27':
+          return {
+            ...(type && { type }),
+            ...(on_fail === '1'
+              ? { on_fail, error_handler, error_handler_params }
+              : { error_handler: '0', error_handler_params: '' })
+          };
+        // Custom multiplier
+        case '1':
+          return {
+            ...(type && { type }),
+            params: `${param1}`,
+            ...(on_fail === '1'
+              ? { on_fail, error_handler, error_handler_params }
+              : { error_handler: '0', error_handler_params: '' })
+          };
+        // Simple change, Change per second, Boolean to demical, Octal to demical, Hexadecimal to decimal
+        case '9':
+        case '10':
+        case '6':
+        case '7':
+        case '8':
+          return {
+            ...(type && { type }),
+            ...(on_fail === '1'
+              ? { on_fail, error_handler, error_handler_params }
+              : { error_handler: '0', error_handler_params: '' })
+          };
+        // Javascript
+        case '21':
+          return {
+            ...(type && { type }),
+            params: `${param1}`
+          };
+        // In range
+        case '13':
+          return {
+            ...(type && { type }),
+            params: `${param1}\n${param2}`,
+            ...(on_fail === '1'
+              ? { on_fail, error_handler, error_handler_params }
+              : { error_handler: '0', error_handler_params: '' })
+          };
+        // Matches regular expression, Does not match regular expression, Check for error in JSON, // Check for error in XML
+        case '14':
+        case '15':
+        case '16':
+        case '17':
+          return {
+            ...(type && { type }),
+            params: `${param1}`,
+            ...(on_fail === '1'
+              ? { on_fail, error_handler, error_handler_params }
+              : { error_handler: '0', error_handler_params: '' })
+          };
+        // Check for error using regular expression
+        case '18':
+          return {
+            ...(type && { type }),
+            params: `${param1}\n${param2}`,
+            ...(on_fail === '1'
+              ? { on_fail, error_handler, error_handler_params }
+              : { error_handler: '0', error_handler_params: '' })
+          };
+        // Check unsupported
+        case '26':
+          return {
+            ...(type && { type }),
+            ...(on_fail === '1'
+              ? { on_fail, error_handler, error_handler_params }
+              : { error_handler: '0', error_handler_params: '' })
+          };
+        // Discard unchanged
+        case '19':
+          return {
+            ...(type && { type })
+          };
+        // Discard unchanged with heartbeat
+        case '20':
+          return {
+            ...(type && { type }),
+            params: `${param1}`
+          };
+        // Prometheus pattern
+        case '22':
+          return {
+            ...(type && { type }),
+            params: param2 === 'email' ? `${param1}\n${param2}\n${param3}` : `${param1}\n${param2}`,
+            ...(on_fail === '1'
+              ? { on_fail, error_handler, error_handler_params }
+              : { error_handler: '0', error_handler_params: '' })
+          };
+        // Prometheus to JSON
+        case '23':
+          return {
+            ...(type && { type }),
+            params: `${param1}`,
+            ...(on_fail === '1'
+              ? { on_fail, error_handler, error_handler_params }
+              : { error_handler: '0', error_handler_params: '' })
+          };
+      }
+    }
+  );
+
   return {
-    ...(templateid && { templateid }),
+    ...(templateid && { hostid: templateid }),
     ...(name && { name }),
     ...(key_ && { key_ }),
     ...(value_type && { value_type }),
@@ -58,8 +241,9 @@ export function prepareItemDto(item: ItemFormInterface) {
     ...(description && { description }),
     ...(status && { status }),
     ...(!isEmpty(tags) && { tags }),
+    ...(!isEmpty(preprocessing) && { preprocessing }),
 
-    ...(delay && (type !== '17' || 1) && { delay }),
+    ...(delay && type !== '17' && type !== '18' && type !== '2' && { delay }),
 
     ...(type && {
       type,
@@ -77,6 +261,38 @@ export function prepareItemDto(item: ItemFormInterface) {
         ...(username && { username }),
         ...(password && { password }),
         ...(params && { params })
+      }),
+      ...(type === '19' && {
+        ...(url && { url }),
+        ...(query_fields && { query_fields }),
+        ...(request_method && { request_method }),
+        ...(post_type && { post_type }),
+        ...(posts && { posts }),
+        ...(timeout && { timeout }),
+        ...(headers && { headers }),
+        ...(status_codes && { status_codes }),
+        ...(follow_redirects && { follow_redirects }),
+        ...(retrieve_mode && request_method != '3' && { retrieve_mode }),
+        ...(output_format && { output_format }),
+        ...(http_proxy && { http_proxy }),
+        ...(authtype && {
+          authtype,
+          ...(authtype != '0' && {
+            ...(username && { username }),
+            ...(password && { password })
+          })
+        }),
+        ...(verify_peer && { verify_peer }),
+        ...(verify_host && { verify_host }),
+        ...(ssl_cert_file && { ssl_cert_file }),
+        ...(ssl_key_file && { ssl_key_file }),
+        ...(ssl_key_password && { ssl_key_password }),
+        ...(allow_traps && {
+          allow_traps,
+          ...(allow_traps == '1' && {
+            ...(trapper_hosts && { trapper_hosts })
+          })
+        })
       }),
       ...(type === '12' && {
         ...(ipmi_sensor && { ipmi_sensor })
@@ -112,6 +328,9 @@ export function prepareItemDto(item: ItemFormInterface) {
         ...(parameters && { parameters }),
         ...(params && { params }),
         ...(timeout && { timeout })
+      }),
+      ...(type === '18' && {
+        ...(master_itemid && { master_itemid })
       })
     })
   };
