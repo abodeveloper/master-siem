@@ -52,7 +52,9 @@ const PreprocessingForm: React.FC<Props> = ({ readOnly }) => {
                 return (
                   <React.Fragment key={`${JSON.stringify(item)}`}>
                     <Col span={1}>
-                      <Flex align='center' style={{height: '100%'}}>{index + 1}</Flex>
+                      <Flex align="center" style={{ height: '100%' }}>
+                        {index + 1}
+                      </Flex>
                     </Col>
                     <Col span={6}>
                       <Form.Item
@@ -733,6 +735,7 @@ const PreprocessingForm: React.FC<Props> = ({ readOnly }) => {
                             render={({ field }) => (
                               <CustomCheckbox
                                 {...field}
+                                checked={watch(`preprocessing.${index}.on_fail`) === true}
                                 disabled={
                                   watch(`preprocessing.${index}.type`) === '25' ||
                                   watch(`preprocessing.${index}.type`) === '4' ||

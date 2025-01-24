@@ -337,28 +337,62 @@ export function prepareItemDto(item: ItemFormInterface) {
 }
 
 export function prepareItemForEditDto(item: ItemInterface) {
-  const host = get(item, 'host');
+  const type = get(item, 'type');
+
+  const history = get(item, 'history', '90d');
+  const history_type = history === '90d' ? '0' : '1';
+  const trends = get(item, 'trends', '365d');
+  const trends_type = trends === '365d' ? '0' : '1';
+
+  const status = get(item, 'status') == '0' ? true : false;
+
+  const follow_redirects = get(item, 'follow_redirects') == '1' ? true : false;
+  const output_format = get(item, 'output_format') == '1' ? true : false;
+  const verify_peer = get(item, 'verify_peer') == '1' ? true : false;
+  const verify_host = get(item, 'verify_host') == '1' ? true : false;
+  const allow_traps = get(item, 'allow_traps') == '1' ? true : false;
+
+  const preprocessing = get(item, 'preprocessing', []).map(
+    (item: { name: string; value: string }) => {
+      const type = String(get(item, 'type'));
+      const params = String(get(item, 'params')).split('\n');
+
+      const on_fail = get(item, 'error_handler') != '0' ? true : false;
+      const error_handler = get(item, 'error_handler', '0');
+      const error_handler_params = get(item, 'error_handler_params', '');
+
+      const param1 = params[0];
+      const param2 = params[1];
+      const param3 = params[3];
+
+      return {
+        type,
+        param1,
+        param2,
+        param3,
+        on_fail,
+        error_handler,
+        error_handler_params
+      };
+    }
+  );
 
   return {
-    ...(host && { host }),
+    ...item,
+    history,
+    history_type,
+    trends,
+    trends_type,
+    status,
+    preprocessing,
 
-    tls_connect: get(item, 'tls_connect', '1'),
-    tls_accept:
-      get(item, 'tls_accept', '') === '7'
-        ? ['1', '2', '4']
-        : get(item, 'tls_accept', '') === '3'
-          ? ['1', '2']
-          : get(item, 'tls_accept', '') === '5'
-            ? ['1', '4']
-            : get(item, 'tls_accept', '') === '6'
-              ? ['2', '4']
-              : get(item, 'tls_accept', '') === '1'
-                ? ['1']
-                : get(item, 'tls_accept', '') === '2'
-                  ? ['2']
-                  : get(item, 'tls_accept', '') === '4'
-                    ? ['4']
-                    : [],
-    ...item
+    ...(type &&
+      type == '19' && {
+        follow_redirects,
+        output_format,
+        verify_peer,
+        verify_host,
+        allow_traps
+      })
   };
 }

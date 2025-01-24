@@ -49,7 +49,7 @@ export function prepareTemplateForEditDto(item: TemplateInterface) {
   const host = get(item, 'host');
   const description = get(item, 'description');
   const groups = get(item, 'groups', [])?.map((item) => item.groupid);
-  const parentTemplates = get(item, 'parentTemplates', [])?.map((item) => item.groupid);
+  const parentTemplates = get(item, 'parentTemplates', [])?.map((item) => item.templateid);
 
   const tags = get(item, 'tags');
   const macros = get(item, 'macros');

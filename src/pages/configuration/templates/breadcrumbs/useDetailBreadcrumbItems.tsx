@@ -14,12 +14,12 @@ export const useDetailBreadcrumbItems = () => {
   const { id } = useParams();
 
   const { data: apiData, isLoading } = useQuery({
-    queryKey: ['template-one', id],
+    queryKey: ['template-one-breadcrumb', id],
     queryFn: () =>
       ApiService.AnyRequest(TemplateMethods.templateGet, {
         templateids: id,
-        selectItems: 'extend',
-        selectTriggers: 'extend',
+        selectItems: 'count',
+        selectTriggers: 'count',
         selectGraphs: 'extend',
         selectDashboards: 'extend',
         selectDiscoveries: 'extend'
@@ -54,27 +54,45 @@ export const useDetailBreadcrumbItems = () => {
           <Flex align="center" gap={'large'}>
             <div>{get(apiData, 'name', '')}</div>
             <Flex gap={'large'} align="center">
-              <NavLink to={`/configuration/templates/${id}/items`}>
+              <NavLink
+                to={{
+                  pathname: '/configuration/templates/items',
+                  search: `?templateids=${JSON.stringify([id])}`
+                }}>
                 {t('Items', { ns: 'common' })}
-                {!isEmpty(get(apiData, 'items', [])) && ` ${size(get(apiData, 'items', []))}`}
+                {get(apiData, 'items', 0) > 0 && ` ${get(apiData, 'items')}`}
               </NavLink>
-              <NavLink to={`/configuration/templates/${id}/triggers`}>
+              <NavLink
+                to={{
+                  pathname: '/configuration/templates/triggers',
+                  search: `?templateids=${JSON.stringify([id])}`
+                }}>
                 {t('Triggers', { ns: 'common' })}
-                {!isEmpty(get(apiData, 'triggers', [])) && ` ${size(get(apiData, 'triggers', []))}`}
+                {get(apiData, 'triggers', 0) > 0 && ` ${get(apiData, 'triggers')}`}
               </NavLink>
-              <NavLink to={`/configuration/templates/${id}/graphs`}>
+              <NavLink
+                to={{
+                  pathname: '/configuration/templates/graphs',
+                  search: `?templateids=${JSON.stringify([id])}`
+                }}>
                 {t('Graphs', { ns: 'common' })}
-                {!isEmpty(get(apiData, 'graphs', [])) && ` ${size(get(apiData, 'graphs', []))}`}
+                {get(apiData, 'graphs', 0) > 0 && ` ${get(apiData, 'graphs')}`}
               </NavLink>
-              <NavLink to={`/configuration/templates/${id}/dashboards`}>
+              <NavLink
+                to={{
+                  pathname: '/configuration/templates/dashboards',
+                  search: `?templateids=${JSON.stringify([id])}`
+                }}>
                 {t('Dashboards', { ns: 'common' })}
-                {!isEmpty(get(apiData, 'dashboards', [])) &&
-                  ` ${size(get(apiData, 'dashboards', []))}`}
+                {get(apiData, 'dashboards', 0) > 0 && ` ${get(apiData, 'dashboards')}`}
               </NavLink>
-              <NavLink to={`/configuration/templates/${id}/discovery-rules`}>
+              <NavLink
+                to={{
+                  pathname: '/configuration/templates/discovery-rules',
+                  search: `?templateids=${JSON.stringify([id])}`
+                }}>
                 {t('Discovery rules', { ns: 'common' })}
-                {!isEmpty(get(apiData, 'discoveries', [])) &&
-                  ` ${size(get(apiData, 'discoveries', []))}`}
+                {get(apiData, 'discoveries', 0) > 0 && ` ${get(apiData, 'discoveries')}`}
               </NavLink>
             </Flex>
           </Flex>,

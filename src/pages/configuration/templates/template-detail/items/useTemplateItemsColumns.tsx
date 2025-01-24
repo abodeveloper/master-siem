@@ -26,13 +26,12 @@ export const useTemplateItemsColumns = ({ defaultFilters }: Record<string, any>)
         render: (name, item) => {
           return (
             <>
-              {/* <Link
+              <Link
                 to={{
-                  pathname: `/configuration/hosts/update/${get(item, 'hostid', '')}`
+                  pathname: `/configuration/templates/items/${get(item, 'hosts[0].hostid', '')}/update/${get(item, 'itemid', '')}`
                 }}>
                 {name}
-              </Link> */}
-              {name}
+              </Link>
             </>
           );
         }

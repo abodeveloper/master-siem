@@ -14,7 +14,7 @@ export const useFullDetailBreadcrumbItems = ({
   page
 }: {
   id?: string | number | null;
-  page: string;
+  page?: string;
 }) => {
   const { t } = useTranslation();
 
@@ -67,7 +67,7 @@ export const useFullDetailBreadcrumbItems = ({
                 <NavLink
                   to={{
                     pathname: '/configuration/templates/items',
-                    search: `?hostids=${JSON.stringify([id])}`
+                    search: `?templateids=${JSON.stringify([id])}`
                   }}>
                   {t('Items', { ns: 'common' })}
                   {get(apiData, 'items', 0) > 0 && ` ${get(apiData, 'items', 0)}`}
@@ -75,7 +75,7 @@ export const useFullDetailBreadcrumbItems = ({
                 <NavLink
                   to={{
                     pathname: '/configuration/templates/triggers',
-                    search: `?hostids=${JSON.stringify([id])}`
+                    search: `?templateids=${JSON.stringify([id])}`
                   }}>
                   {t('Triggers', { ns: 'common' })}
                   {get(apiData, 'triggers', 0) > 0 && ` ${get(apiData, 'triggers', 0)}`}
@@ -83,7 +83,7 @@ export const useFullDetailBreadcrumbItems = ({
                 <NavLink
                   to={{
                     pathname: '/configuration/templates/graphs',
-                    search: `?hostids=${JSON.stringify([id])}`
+                    search: `?templateids=${JSON.stringify([id])}`
                   }}>
                   {t('Graphs', { ns: 'common' })}
                   {get(apiData, 'graphs', 0) > 0 && ` ${get(apiData, 'graphs', 0)}`}
@@ -91,7 +91,7 @@ export const useFullDetailBreadcrumbItems = ({
                 <NavLink
                   to={{
                     pathname: '/configuration/templates/discovery-rules',
-                    search: `?hostids=${JSON.stringify([id])}`
+                    search: `?templateids=${JSON.stringify([id])}`
                   }}>
                   {t('Discovery rules', { ns: 'common' })}
                   {get(apiData, 'discoveries', 0) > 0 && ` ${get(apiData, 'discoveries', 0)}`}

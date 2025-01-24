@@ -100,6 +100,7 @@ const TemplateItemsPage = () => {
   const defaultFilters = {
     output: 'extend',
     selectInterfaces: 'extend',
+    selectHosts: 'extend',
     selectTemplates: 'extend',
     selectTags: 'extend',
     selectTriggers: 'extend',
