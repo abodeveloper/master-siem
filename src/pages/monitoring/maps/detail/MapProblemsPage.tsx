@@ -75,8 +75,6 @@ const ImageNode = ({ data }) => {
 
   const item = { hostid: get(data, 'elements[0].hostid') };
 
-  console.log(data);
-
   const items: MenuProps['items'] = [
     {
       key: '1',
@@ -194,46 +192,54 @@ const ImageNode = ({ data }) => {
     }
   ];
 
+  const content = (
+    <div
+      style={{
+        textAlign: 'center',
+        position: 'relative'
+      }}>
+      {data.image && (
+        <img src={data.image} alt="Node" style={{ display: 'block', margin: '0 auto' }} />
+      )}
+      <Typography.Text
+        style={{
+          ...labelStyle,
+          display: 'flex',
+          alignItems: 'center',
+          margin: 0,
+          padding: 0,
+          zIndex: 1000000000,
+          minWidth: '90px',
+          width: '100%'
+        }}>
+        {data.label}
+      </Typography.Text>
+      <Handle
+        type="source"
+        style={{
+          top: '50%',
+          transform: 'translateY(-50%)'
+        }}
+      />
+      <Handle
+        type="target"
+        style={{
+          top: '50%',
+          transform: 'translateY(-50%)'
+        }}
+      />
+    </div>
+  );
+
   return (
     <>
-      <Dropdown menu={{ items }} trigger={['click']}>
-        <div
-          style={{
-            textAlign: 'center',
-            position: 'relative'
-          }}>
-          {data.image && (
-            <img src={data.image} alt="Node" style={{ display: 'block', margin: '0 auto' }} />
-          )}
-          <Typography.Text
-            style={{
-              ...labelStyle,
-              display: 'flex',
-              alignItems: 'center',
-              margin: 0,
-              padding: 0,
-              zIndex: 1000000000,
-              minWidth: '90px',
-              width: '100%'
-            }}>
-            {data.label}
-          </Typography.Text>
-          <Handle
-            type="source"
-            style={{
-              top: '50%',
-              transform: 'translateY(-50%)'
-            }}
-          />
-          <Handle
-            type="target"
-            style={{
-              top: '50%',
-              transform: 'translateY(-50%)'
-            }}
-          />
-        </div>
-      </Dropdown>
+      {get(data, 'elementtype') == '0' ? (
+        <Dropdown menu={{ items }} trigger={['click']}>
+          {content}
+        </Dropdown>
+      ) : (
+        content
+      )}
     </>
   );
 };
