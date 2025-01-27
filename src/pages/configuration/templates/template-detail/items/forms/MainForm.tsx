@@ -8,13 +8,12 @@ import { MainFormInterface } from 'interfaces/common/main-form.interface';
 import React, { useEffect } from 'react';
 import { FormProvider, SubmitHandler, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { prepareProxyDto } from 'services/prepare-data/proxy.dto';
+import { useParams } from 'react-router-dom';
+import { prepareItemDto } from 'services/prepare-data/item.dto';
 import * as yup from 'yup';
 import ItemForm from './ItemForm';
-import { prepareItemDto } from 'services/prepare-data/item.dto';
-import { useParams } from 'react-router-dom';
-import TagsForm from './TagsForm';
 import PreprocessingForm from './PreprocessingForm';
+import TagsForm from './TagsForm';
 
 const MainForm: React.FC<MainFormInterface<ProxyFormInterface>> = ({
   defaultValues = {},
@@ -32,7 +31,7 @@ const MainForm: React.FC<MainFormInterface<ProxyFormInterface>> = ({
     name: yup.string().required('Field is required !'),
     type: yup.string().required('Field is required !'),
     value_type: yup.string().required('Field is required !'),
-    key_: yup.string().required('Field is required !'),
+    key_: yup.string().required('Field is required !')
   });
 
   const resolver = yupResolver(validationSchema);
@@ -55,10 +54,11 @@ const MainForm: React.FC<MainFormInterface<ProxyFormInterface>> = ({
     query_fields: [{ name: '', value: '' }],
     headers: [{ name: '', value: '' }],
     tags: [{ tag: '', value: '' }],
-    //preprocessing: [{ type: '5', error_handler: '1' }],
+    preprocessing: [{ type: '21', error_handler: '1', param1: 'return value * 100' }],
     status_codes: '200',
     follow_redirects: true,
-    retrieve_mode: '0'
+    retrieve_mode: '0',
+    inventory_link: '0'
   };
 
   const methods = useForm<ItemFormInterface>({

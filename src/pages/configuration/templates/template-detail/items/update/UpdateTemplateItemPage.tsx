@@ -60,7 +60,7 @@ const UpdateTemplateItemPage = () => {
   });
 
   const handleDelete = async () => {
-    await mutationDelete.mutateAsync(id);
+    await mutationDelete.mutateAsync(itemid);
   };
 
   const mutationClone = useMutation({

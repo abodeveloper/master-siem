@@ -5,10 +5,12 @@ import CustomInput from 'components/form-elements/custom-input/CustomInput';
 import CustomRadioButtons from 'components/form-elements/custom-radio-buttons/CustomRadioButtons';
 import CustomSelect from 'components/form-elements/custom-select/CustomSelect';
 import CustomTextarea from 'components/form-elements/custom-textarea/CustomTextarea';
+import { isEmpty } from 'lodash';
 import React from 'react';
 import { Controller, useFieldArray, useFormContext } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { getValidationStatus, getValidationStatusForArray } from 'utils/helper';
+import PreprocessingTest from '../_components/PreprocessingTest';
 
 // Define props interface
 interface Props {
@@ -35,6 +37,176 @@ const PreprocessingForm: React.FC<Props> = ({ readOnly }) => {
     name: 'preprocessing'
   });
 
+  const PREPROCESSING_TYPE = [
+    {
+      label: t('Text'),
+      options: [
+        {
+          label: t('Regular expression'),
+          value: '5' // Regular expression matching
+        },
+        {
+          label: t('Replace'),
+          value: '25' // Replace
+        },
+        {
+          label: t('Trim'),
+          value: '4' // Trim
+        },
+        {
+          label: t('Right trim'),
+          value: '2' // Right trim
+        },
+        {
+          label: t('Left trim'),
+          value: '3' // Left trim
+        }
+      ]
+    },
+    {
+      label: t('Structured data'),
+      options: [
+        {
+          label: t('XML XPath'),
+          value: '11' // XML XPath
+        },
+        {
+          label: t('JSONPath'),
+          value: '12' // JSONPath
+        },
+        {
+          label: t('CSV to JSON'),
+          value: '24' // CSV to JSON
+        },
+        {
+          label: t('XML to JSON'),
+          value: '27' // XML to JSON
+        }
+      ]
+    },
+    {
+      label: t('Arithmetic'),
+      options: [
+        {
+          label: t('Custom multiplier'),
+          value: '1' // Custom multiplier
+        }
+      ]
+    },
+    {
+      label: t('Change'),
+      options: [
+        {
+          label: t('Simple change'),
+          value: '9' // Simple change
+        },
+        {
+          label: t('Change per second'),
+          value: '10' // Change per second
+        }
+      ]
+    },
+    {
+      label: t('Numeral systems'),
+      options: [
+        {
+          label: t('Boolean to decimal'),
+          value: '6' // Boolean to decimal
+        },
+        {
+          label: t('Octal to decimal'),
+          value: '7' // Octal to decimal
+        },
+        {
+          label: t('Hexadecimal to decimal'),
+          value: '8' // Hexadecimal to decimal
+        }
+      ]
+    },
+    {
+      label: t('Custom scripts'),
+      options: [
+        {
+          label: t('Javascript'),
+          value: '21' // JavaScript
+        }
+      ]
+    },
+    {
+      label: t('Validation'),
+      options: [
+        {
+          label: t('In range'),
+          value: '13' // In range
+        },
+        {
+          label: t('Matches regular expression'),
+          value: '14' // Matches regular expression
+        },
+        {
+          label: t('Does not match regular expression'),
+          value: '15' // Does not match regular expression
+        },
+        {
+          label: t('Check for error in JSON'),
+          value: '16' // Check for error in JSON
+        },
+        {
+          label: t('Check for error in XML'),
+          value: '17' // Check for error in XML
+        },
+        {
+          label: t('Check for error using regular expression'),
+          value: '18' // Check for error using regular expression
+        },
+        {
+          label: t('Check for not supported value'),
+          value: '26' // Check unsupported
+        }
+      ]
+    },
+    {
+      label: t('Throttling'),
+      options: [
+        {
+          label: t('Discard unchanged'),
+          value: '19' // Discard unchanged
+        },
+        {
+          label: t('Discard unchanged with heartbeat'),
+          value: '20' // Discard unchanged with heartbeat
+        }
+      ]
+    },
+    {
+      label: t('Prometheus'),
+      options: [
+        {
+          label: t('Prometheus pattern'),
+          value: '22' // Prometheus pattern
+        },
+        {
+          label: t('Prometheus to JSON'),
+          value: '23' // Prometheus to JSON
+        }
+      ]
+    }
+  ];
+
+  const filtered_preprocessing = watch('preprocessing').filter(
+    (item: any) =>
+      item.type == '5' ||
+      item.type == '25' ||
+      item.type == '4' ||
+      item.type == '2' ||
+      item.type == '3' ||
+      item.type == '11' ||
+      item.type == '12' ||
+      item.type == '24' ||
+      item.type == '27' ||
+      item.type == '21'
+  );
+
   return (
     <>
       <Row gutter={[20, 20]}>
@@ -52,9 +224,7 @@ const PreprocessingForm: React.FC<Props> = ({ readOnly }) => {
                 return (
                   <React.Fragment key={`${JSON.stringify(item)}`}>
                     <Col span={1}>
-                      <Flex align="center" style={{ height: '100%' }}>
-                        {index + 1}
-                      </Flex>
+                      <Flex style={{ height: '100%' }}>{index + 1}</Flex>
                     </Col>
                     <Col span={6}>
                       <Form.Item
@@ -66,161 +236,7 @@ const PreprocessingForm: React.FC<Props> = ({ readOnly }) => {
                           render={({ field }) => (
                             <CustomSelect
                               {...field}
-                              options={[
-                                {
-                                  label: t('Text'),
-                                  options: [
-                                    {
-                                      label: t('Regular expression'),
-                                      value: '5' // Regular expression matching
-                                    },
-                                    {
-                                      label: t('Replace'),
-                                      value: '25' // Replace
-                                    },
-                                    {
-                                      label: t('Trim'),
-                                      value: '4' // Trim
-                                    },
-                                    {
-                                      label: t('Right trim'),
-                                      value: '2' // Right trim
-                                    },
-                                    {
-                                      label: t('Left trim'),
-                                      value: '3' // Left trim
-                                    }
-                                  ]
-                                },
-                                {
-                                  label: t('Structured data'),
-                                  options: [
-                                    {
-                                      label: t('XML XPath'),
-                                      value: '11' // XML XPath
-                                    },
-                                    {
-                                      label: t('JSONPath'),
-                                      value: '12' // JSONPath
-                                    },
-                                    {
-                                      label: t('CSV to JSON'),
-                                      value: '24' // CSV to JSON
-                                    },
-                                    {
-                                      label: t('XML to JSON'),
-                                      value: '27' // XML to JSON
-                                    }
-                                  ]
-                                },
-                                {
-                                  label: t('Arithmetic'),
-                                  options: [
-                                    {
-                                      label: t('Custom multiplier'),
-                                      value: '1' // Custom multiplier
-                                    }
-                                  ]
-                                },
-                                {
-                                  label: t('Change'),
-                                  options: [
-                                    {
-                                      label: t('Simple change'),
-                                      value: '9' // Simple change
-                                    },
-                                    {
-                                      label: t('Change per second'),
-                                      value: '10' // Change per second
-                                    }
-                                  ]
-                                },
-                                {
-                                  label: t('Numeral systems'),
-                                  options: [
-                                    {
-                                      label: t('Boolean to decimal'),
-                                      value: '6' // Boolean to decimal
-                                    },
-                                    {
-                                      label: t('Octal to decimal'),
-                                      value: '7' // Octal to decimal
-                                    },
-                                    {
-                                      label: t('Hexadecimal to decimal'),
-                                      value: '8' // Hexadecimal to decimal
-                                    }
-                                  ]
-                                },
-                                {
-                                  label: t('Custom scripts'),
-                                  options: [
-                                    {
-                                      label: t('Javascript'),
-                                      value: '21' // JavaScript
-                                    }
-                                  ]
-                                },
-                                {
-                                  label: t('Validation'),
-                                  options: [
-                                    {
-                                      label: t('In range'),
-                                      value: '13' // In range
-                                    },
-                                    {
-                                      label: t('Matches regular expression'),
-                                      value: '14' // Matches regular expression
-                                    },
-                                    {
-                                      label: t('Does not match regular expression'),
-                                      value: '15' // Does not match regular expression
-                                    },
-                                    {
-                                      label: t('Check for error in JSON'),
-                                      value: '16' // Check for error in JSON
-                                    },
-                                    {
-                                      label: t('Check for error in XML'),
-                                      value: '17' // Check for error in XML
-                                    },
-                                    {
-                                      label: t('Check for error using regular expression'),
-                                      value: '18' // Check for error using regular expression
-                                    },
-                                    {
-                                      label: t('Check for not supported value'),
-                                      value: '26' // Check unsupported
-                                    }
-                                  ]
-                                },
-                                {
-                                  label: t('Throttling'),
-                                  options: [
-                                    {
-                                      label: t('Discard unchanged'),
-                                      value: '19' // Discard unchanged
-                                    },
-                                    {
-                                      label: t('Discard unchanged with heartbeat'),
-                                      value: '20' // Discard unchanged with heartbeat
-                                    }
-                                  ]
-                                },
-                                {
-                                  label: t('Prometheus'),
-                                  options: [
-                                    {
-                                      label: t('Prometheus pattern'),
-                                      value: '22' // Prometheus pattern
-                                    },
-                                    {
-                                      label: t('Prometheus to JSON'),
-                                      value: '23' // Prometheus to JSON
-                                    }
-                                  ]
-                                }
-                              ]}
+                              options={PREPROCESSING_TYPE}
                               disabled={readOnly}
                             />
                           )}
@@ -370,48 +386,71 @@ const PreprocessingForm: React.FC<Props> = ({ readOnly }) => {
                         </Form.Item>
                       )}
                       {watch(`preprocessing.${index}.type`) === '24' && (
-                        <Space.Compact block size="small">
+                        <Flex vertical gap={'20px'}>
+                          <Space.Compact block size="small">
+                            <Form.Item
+                              {...getValidationStatusForArray(
+                                errors,
+                                'preprocessing',
+                                index,
+                                'param1'
+                              )}
+                              required={false}>
+                              <Controller
+                                name={`preprocessing.${index}.param1`}
+                                control={control}
+                                render={({ field }) => (
+                                  <CustomInput
+                                    {...field}
+                                    placeholder={t(',', { ns: 'monitoring' })}
+                                    disabled={readOnly}
+                                  />
+                                )}
+                              />
+                            </Form.Item>
+                            <Form.Item
+                              {...getValidationStatusForArray(
+                                errors,
+                                'preprocessing',
+                                index,
+                                'param2'
+                              )}
+                              required={false}>
+                              <Controller
+                                name={`preprocessing.${index}.param2`}
+                                control={control}
+                                render={({ field }) => (
+                                  <CustomInput
+                                    {...field}
+                                    placeholder={t('"', { ns: 'monitoring' })}
+                                    disabled={readOnly}
+                                  />
+                                )}
+                              />
+                            </Form.Item>
+                          </Space.Compact>
                           <Form.Item
+                            label={t('With header row')}
                             {...getValidationStatusForArray(
                               errors,
                               'preprocessing',
                               index,
-                              'param1'
+                              'param3'
                             )}
                             required={false}>
                             <Controller
-                              name={`preprocessing.${index}.param1`}
+                              name={`preprocessing.${index}.param3`}
                               control={control}
                               render={({ field }) => (
-                                <CustomInput
+                                <CustomCheckbox
                                   {...field}
-                                  placeholder={t(',', { ns: 'monitoring' })}
+                                  checked={watch(`preprocessing.${index}.param3`) === true}
                                   disabled={readOnly}
                                 />
                               )}
                             />
                           </Form.Item>
-                          <Form.Item
-                            {...getValidationStatusForArray(
-                              errors,
-                              'preprocessing',
-                              index,
-                              'param2'
-                            )}
-                            required={false}>
-                            <Controller
-                              name={`preprocessing.${index}.param2`}
-                              control={control}
-                              render={({ field }) => (
-                                <CustomInput
-                                  {...field}
-                                  placeholder={t('"', { ns: 'monitoring' })}
-                                  disabled={readOnly}
-                                />
-                              )}
-                            />
-                          </Form.Item>
-                        </Space.Compact>
+                        </Flex>
                       )}
                       {watch(`preprocessing.${index}.type`) === '1' && (
                         <Form.Item
@@ -440,7 +479,9 @@ const PreprocessingForm: React.FC<Props> = ({ readOnly }) => {
                             render={({ field }) => (
                               <CustomTextarea
                                 {...field}
-                                placeholder={t('Script', { ns: 'monitoring' })}
+                                placeholder={t('function (value) { Your code ... }', {
+                                  ns: 'monitoring'
+                                })}
                                 disabled={readOnly}
                               />
                             )}
@@ -752,7 +793,25 @@ const PreprocessingForm: React.FC<Props> = ({ readOnly }) => {
                       </Flex>
                     </Col>
                     <Col span={4}>
-                      <Flex align="center" style={{ height: '100%' }}>
+                      <Flex align="center" justify="start" gap={'10px'} style={{ height: '100%' }}>
+                        {filtered_preprocessing.some(
+                          (item: any) => item.type === watch(`preprocessing.${index}.type`)
+                        ) && (
+                          <>
+                            <PreprocessingTest
+                              disabled={
+                                watch(`preprocessing.${index}.type`) == '5' &&
+                                (isEmpty(watch(`preprocessing.${index}.param1`)) ||
+                                  isEmpty(watch(`preprocessing.${index}.param2`)))
+                              }
+                              items={[watch(`preprocessing[${index}]`)]}
+                              PREPROCESSING_TYPE={PREPROCESSING_TYPE.flatMap(
+                                (category) => category.options
+                              )}
+                            />
+                          </>
+                        )}
+
                         <CustomButton
                           danger
                           size="small"
@@ -836,6 +895,16 @@ const PreprocessingForm: React.FC<Props> = ({ readOnly }) => {
                   </React.Fragment>
                 );
               })}
+              {!isEmpty(filtered_preprocessing) && (
+                <Col offset={20} span={24}>
+                  <PreprocessingTest
+                    trigger={<CustomButton size="small">{t('Test all steps')}</CustomButton>}
+                    items={filtered_preprocessing}
+                    PREPROCESSING_TYPE={PREPROCESSING_TYPE.flatMap((category) => category.options)}
+                  />
+                </Col>
+              )}
+
               <Col span={24}>
                 <CustomButton
                   type="primary"

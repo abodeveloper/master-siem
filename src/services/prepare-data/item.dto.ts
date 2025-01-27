@@ -116,9 +116,10 @@ export function prepareItemDto(item: ItemFormInterface) {
           };
         //CSV to JSON
         case '24':
+          const with_header_row = param3 == true ? '1' : '0';
           return {
             ...(type && { type }),
-            params: `${param1}\n${param2}`,
+            params: `${param1}\n${param2}\n${with_header_row}`,
             ...(on_fail === '1'
               ? { on_fail, error_handler, error_handler_params }
               : { error_handler: '0', error_handler_params: '' })
@@ -338,6 +339,7 @@ export function prepareItemDto(item: ItemFormInterface) {
 
 export function prepareItemForEditDto(item: ItemInterface) {
   const type = get(item, 'type');
+  const inventory_link = get(item, 'inventory_link', '0');
 
   const history = get(item, 'history', '90d');
   const history_type = history === '90d' ? '0' : '1';
@@ -363,7 +365,7 @@ export function prepareItemForEditDto(item: ItemInterface) {
 
       const param1 = params[0];
       const param2 = params[1];
-      const param3 = params[3];
+      const param3 = type == '24' ? (params[2] == '1' ? true : false) : params[2];
 
       return {
         type,
@@ -385,6 +387,7 @@ export function prepareItemForEditDto(item: ItemInterface) {
     trends_type,
     status,
     preprocessing,
+    inventory_link,
 
     ...(type &&
       type == '19' && {
