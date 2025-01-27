@@ -189,7 +189,7 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
             <>
               {get(interfaces[0], 'ip') &&
                 get(interfaces[0], 'port') &&
-                `${get(interfaces[0], 'ip', '')}: ${get(interfaces[0], 'port', '')}`}
+                `${get(interfaces[0], 'ip', '')}:${get(interfaces[0], 'port', '')}`}
             </>
           );
         }
@@ -567,7 +567,7 @@ import useFilterStore from 'store/useFilterStore';
 import { formatDateTime } from 'utils/time-formatter';
 import { formatString } from 'utils/helper-return-tsx';
 
-const ScriptComponent = ({ hostid, name }: { hostid: string; name: string }) => {
+export const ScriptComponent = ({ hostid, name }: { hostid: string; name: string }) => {
   const { t } = useTranslation();
 
   const [isModalVisible, setIsModalVisible] = useState(false);

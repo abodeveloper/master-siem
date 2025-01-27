@@ -1,11 +1,13 @@
 import { RiDashboard3Fill } from '@remixicon/react';
-import { Col, Flex, Row, Spin, Typography } from 'antd';
+import type { MenuProps } from 'antd';
+import { Col, Dropdown, Flex, Row, Spin, Typography } from 'antd';
 import CustomBreadCrumb from 'components/atoms/custom-breadcrumb/CustomBreadCrumb';
 import CustomButton from 'components/atoms/custom-button/CustomButton';
 import CustomSelect from 'components/form-elements/custom-select/CustomSelect';
 import CustomTitle from 'components/molecules/custom-title/CustomTitle';
 import useOptions from 'hooks/api/useOptions';
 import { get } from 'lodash';
+import { ScriptComponent } from 'pages/monitoring/hosts/useHostsColumns';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { NavLink, useNavigate, useParams } from 'react-router-dom';
@@ -18,6 +20,8 @@ import { useMapProblems } from './hooks/useMapProblems';
 const StyledPage = styled.div``;
 
 const ImageNode = ({ data }) => {
+  const { t } = useTranslation();
+
   let labelStyle = {};
 
   // Joylashuvni aniqlash
@@ -69,43 +73,168 @@ const ImageNode = ({ data }) => {
       break;
   }
 
+  const item = { hostid: get(data, 'elements[0].hostid') };
+
+  console.log(data);
+
+  const items: MenuProps['items'] = [
+    {
+      key: '1',
+      label: t('HOST'),
+      children: [
+        {
+          label: (
+            <NavLink to={`/inventory/hosts/${get(item, 'hostid')}`}>
+              {t('Inventory', { ns: 'monitoring' })}
+            </NavLink>
+          ),
+          key: '1-1'
+        },
+        {
+          label: (
+            <NavLink
+              to={{
+                pathname: '/monitoring/latest-data',
+                search: `?hostids=${JSON.stringify([item.hostid])}`
+              }}>
+              {t('Latest Data', { ns: 'monitoring' })}
+            </NavLink>
+          ),
+          key: '1-2'
+        },
+        {
+          label: (
+            <NavLink
+              to={{
+                pathname: '/monitoring/problems',
+                search: `?hostids=${JSON.stringify([item.hostid])}`
+              }}>
+              {t('Problems', { ns: 'monitoring' })}
+            </NavLink>
+          ),
+          key: '1-3'
+        },
+        {
+          label: (
+            <NavLink
+              to={{
+                pathname: `/monitoring/hosts/graphs/${item.hostid}`
+              }}>
+              {t('Graphs', { ns: 'monitoring' })}
+            </NavLink>
+          ),
+          key: '1-4'
+        },
+        {
+          label: (
+            <NavLink
+              to={{
+                pathname: `/monitoring/hosts/dashboards/${item.hostid}`
+              }}>
+              {t('Dashboards', { ns: 'monitoring' })}
+            </NavLink>
+          ),
+          key: '1-5'
+        },
+        {
+          label: (
+            <NavLink
+              to={{
+                pathname: `/monitoring/hosts/web-scenarios`,
+                search: `?hostids=${JSON.stringify([item.hostid])}`
+              }}>
+              {t('Web', { ns: 'monitoring' })}
+            </NavLink>
+          ),
+          key: '1-6'
+        },
+        {
+          label: (
+            <NavLink to={`update/${item.hostid}`}>
+              {t('Configuration', { ns: 'monitoring' })}
+            </NavLink>
+          ),
+          key: '1-7'
+        }
+      ]
+    },
+    {
+      type: 'divider'
+    },
+    {
+      key: '2',
+      type: 'group',
+      label: t('SCRIPTS'),
+      children: [
+        {
+          label: (
+            <ScriptComponent
+              hostid={get(item, 'hostid')}
+              name={t('Detect operating system', { ns: 'monitoring' })}
+            />
+          ),
+          key: '2-0'
+        },
+        {
+          label: (
+            <ScriptComponent hostid={get(item, 'hostid')} name={t('Ping', { ns: 'monitoring' })} />
+          ),
+          key: '2-1'
+        },
+        {
+          label: (
+            <ScriptComponent
+              hostid={get(item, 'hostid')}
+              name={t('Traceroute', { ns: 'monitoring' })}
+            />
+          ),
+          key: '2-2'
+        }
+      ]
+    }
+  ];
+
   return (
-    <div
-      style={{
-        textAlign: 'center',
-        position: 'relative'
-      }}>
-      {data.image && (
-        <img src={data.image} alt="Node" style={{ display: 'block', margin: '0 auto' }} />
-      )}
-      <Typography.Text
-        style={{
-          ...labelStyle,
-          display: 'flex',
-          alignItems: 'center',
-          margin: 0,
-          padding: 0,
-          zIndex: 1000000000,
-          minWidth: '90px',
-          width: '100%'
-        }}>
-        {data.label}
-      </Typography.Text>
-      <Handle
-        type="source"
-        style={{
-          top: '50%',
-          transform: 'translateY(-50%)'
-        }}
-      />
-      <Handle
-        type="target"
-        style={{
-          top: '50%',
-          transform: 'translateY(-50%)'
-        }}
-      />
-    </div>
+    <>
+      <Dropdown menu={{ items }} trigger={['click']}>
+        <div
+          style={{
+            textAlign: 'center',
+            position: 'relative'
+          }}>
+          {data.image && (
+            <img src={data.image} alt="Node" style={{ display: 'block', margin: '0 auto' }} />
+          )}
+          <Typography.Text
+            style={{
+              ...labelStyle,
+              display: 'flex',
+              alignItems: 'center',
+              margin: 0,
+              padding: 0,
+              zIndex: 1000000000,
+              minWidth: '90px',
+              width: '100%'
+            }}>
+            {data.label}
+          </Typography.Text>
+          <Handle
+            type="source"
+            style={{
+              top: '50%',
+              transform: 'translateY(-50%)'
+            }}
+          />
+          <Handle
+            type="target"
+            style={{
+              top: '50%',
+              transform: 'translateY(-50%)'
+            }}
+          />
+        </div>
+      </Dropdown>
+    </>
   );
 };
 
