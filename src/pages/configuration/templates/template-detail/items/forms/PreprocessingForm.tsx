@@ -193,7 +193,7 @@ const PreprocessingForm: React.FC<Props> = ({ readOnly }) => {
     }
   ];
 
-  const filtered_preprocessing = watch('preprocessing').filter(
+  const filtered_preprocessing = watch('preprocessing')?.filter(
     (item: any) =>
       item.type == '5' ||
       item.type == '25' ||
@@ -206,6 +206,27 @@ const PreprocessingForm: React.FC<Props> = ({ readOnly }) => {
       item.type == '27' ||
       item.type == '21'
   );
+
+  const testDiasabled = (index: number) => {
+    const type = watch(`preprocessing.${index}.type`);
+    switch (type) {
+      case '5':
+      case '25':
+        return (
+          isEmpty(watch(`preprocessing.${index}.param1`)) ||
+          isEmpty(watch(`preprocessing.${index}.param2`))
+        );
+      case '4':
+      case '2':
+      case '3':
+      case '11':
+      case '12':
+      case '21':
+        return isEmpty(watch(`preprocessing.${index}.param1`));
+      default:
+        return false;
+    }
+  };
 
   return (
     <>
@@ -479,9 +500,7 @@ const PreprocessingForm: React.FC<Props> = ({ readOnly }) => {
                             render={({ field }) => (
                               <CustomTextarea
                                 {...field}
-                                placeholder={t('function (value) { Your code ... }', {
-                                  ns: 'monitoring'
-                                })}
+                                placeholder={t('function (value) { Your code ... }') as string}
                                 disabled={readOnly}
                               />
                             )}
@@ -799,11 +818,8 @@ const PreprocessingForm: React.FC<Props> = ({ readOnly }) => {
                         ) && (
                           <>
                             <PreprocessingTest
-                              disabled={
-                                watch(`preprocessing.${index}.type`) == '5' &&
-                                (isEmpty(watch(`preprocessing.${index}.param1`)) ||
-                                  isEmpty(watch(`preprocessing.${index}.param2`)))
-                              }
+                              watch={watch}
+                              disabled={testDiasabled(index)}
                               items={[watch(`preprocessing[${index}]`)]}
                               PREPROCESSING_TYPE={PREPROCESSING_TYPE.flatMap(
                                 (category) => category.options
@@ -898,8 +914,16 @@ const PreprocessingForm: React.FC<Props> = ({ readOnly }) => {
               {!isEmpty(filtered_preprocessing) && (
                 <Col offset={20} span={24}>
                   <PreprocessingTest
+                    watch={watch}
+                    disabled={isEmpty(
+                      filtered_preprocessing.filter(
+                        (item: any, index: number) => testDiasabled(index) == false
+                      )
+                    )}
                     trigger={<CustomButton size="small">{t('Test all steps')}</CustomButton>}
-                    items={filtered_preprocessing}
+                    items={filtered_preprocessing.filter(
+                      (item: any, index: number) => testDiasabled(index) == false
+                    )}
                     PREPROCESSING_TYPE={PREPROCESSING_TYPE.flatMap((category) => category.options)}
                   />
                 </Col>

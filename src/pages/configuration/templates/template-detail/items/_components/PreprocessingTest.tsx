@@ -3,9 +3,10 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { Col, Flex, Form, Modal, Row, Tag, Typography } from 'antd';
 import CustomButton from 'components/atoms/custom-button/CustomButton';
 import CustomTextarea from 'components/form-elements/custom-textarea/CustomTextarea';
+import ConditionalButtonWrapper from 'components/molecules/conditional-button-wrapper/ConditionalButtonWrapper';
 import CustomDataTable from 'components/molecules/custom-data-table/CustomDataTable';
 import jsonpath from 'jsonpath';
-import { get } from 'lodash';
+import { get, isEmpty } from 'lodash';
 import React, { ReactElement, useEffect, useMemo, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { Trans, useTranslation } from 'react-i18next';
@@ -34,6 +35,7 @@ interface CustomModalConfirmProps {
   PREPROCESSING_TYPE: { label: string; value: string }[];
   type?: string;
   width?: number;
+  watch: any;
 }
 
 const PreprocessingTest: React.FC<CustomModalConfirmProps> = ({
@@ -45,6 +47,7 @@ const PreprocessingTest: React.FC<CustomModalConfirmProps> = ({
   items = [],
   disabled = false,
   PREPROCESSING_TYPE,
+  watch,
   width = 1200
 }) => {
   const { t } = useTranslation();
@@ -63,6 +66,7 @@ const PreprocessingTest: React.FC<CustomModalConfirmProps> = ({
 
   const handleCancel = () => {
     setIsModalVisible(false);
+    reset();
   };
 
   const TriggerElement = React.cloneElement(trigger, {
@@ -77,7 +81,7 @@ const PreprocessingTest: React.FC<CustomModalConfirmProps> = ({
   const resolver = yupResolver(validationSchema);
 
   const methods = useForm({
-    defaultValues: { value: 'CPU usage: 45%, Memory usage: 65%, Disk usage: 20%' },
+    defaultValues: { value: '' },
     resolver
   });
 
@@ -296,7 +300,7 @@ const PreprocessingTest: React.FC<CustomModalConfirmProps> = ({
 
           const param1 = get(item, 'param1', ',');
           const param2 = get(item, 'param2', '"');
-          const with_header_row = get(item, 'param3', true);
+          const with_header_row = get(item, 'param3', false);
 
           result = csvToJson(value, param1, param2, with_header_row);
 
@@ -462,7 +466,11 @@ const PreprocessingTest: React.FC<CustomModalConfirmProps> = ({
 
   return (
     <>
-      {TriggerElement}
+      <ConditionalButtonWrapper
+        condition={!isEmpty(watch('key_'))}
+        message={t('Incorrect value for field "key_": key is empty.') as string}
+        children={TriggerElement}
+      />
       <StyledElement
         title={
           <Flex align="center" gap="middle">

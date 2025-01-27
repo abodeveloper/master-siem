@@ -11,7 +11,7 @@ const DashboardLayout: React.FC = () => {
         <Outlet />
       </S.Content>
       <S.Footer>
-        Sector SIEM - Developed by ООО «SECTOR», Узбекистан V 1.5.3 ©{new Date().getFullYear()}
+        Updive SIEM - Developed by ООО «Updive», Узбекистан V 1.5.3 ©{new Date().getFullYear()}
       </S.Footer>
     </S.Layout>
   );

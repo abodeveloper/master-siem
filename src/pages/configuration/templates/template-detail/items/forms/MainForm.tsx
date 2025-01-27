@@ -54,7 +54,7 @@ const MainForm: React.FC<MainFormInterface<ProxyFormInterface>> = ({
     query_fields: [{ name: '', value: '' }],
     headers: [{ name: '', value: '' }],
     tags: [{ tag: '', value: '' }],
-    preprocessing: [{ type: '21', error_handler: '1', param1: 'return value * 100' }],
+    // preprocessing: [{ type: '21', error_handler: '1', param1: 'return value * 100' }],
     status_codes: '200',
     follow_redirects: true,
     retrieve_mode: '0',

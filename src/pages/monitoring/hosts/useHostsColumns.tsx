@@ -565,6 +565,7 @@ import { Modal } from 'antd';
 import CustomButton from 'components/atoms/custom-button/CustomButton';
 import useFilterStore from 'store/useFilterStore';
 import { formatDateTime } from 'utils/time-formatter';
+import { formatString } from 'utils/helper-return-tsx';
 
 const ScriptComponent = ({ hostid, name }: { hostid: string; name: string }) => {
   const { t } = useTranslation();
@@ -633,8 +634,8 @@ const ScriptComponent = ({ hostid, name }: { hostid: string; name: string }) => 
               <Spin size="large" />
             </Flex>
           ) : (
-            <Typography.Text type={scriptExecuteMutate.isError ? 'danger' : 'success'}>
-              {modalContent}
+            <Typography.Text style={{fontSize: '11px'}} type={scriptExecuteMutate.isError ? 'danger' : 'success'}>
+              {formatString(modalContent)}
             </Typography.Text>
           )}
         </div>
