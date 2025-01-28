@@ -41,12 +41,12 @@ export const useCveColumns = ({ defaultFilters }: Record<string, any>): ColumnsT
     () => [
       {
         title: t('Name', { ns: 'monitoring' }),
-        dataIndex: 'cve_id',
+        dataIndex: 'cve',
         width: '10%',
-        render: (cve_id) => {
+        render: (cve) => {
           return (
             <>
-              <CveInfoModal cve_id={cve_id} />
+              <CveInfoModal cve_id={cve} />
             </>
           );
         }
@@ -119,9 +119,9 @@ export const useCveColumns = ({ defaultFilters }: Record<string, any>): ColumnsT
       },
       {
         title: t('Host name', { ns: 'monitoring' }),
-        dataIndex: 'hostname',
+        dataIndex: 'host_name',
         render: (value) => {
-          return <>{get(value[0], 'name')}</>;
+          return <>{value}</>;
         }
       },
       {
@@ -143,21 +143,21 @@ export const useCveColumns = ({ defaultFilters }: Record<string, any>): ColumnsT
       },
       {
         title: t('Created at', { ns: 'monitoring' }),
-        dataIndex: 'created_at',
+        dataIndex: 'first_created_at',
         render: (value) => {
           return <>{value?.slice(0, 16)}</>;
         }
       },
       {
         title: t('Updated at', { ns: 'monitoring' }),
-        dataIndex: 'updated_at',
+        dataIndex: 'last_created_at',
         render: (value) => {
           return <>{value?.slice(0, 16)}</>;
         }
       },
       {
         title: t('Rescan', { ns: 'monitoring' }),
-        dataIndex: 'cve_id',
+        dataIndex: 'cve',
         render: (cveId: string, item) => {
           const ip = get(item, 'host_ip');
           const port = get(item, 'port');
