@@ -148,7 +148,7 @@ const ImageNode = ({ data }) => {
         },
         {
           label: (
-            <NavLink to={`update/${item.hostid}`}>
+            <NavLink to={`/monitoring/hosts/update/${item.hostid}`}>
               {t('Configuration', { ns: 'monitoring' })}
             </NavLink>
           ),

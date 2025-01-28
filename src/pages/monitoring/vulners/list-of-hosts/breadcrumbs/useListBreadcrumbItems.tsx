@@ -17,7 +17,7 @@ export const useListBreadcrumbItems = () => {
       title: <>{t('Vulners', { ns: 'common' })}</>
     },
     {
-      title: <>{t('Vulner hosts', { ns: 'common' })}</>
+      title: <>{t('Hosts', { ns: 'common' })}</>
     }
   ];
 };

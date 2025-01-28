@@ -14,7 +14,10 @@ export const durationCounter = (from: number | string, till?: number | string): 
 
   let tillTimestamp = Number(till) || dayjs().unix(); // Agar till berilmagan bo'lsa, bugungi vaqt
 
-  let seconds = tillTimestamp - Number(from);
+  let seconds = tillTimestamp - Number(from); // seconds manfiy yoki musbat bo'lishi mumkin
+
+  const isNegative = seconds < 0; // Agar seconds manfiy bo'lsa, natijani manfiy qilamiz
+  seconds = Math.abs(seconds); // seconds ni musbat qilamiz, lekin natijani manfiy yoki musbatligini saqlaymiz
 
   const duration = [];
   for (let interval of INTERVALS) {
@@ -23,14 +26,14 @@ export const durationCounter = (from: number | string, till?: number | string): 
       duration.push(`${int}${interval.label}`);
     }
     if (duration.length === 3) {
-      return duration.join(' ');
+      return isNegative ? `-${duration.join(' ')}` : duration.join(' '); // Natijani manfiy yoki musbat qilib qaytar
     }
     if (seconds > 0) {
       seconds -= int * interval.sec;
     }
   }
 
-  return duration.join(' ');
+  return isNegative ? `-${duration.join(' ')}` : duration.join(' '); // Natijani manfiy yoki musbat qilib qaytar
 };
 
 export function timeToSeconds(time: dayjs.Dayjs | null): number {

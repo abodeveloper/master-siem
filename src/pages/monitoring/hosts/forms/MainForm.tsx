@@ -56,15 +56,14 @@ const MainForm: React.FC<MainFormInterface<HostFormInterface>> = ({
   };
 
   const onSubmit: SubmitHandler<HostFormInterface> = (values) => {
-    console.log(values);
     handleSubmit(prepareHostDto(values), handleReset);
   };
 
-  useEffect(() => {
-    if (updateButtons) {
-      reset(defaultValues);
-    }
-  }, [defaultValues]);
+  // useEffect(() => {
+  //   if (updateButtons) {
+  //     reset(defaultValues);
+  //   }
+  // }, [defaultValues]);
 
   return (
     <Form

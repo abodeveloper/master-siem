@@ -27,9 +27,9 @@ const ITEMS: MenuItem[] = [
         key: 'monitoring/vulners',
         label: 'Vulners',
         children: [
-          { key: '/monitoring/vulners/dashboard', label: 'Vulners dashboard' },
-          { key: '/monitoring/vulners/cves', label: 'CVES' },
-          { key: '/monitoring/vulners/vulner-hosts', label: 'Velner hosts' }
+          { key: '/monitoring/vulners/dashboard', label: 'Dashboard' },
+          { key: '/monitoring/vulners/cves', label: 'CVEs' },
+          { key: '/monitoring/vulners/vulner-hosts', label: 'Hosts' }
         ]
       },
       { key: '/monitoring/problems', label: 'Problems' },

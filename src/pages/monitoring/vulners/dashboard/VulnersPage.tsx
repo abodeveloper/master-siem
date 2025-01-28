@@ -74,12 +74,15 @@ const VulnersPage = () => {
       title: (
         <>
           <RiDashboard3Fill />
-          <span>{t('Monitoring', { ns: 'common' })}</span>
+          <span>{t('Monitoring')}</span>
         </>
       )
     },
     {
-      title: <>{t('Vulners', { ns: 'common' })}</>
+      title: <>{t('Vulners')}</>
+    },
+    {
+      title: <>{t('Dashboard')}</>
     }
   ];
 

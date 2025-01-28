@@ -44,7 +44,7 @@ export const useLatestDataColumns = ({ defaultFilters }: Record<string, any>): C
       {
         title: t('Last check', { ns: 'monitoring' }),
         dataIndex: 'lastclock',
-        render: (value, row) => <>{durationCounter(value)}</>
+        render: (value) => <>{durationCounter(value)}</>
       },
       {
         title: t('Last value', { ns: 'monitoring' }),

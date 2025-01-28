@@ -172,7 +172,7 @@ const CvesPage = () => {
         <Col span={24}>
           <Flex align="center" justify="space-between" style={{ height: '100%' }}>
             <CustomTitle>
-              {t('Common Vulnerabilities and Exposures (CVES)', { ns: 'monitoring' })}
+              {t('Common Vulnerabilities and Exposures (CVEs)', { ns: 'monitoring' })}
             </CustomTitle>
             <Flex gap="middle">
               <CustomDateRangePicker
