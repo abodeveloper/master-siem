@@ -12,6 +12,7 @@ import { Controller, useForm } from 'react-hook-form';
 import { Trans, useTranslation } from 'react-i18next';
 import styled from 'styled-components';
 import { getLabelFromValue, getValidationStatus } from 'utils/helper';
+import { formatString } from 'utils/helper-return-tsx';
 import * as yup from 'yup';
 
 const StyledElement = styled(Modal)`
@@ -455,7 +456,7 @@ const PreprocessingTest: React.FC<CustomModalConfirmProps> = ({
                   <Typography.Text>{t('Error')}</Typography.Text>
                 )
               ) : (
-                <Typography.Text>{result}</Typography.Text>
+                <Typography.Text>{formatString(String(result))}</Typography.Text>
               )}
             </>
           );
