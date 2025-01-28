@@ -1,22 +1,22 @@
 import { Col, Row } from 'antd';
 import ApiService from 'api/ApiService';
 import { HostMethods } from 'api/Methods';
+import CustomBreadCrumb from 'components/atoms/custom-breadcrumb/CustomBreadCrumb';
 import CustomButton from 'components/atoms/custom-button/CustomButton';
 import CustomModalConfirm from 'components/molecules/custom-modal-confirm/CustomModalConfirm';
 import CustomTitle from 'components/molecules/custom-title/CustomTitle';
 import FormWrapper from 'components/molecules/form-wrapper/FormWrapper';
+import { HostFormInterface } from 'interfaces/api/host.interface';
 import { get, isArray, isEmpty } from 'lodash';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useMutation, useQuery } from 'react-query';
 import { useNavigate, useParams } from 'react-router-dom';
+import { prepareHostForEditDto } from 'services/prepare-data/host.dto';
 import styled from 'styled-components';
 import { handleSuccessNotification, scrollToTop } from 'utils/helper';
-import MainHostForm from '../forms/MainForm';
-import { HostFormInterface } from 'interfaces/api/host.interface';
-import { prepareHostForEditDto } from 'services/prepare-data/host.dto';
 import { useDetailBreadcrumbItems } from '../breadcrumbs/useDetailBreadcrumbItems';
-import CustomBreadCrumb from 'components/atoms/custom-breadcrumb/CustomBreadCrumb';
+import MainHostForm from '../forms/MainForm';
 
 const StyledPage = styled.div``;
 
@@ -95,9 +95,9 @@ const UpdateHostPage = () => {
       scrollToTop();
       handleSuccessNotification(t('Host updated !') as string);
       navigate('/monitoring/hosts');
-      // if (formReset) {
-      //   formReset();
-      // }
+      if (formReset) {
+        formReset();
+      }
     },
     onError: (error: unknown) => {
       scrollToTop();

@@ -61,6 +61,7 @@ const CustomScriptInput = React.forwardRef<InputRef, CustomInputProps>(
           value={value}
           {...rest}
           ref={ref}
+          maxLength={maxLength}
           placeholder={t('script')}
           addonAfter={<EditOutlined onClick={showModal} style={{ cursor: 'pointer' }} />}
           onClick={showModal}
@@ -97,6 +98,7 @@ const CustomScriptInput = React.forwardRef<InputRef, CustomInputProps>(
                 size={size}
                 //@ts-ignore
                 onChange={handleInputChange}
+                style={{ fontSize: '12px' }}
                 placeholder={'return value'}
                 maxLength={maxLength}
                 autoSize={{ minRows: 5, maxRows: 15 }}

@@ -94,7 +94,10 @@ export function prepareItemDto(item: ItemFormInterface) {
         case '25':
           return {
             ...(type && { type }),
-            params: `${param1}\n${param2}`
+            params: `${param1}\n${param2}`,
+            ...(on_fail === '1'
+              ? { on_fail, error_handler, error_handler_params }
+              : { error_handler: '0', error_handler_params: '' })
           };
         // Trim, Right trim, Left trim
         case '4':
@@ -102,7 +105,10 @@ export function prepareItemDto(item: ItemFormInterface) {
         case '3':
           return {
             ...(type && { type }),
-            params: `${param1}`
+            params: `${param1}`,
+            ...(on_fail === '1'
+              ? { on_fail, error_handler, error_handler_params }
+              : { error_handler: '0', error_handler_params: '' })
           };
         // XML Xpath, JSONPath
         case '11':
@@ -157,7 +163,10 @@ export function prepareItemDto(item: ItemFormInterface) {
         case '21':
           return {
             ...(type && { type }),
-            params: `${param1}`
+            params: `${param1}`,
+            ...(on_fail === '1'
+              ? { on_fail, error_handler, error_handler_params }
+              : { error_handler: '0', error_handler_params: '' })
           };
         // In range
         case '13':

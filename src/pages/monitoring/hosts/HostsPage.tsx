@@ -173,10 +173,7 @@ const HostsPage = () => {
         data: get(response, 'data', {}),
         pagination: get(response, 'pagination', {})
       };
-    },
-    
-    keepPreviousData: true,
-    refetchOnMount: false
+    }
   });
 
   const methods = useForm<FilterFormData>({

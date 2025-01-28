@@ -59,11 +59,11 @@ const MainForm: React.FC<MainFormInterface<HostFormInterface>> = ({
     handleSubmit(prepareHostDto(values), handleReset);
   };
 
-  // useEffect(() => {
-  //   if (updateButtons) {
-  //     reset(defaultValues);
-  //   }
-  // }, [defaultValues]);
+  useEffect(() => {
+    if (updateButtons) {
+      reset(defaultValues);
+    }
+  }, [JSON.stringify(defaultValues)]);
 
   return (
     <Form

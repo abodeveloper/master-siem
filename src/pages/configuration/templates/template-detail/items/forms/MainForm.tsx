@@ -80,7 +80,7 @@ const MainForm: React.FC<MainFormInterface<ProxyFormInterface>> = ({
     if (updateButtons) {
       reset(defaultValues);
     }
-  }, [defaultValues]);
+  }, [JSON.stringify(defaultValues)]);
 
   return (
     <Form

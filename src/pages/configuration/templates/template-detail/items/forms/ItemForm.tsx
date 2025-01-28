@@ -2,6 +2,7 @@ import { Card, Col, Flex, Form, Row } from 'antd';
 import CustomButton from 'components/atoms/custom-button/CustomButton';
 import CustomInput from 'components/form-elements/custom-input/CustomInput';
 import CustomRadioButtons from 'components/form-elements/custom-radio-buttons/CustomRadioButtons';
+import CustomScriptInput from 'components/form-elements/custom-script-input/CustomScriptInput';
 import CustomSelect from 'components/form-elements/custom-select/CustomSelect';
 import CustomSwitch from 'components/form-elements/custom-switch/CustomSwitch';
 import CustomTextarea from 'components/form-elements/custom-textarea/CustomTextarea';
@@ -1147,7 +1148,7 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
                     <Controller
                       name="params"
                       control={control}
-                      render={({ field }) => <CustomTextarea {...field} disabled={readOnly} />}
+                      render={({ field }) => <CustomScriptInput {...field} disabled={readOnly} />}
                     />
                   </Form.Item>
                 </Col>
