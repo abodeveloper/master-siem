@@ -1,5 +1,6 @@
 import { Col, Form, Row } from 'antd';
 import CustomInput from 'components/form-elements/custom-input/CustomInput';
+import CustomScriptInput from 'components/form-elements/custom-script-input/CustomScriptInput';
 import CustomSelect from 'components/form-elements/custom-select/CustomSelect';
 import { Controller, useFormContext } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';

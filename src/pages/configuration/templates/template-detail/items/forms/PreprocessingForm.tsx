@@ -11,6 +11,7 @@ import { Controller, useFieldArray, useFormContext } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { getValidationStatus, getValidationStatusForArray } from 'utils/helper';
 import PreprocessingTest from '../_components/PreprocessingTest';
+import CustomScriptInput from 'components/form-elements/custom-script-input/CustomScriptInput';
 
 // Define props interface
 interface Props {
@@ -498,9 +499,8 @@ const PreprocessingForm: React.FC<Props> = ({ readOnly }) => {
                             name={`preprocessing.${index}.param1`}
                             control={control}
                             render={({ field }) => (
-                              <CustomTextarea
+                              <CustomScriptInput
                                 {...field}
-                                placeholder={t('function (value) { Your code ... }') as string}
                                 disabled={readOnly}
                               />
                             )}
