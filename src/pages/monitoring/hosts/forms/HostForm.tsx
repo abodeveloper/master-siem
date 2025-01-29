@@ -204,7 +204,7 @@ const HostForm: React.FC<Props> = ({ readOnly }) => {
         <Col span={24}>
           <Form.Item
             label={t('Interfaces', { ns: 'monitoring' })}
-            {...getValidationStatus(errors, 'description')}
+            {...getValidationStatus(errors, 'interfaces')}
             required={false}>
             <Flex vertical gap={'large'}>
               <>

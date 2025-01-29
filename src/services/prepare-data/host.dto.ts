@@ -34,6 +34,7 @@ export function prepareHostDto(item: HostFormInterface) {
     interfaces: get(item, 'interfaces', []).map((item: any) => {
       if (Number(item.type) !== 2) {
         return {
+          ...item,
           type: Number(get(item, 'type', '')),
           ip: get(item, 'ip', ''),
           dns: get(item, 'dns', ''),
@@ -43,6 +44,7 @@ export function prepareHostDto(item: HostFormInterface) {
         };
       } else {
         return {
+          ...item,
           type: Number(get(item, 'type', '')),
           ip: get(item, 'ip', ''),
           dns: get(item, 'dns', ''),
@@ -68,6 +70,7 @@ export function prepareHostDto(item: HostFormInterface) {
 }
 
 export function prepareHostForEditDto(item: HostInterface) {
+
   return {
     //Host form
     host: get(item, 'host', ''),
