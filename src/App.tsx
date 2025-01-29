@@ -34,7 +34,7 @@ function App() {
 
   const config: ThemeConfig = {
     token: {
-      colorPrimary: '#095FFC',
+      colorPrimary: '#8400FF',
       colorBgBase: THEME.globalColors.backgroundBaseColor,
       colorTextBase: THEME.globalColors.textBaseColor,
       borderRadius: 6,
