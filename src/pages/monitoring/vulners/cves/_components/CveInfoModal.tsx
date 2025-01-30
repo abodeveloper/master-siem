@@ -37,7 +37,9 @@ const CveInfoModal: React.FC<CustomModalConfirmProps> = ({
   title,
   cve_id,
   trigger = (
-    <Tag color="processing" style={{ cursor: 'pointer' }}>
+    <Tag
+      color={cve_id?.includes('CVE') ? 'processing' : ''}
+      style={{ cursor: cve_id?.includes('CVE') ? 'pointer' : 'default' }}>
       {cve_id}
     </Tag>
   ),
@@ -55,7 +57,7 @@ const CveInfoModal: React.FC<CustomModalConfirmProps> = ({
       ApiService.AnyRequest('nmap.search_cve', {
         cve_name: cve_id
       }),
-    enabled: isQueryEnabled && !!cve_id, // Faqat isQueryEnabled true va cve_id bo'lganda fetch qilish
+    enabled: cve_id?.includes('CVE') && isQueryEnabled && !!cve_id, // Faqat isQueryEnabled true va cve_id bo'lganda fetch qilish
     onSuccess: (data) => {
       if (!data) {
         // Agar data null yoki undefined bo'lsa, notification chiqarish
