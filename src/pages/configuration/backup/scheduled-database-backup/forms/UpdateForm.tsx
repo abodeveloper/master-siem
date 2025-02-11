@@ -7,6 +7,7 @@ import CustomSelect from 'components/form-elements/custom-select/CustomSelect';
 import CustomSwitch from 'components/form-elements/custom-switch/CustomSwitch';
 import CustomModalConfirm from 'components/molecules/custom-modal-confirm/CustomModalConfirm';
 import { MainFormInterface } from 'interfaces/common/main-form.interface';
+import { get } from 'lodash';
 import React, { useEffect } from 'react';
 import { Controller, FormProvider, SubmitHandler, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
@@ -38,11 +39,13 @@ const UpdateForm: React.FC<MainFormInterface<any>> = ({
     is_active: true,
     sync_enabled: false,
     file_type: 'gzip',
-    port: '',
-    host_addr: '',
-    username: '',
-    password: '',
-    remote_path: ''
+    sync_config: {
+      port: '',
+      host_addr: '',
+      username: '',
+      password: '',
+      remote_path: ''
+    }
   };
 
   const methods = useForm<any>({
@@ -53,12 +56,33 @@ const UpdateForm: React.FC<MainFormInterface<any>> = ({
   const {
     reset,
     control,
+    watch,
     formState: { errors },
     handleSubmit: handleFormSubmit
   } = methods;
 
   const onSubmit: SubmitHandler<any> = (values) => {
-    handleSubmit(values);
+    function prepareDto(item: any) {
+      const hours = get(item, 'hours');
+      const days = get(item, 'days');
+      const file_type = get(item, 'file_type');
+      const is_active = get(item, 'is_active');
+      const sync_enabled = get(item, 'sync_enabled');
+      const sync_config = get(item, 'sync_config');
+
+      return {
+        hours,
+        days,
+        is_active,
+        file_type,
+        sync_enabled,
+        sync_config
+      };
+    }
+
+    const data = prepareDto(values);
+
+    handleSubmit(data);
   };
 
   const onResetDefaults = () => {
@@ -163,71 +187,7 @@ const UpdateForm: React.FC<MainFormInterface<any>> = ({
                 </Form.Item>
               </Col>
             </Row>
-            <Row gutter={[20, 20]} style={{ marginTop: '20px' }}>
-              <Col span={6}>
-                <Form.Item
-                  label={t('Port', { ns: 'configuration' })}
-                  {...getValidationStatus(errors, 'sync_config.port')}
-                  required={false}>
-                  <Controller
-                    name="sync_config.port"
-                    control={control}
-                    render={({ field }) => <CustomInputNumber {...field} disabled={readOnly} />}
-                  />
-                </Form.Item>
-              </Col>
-              <Col span={6}>
-                <Form.Item
-                  label={t('Host address', { ns: 'configuration' })}
-                  {...getValidationStatus(errors, 'sync_config.host_addr')}
-                  required={false}>
-                  <Controller
-                    name="sync_config.host_addr"
-                    control={control}
-                    render={({ field }) => <CustomInput {...field} disabled={readOnly} />}
-                  />
-                </Form.Item>
-              </Col>
-            </Row>
             <Row gutter={[20, 20]}>
-              <Col span={6}>
-                <Form.Item
-                  label={t('Username', { ns: 'configuration' })}
-                  {...getValidationStatus(errors, 'sync_config.username')}
-                  required={false}>
-                  <Controller
-                    name="sync_config.username"
-                    control={control}
-                    render={({ field }) => <CustomInputNumber {...field} disabled={readOnly} />}
-                  />
-                </Form.Item>
-              </Col>
-              <Col span={6}>
-                <Form.Item
-                  label={t('Password', { ns: 'configuration' })}
-                  {...getValidationStatus(errors, 'sync_config.password')}
-                  required={false}>
-                  <Controller
-                    name="sync_config.password"
-                    control={control}
-                    render={({ field }) => <CustomInput {...field} disabled={readOnly} />}
-                  />
-                </Form.Item>
-              </Col>
-            </Row>
-            <Row gutter={[20, 20]}>
-              <Col span={6}>
-                <Form.Item
-                  label={t('Remote path', { ns: 'configuration' })}
-                  {...getValidationStatus(errors, 'sync_config.remote_path')}
-                  required={false}>
-                  <Controller
-                    name="sync_config.remote_path"
-                    control={control}
-                    render={({ field }) => <CustomInputNumber {...field} disabled={readOnly} />}
-                  />
-                </Form.Item>
-              </Col>
               <Col span={6}>
                 <Form.Item
                   label={t('Sync Enabled', { ns: 'configuration' })}
@@ -241,6 +201,76 @@ const UpdateForm: React.FC<MainFormInterface<any>> = ({
                 </Form.Item>
               </Col>
             </Row>
+            {watch('sync_enabled') === true && (
+              <>
+                <Row gutter={[20, 20]}>
+                  <Col span={6}>
+                    <Form.Item
+                      label={t('Port', { ns: 'configuration' })}
+                      {...getValidationStatus(errors, 'sync_config.port')}
+                      required={false}>
+                      <Controller
+                        name="sync_config.port"
+                        control={control}
+                        render={({ field }) => <CustomInputNumber {...field} disabled={readOnly} />}
+                      />
+                    </Form.Item>
+                  </Col>
+                  <Col span={6}>
+                    <Form.Item
+                      label={t('Host address', { ns: 'configuration' })}
+                      {...getValidationStatus(errors, 'sync_config.host_addr')}
+                      required={false}>
+                      <Controller
+                        name="sync_config.host_addr"
+                        control={control}
+                        render={({ field }) => <CustomInput {...field} disabled={readOnly} />}
+                      />
+                    </Form.Item>
+                  </Col>
+                </Row>
+                <Row gutter={[20, 20]}>
+                  <Col span={6}>
+                    <Form.Item
+                      label={t('Username', { ns: 'configuration' })}
+                      {...getValidationStatus(errors, 'sync_config.username')}
+                      required={false}>
+                      <Controller
+                        name="sync_config.username"
+                        control={control}
+                        render={({ field }) => <CustomInputNumber {...field} disabled={readOnly} />}
+                      />
+                    </Form.Item>
+                  </Col>
+                  <Col span={6}>
+                    <Form.Item
+                      label={t('Password', { ns: 'configuration' })}
+                      {...getValidationStatus(errors, 'sync_config.password')}
+                      required={false}>
+                      <Controller
+                        name="sync_config.password"
+                        control={control}
+                        render={({ field }) => <CustomInput {...field} disabled={readOnly} />}
+                      />
+                    </Form.Item>
+                  </Col>
+                </Row>
+                <Row gutter={[20, 20]}>
+                  <Col span={12}>
+                    <Form.Item
+                      label={t('Remote path', { ns: 'configuration' })}
+                      {...getValidationStatus(errors, 'sync_config.remote_path')}
+                      required={false}>
+                      <Controller
+                        name="sync_config.remote_path"
+                        control={control}
+                        render={({ field }) => <CustomInputNumber {...field} disabled={readOnly} />}
+                      />
+                    </Form.Item>
+                  </Col>
+                </Row>
+              </>
+            )}
           </Flex>
           {!readOnly && (
             <Form.Item>
