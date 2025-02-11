@@ -10,7 +10,10 @@ export function prepareSettingsForEditDto(item: any) {
   return {
     days: get(item, 'days', ''),
     hours: get(item, 'hours', ''),
-    is_active: get(item, 'is_active', '')
+    file_type: get(item, 'file_type', ''),
+    is_active: get(item, 'is_active', ''),
+    sync_enabled: get(item, 'sync_enabled', ''),
+    sync_config: get(item, 'sync_config', '')
   };
 }
 

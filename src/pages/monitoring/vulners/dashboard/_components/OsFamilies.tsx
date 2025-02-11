@@ -33,7 +33,7 @@ const OsFamilies: React.FC<PropsInterface> = () => {
       loading={isLoading}>
       <BarChart
         data={chartData}
-        seriesName={t('Count of problems', { ns: 'monitoring' }) as string}
+        seriesName={t('Count of hosts', { ns: 'monitoring' }) as string}
       />
     </CardWrapper>
   );

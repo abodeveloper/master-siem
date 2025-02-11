@@ -2,6 +2,7 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { Col, Flex, Form, Row } from 'antd';
 import CustomButton from 'components/atoms/custom-button/CustomButton';
 import CustomInputNumber from 'components/form-elements/custom-input-number/CustomInputNumber';
+import CustomInput from 'components/form-elements/custom-input/CustomInput';
 import CustomSelect from 'components/form-elements/custom-select/CustomSelect';
 import CustomSwitch from 'components/form-elements/custom-switch/CustomSwitch';
 import CustomModalConfirm from 'components/molecules/custom-modal-confirm/CustomModalConfirm';
@@ -34,7 +35,14 @@ const UpdateForm: React.FC<MainFormInterface<any>> = ({
   const mainDefaultValues = {
     hours: 12,
     days: 7,
-    is_active: true
+    is_active: true,
+    sync_enabled: false,
+    file_type: 'gzip',
+    port: '',
+    host_addr: '',
+    username: '',
+    password: '',
+    remote_path: ''
   };
 
   const methods = useForm<any>({
@@ -59,7 +67,7 @@ const UpdateForm: React.FC<MainFormInterface<any>> = ({
 
   useEffect(() => {
     reset(defaultValues);
-  }, [defaultValues]);
+  }, [JSON.stringify(defaultValues)]);
 
   const HOURS_OPTIONS: any = [];
 
@@ -116,11 +124,117 @@ const UpdateForm: React.FC<MainFormInterface<any>> = ({
             <Row gutter={[20, 20]}>
               <Col span={6}>
                 <Form.Item
+                  label={t('File type', { ns: 'configuration' })}
+                  {...getValidationStatus(errors, 'file_type')}
+                  required={true}>
+                  <Controller
+                    name="file_type"
+                    control={control}
+                    render={({ field }) => (
+                      <CustomSelect
+                        {...field}
+                        options={[
+                          {
+                            label: 'sql',
+                            value: 'sql'
+                          },
+                          {
+                            label: 'gzip',
+                            value: 'gzip'
+                          }
+                        ]}
+                        showSearch={false}
+                        disabled={readOnly}
+                      />
+                    )}
+                  />
+                </Form.Item>
+              </Col>
+              <Col span={6}>
+                <Form.Item
                   label={t('Enabled', { ns: 'configuration' })}
                   {...getValidationStatus(errors, 'is_active')}
                   required={false}>
                   <Controller
                     name="is_active"
+                    control={control}
+                    render={({ field }) => <CustomSwitch {...field} disabled={readOnly} />}
+                  />
+                </Form.Item>
+              </Col>
+            </Row>
+            <Row gutter={[20, 20]} style={{ marginTop: '20px' }}>
+              <Col span={6}>
+                <Form.Item
+                  label={t('Port', { ns: 'configuration' })}
+                  {...getValidationStatus(errors, 'sync_config.port')}
+                  required={false}>
+                  <Controller
+                    name="sync_config.port"
+                    control={control}
+                    render={({ field }) => <CustomInputNumber {...field} disabled={readOnly} />}
+                  />
+                </Form.Item>
+              </Col>
+              <Col span={6}>
+                <Form.Item
+                  label={t('Host address', { ns: 'configuration' })}
+                  {...getValidationStatus(errors, 'sync_config.host_addr')}
+                  required={false}>
+                  <Controller
+                    name="sync_config.host_addr"
+                    control={control}
+                    render={({ field }) => <CustomInput {...field} disabled={readOnly} />}
+                  />
+                </Form.Item>
+              </Col>
+            </Row>
+            <Row gutter={[20, 20]}>
+              <Col span={6}>
+                <Form.Item
+                  label={t('Username', { ns: 'configuration' })}
+                  {...getValidationStatus(errors, 'sync_config.username')}
+                  required={false}>
+                  <Controller
+                    name="sync_config.username"
+                    control={control}
+                    render={({ field }) => <CustomInputNumber {...field} disabled={readOnly} />}
+                  />
+                </Form.Item>
+              </Col>
+              <Col span={6}>
+                <Form.Item
+                  label={t('Password', { ns: 'configuration' })}
+                  {...getValidationStatus(errors, 'sync_config.password')}
+                  required={false}>
+                  <Controller
+                    name="sync_config.password"
+                    control={control}
+                    render={({ field }) => <CustomInput {...field} disabled={readOnly} />}
+                  />
+                </Form.Item>
+              </Col>
+            </Row>
+            <Row gutter={[20, 20]}>
+              <Col span={6}>
+                <Form.Item
+                  label={t('Remote path', { ns: 'configuration' })}
+                  {...getValidationStatus(errors, 'sync_config.remote_path')}
+                  required={false}>
+                  <Controller
+                    name="sync_config.remote_path"
+                    control={control}
+                    render={({ field }) => <CustomInputNumber {...field} disabled={readOnly} />}
+                  />
+                </Form.Item>
+              </Col>
+              <Col span={6}>
+                <Form.Item
+                  label={t('Sync Enabled', { ns: 'configuration' })}
+                  {...getValidationStatus(errors, 'sync_enabled')}
+                  required={false}>
+                  <Controller
+                    name="sync_enabled"
                     control={control}
                     render={({ field }) => <CustomSwitch {...field} disabled={readOnly} />}
                   />
