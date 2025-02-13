@@ -20,6 +20,7 @@ import { useFullDetailBreadcrumbItems } from '../../breadcrumbs/useFullDetailBre
 import FilterForm from './_components/FilterForm';
 import useFooterElements from './useFooterElements';
 import { useTemplateTriggersColumns } from './useTemplateTriggersColumns';
+import CreateButton from 'components/molecules/create-button/CreateButton';
 
 const StyledPage = styled.div``;
 
@@ -190,14 +191,15 @@ const TemplateTriggersPage = () => {
             <CustomTitle>{t('Triggers', { ns: 'monitoring' })}</CustomTitle>
             <Flex gap="middle">
               <FilterButton onClick={() => setFilterOpen(true)} />
-              {/* <CreateButton
-                disabled={!hostid}
+              <CreateButton
+                disabled={!templateid}
+                path={`/configuration/templates/triggers/${templateid}/create`}
                 label={
-                  hostid
+                  templateid
                     ? t('Create trigger', { ns: 'monitoring' })
                     : t('Create trigger (select template first)', { ns: 'monitoring' })
                 }
-              /> */}
+              />
             </Flex>
           </Flex>
         </Col>

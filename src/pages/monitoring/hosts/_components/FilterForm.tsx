@@ -4,6 +4,7 @@ import CustomButton from 'components/atoms/custom-button/CustomButton';
 import CustomCheckboxGroup from 'components/form-elements/custom-checkbox-group/CustomCheckboxGroup';
 import CustomInput from 'components/form-elements/custom-input/CustomInput';
 import CustomRadioButtons from 'components/form-elements/custom-radio-buttons/CustomRadioButtons';
+import CustomSelectWithCheckModal from 'components/form-elements/custom-select-wtih-check-modal/CustomSelectWithCheckModal';
 import CustomSelect from 'components/form-elements/custom-select/CustomSelect';
 import useOptions from 'hooks/api/useOptions';
 import useSeverity from 'hooks/options/useSeverity';
@@ -160,14 +161,18 @@ const FilterForm = () => {
           />
         </Form.Item>
       </Col>
-
       <Col span={24}>
         <Form.Item label={t('Host groups', { ns: 'monitoring' })} required={false}>
           <Controller
             name="groupids"
             control={control}
             render={({ field }) => (
-              <CustomSelect {...field} options={hostGroupsOptions} mode="multiple" />
+              <CustomSelectWithCheckModal
+                {...field}
+                label={t('Host groups', { ns: 'monitoring' })}
+                options={hostGroupsOptions}
+                mode="multiple"
+              />
             )}
           />
         </Form.Item>
@@ -178,7 +183,12 @@ const FilterForm = () => {
             name="templateids"
             control={control}
             render={({ field }) => (
-              <CustomSelect {...field} options={templatesOptions} mode="multiple" />
+              <CustomSelectWithCheckModal
+                {...field}
+                label={t('Templates', { ns: 'monitoring' })}
+                options={templatesOptions}
+                mode="multiple"
+              />
             )}
           />
         </Form.Item>

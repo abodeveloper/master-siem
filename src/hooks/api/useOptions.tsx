@@ -53,6 +53,9 @@ const useOptions = ({
     if (options) {
       const { label, value } = options;
       return data.map((item: Option) => ({
+        data: {
+          ...item
+        },
         label: item[label] || '',
         value: item[value] || ''
       }));

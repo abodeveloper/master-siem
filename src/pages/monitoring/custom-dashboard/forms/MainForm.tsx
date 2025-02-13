@@ -3,6 +3,7 @@ import { Col, Flex, Form, Row } from 'antd';
 import { UserMethods } from 'api/Methods';
 import CustomButton from 'components/atoms/custom-button/CustomButton';
 import CustomInput from 'components/form-elements/custom-input/CustomInput';
+import CustomSelectWithCheckModal from 'components/form-elements/custom-select-wtih-check-modal/CustomSelectWithCheckModal';
 import CustomSelect from 'components/form-elements/custom-select/CustomSelect';
 import CustomSwitch from 'components/form-elements/custom-switch/CustomSwitch';
 import useOptions from 'hooks/api/useOptions';
@@ -64,7 +65,7 @@ const MainForm: React.FC<MainFormInterface<any>> = ({
   const { options: usersOptions } = useOptions({
     method: UserMethods.userGet,
     params: {},
-    options: { label: 'name', value: 'userid' }
+    options: { label: 'username', value: 'userid' }
   });
 
   const DISPLAY_PERIODS = [
@@ -116,7 +117,27 @@ const MainForm: React.FC<MainFormInterface<any>> = ({
                 <Controller
                   name="users"
                   control={control}
-                  render={({ field }) => <CustomSelect {...field} options={usersOptions} />}
+                  render={({ field }) => (
+                    <CustomSelectWithCheckModal
+                      {...field}
+                      options={usersOptions}
+                      label={t('Owner', { ns: 'monitoring' }) as string}
+                      columns={[
+                        {
+                          title: t('Username'),
+                          dataIndex: ['data', 'username']
+                        },
+                        {
+                          title: t('Name'),
+                          dataIndex: ['data', 'name']
+                        },
+                        {
+                          title: t('Last name'),
+                          dataIndex: ['data', 'surname']
+                        }
+                      ]}
+                    />
+                  )}
                 />
               </Form.Item>
             </Col>
