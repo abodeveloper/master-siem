@@ -1,5 +1,5 @@
 import { Col, Form, Row } from 'antd';
-import CustomSelect from 'components/form-elements/custom-select/CustomSelect';
+import CustomSelectWithCheckModal from 'components/form-elements/custom-select-wtih-check-modal/CustomSelectWithCheckModal';
 import useOptions from 'hooks/api/useOptions';
 import { Controller, useFormContext } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
@@ -25,7 +25,12 @@ const FilterForm = () => {
             name="druleids"
             control={control}
             render={({ field }) => (
-              <CustomSelect {...field} options={dRulesOptions} mode="multiple" />
+              <CustomSelectWithCheckModal
+                {...field}
+                label={t('Discovery rule', { ns: 'monitoring' })}
+                options={dRulesOptions}
+                mode="multiple"
+              />
             )}
           />
         </Form.Item>

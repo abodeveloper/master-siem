@@ -1,5 +1,6 @@
 import { Col, Form, Row } from 'antd';
 import { HostGroupMethods } from 'api/Methods';
+import CustomSelectWithCheckModal from 'components/form-elements/custom-select-wtih-check-modal/CustomSelectWithCheckModal';
 import CustomSelect from 'components/form-elements/custom-select/CustomSelect';
 import useOptions from 'hooks/api/useOptions';
 import { Controller, useFormContext } from 'react-hook-form';
@@ -37,7 +38,12 @@ const FilterForm = () => {
             name="groups"
             control={control}
             render={({ field }) => (
-              <CustomSelect {...field} options={hostGroupsOptions} mode="multiple" />
+              <CustomSelectWithCheckModal
+                {...field}
+                label={t('Host groups', { ns: 'inventory' })}
+                options={hostGroupsOptions}
+                mode="multiple"
+              />
             )}
           />
         </Form.Item>

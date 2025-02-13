@@ -3,6 +3,7 @@ import { HostGroupMethods, HostMethods } from 'api/Methods';
 import CustomButton from 'components/atoms/custom-button/CustomButton';
 import CustomInput from 'components/form-elements/custom-input/CustomInput';
 import CustomRadioButtons from 'components/form-elements/custom-radio-buttons/CustomRadioButtons';
+import CustomSelectWithCheckModal from 'components/form-elements/custom-select-wtih-check-modal/CustomSelectWithCheckModal';
 import CustomSelect from 'components/form-elements/custom-select/CustomSelect';
 import useOptions from 'hooks/api/useOptions';
 import React from 'react';
@@ -83,7 +84,12 @@ const FilterForm = () => {
             name="groupids"
             control={control}
             render={({ field }) => (
-              <CustomSelect {...field} options={hostGroupsOptions} mode="multiple" />
+              <CustomSelectWithCheckModal
+                {...field}
+                label={t('Host groups', { ns: 'monitoring' })}
+                options={hostGroupsOptions}
+                mode="multiple"
+              />
             )}
           />
         </Form.Item>
@@ -94,7 +100,12 @@ const FilterForm = () => {
             name="hostids"
             control={control}
             render={({ field }) => (
-              <CustomSelect {...field} options={hostsOptions} mode="multiple" />
+              <CustomSelectWithCheckModal
+                {...field}
+                label={t('Hosts', { ns: 'monitoring' })}
+                options={hostsOptions}
+                mode="multiple"
+              />
             )}
           />
         </Form.Item>

@@ -10,6 +10,7 @@ export interface CustomSelectProps extends Omit<SelectProps, 'options' | 'onChan
   label?: string | null;
   onChange?: (values: string | string[]) => void;
   columns?: TableProps<{ label: string; value: string }>['columns'];
+  modalWidth?: string | number;
 }
 
 const StyledTable = styled(Table)`
@@ -35,6 +36,7 @@ const CustomSelectWithCheckModal: React.FC<CustomSelectProps> = ({
   mode,
   columns,
   onChange,
+  modalWidth = 600,
   ...rest
 }) => {
   const { t } = useTranslation();
@@ -138,7 +140,7 @@ const CustomSelectWithCheckModal: React.FC<CustomSelectProps> = ({
           autoClearSearchValue
           showSearch
           virtual={false}
-          maxTagCount={'responsive'}
+          //maxTagCount={'responsive'}
           optionFilterProp="label"
           placeholder={placeholder}
           value={multiple ? selectedValues : selectedValues[0] || undefined}
@@ -161,7 +163,7 @@ const CustomSelectWithCheckModal: React.FC<CustomSelectProps> = ({
         cancelText={t('Cancel')}
         okButtonProps={{ size: size, type: 'primary' }}
         cancelButtonProps={{ size: size }}
-        width={600}
+        width={modalWidth}
         maskClosable={false}
         destroyOnClose>
         <Flex style={{ padding: '15px 0 10px 0' }}>
