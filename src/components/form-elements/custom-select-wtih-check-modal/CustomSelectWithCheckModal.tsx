@@ -8,7 +8,7 @@ export interface CustomSelectProps extends Omit<SelectProps, 'options' | 'onChan
   options?: { label: string; value: string }[];
   value?: string | string[];
   label?: string | null;
-  onChange?: (values: string | string[]) => void;
+  onChange?: (values: string | string[]) => void | undefined;
   columns?: TableProps<{ label: string; value: string }>['columns'];
   modalWidth?: string | number;
 }
@@ -155,7 +155,7 @@ const CustomSelectWithCheckModal: React.FC<CustomSelectProps> = ({
 
       <Modal
         title={label || t('Select')}
-        centered
+       // centered
         open={modalOpen}
         onOk={handleModalOk}
         onCancel={handleModalCancel}
@@ -168,6 +168,7 @@ const CustomSelectWithCheckModal: React.FC<CustomSelectProps> = ({
         destroyOnClose>
         <Flex style={{ padding: '15px 0 10px 0' }}>
           <StyledTable
+            size="small"
             rowKey="value"
             //@ts-ignore
             columns={defaultColumns}

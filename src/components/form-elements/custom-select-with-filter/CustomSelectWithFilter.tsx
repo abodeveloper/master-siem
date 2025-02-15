@@ -1,14 +1,24 @@
 import type { SelectProps } from 'antd';
-import { Button, Checkbox, Flex, Modal, Select, Space, Table } from 'antd';
+import { Button, Checkbox, Flex, Form, Modal, Radio, Select, Space, Table, TableProps } from 'antd';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import styled from 'styled-components';
+import CustomSelectWithCheckModal from '../custom-select-wtih-check-modal/CustomSelectWithCheckModal';
 
 export interface CustomSelectProps extends Omit<SelectProps, 'options' | 'onChange' | 'value'> {
-  options: { label: string; value: string }[] | undefined;
+  options?: { label: string; value: string; data?: Record<string, any> }[];
   value?: string | string[];
-  label?: string;
+  label?: string | null;
   onChange?: (values: string | string[]) => void;
+  columns?: TableProps<{ label: string; value: string }>['columns'];
+  modalWidth?: string | number;
+  filter: {
+    filterName: string;
+    filterOptions: { label: string; value: string }[];
+    filterDataName: string;
+    filterValueName: string;
+    multiple?: boolean;
+  };
 }
 
 const StyledTable = styled(Table)`
@@ -32,7 +42,10 @@ const CustomSelectWithFilter: React.FC<CustomSelectProps> = ({
   options = [],
   value,
   mode,
+  columns,
   onChange,
+  modalWidth = 600,
+  filter,
   ...rest
 }) => {
   const { t } = useTranslation();
@@ -41,11 +54,19 @@ const CustomSelectWithFilter: React.FC<CustomSelectProps> = ({
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedValues, setSelectedValues] = useState<string[]>([]);
   const [tempSelectedValues, setTempSelectedValues] = useState<string[]>([]);
+  const [filterValue, setFilterValue] = useState<string[] | string>();
 
-  // ✅ Tashqaridan kelayotgan value ga mos ravishda state yangilanadi
   useEffect(() => {
     setSelectedValues(Array.isArray(value) ? value : value ? [value] : []);
   }, [value]);
+
+  const filteredOptions = filterValue?.length
+    ? options.filter((option) =>
+        option.data?.[filter?.filterDataName]?.some((item: { [key: string]: string }) =>
+          filterValue.includes(item[filter.filterValueName])
+        )
+      )
+    : options;
 
   const handleSelectChange = (values: string | string[]) => {
     const newValue = multiple ? (values as string[]) : (values as string);
@@ -73,10 +94,10 @@ const CustomSelectWithFilter: React.FC<CustomSelectProps> = ({
   };
 
   const toggleSelectAll = () => {
-    if (tempSelectedValues.length === options.length) {
+    if (tempSelectedValues.length === filteredOptions.length) {
       setTempSelectedValues([]);
     } else {
-      setTempSelectedValues(options.map((opt) => opt.value));
+      setTempSelectedValues(filteredOptions.map((opt) => opt.value));
     }
   };
 
@@ -91,32 +112,43 @@ const CustomSelectWithFilter: React.FC<CustomSelectProps> = ({
     setModalOpen(false);
   };
 
-  const columns = [
-    multiple && {
-      title: (
+  const defaultColumns: TableProps<{ label: string; value: string }>['columns'] = [
+    {
+      title: multiple ? (
         <Checkbox
-          checked={tempSelectedValues.length === options.length && options.length > 0}
+          checked={
+            tempSelectedValues.length === filteredOptions.length && filteredOptions.length > 0
+          }
           indeterminate={
-            tempSelectedValues.length > 0 && tempSelectedValues.length < options.length
+            tempSelectedValues.length > 0 && tempSelectedValues.length < filteredOptions.length
           }
           onChange={toggleSelectAll}
         />
-      ),
+      ) : null,
       dataIndex: 'select',
-      render: (_: any, record: { value: string }) => (
-        <Checkbox
-          checked={tempSelectedValues.includes(record.value)}
-          onClick={(e) => e.stopPropagation()}
-          onChange={() => toggleSelection(record.value)}
-        />
-      ),
+      render: (_: any, record) =>
+        multiple ? (
+          <Checkbox
+            checked={tempSelectedValues.includes(record.value)}
+            onClick={(e) => e.stopPropagation()}
+            onChange={() => toggleSelection(record.value)}
+          />
+        ) : (
+          <Radio
+            checked={selectedValues.includes(record.value)}
+            onClick={(e) => e.stopPropagation()}
+            onChange={() => toggleSelection(record.value)}
+          />
+        ),
       width: 30
     },
-    {
-      title: 'Name',
-      dataIndex: 'label'
-    }
-  ].filter(Boolean);
+    ...(columns ?? [
+      {
+        title: t('Name'),
+        dataIndex: 'label'
+      }
+    ])
+  ];
 
   return (
     <>
@@ -142,7 +174,7 @@ const CustomSelectWithFilter: React.FC<CustomSelectProps> = ({
 
       <Modal
         title={label || t('Select')}
-        centered
+        //centered
         open={modalOpen}
         onOk={handleModalOk}
         onCancel={handleModalCancel}
@@ -150,14 +182,31 @@ const CustomSelectWithFilter: React.FC<CustomSelectProps> = ({
         cancelText={t('Cancel')}
         okButtonProps={{ size: size, type: 'primary' }}
         cancelButtonProps={{ size: size }}
-        width={600}
+        width={modalWidth}
         maskClosable={false}
         destroyOnClose>
-        <Flex style={{ padding: '25px 0 10px 0' }}>
+        <Flex vertical align="center" gap={'25px'} style={{ padding: '15px 0 10px 0' }}>
+          {filter && (
+            <Form layout="vertical" style={{ width: '100%' }}>
+              <Form.Item label={filter.filterName}>
+                <CustomSelectWithCheckModal
+                  label={filter.filterName}
+                  mode={filter.multiple ? 'multiple' : undefined}
+                  allowClear
+                  options={filter.filterOptions}
+                  value={filterValue}
+                  onChange={(value: string | string[]) => setFilterValue(value)}
+                  size="middle"
+                />
+              </Form.Item>
+            </Form>
+          )}
           <StyledTable
+            size="small"
             rowKey="value"
-            columns={columns}
-            dataSource={options}
+            //@ts-ignore
+            columns={defaultColumns}
+            dataSource={filteredOptions}
             pagination={false}
             scroll={{ y: '50vh' }}
             onRow={(record) => ({

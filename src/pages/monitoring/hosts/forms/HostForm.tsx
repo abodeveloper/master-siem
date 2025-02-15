@@ -5,10 +5,13 @@ import CustomButton from 'components/atoms/custom-button/CustomButton';
 import CustomInput from 'components/form-elements/custom-input/CustomInput';
 import CustomRadioButtons from 'components/form-elements/custom-radio-buttons/CustomRadioButtons';
 import CustomRadio from 'components/form-elements/custom-radio/CustomRadio';
+import CustomSelectWithFilter from 'components/form-elements/custom-select-with-filter/CustomSelectWithFilter';
+import CustomSelectWithCheckModal from 'components/form-elements/custom-select-wtih-check-modal/CustomSelectWithCheckModal';
 import CustomSelect from 'components/form-elements/custom-select/CustomSelect';
 import CustomSwitch from 'components/form-elements/custom-switch/CustomSwitch';
 import CustomTextarea from 'components/form-elements/custom-textarea/CustomTextarea';
 import CardForForm from 'components/molecules/card-for-form/CardForForm';
+import { group } from 'console';
 import useOptions from 'hooks/api/useOptions';
 import { get, isEmpty } from 'lodash';
 import { Controller, useFieldArray, useFormContext } from 'react-hook-form';
@@ -39,7 +42,7 @@ const HostForm: React.FC<Props> = ({ readOnly }) => {
 
   const { options: templatesOptions } = useOptions({
     method: TemplateMethods.templateGet,
-    params: { output: ['name', 'templateid'] },
+    params: { output: ['name', 'templateid'], selectGroups: ['name', 'groupid'] },
     options: { label: 'name', value: 'templateid' }
   });
 
@@ -182,7 +185,19 @@ const HostForm: React.FC<Props> = ({ readOnly }) => {
               name="templates"
               control={control}
               render={({ field }) => (
-                <CustomSelect {...field} options={templatesOptions} mode="multiple" />
+                <CustomSelectWithFilter
+                  {...field}
+                  options={templatesOptions}
+                  label={t('Templates', { ns: 'monitoring' })}
+                  mode="multiple"
+                  filter={{
+                    filterName: t('Host groups'),
+                    filterOptions: hostGroupsOptions || [],
+                    filterDataName: 'groups',
+                    filterValueName: 'groupid',
+                    multiple: false
+                  }}
+                />
               )}
             />
           </Form.Item>
@@ -196,7 +211,11 @@ const HostForm: React.FC<Props> = ({ readOnly }) => {
               name="groups"
               control={control}
               render={({ field }) => (
-                <CustomSelect {...field} options={hostGroupsOptions} mode="multiple" />
+                <CustomSelectWithCheckModal
+                  {...field}
+                  options={hostGroupsOptions}
+                  mode="multiple"
+                />
               )}
             />
           </Form.Item>
