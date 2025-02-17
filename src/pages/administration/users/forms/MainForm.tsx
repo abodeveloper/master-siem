@@ -4,15 +4,15 @@ import CustomButton from 'components/atoms/custom-button/CustomButton';
 import CustomTabs from 'components/atoms/custom-tabs/CustomTabs';
 import { UserFormInterface } from 'interfaces/api/user.interface';
 import { MainFormInterface } from 'interfaces/common/main-form.interface';
+import { get, isEmpty, size } from 'lodash';
 import React, { useEffect } from 'react';
 import { FormProvider, SubmitHandler, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { prepareUserDto } from 'services/prepare-data/user.dto';
 import * as yup from 'yup';
+import MediaForm from './MediaForm';
 import PermissionsForm from './PermissionsForm';
 import UserForm from './UserForm';
-import MediaForm from './MediaForm';
-import { get, isEmpty, size } from 'lodash';
 
 const MainForm: React.FC<MainFormInterface<UserFormInterface>> = ({
   defaultValues = {},
@@ -23,14 +23,6 @@ const MainForm: React.FC<MainFormInterface<UserFormInterface>> = ({
   updateButtons
 }) => {
   const { t } = useTranslation();
-
-  // const validationSchema = yup.object().shape({
-  //   passwd: yup.string().required(t('Password is required !') as string),
-  //   passwd2: yup
-  //     .string()
-  //     .oneOf([yup.ref('passwd'), null], t('Passwords must match !'))
-  //     .required(t('Re-enter the password !') as string)
-  // });
 
   const validationSchema = yup.object().shape({
     passwd: yup.string().when([], {

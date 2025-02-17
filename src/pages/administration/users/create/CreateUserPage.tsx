@@ -37,10 +37,8 @@ const CreateUserPage = () => {
   });
 
   const handleSubmit = async (values: UserFormInterface, handleReset: () => void) => {
-    //setFormReset(() => handleReset);
-    //await mutationCreate.mutateAsync(values);
-
-    console.log(values);
+    setFormReset(() => handleReset);
+    await mutationCreate.mutateAsync(values);
   };
 
   return (
