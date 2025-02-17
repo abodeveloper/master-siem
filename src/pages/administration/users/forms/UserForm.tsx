@@ -1,7 +1,7 @@
 import { Col, Form, Input, Row } from 'antd';
 import { UserGroupMethods } from 'api/Methods';
 import CustomInput from 'components/form-elements/custom-input/CustomInput';
-import CustomSelect from 'components/form-elements/custom-select/CustomSelect';
+import CustomSelectWithCheckModal from 'components/form-elements/custom-select-wtih-check-modal/CustomSelectWithCheckModal';
 import CustomSwitch from 'components/form-elements/custom-switch/CustomSwitch';
 import useOptions from 'hooks/api/useOptions';
 import { Controller, useFormContext } from 'react-hook-form';
@@ -49,6 +49,29 @@ const UserForm: React.FC<Props> = ({ readOnly }) => {
             </Col>
             <Col span={6}>
               <Form.Item
+                label={t('Groups', { ns: 'monitoring' })}
+                {...getValidationStatus(errors, 'usrgrps')}
+                required={true}>
+                <Controller
+                  name="usrgrps"
+                  control={control}
+                  render={({ field }) => (
+                    <CustomSelectWithCheckModal
+                      {...field}
+                      label={t('Groups')}
+                      options={userGroupOptions}
+                      mode="multiple"
+                    />
+                  )}
+                />
+              </Form.Item>
+            </Col>
+          </Row>
+        </Col>
+        <Col span={24}>
+          <Row gutter={[20, 20]}>
+            <Col span={6}>
+              <Form.Item
                 label={t('Name', { ns: 'monitoring' })}
                 {...getValidationStatus(errors, 'name')}
                 required={false}>
@@ -75,20 +98,6 @@ const UserForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={24}>
           <Row gutter={[20, 20]}>
-            <Col span={6}>
-              <Form.Item
-                label={t('Groups', { ns: 'monitoring' })}
-                {...getValidationStatus(errors, 'usrgrps')}
-                required={true}>
-                <Controller
-                  name="usrgrps"
-                  control={control}
-                  render={({ field }) => (
-                    <CustomSelect {...field} options={userGroupOptions} mode="multiple" />
-                  )}
-                />
-              </Form.Item>
-            </Col>
             <Col span={6}>
               <Form.Item
                 label={t('Password', { ns: 'administration' })}
@@ -129,7 +138,6 @@ const UserForm: React.FC<Props> = ({ readOnly }) => {
                 />
               </Form.Item>
             </Col>
-
             <Col span={6}>
               <Form.Item
                 label={t('Auto logout', { ns: 'administration' })}
@@ -162,7 +170,10 @@ const UserForm: React.FC<Props> = ({ readOnly }) => {
                 />
               </Form.Item>
             </Col>
-
+          </Row>
+        </Col>
+        <Col span={24}>
+          <Row gutter={[20, 20]}>
             <Col span={6}>
               <Form.Item
                 label={t('Refresh', { ns: 'monitoring' })}

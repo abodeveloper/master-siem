@@ -27,6 +27,7 @@ export function prepareUserDto(item: UserFormInterface) {
   const usrgrps = get(item, 'usrgrps', []);
   const passwd = get(item, 'passwd');
   const autologin = get(item, 'autologin');
+  const autologout_status = get(item, 'autologout_status');
   const autologout = get(item, 'autologout');
 
   const refresh = get(item, 'refresh');
@@ -58,7 +59,9 @@ export function prepareUserDto(item: UserFormInterface) {
     }),
     ...(passwd && { passwd }),
     ...(typeof autologin === 'boolean' && { autologin: autologin ? 1 : 0 }),
-    ...(autologout && { autologout }),
+    ...(autologout_status && {
+      ...(autologout_status ? { autologout } : { autologout: '15m' })
+    }),
     ...(refresh && { refresh }),
     ...(roleid && { roleid })
   };
@@ -70,6 +73,7 @@ export function prepareUserForEditDto(item: UserInterface) {
   const surname = get(item, 'surname');
   const usrgrps = get(item, 'usrgrps', []);
   const autologin = get(item, 'autologin');
+
   const autologout = get(item, 'autologout');
 
   const refresh = get(item, 'refresh');
@@ -97,6 +101,7 @@ export function prepareUserForEditDto(item: UserInterface) {
     }),
     ...(autologin && { autologin: autologin == '1' ? true : false }),
     ...(autologout && { autologout }),
+    ...(autologout == '15m' ? { autologout_status: false } : { autologout_status: true }),
     ...(refresh && { refresh }),
     ...(roleid && { roleid })
   };

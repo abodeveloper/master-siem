@@ -24,12 +24,28 @@ const MainForm: React.FC<MainFormInterface<UserFormInterface>> = ({
 }) => {
   const { t } = useTranslation();
 
+  // const validationSchema = yup.object().shape({
+  //   passwd: yup.string().required(t('Password is required !') as string),
+  //   passwd2: yup
+  //     .string()
+  //     .oneOf([yup.ref('passwd'), null], t('Passwords must match !'))
+  //     .required(t('Re-enter the password !') as string)
+  // });
+
   const validationSchema = yup.object().shape({
-    passwd: yup.string().required(t('Password is required !') as string),
-    passwd2: yup
-      .string()
-      .oneOf([yup.ref('passwd'), null], t('Passwords must match !'))
-      .required(t('Re-enter the password !') as string)
+    passwd: yup.string().when([], {
+      is: () => !updateButtons, // update bo'lsa required emas
+      then: (schema) => schema.required(t('Password is required !') as string),
+      otherwise: (schema) => schema.notRequired()
+    }),
+    passwd2: yup.string().when('passwd', {
+      is: (passwd) => !!passwd, // Faqat passwd kiritilsa tekshiriladi
+      then: (schema) =>
+        schema
+          .oneOf([yup.ref('passwd'), null], t('Passwords must match !'))
+          .required(t('Re-enter the password !') as string),
+      otherwise: (schema) => schema.notRequired()
+    })
   });
 
   const resolver = yupResolver(validationSchema);
@@ -53,7 +69,6 @@ const MainForm: React.FC<MainFormInterface<UserFormInterface>> = ({
   };
 
   const onSubmit: SubmitHandler<UserFormInterface> = (values) => {
-    console.log(values);
     handleSubmit(prepareUserDto(values), handleReset);
   };
 
@@ -61,7 +76,7 @@ const MainForm: React.FC<MainFormInterface<UserFormInterface>> = ({
     if (updateButtons) {
       reset(defaultValues);
     }
-  }, [defaultValues]);
+  }, [JSON.stringify(defaultValues)]);
 
   return (
     <Form

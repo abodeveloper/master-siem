@@ -4,6 +4,8 @@ import CustomButton from 'components/atoms/custom-button/CustomButton';
 import CustomCheckboxGroup from 'components/form-elements/custom-checkbox-group/CustomCheckboxGroup';
 import CustomInput from 'components/form-elements/custom-input/CustomInput';
 import CustomRadioButtons from 'components/form-elements/custom-radio-buttons/CustomRadioButtons';
+import CustomSelectWithFilter from 'components/form-elements/custom-select-with-filter/CustomSelectWithFilter';
+import CustomSelectWithCheckModal from 'components/form-elements/custom-select-wtih-check-modal/CustomSelectWithCheckModal';
 import CustomSelect from 'components/form-elements/custom-select/CustomSelect';
 import useOptions from 'hooks/api/useOptions';
 import useSeverity from 'hooks/options/useSeverity';
@@ -25,7 +27,7 @@ const FilterForm = () => {
 
   const { options: templatesOptions } = useOptions({
     method: TemplateMethods.templateGet,
-    params: { output: ['name', 'templateid'] },
+    params: { output: ['name', 'templateid'], selectGroups: ['name', 'groupid'] },
     options: { label: 'name', value: 'templateid' }
   });
 
@@ -140,14 +142,18 @@ const FilterForm = () => {
           />
         </Form.Item>
       </Col>
-
       <Col span={24}>
         <Form.Item label={t('Host groups', { ns: 'monitoring' })} required={false}>
           <Controller
             name="groupids"
             control={control}
             render={({ field }) => (
-              <CustomSelect {...field} options={hostGroupsOptions} mode="multiple" />
+              <CustomSelectWithCheckModal
+                {...field}
+                label={t('Host groups', { ns: 'monitoring' })}
+                options={hostGroupsOptions}
+                mode="multiple"
+              />
             )}
           />
         </Form.Item>
@@ -158,7 +164,19 @@ const FilterForm = () => {
             name="templateids"
             control={control}
             render={({ field }) => (
-              <CustomSelect {...field} options={templatesOptions} mode="multiple" />
+              <CustomSelectWithFilter
+                {...field}
+                options={templatesOptions}
+                label={t('Templates', { ns: 'monitoring' })}
+                mode="multiple"
+                filter={{
+                  filterName: t('Host groups'),
+                  filterOptions: hostGroupsOptions || [],
+                  filterDataName: 'groups',
+                  filterValueName: 'groupid',
+                  multiple: false
+                }}
+              />
             )}
           />
         </Form.Item>
