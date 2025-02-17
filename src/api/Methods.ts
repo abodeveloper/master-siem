@@ -195,6 +195,14 @@ enum EventCorrelationMethods {
   eventCorrelationCreate = 'correlation.create'
 }
 
+enum ActionMethods {
+  actionGet = 'action.get',
+  actionGetWithPagination = 'action.get_with_pagination',
+  actionDelete = 'action.delete',
+  actionUpdate = 'action.update',
+  actionCreate = 'action.create'
+}
+
 enum MaintenanceMethods {
   maintenanceGet = 'maintenance.get',
   maintenanceGetWithPagination = 'maintenance.get_with_pagination',
@@ -203,33 +211,34 @@ enum MaintenanceMethods {
   maintenanceCreate = 'maintenance.create'
 }
 
-
 export {
-  TriggerMethods,
-  EventCorrelationMethods,
-  HttpTestMethods,
-  MaintenanceMethods,
-  DiscoveryRuleMethods,
-  GraphMethods,
-  ScriptMethods,
-  ImageMethods,
-  MediaTypeMethods,
-  UserRoleMethods,
-  DashboardMethods,
-  ScheduledReportsMethods,
-  UserMethods,
   AuthMethods,
+  DashboardMethods,
+  DiscoveryRuleMethods,
+  EventCorrelationMethods,
+  GraphMethods,
   HostGroupMethods,
   HostMethods,
   HouseKeepingMethods,
+  HttpTestMethods,
+  ImageMethods,
   ItemMethods,
+  LLDRuleMethods,
+  MaintenanceMethods,
   MapMethods,
+  MediaTypeMethods,
   ProblemMethods,
+  ProxyMethods,
+  ScheduledReportsMethods,
+  ScriptMethods,
   SettingsMethods,
   TemplateMethods,
+  TriggerMethods,
   UserGroupMethods,
   UserMacrosMethods,
-  ProxyMethods,
-  LLDRuleMethods,
-  WebScenariosMethods
+  UserMethods,
+  UserRoleMethods,
+  WebScenariosMethods,
+  ActionMethods
 };
+

@@ -49,7 +49,7 @@ const MainForm: React.FC<MainFormInterface<EventCorrelationFormInterface>> = ({
   } = methods;
 
   const handleReset = () => {
-    reset({ interfaces: [] });
+    reset({});
   };
 
   const onSubmit: SubmitHandler<EventCorrelationFormInterface> = (values) => {

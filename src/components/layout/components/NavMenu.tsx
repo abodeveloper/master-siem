@@ -85,19 +85,19 @@ const ITEMS: MenuItem[] = [
       { key: '/configuration/backup', label: 'Backup' },
       { key: '/configuration/maintenance', label: 'Maintenance' },
       { key: '/configuration/event-correlation', label: 'Event correlation' },
-      // {
-      //   key: 'actions',
-      //   label: 'Actions',
-      //   children: [
-      //     { key: '/configuration/actions/trigger-actions', label: 'Trigger actions' },
-      //     { key: '/configuration/actions/discovery-actions', label: 'Discovery actions' },
-      //     {
-      //       key: '/configuration/actions/autoregistration-actions',
-      //       label: 'Autoregistration actions'
-      //     },
-      //     { key: '/configuration/actions/internal-actions', label: 'Internal actions' }
-      //   ]
-      // }
+      {
+        key: 'actions',
+        label: 'Actions',
+        children: [
+          { key: '/configuration/actions/trigger-actions', label: 'Trigger actions' },
+          { key: '/configuration/actions/discovery-actions', label: 'Discovery actions' },
+          {
+            key: '/configuration/actions/autoregistration-actions',
+            label: 'Autoregistration actions'
+          },
+          { key: '/configuration/actions/internal-actions', label: 'Internal actions' }
+        ]
+      },
       { key: '/configuration/discovery', label: 'Discovery' }
     ]
   },

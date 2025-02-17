@@ -66,7 +66,7 @@ export const useCveColumns = ({ defaultFilters }: Record<string, any>): ColumnsT
               );
             case CVES > 0 && CVES <= 3.9:
               return (
-                <Tag color="#FFFF66">
+                <Tag color="#FFFF66" style={{ color: '#000' }}>
                   {t('Low')} - {value}
                 </Tag>
               );

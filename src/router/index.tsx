@@ -126,7 +126,8 @@ const CreateTemplateTriggerPage = lazy(
     )
 );
 const UpdateTemplateTriggerPage = lazy(
-  () => import('pages/configuration/templates/template-detail/triggers/update/UpdateTemplateItemPage')
+  () =>
+    import('pages/configuration/templates/template-detail/triggers/update/UpdateTemplateItemPage')
 );
 const TemplateGraphsConfigurationPage = lazy(
   () => import('pages/configuration/templates/template-detail/graphs/TemplateGraphsPage')
@@ -189,6 +190,17 @@ const CreateMaintenancePage = lazy(
   () => import('pages/configuration/maintenance/create/CreateMaintenancePage')
 );
 const UpdateMaintenancePage = lazy(
+  () => import('pages/configuration/maintenance/update/UpdateMaintenancePage')
+);
+
+// ACTIONS pages
+const TriggerActionsPage = lazy(
+  () => import('pages/configuration/actions/trigger-actions/TriggerActionsPage')
+);
+const CreateTriggerActionPage = lazy(
+  () => import('pages/configuration/actions/trigger-actions/create/CreateTriggerActionPage')
+);
+const UpdateTriggerActionPage = lazy(
   () => import('pages/configuration/maintenance/update/UpdateMaintenancePage')
 );
 
@@ -420,6 +432,14 @@ const Router = () => {
                   <Route index element={<MaintenancePage />} />
                   <Route path={`create`} element={<CreateMaintenancePage />} />
                   <Route path={`update/:id/`} element={<UpdateMaintenancePage />} />
+                </Route>
+
+                <Route path="actions">
+                  <Route path="trigger-actions">
+                    <Route index element={<TriggerActionsPage />} />
+                    <Route path={`create`} element={<CreateTriggerActionPage />} />
+                    <Route path={`update/:id/`} element={<UpdateTriggerActionPage />} />
+                  </Route>
                 </Route>
 
                 <Route path="event-correlation">
