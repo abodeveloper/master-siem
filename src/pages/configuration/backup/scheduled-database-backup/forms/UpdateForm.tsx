@@ -28,7 +28,35 @@ const UpdateForm: React.FC<MainFormInterface<any>> = ({
       .number()
       .required(t('Field is required!') as string)
       .min(7, t('Days must be at least 7 !') as string)
-      .max(365, t('Days must not exceed 365 !') as string)
+      .max(365, t('Days must not exceed 365 !') as string),
+    file_type: yup.string().required(t('Field is required!') as string),
+    is_active: yup.boolean(),
+    sync_enabled: yup.boolean(),
+    port: yup.string().when('sync_enabled', {
+      is: true,
+      then: (schema) => schema.required(t('Field is required!') as string),
+      otherwise: (schema) => schema.notRequired()
+    }),
+    host_addr: yup.string().when('sync_enabled', {
+      is: true,
+      then: (schema) => schema.required(t('Field is required!') as string),
+      otherwise: (schema) => schema.notRequired()
+    }),
+    username: yup.string().when('sync_enabled', {
+      is: true,
+      then: (schema) => schema.required(t('Field is required!') as string),
+      otherwise: (schema) => schema.notRequired()
+    }),
+    password: yup.string().when('sync_enabled', {
+      is: true,
+      then: (schema) => schema.required(t('Field is required!') as string),
+      otherwise: (schema) => schema.notRequired()
+    }),
+    remote_path: yup.string().when('sync_enabled', {
+      is: true,
+      then: (schema) => schema.required(t('Field is required!') as string),
+      otherwise: (schema) => schema.notRequired()
+    })
   });
 
   const resolver = yupResolver(validationSchema);
@@ -68,7 +96,11 @@ const UpdateForm: React.FC<MainFormInterface<any>> = ({
       const file_type = get(item, 'file_type');
       const is_active = get(item, 'is_active');
       const sync_enabled = get(item, 'sync_enabled');
-      const sync_config = get(item, 'sync_config');
+      const port = get(item, 'port');
+      const host_addr = get(item, 'host_addr');
+      const username = get(item, 'username');
+      const password = get(item, 'password');
+      const remote_path = get(item, 'remote_path');
 
       return {
         hours,
@@ -76,7 +108,25 @@ const UpdateForm: React.FC<MainFormInterface<any>> = ({
         is_active,
         file_type,
         sync_enabled,
-        sync_config
+        ...(sync_enabled
+          ? {
+              sync_config: {
+                port,
+                host_addr,
+                username,
+                password,
+                remote_path
+              }
+            }
+          : {
+              sync_config: {
+                port: '',
+                host_addr: '',
+                username: '',
+                password: '',
+                remote_path: ''
+              }
+            })
       };
     }
 
@@ -207,10 +257,10 @@ const UpdateForm: React.FC<MainFormInterface<any>> = ({
                   <Col span={6}>
                     <Form.Item
                       label={t('Port', { ns: 'configuration' })}
-                      {...getValidationStatus(errors, 'sync_config.port')}
-                      required={false}>
+                      {...getValidationStatus(errors, 'port')}
+                      required={true}>
                       <Controller
-                        name="sync_config.port"
+                        name="port"
                         control={control}
                         render={({ field }) => <CustomInputNumber {...field} disabled={readOnly} />}
                       />
@@ -219,10 +269,10 @@ const UpdateForm: React.FC<MainFormInterface<any>> = ({
                   <Col span={6}>
                     <Form.Item
                       label={t('Host address', { ns: 'configuration' })}
-                      {...getValidationStatus(errors, 'sync_config.host_addr')}
-                      required={false}>
+                      {...getValidationStatus(errors, 'host_addr')}
+                      required={true}>
                       <Controller
-                        name="sync_config.host_addr"
+                        name="host_addr"
                         control={control}
                         render={({ field }) => <CustomInput {...field} disabled={readOnly} />}
                       />
@@ -233,10 +283,10 @@ const UpdateForm: React.FC<MainFormInterface<any>> = ({
                   <Col span={6}>
                     <Form.Item
                       label={t('Username', { ns: 'configuration' })}
-                      {...getValidationStatus(errors, 'sync_config.username')}
-                      required={false}>
+                      {...getValidationStatus(errors, 'username')}
+                      required={true}>
                       <Controller
-                        name="sync_config.username"
+                        name="username"
                         control={control}
                         render={({ field }) => <CustomInputNumber {...field} disabled={readOnly} />}
                       />
@@ -245,10 +295,10 @@ const UpdateForm: React.FC<MainFormInterface<any>> = ({
                   <Col span={6}>
                     <Form.Item
                       label={t('Password', { ns: 'configuration' })}
-                      {...getValidationStatus(errors, 'sync_config.password')}
-                      required={false}>
+                      {...getValidationStatus(errors, 'password')}
+                      required={true}>
                       <Controller
-                        name="sync_config.password"
+                        name="password"
                         control={control}
                         render={({ field }) => <CustomInput {...field} disabled={readOnly} />}
                       />
@@ -259,10 +309,10 @@ const UpdateForm: React.FC<MainFormInterface<any>> = ({
                   <Col span={12}>
                     <Form.Item
                       label={t('Remote path', { ns: 'configuration' })}
-                      {...getValidationStatus(errors, 'sync_config.remote_path')}
-                      required={false}>
+                      {...getValidationStatus(errors, 'remote_path')}
+                      required={true}>
                       <Controller
-                        name="sync_config.remote_path"
+                        name="remote_path"
                         control={control}
                         render={({ field }) => <CustomInputNumber {...field} disabled={readOnly} />}
                       />

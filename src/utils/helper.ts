@@ -170,11 +170,13 @@ export function getValidationStatus(
     help: ''
   };
 
-  if (errors && errors[fieldName]) {
+  const fieldError = get(errors, fieldName); // 'object.key' uchun to‘g‘ri ishlaydi
+
+  if (fieldError) {
     return {
       validateStatus: 'error',
       //@ts-ignore
-      help: errors[fieldName]?.message || ''
+      help: fieldError.message || ''
     };
   }
 
