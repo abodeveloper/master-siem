@@ -50,6 +50,23 @@ const DatabaseBackupList = () => {
       dataIndex: 'file'
     },
     {
+      title: t('Size', { ns: 'configuration' }),
+      dataIndex: 'size',
+      render: (size: number) => {
+        function formatBytes(bytes: number) {
+          if (bytes < 0) return 'Invalid input';
+
+          const sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB'];
+          if (bytes === 0) return '0 Bytes';
+
+          const i = Math.floor(Math.log(bytes) / Math.log(1024));
+          return (bytes / Math.pow(1024, i)).toFixed(2) + ' ' + sizes[i];
+        }
+
+        return <>{formatBytes(size)}</>;
+      }
+    },
+    {
       title: t('Actions', { ns: 'configuration' }),
       dataIndex: 'file',
       render: (file: string) => (

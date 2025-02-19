@@ -1,14 +1,11 @@
-import { Card, Col, Flex, Form, Row } from 'antd';
-import CustomButton from 'components/atoms/custom-button/CustomButton';
+import { Col, Flex, Form, Row } from 'antd';
 import CustomInput from 'components/form-elements/custom-input/CustomInput';
-import CustomRadioButtons from 'components/form-elements/custom-radio-buttons/CustomRadioButtons';
 import CustomSwitch from 'components/form-elements/custom-switch/CustomSwitch';
-import CustomTextarea from 'components/form-elements/custom-textarea/CustomTextarea';
 import { get } from 'lodash';
 import React from 'react';
-import { Controller, useFieldArray, useFormContext } from 'react-hook-form';
+import { Controller, useFormContext } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { getValidationStatus, getValidationStatusForArray } from 'utils/helper';
+import { getValidationStatus } from 'utils/helper';
 import Conditions from './_components/conditions/Conditions';
 
 // Define props interface
@@ -63,61 +60,6 @@ const ActionForm: React.FC<Props> = ({ readOnly }) => {
                     defaultData={get(defaultValues, 'conditions', [])}
                   />
                 </Flex>
-              </Form.Item>
-            </Col>
-          </Row>
-        </Col>
-
-        <Col span={24}>
-          <Row gutter={[20, 20]}>
-            <Col span={12}>
-              <Form.Item
-                label={t('Description', { ns: 'monitoring' })}
-                {...getValidationStatus(errors, 'description')}
-                required={false}>
-                <Controller
-                  name="description"
-                  control={control}
-                  render={({ field }) => <CustomTextarea {...field} disabled={readOnly} />}
-                />
-              </Form.Item>
-            </Col>
-          </Row>
-        </Col>
-
-        <Col span={24}>
-          <Row gutter={[20, 20]}>
-            <Col span={12}>
-              <Form.Item label={t('Operations', { ns: 'reports' })} required={false}>
-                <Row gutter={[20, 20]}>
-                  <Col span={12}>
-                    <Form.Item
-                      label={t('Close old events', { ns: 'reports' })}
-                      {...getValidationStatus(errors, 'close_old_events')}
-                      required={false}>
-                      <Controller
-                        name="close_old_events"
-                        control={control}
-                        render={({ field }) => <CustomSwitch {...field} disabled={readOnly} />}
-                      />
-                    </Form.Item>
-                  </Col>
-                  <Col span={12}>
-                    <Form.Item
-                      label={t('Close new events', { ns: 'reports' })}
-                      {...getValidationStatus(errors, 'close_new_events')}
-                      required={false}>
-                      <Controller
-                        name="close_new_events"
-                        control={control}
-                        render={({ field }) => <CustomSwitch {...field} disabled={readOnly} />}
-                      />
-                    </Form.Item>
-                  </Col>
-                  <Col span={12}>
-                    {t('At least one operation must be selected.', { ns: 'configuration' })}
-                  </Col>
-                </Row>
               </Form.Item>
             </Col>
           </Row>

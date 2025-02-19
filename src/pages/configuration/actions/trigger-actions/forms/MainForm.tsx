@@ -30,7 +30,7 @@ const MainForm: React.FC<MainFormInterface<MediaTypeFormInterface>> = ({
 
   const mainDefaultValues = {
     esc_period: '1h',
-    
+    status: true
   };
 
   const methods = useForm<MediaTypeFormInterface>({

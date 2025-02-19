@@ -84,7 +84,7 @@ export const useProblemsColumns = ({ defaultFilters }: Record<string, any>): Col
   );
 };
 
-const SeverityTag = ({ severity }: { severity: string }) => {
+export const SeverityTag = ({ severity }: { severity: string }) => {
   const { severityName, severityColor } = useSeverityInfo({ severity });
   return <Tag color={severityColor}>{severityName}</Tag>;
 };

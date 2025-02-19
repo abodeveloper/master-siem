@@ -6,7 +6,7 @@ import styled from 'styled-components';
 import CustomSelectWithCheckModal from '../custom-select-wtih-check-modal/CustomSelectWithCheckModal';
 
 export interface CustomSelectProps extends Omit<SelectProps, 'options' | 'onChange' | 'value'> {
-  options?: { label: string; value: string; data?: Record<string, any> }[];
+  options?: { label: string; value: string | number; data?: Record<string, any> }[];
   value?: string | string[];
   label?: string | null;
   onChange?: (values: string | string[]) => void;
@@ -14,10 +14,11 @@ export interface CustomSelectProps extends Omit<SelectProps, 'options' | 'onChan
   modalWidth?: string | number;
   filter: {
     filterName: string;
-    filterOptions: { label: string; value: string }[];
+    filterOptions: { label: string; value: string | number }[];
     filterDataName: string;
     filterValueName: string;
     multiple?: boolean;
+    defaultFilterValue?: string | string[];
   };
 }
 
@@ -54,11 +55,18 @@ const CustomSelectWithFilter: React.FC<CustomSelectProps> = ({
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedValues, setSelectedValues] = useState<string[]>([]);
   const [tempSelectedValues, setTempSelectedValues] = useState<string[]>([]);
-  const [filterValue, setFilterValue] = useState<string[] | string>();
+ // const [filterValue, setFilterValue] = useState<string[] | string>();
+   const [filterValue, setFilterValue] = useState<string[] | string>(
+     filter.defaultFilterValue || []
+   );
 
   useEffect(() => {
     setSelectedValues(Array.isArray(value) ? value : value ? [value] : []);
   }, [value]);
+
+   useEffect(() => {
+     setFilterValue(filter.defaultFilterValue || []);
+   }, [filter.defaultFilterValue]);
 
   const filteredOptions = filterValue?.length
     ? options.filter((option) =>
