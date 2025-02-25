@@ -16,14 +16,6 @@ const TopHostsByProblems = () => {
 
   const columns = [
     {
-      title: t('№', { ns: 'monitoring' }),
-      dataIndex: 'status',
-      width: '5%',
-      render: (_: any, item: any, index: number) => {
-        return <>{index + 1}</>;
-      }
-    },
-    {
       title: t('Name', { ns: 'configuration' }),
       dataIndex: 'name',
       render: (name: string, item: any) => {

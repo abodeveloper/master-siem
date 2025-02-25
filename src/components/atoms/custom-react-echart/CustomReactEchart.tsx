@@ -1,8 +1,8 @@
-import React from 'react';
-import ReactECharts from 'echarts-for-react';
 import * as echarts from 'echarts';
-import useSettingsStore from 'store/useSettingsStore';
+import ReactECharts from 'echarts-for-react';
+import React from 'react';
 import { useTranslation } from 'react-i18next';
+import useSettingsStore from 'store/useSettingsStore';
 
 // Tema JSON'ini ro'yxatdan o'tkazish
 const lightThemeJson = {
@@ -34,9 +34,8 @@ const CustomReactEchart: React.FC<CustomEchartProps> = ({
 }) => {
   const { t } = useTranslation();
 
-  const {
-    settings: { default_theme }
-  } = useSettingsStore();
+  const { settings } = useSettingsStore();
+  const default_theme = settings?.default_theme || 'blue-theme';
 
   return (
     <ReactECharts
