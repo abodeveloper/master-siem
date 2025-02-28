@@ -7,14 +7,15 @@ import { ActionFormInterface } from 'interfaces/api/action.interface';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useMutation } from 'react-query';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import styled from 'styled-components';
 import { handleSuccessNotification, scrollToTop } from 'utils/helper';
 import MainForm from '../forms/MainForm';
 
 const StyledPage = styled.div``;
 
-const CreateTriggerActionPage = () => {
+const CreateActionPage = () => {
+  const { eventsource } = useParams();
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [formReset, setFormReset] = useState<(() => void) | null>(null);
@@ -25,7 +26,7 @@ const CreateTriggerActionPage = () => {
     onSuccess: () => {
       scrollToTop();
       handleSuccessNotification(t('Action created!') as string);
-      navigate('/configuration/actions/trigger-actions');
+      navigate(`/configuration/actions/${eventsource}`);
       if (formReset) {
         formReset();
       }
@@ -62,4 +63,4 @@ const CreateTriggerActionPage = () => {
   );
 };
 
-export default CreateTriggerActionPage;
+export default CreateActionPage;

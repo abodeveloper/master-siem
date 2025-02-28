@@ -12,15 +12,15 @@ import { useEffect, useMemo, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { useQuery } from 'react-query';
-import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import useFilterStore from 'store/useFilterStore';
 import styled from 'styled-components';
 import config from 'utils/config';
 import { syncFiltersToSearchParams, syncSearchParamsToFilters } from 'utils/helper';
 import FilterForm from './_components/FilterForm';
 import { useListBreadcrumbItems } from './breadcrumbs/useListBreadcrumbItems';
+import { useActionColumns } from './useActionColumns';
 import useFooterElements from './useFooterElements';
-import { useTriggerActionColumns } from './useTriggerActionColumns';
 
 const StyledPage = styled.div``;
 
@@ -29,9 +29,10 @@ type FilterFormData = {
   status: string | number;
 };
 
-const PAGE_KEY = 'CONFIGURATION_TRIGGER_ACTIONS';
+const PAGE_KEY = 'CONFIGURATION_ACTIONS';
 
-const TriggerActionsPage = () => {
+const ActionsPage = () => {
+  const { eventsource } = useParams();
   const { t } = useTranslation();
   const [filterOpen, setFilterOpen] = useState(false);
   const { search } = useLocation();
@@ -79,7 +80,10 @@ const TriggerActionsPage = () => {
 
   const defaultFilters = {
     output: 'extend',
+
     selectOperations: 'extend',
+    selectRecoveryOperations: 'extend',
+    selectUpdateOperations: 'extend',
     selectFilter: 'extend',
 
     //filters
@@ -91,7 +95,7 @@ const TriggerActionsPage = () => {
     },
 
     filter: {
-      eventsource: 0,
+      eventsource: eventsource,
       ...(get(FILTER_FIELDS, 'status') &&
         get(FILTER_FIELDS, 'status') != '-1' && {
           status: get(FILTER_FIELDS, 'status')
@@ -106,7 +110,7 @@ const TriggerActionsPage = () => {
   };
 
   const { data, isLoading, isError, isFetching, refetch, isRefetching, ...rest } = useQuery({
-    queryKey: ['trigger-action', defaultFilters],
+    queryKey: ['actions', defaultFilters],
     queryFn: () => ApiService.AnyRequest(ActionMethods.actionGetWithPagination, defaultFilters),
     select: (response) => {
       return {
@@ -126,7 +130,7 @@ const TriggerActionsPage = () => {
     reset(FILTER_FIELDS);
   }, [FILTER_FIELDS]);
 
-  const DATA_COLUMNS = useTriggerActionColumns({ defaultFilters });
+  const DATA_COLUMNS = useActionColumns({ defaultFilters });
   const BREADCRUMB_ITEMS = useListBreadcrumbItems();
   const TOTAL_COUNT = get(data, 'pagination.total_count', 0);
 
@@ -138,10 +142,23 @@ const TriggerActionsPage = () => {
       <Row gutter={[14, 14]}>
         <Col span={24}>
           <Flex align="center" justify="space-between" style={{ height: '100%' }}>
-            <CustomTitle>{t('Trigger actions', { ns: 'monitoring' })}</CustomTitle>
+            <CustomTitle>
+              {eventsource == '0'
+                ? t('Trigger actions', { ns: 'monitoring' })
+                : eventsource == '1'
+                  ? t('Discovery actions', { ns: 'monitoring' })
+                  : eventsource == '2'
+                    ? t('Autoregistration actions', { ns: 'monitoring' })
+                    : eventsource == '3'
+                      ? t('Internal actions', { ns: 'monitoring' })
+                      : ''}
+            </CustomTitle>
             <Flex gap="middle">
               <FilterButton onClick={() => setFilterOpen(true)} />
-              <CreateButton label={t('Create action', { ns: 'monitoring' })} />
+              <CreateButton
+                label={t('Create action', { ns: 'monitoring' })}
+                path={`/configuration/actions/${eventsource}/create`}
+              />
             </Flex>
           </Flex>
         </Col>
@@ -179,4 +196,4 @@ const TriggerActionsPage = () => {
   );
 };
 
-export default TriggerActionsPage;
+export default ActionsPage;

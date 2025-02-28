@@ -2,17 +2,18 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { Flex, Form, Tabs } from 'antd';
 import CustomButton from 'components/atoms/custom-button/CustomButton';
 import CustomTabs from 'components/atoms/custom-tabs/CustomTabs';
-import { MediaTypeFormInterface } from 'interfaces/api/media-type.interface';
+import { ActionFormInterface } from 'interfaces/api/action.interface';
 import { MainFormInterface } from 'interfaces/common/main-form.interface';
 import React, { useEffect } from 'react';
 import { FormProvider, SubmitHandler, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { prepareMediaTypeDto } from 'services/prepare-data/media-type.dto';
+import { prepareActionDto } from 'services/prepare-data/action.dto';
 import * as yup from 'yup';
 import ActionForm from './ActionForm';
 import OperationsForm from './OperationsForm';
+import { useParams } from 'react-router-dom';
 
-const MainForm: React.FC<MainFormInterface<MediaTypeFormInterface>> = ({
+const MainForm: React.FC<MainFormInterface<ActionFormInterface>> = ({
   defaultValues = {},
   handleSubmit,
   actionLoading = false,
@@ -21,19 +22,27 @@ const MainForm: React.FC<MainFormInterface<MediaTypeFormInterface>> = ({
   updateButtons
 }) => {
   const { t } = useTranslation();
+  const { eventsource } = useParams();
 
   const validationSchema = yup.object().shape({
-    name: yup.string().required('Field is required !')
+    name: yup.string().required('Field is required !'),
+    operations: yup
+      .array()
+      .min(1, t('At least one operation must exist.') as string)
+      .required(t('At least one operation must exist.') as string)
   });
 
   const resolver = yupResolver(validationSchema);
 
   const mainDefaultValues = {
+    evaltype: '0',
     esc_period: '1h',
-    status: true
+    status: true,
+    pause_suppressed: true,
+    notify_if_canceled: true
   };
 
-  const methods = useForm<MediaTypeFormInterface>({
+  const methods = useForm<ActionFormInterface>({
     defaultValues: { ...mainDefaultValues, ...defaultValues },
     resolver
   });
@@ -44,8 +53,8 @@ const MainForm: React.FC<MainFormInterface<MediaTypeFormInterface>> = ({
     reset({});
   };
 
-  const onSubmit: SubmitHandler<MediaTypeFormInterface> = (values) => {
-    handleSubmit(prepareMediaTypeDto(values), handleReset);
+  const onSubmit: SubmitHandler<ActionFormInterface> = (values) => {
+    handleSubmit(prepareActionDto({ ...values, eventsource }), handleReset);
   };
 
   useEffect(() => {

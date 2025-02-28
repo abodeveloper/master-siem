@@ -194,14 +194,12 @@ const UpdateMaintenancePage = lazy(
 );
 
 // ACTIONS pages
-const TriggerActionsPage = lazy(
-  () => import('pages/configuration/actions/trigger-actions/TriggerActionsPage')
+const ActionsPage = lazy(() => import('pages/configuration/actions/ActionsPage'));
+const CreateActionPage = lazy(
+  () => import('pages/configuration/actions/create/CreateActionPage')
 );
-const CreateTriggerActionPage = lazy(
-  () => import('pages/configuration/actions/trigger-actions/create/CreateTriggerActionPage')
-);
-const UpdateTriggerActionPage = lazy(
-  () => import('pages/configuration/maintenance/update/UpdateMaintenancePage')
+const UpdateActionPage = lazy(
+  () => import('pages/configuration/actions/update/UpdateActionPage')
 );
 
 // Administration pages
@@ -435,11 +433,9 @@ const Router = () => {
                 </Route>
 
                 <Route path="actions">
-                  <Route path="trigger-actions">
-                    <Route index element={<TriggerActionsPage />} />
-                    <Route path={`create`} element={<CreateTriggerActionPage />} />
-                    <Route path={`update/:id/`} element={<UpdateTriggerActionPage />} />
-                  </Route>
+                  <Route path={`:eventsource`} element={<ActionsPage />} />
+                  <Route path={`:eventsource/create`} element={<CreateActionPage />} />
+                  <Route path={`:eventsource/update/:id`} element={<UpdateActionPage />} />
                 </Route>
 
                 <Route path="event-correlation">

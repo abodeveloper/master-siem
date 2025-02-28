@@ -233,9 +233,25 @@ export function getUnixTimeFromInterval(interval: string): number {
 }
 
 export const getLabelFromValue = (
-  options: { label: string; value: string }[],
-  value: string
+  options: { label: string; value: string }[] | undefined,
+  value: string | string[]
 ): string => {
-  const item = options.find((i) => i.value === value);
-  return get(item, 'label', '');
+  if (Array.isArray(value)) {
+    return value
+      .map((v) =>
+        get(
+          options?.find((i) => i.value === v),
+          'label',
+          ''
+        )
+      )
+      .filter(Boolean)
+      .join(', ');
+  }
+  return get(
+    options?.find((i) => i.value === value),
+    'label',
+    ''
+  );
 };
+

@@ -1,18 +1,18 @@
 import { Col, Row } from 'antd';
 import ApiService from 'api/ApiService';
-import { EventCorrelationMethods } from 'api/Methods';
+import { ActionMethods, EventCorrelationMethods } from 'api/Methods';
 import CustomBreadCrumb from 'components/atoms/custom-breadcrumb/CustomBreadCrumb';
 import CustomButton from 'components/atoms/custom-button/CustomButton';
 import CustomModalConfirm from 'components/molecules/custom-modal-confirm/CustomModalConfirm';
 import CustomTitle from 'components/molecules/custom-title/CustomTitle';
 import FormWrapper from 'components/molecules/form-wrapper/FormWrapper';
-import { EventCorrelationFormInterface } from 'interfaces/api/event-correlation.interface';
+import { ActionFormInterface } from 'interfaces/api/action.interface';
 import { get, isArray, isEmpty } from 'lodash';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useMutation, useQuery } from 'react-query';
 import { useNavigate, useParams } from 'react-router-dom';
-import { prepareEventCorrelationForEditDto } from 'services/prepare-data/event-correlation.dto';
+import { prepareActionForEditDto } from 'services/prepare-data/action.dto';
 import styled from 'styled-components';
 import { handleSuccessNotification, scrollToTop } from 'utils/helper';
 import { useDetailBreadcrumbItems } from '../breadcrumbs/useDetailBreadcrumbItems';
@@ -20,7 +20,8 @@ import MainHostForm from '../forms/MainForm';
 
 const StyledPage = styled.div``;
 
-const UpdateEventCorrelationPage = () => {
+const UpdateActionPage = () => {
+  const { eventsource } = useParams();
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [isClone, setIsClone] = useState<boolean>(false);
@@ -29,11 +30,13 @@ const UpdateEventCorrelationPage = () => {
   const { id } = useParams();
 
   const updateElementState = useQuery({
-    queryKey: ['event-correlation-one', id],
+    queryKey: ['action-one', id],
     queryFn: () =>
-      ApiService.AnyRequest(EventCorrelationMethods.eventCorrelationGet, {
-        correlationids: id,
+      ApiService.AnyRequest(ActionMethods.actionGet, {
+        actionids: id,
         selectOperations: 'extend',
+        selectRecoveryOperations: 'extend',
+        selectUpdateOperations: 'extend',
         selectFilter: 'extend'
       }),
     select: (response) => {
@@ -46,11 +49,11 @@ const UpdateEventCorrelationPage = () => {
 
   const mutationDelete = useMutation({
     mutationFn: (value: string | number | undefined) =>
-      ApiService.AnyRequest(EventCorrelationMethods.eventCorrelationDelete, [value]),
+      ApiService.AnyRequest(ActionMethods.actionDelete, [value]),
     onSuccess: () => {
       scrollToTop();
-      handleSuccessNotification(t('Event correlation deleted !') as string);
-      navigate('/configuration/event-correlation');
+      handleSuccessNotification(t('Action deleted !') as string);
+      navigate(`/configuration/actions/${eventsource}`);
     },
     onError: (error: unknown) => {
       scrollToTop();
@@ -63,12 +66,12 @@ const UpdateEventCorrelationPage = () => {
   };
 
   const mutationClone = useMutation({
-    mutationFn: (values: EventCorrelationFormInterface) =>
+    mutationFn: (values: ActionFormInterface) =>
       ApiService.AnyRequest(EventCorrelationMethods.eventCorrelationCreate, values),
     onSuccess: () => {
       scrollToTop();
-      handleSuccessNotification(t('Event correlation created !') as string);
-      navigate('/configuration/event-correlation');
+      handleSuccessNotification(t('Action created !') as string);
+      navigate(`/configuration/actions/${eventsource}`);
     },
     onError: (error: unknown) => {
       scrollToTop();
@@ -77,18 +80,15 @@ const UpdateEventCorrelationPage = () => {
   });
 
   const mutationUpdate = useMutation({
-    mutationFn: (values: EventCorrelationFormInterface) =>
-      ApiService.AnyRequest(EventCorrelationMethods.eventCorrelationUpdate, {
-        correlationid: id,
+    mutationFn: (values: ActionFormInterface) =>
+      ApiService.AnyRequest(ActionMethods.actionUpdate, {
+        actionid: id,
         ...values
       }),
     onSuccess: () => {
       scrollToTop();
-      handleSuccessNotification(t('Event correlation updated !') as string);
-      navigate('/configuration/event-correlation');
-      // if (formReset) {
-      //   formReset();
-      // }
+      handleSuccessNotification(t('Action updated !') as string);
+      navigate(`/configuration/actions/${eventsource}`);
     },
     onError: (error: unknown) => {
       scrollToTop();
@@ -96,7 +96,7 @@ const UpdateEventCorrelationPage = () => {
     }
   });
 
-  const handleSubmit = async (values: EventCorrelationFormInterface, handleReset: () => void) => {
+  const handleSubmit = async (values: ActionFormInterface, handleReset: () => void) => {
     setFormReset(() => handleReset);
     const { uuid, ...rest } = values;
     if (!isClone) {
@@ -116,9 +116,7 @@ const UpdateEventCorrelationPage = () => {
       <Row gutter={[24, 24]}>
         <Col span={24}>
           <CustomTitle>
-            {!isClone
-              ? t('Update correlation', { ns: 'reports' })
-              : t('New correlation', { ns: 'reports' })}
+            {!isClone ? t('Update action', { ns: 'reports' }) : t('New action', { ns: 'reports' })}
           </CustomTitle>
         </Col>
         <Col span={24}>
@@ -129,8 +127,9 @@ const UpdateEventCorrelationPage = () => {
             isError={updateElementState.isError}
             isLoading={updateElementState.isLoading}>
             <MainHostForm
+              //@ts-ignore
               handleSubmit={handleSubmit}
-              defaultValues={prepareEventCorrelationForEditDto({
+              defaultValues={prepareActionForEditDto({
                 ...get(updateElementState, 'data', {})
               })}
               actionLoading={!isClone ? mutationUpdate.isLoading : mutationClone.isLoading}
@@ -140,7 +139,7 @@ const UpdateEventCorrelationPage = () => {
                   <CustomButton
                     htmlType="button"
                     onClick={() => {
-                      navigate('/configuration/event-correlation');
+                      navigate(`/configuration/actions/${eventsource}`);
                     }}>
                     {t('Cancel')}
                   </CustomButton>
@@ -174,4 +173,4 @@ const UpdateEventCorrelationPage = () => {
   );
 };
 
-export default UpdateEventCorrelationPage;
+export default UpdateActionPage;

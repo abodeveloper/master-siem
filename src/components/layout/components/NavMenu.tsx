@@ -8,7 +8,6 @@ import {
   RiDashboard3Fill,
   RiDashboardFill,
   RiFileChartFill,
-  RiServerFill,
   RiSettings6Fill
 } from '@remixicon/react';
 
@@ -89,13 +88,13 @@ const ITEMS: MenuItem[] = [
         key: 'actions',
         label: 'Actions',
         children: [
-          { key: '/configuration/actions/trigger-actions', label: 'Trigger actions' },
-          { key: '/configuration/actions/discovery-actions', label: 'Discovery actions' },
+          { key: '/configuration/actions/0', label: 'Trigger actions' },
+          { key: '/configuration/actions/1', label: 'Discovery actions' },
           {
-            key: '/configuration/actions/autoregistration-actions',
+            key: '/configuration/actions/2',
             label: 'Autoregistration actions'
           },
-          { key: '/configuration/actions/internal-actions', label: 'Internal actions' }
+          { key: '/configuration/actions/3', label: 'Internal actions' }
         ]
       },
       { key: '/configuration/discovery', label: 'Discovery' }

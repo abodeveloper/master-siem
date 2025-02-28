@@ -1,4 +1,5 @@
 import ApiService from 'api/ApiService';
+import { get } from 'lodash';
 import { useMemo } from 'react';
 import { useQuery } from 'react-query';
 
@@ -53,11 +54,9 @@ const useOptions = ({
     if (options) {
       const { label, value } = options;
       return data.map((item: Option) => ({
-        data: {
-          ...item
-        },
-        label: item[label] || '',
-        value: item[value] || ''
+        data: { ...item },
+        label: get(item, label, ''), // get() orqali label qiymatini olish
+        value: get(item, value, '') // get() orqali value qiymatini olish
       }));
     }
     return [];
