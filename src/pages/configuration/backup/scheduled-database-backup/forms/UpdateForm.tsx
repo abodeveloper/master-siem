@@ -67,13 +67,11 @@ const UpdateForm: React.FC<MainFormInterface<any>> = ({
     is_active: true,
     sync_enabled: false,
     file_type: 'gzip',
-    sync_config: {
-      port: '',
-      host_addr: '',
-      username: '',
-      password: '',
-      remote_path: ''
-    }
+    port: '',
+    host_addr: '',
+    username: '',
+    password: '',
+    remote_path: ''
   };
 
   const methods = useForm<any>({
@@ -262,7 +260,7 @@ const UpdateForm: React.FC<MainFormInterface<any>> = ({
                       <Controller
                         name="port"
                         control={control}
-                        render={({ field }) => <CustomInputNumber {...field} disabled={readOnly} />}
+                        render={({ field }) => <CustomInput {...field} disabled={readOnly} />}
                       />
                     </Form.Item>
                   </Col>
@@ -288,7 +286,7 @@ const UpdateForm: React.FC<MainFormInterface<any>> = ({
                       <Controller
                         name="username"
                         control={control}
-                        render={({ field }) => <CustomInputNumber {...field} disabled={readOnly} />}
+                        render={({ field }) => <CustomInput {...field} disabled={readOnly} />}
                       />
                     </Form.Item>
                   </Col>
@@ -314,7 +312,7 @@ const UpdateForm: React.FC<MainFormInterface<any>> = ({
                       <Controller
                         name="remote_path"
                         control={control}
-                        render={({ field }) => <CustomInputNumber {...field} disabled={readOnly} />}
+                        render={({ field }) => <CustomInput {...field} disabled={readOnly} />}
                       />
                     </Form.Item>
                   </Col>
