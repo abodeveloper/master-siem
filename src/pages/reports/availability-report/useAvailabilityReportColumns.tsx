@@ -1,6 +1,7 @@
 import { Typography, type TableProps } from 'antd';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 
 type ColumnsType = TableProps['columns'];
 
@@ -38,9 +39,13 @@ export const useAvailabilityReportColumns = ({
       },
       {
         title: t('Graph', { ns: 'reports' }),
-        dataIndex: 'graph',
-        render: (value) => {
-          return <Typography.Text>{t('Show', { ns: 'reports' })}</Typography.Text>;
+        dataIndex: 'triggerid',
+        render: (triggerid) => {
+          return (
+            <Link to={`/reports/availability-report/${triggerid}`}>
+              {t('Show', { ns: 'reports' })}
+            </Link>
+          );
         }
       }
     ],
