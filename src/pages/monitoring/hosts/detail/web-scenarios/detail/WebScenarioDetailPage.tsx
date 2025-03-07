@@ -203,7 +203,7 @@ const WebScenarioDetailPage = () => {
         <Col span={24}>
           <CustomBreadCrumb items={BREADCRUMB_ITEMS} />
         </Col>
-        <Col span={24} style={{ marginTop: '20px' }}>
+        <Col span={24}>
           {JSON.stringify(itemData)}
 
           {/* <CustomDataTable

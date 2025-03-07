@@ -106,7 +106,7 @@ const VulnersPage = () => {
         <Col span={24}>
           <CustomBreadCrumb items={BREADCRUMB_ITEMS} />
         </Col>
-        <Col span={24} style={{ marginTop: '20px' }}>
+        <Col span={24}>
           <Row gutter={[16, 16]}>
             <Col span={24}>
               <VulnerCounts rangeFields={RANGE_DATE} />

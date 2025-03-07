@@ -553,7 +553,7 @@ const MassUpdateElementsForm: React.FC<PropsInterface> = ({
                 </Col>
 
                 {!isEmpty(linkedFields) && (
-                  <Col span={24} style={{ marginTop: '20px' }}>
+                  <Col span={24}>
                     <LinksForm
                       linkedFields={linkedFields}
                       mapTopology={mapTopology}

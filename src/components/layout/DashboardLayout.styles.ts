@@ -75,6 +75,7 @@ export const Menu = styled(AntdMenu)`
 export const Content = styled(AntdContent)`
   background-color: ${(props) => props.theme.colors.backgroundSurfaceNeutral};
   padding: ${(props) => props.theme.spacing.spacing32};
+  padding-bottom: 0;
 `;
 
 export const LogoBox = styled.div`

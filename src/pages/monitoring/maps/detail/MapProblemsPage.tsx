@@ -469,7 +469,7 @@ const MapProblemsPage = () => {
           <CustomBreadCrumb items={BREADCRUMB_ITEMS} />
         </Col>
 
-        <Col span={24} style={{ marginTop: '20px' }}>
+        <Col span={24}>
           <div
             style={{
               width: '100%',

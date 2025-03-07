@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "vite --open",
     "start:development": "cross-env NODE_ENV=development vite",
     "start:production": "cross-env NODE_ENV=production vite build && vite preview",
     "build:dev": "cross-env NODE_ENV=development vite build",

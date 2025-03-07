@@ -66,7 +66,7 @@ const AuditPage = () => {
 
   const DEFAULT_TABLE_VALUES = {
     page: 1,
-    limit: config.DEFAULT_PAGE_SIZE,
+    limit: config.DEFAULT_PAGE_SIZE
     // sortfield: ['host'],
     // sortorder: ['ASC']
   };
@@ -194,7 +194,7 @@ const AuditPage = () => {
         <Col span={24}>
           <CustomBreadCrumb items={BREADCRUMB_ITEMS} />
         </Col>
-        <Col span={24} style={{ marginTop: '20px' }}>
+        <Col span={24}>
           <CustomDataTable
             rowKey={'auditid'}
             columns={DATA_COLUMNS}

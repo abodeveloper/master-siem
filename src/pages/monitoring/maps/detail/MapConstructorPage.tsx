@@ -644,7 +644,7 @@ const MapConstructorPage = () => {
           <CustomBreadCrumb items={BREADCRUMB_ITEMS} />
         </Col>
 
-        <Col span={24} style={{ marginTop: '20px' }}>
+        <Col span={24}>
           <Flex align="center" gap={'25px'}>
             <Flex align="center" gap={'middle'}>
               <Typography.Text
@@ -704,7 +704,7 @@ const MapConstructorPage = () => {
           </Flex>
         </Col>
 
-        <Col span={24} style={{ marginTop: '20px' }}>
+        <Col span={24}>
           <div
             ref={containerRef}
             style={{

@@ -137,7 +137,7 @@ const HostGraphsPage = () => {
         <Col span={24}>
           <CustomBreadCrumb items={BREADCRUMB_ITEMS} />
         </Col>
-        <Col span={24} style={{ marginTop: '20px' }}>
+        <Col span={24}>
           <Row gutter={[20, 20]}>
             {get(data, 'graphs', [])
               .slice()

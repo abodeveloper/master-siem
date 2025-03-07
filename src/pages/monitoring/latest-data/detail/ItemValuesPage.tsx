@@ -267,7 +267,7 @@ const ItemValuesPage = () => {
         <Col span={24}>
           <CustomBreadCrumb items={BREADCRUMB_ITEMS} />
         </Col>
-        <Col span={24} style={{ marginTop: '20px' }}>
+        <Col span={24}>
           <CustomTabs activeKey={activeTab} onChange={handleTabChange}>
             {(item_value_type === '0' || item_value_type === '3') && (
               <Tabs.TabPane tab={t('Graph', { ns: 'monitoring' })} key="1">

@@ -151,7 +151,12 @@ const CustomDataTable: React.FC<CustomDataTableProps> = ({
           rowKey={rowKey}
           style={{ maxWidth: '100%' }}
           scroll={
-            pagination ? { x: 'max-content', y: footerElements ? '41vh' : '52vh' } : { x: true }
+            pagination
+              ? {
+                  x: 'max-content',
+                  y: footerElements ? 'calc(100vh - 450px)' : 'calc(100vh - 380px)'
+                }
+              : { x: true }
           }
           dataSource={tableData}
           bordered

@@ -146,7 +146,7 @@ const MediaTypesPage = () => {
         <Col span={24}>
           <CustomBreadCrumb items={BREADCRUMB_ITEMS} />
         </Col>
-        <Col span={24} style={{ marginTop: '20px' }}>
+        <Col span={24}>
           <CustomDataTable
             rowKey={'mediatypeid'}
             columns={DATA_COLUMNS}

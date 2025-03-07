@@ -192,7 +192,7 @@ const HostDashboardPage = () => {
         <Col span={24}>
           <CustomBreadCrumb items={BREADCRUMB_ITEMS} />
         </Col>
-        <Col span={24} style={{ marginTop: '20px' }}>
+        <Col span={24}>
           <CustomTabs>
             {get(templateDashboards, '[0].pages', []).map((page, pageIndex) => {
               const name = get(page, 'name', '')
