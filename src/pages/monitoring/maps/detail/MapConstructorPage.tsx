@@ -278,28 +278,6 @@ const MapConstructorPage = () => {
     });
   };
 
-  // const onNodeDragStop = (event: React.MouseEvent, node: Node) => {
-  //   const { id, position, data } = node; // data o'zgaruvchisi orqali type yoki isShape xususiyatini olamiz
-
-  //   if (data?.type === 'shapeNode') {
-  //     // Shape uchun amallar
-  //     setMapTopology((prev) => ({
-  //       ...prev,
-  //       shapes: prev.shapes.map((item) =>
-  //         item.sysmap_shapeid === id ? { ...item, x: position.x, y: position.y } : item
-  //       )
-  //     }));
-  //   } else if (data?.type === 'imageNode') {
-  //     // Selement uchun amallar
-  //     setMapTopology((prev) => ({
-  //       ...prev,
-  //       selements: prev.selements.map((item) =>
-  //         item.selementid === id ? { ...item, x: position.x, y: position.y } : item
-  //       )
-  //     }));
-  //   }
-  // };
-
   // Platformni aniqlash
   const isMac = navigator.platform.toUpperCase().indexOf('MAC') >= 0;
 

@@ -497,7 +497,7 @@ const MapProblemsPage = () => {
                   panOnDrag={false}
                   panOnScroll={false}
                   zoomOnScroll={false}
-                  zoomOnPinch={false}
+                  zoomOnPinch={true}
                   zoomOnDoubleClick={false}
                   nodeExtent={[
                     [0, 0],
