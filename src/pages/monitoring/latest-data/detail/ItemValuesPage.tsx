@@ -120,12 +120,12 @@ const ItemValuesPage = () => {
         history: get(itemData[0], 'value_type'),
         // filters
         ...(get(storedFilters, 'time_from') && {
-          time_from: isEmpty(get(storedFilters, 'time_from'))
+          timestamp_from: isEmpty(get(storedFilters, 'time_from'))
             ? null
             : Number(get(storedFilters, 'time_from'))
         }),
         ...(get(storedFilters, 'time_till') && {
-          time_till: isEmpty(get(storedFilters, 'time_till'))
+          timestamp_till: isEmpty(get(storedFilters, 'time_till'))
             ? null
             : Number(get(storedFilters, 'time_till'))
         }),
