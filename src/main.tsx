@@ -6,6 +6,8 @@ import { QueryClientProvider } from 'react-query';
 import './i18n';
 import './index.css';
 
+import '@patternfly/react-core/dist/styles/base.css';
+
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <QueryClientProvider client={queryClient}>

@@ -309,19 +309,31 @@ const MapConstructorPage = () => {
     }
   };
 
-  const removeElement = () => {
-    if (!selectedSelements?.length) return;
+const removeElement = () => {
+  if (!selectedSelements?.length) return;
 
-    setMapTopology((prev) => ({
+  setMapTopology((prev) => {
+    const selectedIds = selectedSelements.map((el) => el.selementid);
+
+    const updatedSelements = prev.selements.filter(
+      (item) => !selectedIds.includes(item.selementid)
+    );
+
+    const updatedLinks = prev.links?.filter(
+      (link) => !(selectedIds.includes(link.selementid1) || selectedIds.includes(link.selementid2))
+    );
+
+    return {
       ...prev,
-      selements: prev.selements.filter(
-        (item) => !selectedSelements.some((selected) => selected.selementid === item.selementid)
-      )
-    }));
+      selements: updatedSelements,
+      links: updatedLinks
+    };
+  });
 
-    // Tanlangan elementlarni tozalash
-    setSelectedSelements(null);
-  };
+  // Tanlangan elementlarni tozalash
+  setSelectedSelements(null);
+};
+
 
   const removeLink = () => {
     if (!selectedSelements || selectedSelements.length !== 2) {

@@ -57,7 +57,7 @@ const UpdateForm: React.FC<MainFormInterface<MacrosFormInterface>> = ({
 
   useEffect(() => {
     reset(defaultValues);
-  }, [defaultValues]);
+  }, [JSON.stringify(defaultValues)]);  
 
   const VALUE_TYPES = [
     {

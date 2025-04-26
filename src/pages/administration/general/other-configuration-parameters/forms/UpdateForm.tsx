@@ -81,7 +81,7 @@ const UpdateForm: React.FC<MainFormInterface<SettingsFormInterface>> = ({
 
   useEffect(() => {
     reset(defaultValues);
-  }, [defaultValues]);
+  }, [JSON.stringify(defaultValues)]);
 
   const { options: hostGroupsOptions } = useOptions({
     method: HostGroupMethods.hostGroupGet,

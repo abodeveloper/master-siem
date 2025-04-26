@@ -87,9 +87,9 @@ const UpdateForm: React.FC<MainFormInterface<HouseKeepingFormInterface>> = ({
     handleSubmit(mainDefaultValues);
   };
 
-  useEffect(() => {
-    reset(defaultValues);
-  }, [defaultValues]);
+   useEffect(() => {
+     reset(defaultValues);
+   }, [JSON.stringify(defaultValues)]);
 
   return (
     <Form

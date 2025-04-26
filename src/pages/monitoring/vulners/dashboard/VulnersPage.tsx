@@ -24,6 +24,11 @@ import HostStatus from './_components/HostStatus';
 import OsFamilies from './_components/OsFamilies';
 import VulnerCounts from './_components/vulner-counts/VulnerCounts';
 import useHostCharts from './hooks/useHostCharts';
+import { HostTopology } from './_components/HostTopology';
+import RecentReports from './_components/recent-reports/RecentReports';
+import VulnerabilityReport from './_components/VulneralibityReport';
+import HostMonitoring from './_components/HostMonitoring';
+import VulnerProgress from './_components/vulner-progress/VulnersProgress';
 
 const PAGE_KEY = 'MONITORING_VULNERS_DASHBOARD';
 
@@ -108,6 +113,21 @@ const VulnersPage = () => {
         </Col>
         <Col span={24}>
           <Row gutter={[16, 16]}>
+            {/* <Col span={24}>
+              <HostTopology />
+            </Col> */}
+            <Col span={24}>
+              <RecentReports rangeFields={RANGE_DATE} />
+            </Col>
+            <Col span={18}>
+              <VulnerabilityReport rangeFields={RANGE_DATE} />
+            </Col>
+            <Col span={6}>
+              <VulnerProgress rangeFields={RANGE_DATE} />
+            </Col>
+            <Col span={18}>
+              <HostMonitoring rangeFields={RANGE_DATE} />
+            </Col>
             <Col span={24}>
               <VulnerCounts rangeFields={RANGE_DATE} />
             </Col>
