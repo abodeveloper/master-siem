@@ -116,7 +116,7 @@ const VulnersPage = () => {
             {/* <Col span={24}>
               <HostTopology />
             </Col> */}
-            <Col span={24}>
+            {/* <Col span={24}>
               <RecentReports rangeFields={RANGE_DATE} />
             </Col>
             <Col span={18}>
@@ -127,7 +127,7 @@ const VulnersPage = () => {
             </Col>
             <Col span={18}>
               <HostMonitoring rangeFields={RANGE_DATE} />
-            </Col>
+            </Col> */}
             <Col span={24}>
               <VulnerCounts rangeFields={RANGE_DATE} />
             </Col>
