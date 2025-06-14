@@ -1,5 +1,6 @@
 import { Card, Flex, Skeleton, Typography } from "antd";
 import CountUp from "react-countup";
+import { useTranslation } from "react-i18next";
 import styled from "styled-components";
 
 const { Title } = Typography;
@@ -25,6 +26,20 @@ const StyledCountCard = styled(Card)`
     font-weight: 500;
     letter-spacing: -0.24px;
   }
+  .scan-count {
+    margin-top: 10px;
+    font-size: 12px;
+    line-height: 16px;
+    color: ${(props) => props.theme.colors.textBaseSecondary};
+    font-weight: 500;
+    letter-spacing: -0.07px;
+    margin: 0 !important;
+    span {
+      border: 1px solid ${(props) => props.theme.colors.borderActionNormal};
+      padding: 5px;
+      border-radius: 10px;
+    }
+  }
   .remixicon {
     color: ${(props) => props.theme.colors.colorPrimary};
   }
@@ -42,7 +57,8 @@ interface CountCardPropsInterface {
   dotColor: string;
   icon?: any;
   title?: React.ReactNode;
-  count?: number | string;
+  count: number | string;
+  scan_count: number | string;
   onClick?: () => void;
 }
 
@@ -50,11 +66,15 @@ const CountCard: React.FC<CountCardPropsInterface> = ({
   title,
   dotColor,
   count,
+  scan_count,
   icon,
   onClick,
   loading = false,
   ...rest
 }) => {
+
+  const {t} = useTranslation();
+
   return (
     <StyledCountCard onClick={onClick} {...rest}>
       <Flex vertical gap={16}>
@@ -68,10 +88,17 @@ const CountCard: React.FC<CountCardPropsInterface> = ({
           {icon && icon}
         </Flex>
         {loading ? (
-          <Skeleton.Input active size="default" className="title" />
+          <Skeleton.Input active size="default" className="count" />
         ) : (
           <Title className="count">
             <CountUp end={count as number} separator="," />
+          </Title>
+        )}
+        {loading ? (
+          <Skeleton.Input active size="small" className="scan-count" />
+        ) : (
+          <Title className="scan-count">
+            <span>{t('{{scan_count}} from last scan', { scan_count: Number(scan_count) >= 0 ? `+${scan_count}` : `-${scan_count}` })}</span>
           </Title>
         )}
       </Flex>

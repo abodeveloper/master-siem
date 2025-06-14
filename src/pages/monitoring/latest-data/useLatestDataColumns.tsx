@@ -69,7 +69,7 @@ export const useLatestDataColumns = ({ defaultFilters }: Record<string, any>): C
                     {formatString(value)}
                   </div>
                 }>
-                {formatString(displayText)}...
+                {formatString(displayText, true)}
               </Popover>
             ) : (
               <>{formatString(value)}</>

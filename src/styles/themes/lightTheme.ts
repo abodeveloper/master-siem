@@ -57,6 +57,13 @@ const lightTheme = {
     textBaseColor: 'rgba(15, 19, 36, 0.60)'
   },
   colors: {
+    nodeRoot: '#8400FF',
+    nodeBranch: '#3e3835',
+    strokeColor: 'darkgray',
+    nodeLeaf: 'darkgray',
+    linkToLeaf: 'darkgray',
+    linkToBranch: 'darkgray',
+
     colorPrimary: '#8400FF',
     textBasePrimary: '#14151A',
     textBaseSecondary: 'rgba(15, 19, 36, 0.60)',

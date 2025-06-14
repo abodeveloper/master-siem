@@ -1,106 +1,125 @@
 'use strict';
-const typescriptTransform = require('i18next-scanner-typescript');
+
 const fs = require('fs');
 const chalk = require('chalk');
+const typescriptTransform = require('i18next-scanner-typescript');
+
+// 🔧 Constants
 const DEFAULT_NS = 'common';
 
+const INPUT_GLOB = [
+  'src/**/*.{js,jsx}',
+  '!./**/*.spec.{js,jsx}',
+  '!./i18n/**',
+  '!./node_modules/**'
+];
+
+const ATTR_LIST = ['data-i18n'];
+const ATTR_EXTENSIONS = ['.html', '.htm'];
+
+const FUNC_LIST = ['i18next.t', 'i18n.t', 't'];
+const FUNC_EXTENSIONS = ['.js', '.jsx'];
+
+const TRANS_COMPONENT = 'Trans';
+const TRANS_EXTENSIONS = ['.js', '.jsx'];
+
+const LANGUAGES = ['ru', 'uz', 'en'];
+
+const NAMESPACES = [
+  DEFAULT_NS,
+  'auth',
+  'monitoring',
+  'administration',
+  'services',
+  'configuration',
+  'reports',
+  'inventory',
+  'calendar'
+];
+
+const DEFAULT_LANGUAGE = 'en';
+const RESOURCE_PATH = 'public/locales/{{lng}}/{{ns}}.json';
+
+const DEFAULT_VALUE_FN = (lng = DEFAULT_LANGUAGE, _ns = DEFAULT_NS, key = '') =>
+  lng === DEFAULT_LANGUAGE ? key : '';
+
+// 📦 Config
 module.exports = {
-  input: [
-    'src/**/*.{js,jsx}',
-    // Use ! to filter out files or directories
-    '!./**/*.spec.{js,jsx}',
-    '!./i18n/**',
-    '!./node_modules/**'
-  ],
+  input: INPUT_GLOB,
   output: './',
   options: {
     debug: true,
     sort: true,
     plural: true,
     removeUnusedKeys: false,
+
     attr: {
-      list: ['data-i18n'],
-      extensions: ['.html', '.htm']
+      list: ATTR_LIST,
+      extensions: ATTR_EXTENSIONS
     },
+
     func: {
-      list: ['i18next.t', 'i18n.t', 't'],
-      extensions: ['.js', '.jsx']
+      list: FUNC_LIST,
+      extensions: FUNC_EXTENSIONS
     },
+
     trans: {
-      component: 'Trans',
+      component: TRANS_COMPONENT,
       i18nKey: 'i18nKey',
       defaultsKey: 'defaults',
-      extensions: ['.js', '.jsx'],
+      extensions: TRANS_EXTENSIONS,
       // @ts-ignore
       fallbackKey: (ns, value) => value
     },
-    lngs: ['ru', 'uz', 'en'],
-    ns: [
-      DEFAULT_NS,
-      'auth',
-      'monitoring',
-      'administration',
-      'services',
-      'configuration',
-      'reports',
-      'inventory',
-      'calendar'
-    ],
-    defaultLng: 'en',
+
+    lngs: LANGUAGES,
+    ns: NAMESPACES,
+    defaultLng: DEFAULT_LANGUAGE,
     defaultNs: DEFAULT_NS,
-    defaultValue: (lng = 'en', ns = DEFAULT_NS, key = '') => {
-      if (lng === 'en') {
-        return key;
-      }
-      return '';
-    },
+    defaultValue: DEFAULT_VALUE_FN,
+
     resource: {
-      loadPath: 'public/locales/{{lng}}/{{ns}}.json',
-      savePath: 'public/locales/{{lng}}/{{ns}}.json',
+      loadPath: RESOURCE_PATH,
+      savePath: RESOURCE_PATH,
       jsonIndent: 2,
       lineEnding: '\n'
     },
+
     nsSeparator: ':',
     keySeparator: false,
+
     interpolation: {
       prefix: '{{',
       suffix: '}}'
     }
   },
+
   // @ts-ignore
   transform: typescriptTransform({
-    // default value for extensions
     extensions: ['.ts', '.tsx'],
-    // optional ts configuration
     tsOptions: {
       target: 'es2017'
     },
     // @ts-ignore
     customTransform: (outputText, file, enc, done) => {
       'use strict';
-
       const content = fs.readFileSync(file.path, enc);
-
       let count = 0;
 
       // @ts-ignore
-      parser.parseFuncFromString(
-        content,
-        { list: ['i18next.t', 'i18n.t', 't'] },
-        (key, options) => {
-          if (key) {
-            // @ts-ignore
-            parser.set(
-              key,
-              Object.assign({}, options, {
-                nsSeparator: false,
-                keySeparator: false
-              })
-            );
-            ++count;
-          }
+      parser.parseFuncFromString(content, { list: FUNC_LIST }, (key, options) => {
+        if (key) {
+          // @ts-ignore
+          parser.set(
+            key,
+            Object.assign({}, options, {
+              nsSeparator: false,
+              keySeparator: false
+            })
+          );
+          count++;
         }
-      );
+      });
 
       if (count > 0) {
         console.log(
@@ -109,6 +128,7 @@ module.exports = {
           )}`
         );
       }
+
       done();
     }
   })

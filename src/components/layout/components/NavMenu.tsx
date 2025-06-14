@@ -131,6 +131,7 @@ const ITEMS: MenuItem[] = [
         ]
       },
       { key: '/administration/proxies', label: 'Proxies' },
+      { key: '/administration/topology', label: 'Topology' },
       { key: '/administration/user-groups', label: 'User groups' },
       { key: '/administration/user-roles', label: 'User roles' },
       { key: '/administration/users', label: 'Users' },

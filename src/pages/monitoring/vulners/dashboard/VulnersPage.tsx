@@ -16,19 +16,11 @@ import {
   syncFiltersToSearchParams,
   syncSearchParamsToFilters
 } from 'utils/helper';
-import HostCVEBySeverity from './_components/HostCVEbySeverity';
-import HostProtocols from './_components/HostProtocols';
-import HostServices from './_components/HostServices';
-import HostServicesState from './_components/HostServicesState';
-import HostStatus from './_components/HostStatus';
-import OsFamilies from './_components/OsFamilies';
-import VulnerCounts from './_components/vulner-counts/VulnerCounts';
-import useHostCharts from './hooks/useHostCharts';
-import { HostTopology } from './_components/HostTopology';
-import RecentReports from './_components/recent-reports/RecentReports';
-import VulnerabilityReport from './_components/VulneralibityReport';
 import HostMonitoring from './_components/HostMonitoring';
-import VulnerProgress from './_components/vulner-progress/VulnersProgress';
+import ProtocolAnalysis from './_components/ProtocolAnalysis';
+import RecentReports from './_components/recent-reports/RecentReports';
+import RiskScore from './_components/risk-score/RiskScore';
+import VulnerabilityReport from './_components/VulneralibityReport';
 
 const PAGE_KEY = 'MONITORING_VULNERS_DASHBOARD';
 
@@ -90,9 +82,7 @@ const VulnersPage = () => {
       title: <>{t('Dashboard')}</>
     }
   ];
-
-  const { data, isLoading } = useHostCharts();
-
+  
   return (
     <StyledPage>
       <Row gutter={[14, 14]}>
@@ -113,41 +103,20 @@ const VulnersPage = () => {
         </Col>
         <Col span={24}>
           <Row gutter={[16, 16]}>
-            {/* <Col span={24}>
-              <HostTopology />
-            </Col> */}
-            {/* <Col span={24}>
+            <Col span={24}>
               <RecentReports rangeFields={RANGE_DATE} />
             </Col>
             <Col span={18}>
               <VulnerabilityReport rangeFields={RANGE_DATE} />
             </Col>
             <Col span={6}>
-              <VulnerProgress rangeFields={RANGE_DATE} />
+              <RiskScore rangeFields={RANGE_DATE} />
             </Col>
-            <Col span={18}>
+            <Col span={12}>
               <HostMonitoring rangeFields={RANGE_DATE} />
-            </Col> */}
-            <Col span={24}>
-              <VulnerCounts rangeFields={RANGE_DATE} />
             </Col>
             <Col span={12}>
-              <OsFamilies rangeFields={RANGE_DATE} />
-            </Col>
-            <Col span={12}>
-              <HostCVEBySeverity rangeFields={RANGE_DATE} />
-            </Col>
-            <Col span={12}>
-              <HostStatus data={get(data, 'host_status', {})} isLoading={isLoading} />
-            </Col>
-            <Col span={12}>
-              <HostProtocols data={get(data, 'protocols', [])} isLoading={isLoading} />
-            </Col>
-            <Col span={12}>
-              <HostServices data={get(data, 'services', [])} isLoading={isLoading} />
-            </Col>
-            <Col span={12}>
-              <HostServicesState data={get(data, 'services_state', [])} isLoading={isLoading} />
+              <ProtocolAnalysis rangeFields={RANGE_DATE} />
             </Col>
           </Row>
         </Col>

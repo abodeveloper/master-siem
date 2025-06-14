@@ -1,146 +1,24 @@
-import { RiCheckFill, RiCloseFill, RiPieChartLine } from '@remixicon/react';
+import { RiPieChartLine } from '@remixicon/react';
+import { Popover, Tag } from 'antd';
 import CustomDataTable from 'components/molecules/custom-data-table/CustomDataTable';
+import { get } from 'lodash';
 import { useTranslation } from 'react-i18next';
-import useOsFamilies from '../hooks/useOsFamilies';
-import CardWrapper from './CardWrapper';
-import { Tag } from 'antd';
-import { Link } from 'react-router-dom';
 import CveInfoModal from '../../cves/_components/CveInfoModal';
+import useVulnerabilityReport from '../hooks/useVulnerabilityReport';
+import CardWrapper from './CardWrapper';
+import { formatString } from 'utils/helper-return-tsx';
 
 interface PropsInterface {
   rangeFields: {
-    time_from: string;
-    time_till: string;
+    time_from: string | number;
+    time_till: string | number;
   };
 }
 
-const VulnerabilityReport: React.FC<PropsInterface> = () => {
+const VulnerabilityReport: React.FC<PropsInterface> = ({ rangeFields }) => {
   const { t } = useTranslation();
 
-  const { isLoading } = useOsFamilies();
-
-  const data = [
-    {
-      host_ip: '192.168.100.8',
-      port: 22,
-      host_name: 'SW-100.8',
-      cve: '0A8CA57C-ED38-5301-A03A-C841BD3082EC',
-      is_exploit: true,
-      type: 'githubexploit',
-      solved: false,
-      cvss: '8.1',
-      first_created_at: '2025-02-11 01:34:57',
-      last_created_at: '2025-03-26 12:16:06'
-    },
-    {
-      host_ip: '192.168.100.8',
-      port: 22,
-      host_name: 'SW-100.8',
-      cve: '0F9B3655-C7D4-55A9-8EB5-2EAD9CEAB180',
-      is_exploit: true,
-      type: 'githubexploit',
-      solved: false,
-      cvss: '8.1',
-      first_created_at: '2025-02-11 01:34:56',
-      last_created_at: '2025-03-26 12:16:05'
-    },
-    {
-      host_ip: '192.168.100.8',
-      port: 22,
-      host_name: 'SW-100.8',
-      cve: '0E9294FD-6B44-503A-84C2-C6E76E53B0B7',
-      is_exploit: true,
-      type: 'githubexploit',
-      solved: false,
-      cvss: '8.1',
-      first_created_at: '2025-02-11 01:34:57',
-      last_created_at: '2025-03-26 12:16:05'
-    },
-    {
-      host_ip: '192.168.100.8',
-      port: 22,
-      host_name: 'SW-100.8',
-      cve: '0FC4BE81-312B-51F4-9D9B-66D8B5C093CD',
-      is_exploit: true,
-      type: 'githubexploit',
-      solved: false,
-      cvss: '8.1',
-      first_created_at: '2025-02-11 01:34:56',
-      last_created_at: '2025-03-26 12:16:04'
-    },
-    {
-      host_ip: '192.168.100.8',
-      port: 22,
-      host_name: 'SW-100.8',
-      cve: '108E1D25-1F7E-534C-97CD-3F6045E32B98',
-      is_exploit: true,
-      type: 'githubexploit',
-      solved: false,
-      cvss: '8.1',
-      first_created_at: '2025-02-11 01:34:56',
-      last_created_at: '2025-03-26 12:16:03'
-    },
-    {
-      host_ip: '192.168.100.8',
-      port: 22,
-      host_name: 'SW-100.8',
-      cve: '11F020AC-F907-5606-8805-0516E06160EE',
-      is_exploit: true,
-      type: 'githubexploit',
-      solved: false,
-      cvss: '8.1',
-      first_created_at: '2025-02-11 01:34:56',
-      last_created_at: '2025-03-26 12:16:03'
-    },
-    {
-      host_ip: '192.168.100.8',
-      port: 22,
-      host_name: 'SW-100.8',
-      cve: 'CVE-74BE-5320-AA3A-C376C8E3A992',
-      is_exploit: true,
-      type: 'githubexploit',
-      solved: false,
-      cvss: '8.1',
-      first_created_at: '2025-02-11 01:34:56',
-      last_created_at: '2025-03-26 12:16:02'
-    },
-    {
-      host_ip: '192.168.100.8',
-      port: 22,
-      host_name: 'SW-100.8',
-      cve: '1337DAY-ID-39674',
-      is_exploit: true,
-      type: 'zdt',
-      solved: false,
-      cvss: '8.1',
-      first_created_at: '2025-02-11 01:34:55',
-      last_created_at: '2025-03-26 12:16:02'
-    },
-    {
-      host_ip: '192.168.100.8',
-      port: 22,
-      host_name: 'SW-100.8',
-      cve: '15C36683-070A-5CC1-B21F-5F0BF974D9D3',
-      is_exploit: true,
-      type: 'githubexploit',
-      solved: false,
-      cvss: '8.1',
-      first_created_at: '2025-02-11 01:34:55',
-      last_created_at: '2025-03-26 12:16:01'
-    },
-    {
-      host_ip: '192.168.100.8',
-      port: 22,
-      host_name: 'SW-100.8',
-      cve: '179F72B6-5619-52B5-A040-72F1ECE6CDD8',
-      is_exploit: true,
-      type: 'githubexploit',
-      solved: true,
-      cvss: '8.1',
-      first_created_at: '2025-03-26 12:16:00',
-      last_created_at: '2025-03-26 12:16:00'
-    }
-  ];
+  const { data, isLoading } = useVulnerabilityReport(rangeFields);
 
   const columns = [
     {
@@ -150,84 +28,81 @@ const VulnerabilityReport: React.FC<PropsInterface> = () => {
       render: (cve) => {
         return (
           <>
-            <CveInfoModal cve_id={cve} />
+            <CveInfoModal cve_id={get(cve, 'name')} />
           </>
         );
       }
     },
     {
+      title: t('Host name', { ns: 'monitoring' }),
+      dataIndex: 'interface',
+      render: (a) => {
+        return <>{get(a, 'ip')}</>;
+      }
+    },
+    {
       title: t('Severity', { ns: 'monitoring' }),
-      dataIndex: 'cvss',
-      render: (value) => {
-        const CVES = Number(value);
+      dataIndex: 'cve',
+      render: (cve) => {
+        const severity = get(cve, 'severity_level');
 
-        switch (true) {
-          case CVES == 0:
-            return (
-              <Tag color="#9DC3E6">
-                {t('None')} - {value}
-              </Tag>
-            );
-          case CVES > 0 && CVES <= 3.9:
+        switch (severity) {
+          case 'none':
+            return <Tag color="#9DC3E6">{t('None')}</Tag>;
+          case 'low':
             return (
               <Tag color="#FFFF66" style={{ color: '#000' }}>
-                {t('Low')} - {value}
+                {t('Low')}
               </Tag>
             );
-          case CVES > 3.9 && CVES <= 6.9:
-            return (
-              <Tag color="#FEC002">
-                {t('Medium')} - {value}
-              </Tag>
-            );
-          case CVES > 6.9 && CVES <= 8.9:
-            return (
-              <Tag color="#FF6600">
-                {t('High')} - {value}
-              </Tag>
-            );
-          case CVES > 8.9:
-            return (
-              <Tag color="#FE0100">
-                {t('Critical')} - {value}
-              </Tag>
-            );
+          case 'medium':
+            return <Tag color="#FEC002">{t('Medium')}</Tag>;
+          case 'high':
+            return <Tag color="#FF6600">{t('High')}</Tag>;
+          case 'critical':
+            return <Tag color="#FE0100">{t('Critical')}</Tag>;
           default:
             return '';
         }
       }
     },
     {
-      title: t('IP', { ns: 'monitoring' }),
-      dataIndex: 'host_ip',
-      render: (value, item) => {
-        return <Link to={`/monitoring/vulners/vulner-hosts/?host_ip=${value}`}>{value}</Link>;
+      title: t('Description', { ns: 'monitoring' }),
+      dataIndex: 'cve',
+      width: 400,
+      render: (cve) => {
+        const description = String(get(cve, 'source.description', ''));
+
+        const displayText = String(description)?.slice(0, 80);
+        const isTruncated = String(description)?.length > 80;
+
+        return isTruncated ? (
+          <Popover
+            key={description}
+            content={
+              <div style={{ width: '400px', maxHeight: '400px', overflow: 'auto' }}>
+                {formatString(description)}
+              </div>
+            }>
+            {formatString(displayText, true)}
+          </Popover>
+        ) : (
+          <>{formatString(description)}</>
+        );
       }
     },
     {
-      title: t('Host name', { ns: 'monitoring' }),
-      dataIndex: 'host_name',
-      render: (value) => {
-        return <>{value}</>;
-      }
-    },
-    {
-      title: t('Port', { ns: 'monitoring' }),
-      dataIndex: 'port',
-      width: 60
-    },
-    {
-      title: t('Solved', { ns: 'monitoring' }),
-      dataIndex: 'solved',
-      render: (value) => {
-        switch (value) {
-          case true:
-            return <Tag color="success">{t('Resolved')}</Tag>;
-          case false:
-            return <Tag color="error">{t('Unresolved')}</Tag>;
+      title: t('Status', { ns: 'monitoring' }),
+      dataIndex: 'status',
+      render: (status) => {
+        switch (status) {
+          case 'unknown yet':
+            return <Tag color="#9DC3E6">{t('Unknown yet')}</Tag>;
+          default:
+            return <Tag color="#9DC3E6">{status}</Tag>;
         }
       }
-    },
+    }
   ];
 
   return (

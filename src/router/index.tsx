@@ -242,6 +242,17 @@ const UpdateUserGroupPage = lazy(
   () => import('pages/administration/user-groups/update/UpdateUserGroupPage')
 );
 
+const TopologyPage = lazy(() => import('pages/administration/topology/TopologyPage'));
+const CreateTopologyPage = lazy(
+  () => import('pages/administration/topology/create/CreateTopologyPage')
+);
+const UpdateTopologyPage = lazy(
+  () => import('pages/administration/topology/update/UpdateTopologyPage')
+);
+const TopologyDetailPage = lazy(
+  () => import('pages/administration/topology/detail/TopologyDetailPage')
+);
+
 const ProxiesPage = lazy(() => import('pages/administration/proxies/ProxiesPage'));
 const CreateProxyPage = lazy(() => import('pages/administration/proxies/create/CreateProxyPage'));
 const UpdateProxyPage = lazy(() => import('pages/administration/proxies/update/UpdateProxyPage'));
@@ -484,6 +495,13 @@ const Router = () => {
                   <Route index element={<UserGroupsPage />} />
                   <Route path={`create`} element={<CreateUserGroupPage />} />
                   <Route path={`update/:id/`} element={<UpdateUserGroupPage />} />
+                </Route>
+
+                <Route path="topology">
+                  <Route index element={<TopologyPage />} />
+                  <Route path={`create`} element={<CreateTopologyPage />} />
+                  <Route path={`update/:id/`} element={<UpdateTopologyPage />} />
+                  <Route path={`detail/:id/`} element={<TopologyDetailPage />} />
                 </Route>
 
                 <Route path="proxies">

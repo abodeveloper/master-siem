@@ -1,29 +1,23 @@
 import { RiAlertLine, RiFlowChart, RiServerLine } from '@remixicon/react';
 import { Col, Flex, Row, Skeleton } from 'antd';
+import { get } from 'lodash';
 import { useTranslation } from 'react-i18next';
-import useOsFamilies from '../../hooks/useOsFamilies';
+import useVulnersOverview from '../../hooks/useVulnersOverview';
 import CardWrapper from '../CardWrapper';
 import CountCard from './components/CountCard';
 import ReportChart from './components/ReportChart';
 
 interface PropsInterface {
   rangeFields: {
-    time_from: string;
-    time_till: string;
+    time_from: string | number;
+    time_till: string | number;
   };
 }
 
-const RecentReports: React.FC<PropsInterface> = () => {
+const RecentReports: React.FC<PropsInterface> = ({ rangeFields }) => {
   const { t } = useTranslation();
 
-  const { data, isLoading } = useOsFamilies();
-
-  const chartData = Array.isArray(data)
-    ? data.map((item: any) => ({
-        value: item.count || 0,
-        category: item.osfamily
-      }))
-    : [];
+  const { data, isLoading } = useVulnersOverview(rangeFields);
 
   return (
     <CardWrapper
@@ -36,7 +30,8 @@ const RecentReports: React.FC<PropsInterface> = () => {
             <CountCard
               dotColor={'#924FE8'}
               title={t('Total hosts', { ns: 'monitoring' })}
-              count={128}
+              count={get(data, 'total_hosts', 0)}
+              scan_count={get(data, 'host_from_last_scan', 0)}
               icon={<RiServerLine />}
               loading={isLoading}
             />
@@ -45,7 +40,8 @@ const RecentReports: React.FC<PropsInterface> = () => {
             <CountCard
               dotColor={'#F48E2F'}
               title={t('Open Ports', { ns: 'monitoring' })}
-              count={128}
+              count={get(data, 'open_port', 0)}
+              scan_count={get(data, 'open_port_from_last_scan', 0)}
               icon={<RiFlowChart />}
               loading={isLoading}
             />
@@ -54,7 +50,8 @@ const RecentReports: React.FC<PropsInterface> = () => {
             <CountCard
               dotColor={'#E6483D'}
               title={t('Vulnerabilities', { ns: 'monitoring' })}
-              count={128}
+              count={get(data, 'vulnerabilities', 0)}
+              scan_count={get(data, 'vulnerabilities_from_last_scan', 0)}
               icon={<RiAlertLine />}
               loading={isLoading}
             />
