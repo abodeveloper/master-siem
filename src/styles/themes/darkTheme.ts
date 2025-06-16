@@ -57,8 +57,8 @@ const darkTheme = {
     textBaseColor: 'rgba(255, 255, 255, 0.60)'
   },
   colors: {
-    nodeRoot: '#8400FF',
-    nodeBranch: 'transparent',
+    nodeRoot: 'white',
+    nodeBranch: 'white',
     strokeColor: 'white',
     nodeLeaf: 'white',
     linkToLeaf: 'white',

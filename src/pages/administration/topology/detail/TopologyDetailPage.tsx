@@ -1,5 +1,5 @@
 import { DesktopOutlined, LaptopOutlined } from '@ant-design/icons';
-import { RiAdminFill } from '@remixicon/react';
+import { RiAdminFill, RiCpuLine, RiDeviceLine, RiFireLine, RiRouterLine, RiWebcamLine } from '@remixicon/react';
 import { Col, Descriptions, Flex, Row, Table, Tabs, Tooltip, Typography } from 'antd';
 import CustomBreadCrumb from 'components/atoms/custom-breadcrumb/CustomBreadCrumb';
 import CustomTitle from 'components/molecules/custom-title/CustomTitle';
@@ -15,6 +15,14 @@ import { renderItemWithLoading } from 'utils/helper-return-tsx';
 import useHostTopology from '../hooks/useHostTopology';
 import { useQuery } from 'react-query';
 import ApiService from 'api/ApiService';
+import {
+  RiServerLine,
+  RiPrinterLine,
+  RiBaseStationLine,
+  RiHardDriveLine,
+  RiWifiLine,
+  RiCameraLine
+} from '@remixicon/react';
 
 interface PortInterface {
   port: number;
@@ -25,6 +33,7 @@ interface PortInterface {
 
 interface Host {
   ip: string;
+  type: string;
   host_status?: {
     state?: string;
     open_ports?: number;
@@ -36,13 +45,14 @@ interface Host {
 }
 
 const transformToD3Tree = (host: Host): any => {
-  const name = host?.ip || 'Unknown IP';
+  const type = host?.type || 'Unknown';
   const children = host?.child_hosts?.filter(Boolean).map(transformToD3Tree);
 
   return {
-    name,
+    name:  type,
     attributes: {
       ip: host?.ip,
+      type: type,
       state: host?.host_status?.state,
       closed_ports: host?.host_status?.closed_ports,
       filtered_ports: host?.host_status?.filtered_ports,
@@ -76,7 +86,6 @@ const TreeWrapper = styled.div`
 const TopologyDetailPage: React.FC = () => {
   const { id } = useParams();
   const { t } = useTranslation();
-  //const { data, isLoading } = useHostTopology({ id });
 
   const { data, isLoading, isError } = useQuery({
     queryKey: ['topology-one', id],
@@ -189,21 +198,65 @@ const TopologyDetailPage: React.FC = () => {
     );
 
     const IconWrapper = styled.div<{ isParent: boolean }>`
-      font-size: 50px;
+      svg {
+        color: ${({ theme, isParent }) =>
+          isParent ? theme.colors.nodeRoot : theme.colors.nodeBranch};
+      }
+    `;
+
+    interface StyledIconProps extends React.ComponentProps<'svg'> {
+      icon: React.ElementType;
+      isParent: boolean;
+      size?: number;
+      onClick?: () => void;
+    }
+
+    const StyledIcon = styled(({ icon: Icon, isParent, ...rest }: StyledIconProps) => (
+      <Icon {...rest} />
+    ))<StyledIconProps>`
       color: ${({ theme, isParent }) =>
         isParent ? theme.colors.nodeRoot : theme.colors.nodeBranch};
     `;
-    const IconComponent = nodeDatum.children ? DesktopOutlined : LaptopOutlined;
+
+    const getIconAndNameByType = (type: string) => {
+      switch (type?.toLowerCase()) {
+        case 'broadband router':
+          return { icon: RiRouterLine, name: t('Broadband Router') };
+        case 'firewall':
+          return { icon: RiFireLine, name: t('Firewall') };
+        case 'general purpose':
+          return { icon: RiServerLine, name: t('General Purpose') };
+        case 'printer':
+          return { icon: RiPrinterLine, name: t('Printer') };
+        case 'router':
+          return { icon: RiRouterLine, name: t('Router') };
+        case 'specialized':
+          return { icon: RiCpuLine, name: t('Specialized') };
+        case 'wap':
+          return { icon: RiWifiLine, name: t('WAP') };
+        case 'webcam':
+          return { icon: RiWebcamLine, name: t('Webcam') };
+        default:
+          return { icon: RiDeviceLine, name: t('Unknown') };
+      }
+    };
+
+    // Foydalanish:
+    const {icon: IconComponent, name: displayName} = getIconAndNameByType(nodeDatum.attributes.type);
 
     return (
       <g>
-        <foreignObject x={-55} y={-20} width={110} height={100}>
+        <foreignObject x={-55} y={-20} width={110} height={150}>
           <Tooltip title={tooltipContent} placement="top" color="transparent">
-            <Flex vertical align="center" justify="center" gap={'0px'}>
-              <IconWrapper isParent={nodeDatum.children ? true : false}>
-                <IconComponent onClick={() => toggleNode()} />
-              </IconWrapper>
-              <Typography.Title level={5}>{nodeDatum.name}</Typography.Title>
+            <Flex vertical align="center" justify="center" gap={'10px'}>
+              <Typography.Title level={5}>{displayName}</Typography.Title>
+              <StyledIcon
+                icon={IconComponent}
+                size={35}
+                isParent={!!nodeDatum.children}
+                onClick={() => toggleNode()}
+              />
+              <Typography.Title level={5}>{get(nodeDatum, 'attributes.ip')}</Typography.Title>
             </Flex>
           </Tooltip>
         </foreignObject>
@@ -281,42 +334,6 @@ const TopologyDetailPage: React.FC = () => {
               </>
             )
           }
-          // {
-          //   key: 'topology',
-          //   label: t('Host topology'),
-          //   children: (
-          //     <>
-          //       <div style={{ height: '700px' }}>
-          //         <TreeWrapper ref={treeContainer} style={{ width: '100%', height: '100%' }}>
-          //           {treeData && (
-          //             <Tree
-          //               ref={treeRef}
-          //               data={treeData}
-          //               zoom={1}
-          //               orientation="vertical"
-          //               translate={translate}
-          //               collapsible
-          //               pathFunc="diagonal"
-          //               zoomable
-          //               onNodeClick={handleNodeClick}
-          //               enableLegacyTransitions={true}
-          //               initialDepth={2}
-          //               depthFactor={200}
-          //               transitionDuration={1000}
-          //               rootNodeClassName="node__root"
-          //               branchNodeClassName="node__branch"
-          //               leafNodeClassName="node__leaf"
-          //               pathClassFunc={({ source, target }) =>
-          //                 target.children ? 'link__to-branch' : 'link__to-leaf'
-          //               }
-          //               renderCustomNodeElement={renderCustomNodeElement}
-          //             />
-          //           )}
-          //         </TreeWrapper>
-          //       </div>
-          //     </>
-          //   )
-          // }
         ]}
       />
     );
