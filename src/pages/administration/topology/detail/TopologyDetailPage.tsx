@@ -49,7 +49,7 @@ const transformToD3Tree = (host: Host): any => {
   const children = host?.child_hosts?.filter(Boolean).map(transformToD3Tree);
 
   return {
-    name:  type,
+    name: host?.ip,
     attributes: {
       ip: host?.ip,
       type: type,

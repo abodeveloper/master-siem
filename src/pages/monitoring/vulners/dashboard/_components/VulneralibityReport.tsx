@@ -24,11 +24,10 @@ const VulnerabilityReport: React.FC<PropsInterface> = ({ rangeFields }) => {
     {
       title: t('Name', { ns: 'monitoring' }),
       dataIndex: 'cve',
-      width: '10%',
       render: (cve) => {
         return (
           <>
-            <CveInfoModal cve_id={get(cve, 'name')} />
+            <CveInfoModal cve_id={get(cve, 'name')} source={get(cve, 'source')}/>
           </>
         );
       }
@@ -69,7 +68,6 @@ const VulnerabilityReport: React.FC<PropsInterface> = ({ rangeFields }) => {
     {
       title: t('Description', { ns: 'monitoring' }),
       dataIndex: 'cve',
-      width: 400,
       render: (cve) => {
         const description = String(get(cve, 'source.description', ''));
 

@@ -44,48 +44,51 @@ export const useCveColumns = ({ defaultFilters }: Record<string, any>): ColumnsT
         dataIndex: 'cve',
         width: '10%',
         render: (cve) => {
+
+          const cve_id = get(cve, 'name', '');
+          const source = get(cve, 'source', '');
           return (
             <>
-              <CveInfoModal cve_id={cve} />
+              <CveInfoModal cve_id={cve_id} source={source} />
             </>
           );
         }
       },
       {
         title: t('Severity', { ns: 'monitoring' }),
-        dataIndex: 'cvss',
+        dataIndex: 'cve',
         render: (value) => {
-          const CVES = Number(value);
+          const CVES = Number(get(value, 'severity', 0));
 
           switch (true) {
             case CVES == 0:
               return (
                 <Tag color="#9DC3E6">
-                  {t('None')} - {value}
+                  {t('None')} - {CVES}
                 </Tag>
               );
             case CVES > 0 && CVES <= 3.9:
               return (
                 <Tag color="#FFFF66" style={{ color: '#000' }}>
-                  {t('Low')} - {value}
+                  {t('Low')} - {CVES}
                 </Tag>
               );
             case CVES > 3.9 && CVES <= 6.9:
               return (
                 <Tag color="#FEC002">
-                  {t('Medium')} - {value}
+                  {t('Medium')} - {CVES}
                 </Tag>
               );
             case CVES > 6.9 && CVES <= 8.9:
               return (
                 <Tag color="#FF6600">
-                  {t('High')} - {value}
+                  {t('High')} - {CVES}
                 </Tag>
               );
             case CVES > 8.9:
               return (
                 <Tag color="#FE0100">
-                  {t('Critical')} - {value}
+                  {t('Critical')} - {CVES}
                 </Tag>
               );
             default:
@@ -95,14 +98,20 @@ export const useCveColumns = ({ defaultFilters }: Record<string, any>): ColumnsT
       },
       {
         title: t('Type', { ns: 'monitoring' }),
-        dataIndex: 'type'
+        dataIndex: 'cve',
+        render: (cve) => {
+          const type = get(cve, 'type', 'Unknown');
+          return <>{type}</>;
+        }
       },
       {
         title: t('Is exploit', { ns: 'monitoring' }),
-        dataIndex: 'is_exploit',
+        dataIndex: 'cve',
         width: 80,
         render: (value) => {
-          switch (value) {
+          const isExploit = get(value, 'is_exploit', null);
+
+          switch (isExploit) {
             case true:
               return <RiCheckFill color="green" size={20} />;
             case false:
@@ -112,16 +121,20 @@ export const useCveColumns = ({ defaultFilters }: Record<string, any>): ColumnsT
       },
       {
         title: t('IP', { ns: 'monitoring' }),
-        dataIndex: 'host_ip',
-        render: (value, item) => {
-          return <Link to={`/monitoring/vulners/vulner-hosts/?host_ip=${value}`}>{value}</Link>;
+        dataIndex: 'interface',
+        render: (value) => {
+          const hostIp = get(value, 'ip', '');
+
+          return <Link to={`/monitoring/vulners/vulner-hosts/?host_ip=${hostIp}`}>{hostIp}</Link>;
         }
       },
       {
         title: t('Host name', { ns: 'monitoring' }),
-        dataIndex: 'host_name',
+        dataIndex: 'interface',
         render: (value) => {
-          return <>{value}</>;
+          const hostName = get(value, 'host.name', '');
+
+          return <>{hostName}</>;
         }
       },
       {
@@ -143,23 +156,31 @@ export const useCveColumns = ({ defaultFilters }: Record<string, any>): ColumnsT
       },
       {
         title: t('Created at', { ns: 'monitoring' }),
-        dataIndex: 'first_created_at',
+        dataIndex: 'created_at',
         render: (value) => {
-          return <>{value?.slice(0, 16)}</>;
+          return (
+            <>
+              {value?.slice(0, 10)} {value?.slice(11, 19)}
+            </>
+          );
         }
       },
       {
         title: t('Updated at', { ns: 'monitoring' }),
-        dataIndex: 'last_created_at',
+        dataIndex: 'updated_at',
         render: (value) => {
-          return <>{value?.slice(0, 16)}</>;
+          return (
+            <>
+              {value?.slice(0, 10)} {value?.slice(11, 19)}
+            </>
+          );
         }
       },
       {
         title: t('Rescan', { ns: 'monitoring' }),
         dataIndex: 'cve',
         render: (cveId: string, item) => {
-          const ip = get(item, 'host_ip');
+          const ip = get(item, 'interface.ip');
           const port = get(item, 'port');
           return (
             <CustomButton

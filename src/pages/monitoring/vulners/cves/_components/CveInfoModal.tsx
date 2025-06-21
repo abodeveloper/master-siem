@@ -28,6 +28,7 @@ interface CustomModalConfirmProps {
   trigger?: ReactElement;
   title?: string;
   cve_id?: string;
+  source?: string;
   width?: number;
   onOk?: () => void;
   onCancel?: () => void;
@@ -36,6 +37,7 @@ interface CustomModalConfirmProps {
 const CveInfoModal: React.FC<CustomModalConfirmProps> = ({
   title,
   cve_id,
+  source,
   trigger = (
     <Tag
       color={cve_id?.includes('CVE') ? 'processing' : ''}
@@ -52,25 +54,23 @@ const CveInfoModal: React.FC<CustomModalConfirmProps> = ({
   const [isQueryEnabled, setIsQueryEnabled] = useState(false); // useQuery ni boshqarish uchun holat
 
   const { data, isLoading } = useQuery({
-    queryKey: ['cve-one', cve_id, isQueryEnabled],
+    queryKey: ['cve-one', cve_id, isQueryEnabled, source],
     queryFn: () =>
       ApiService.AnyRequest('nmap.search_cve', {
         cve_name: cve_id
       }),
-    enabled: cve_id?.includes('CVE') && isQueryEnabled && !!cve_id, // Faqat isQueryEnabled true va cve_id bo'lganda fetch qilish
+    enabled: Boolean(source && isQueryEnabled && cve_id),
     onSuccess: (data) => {
       if (!data) {
-        // Agar data null yoki undefined bo'lsa, notification chiqarish
         toast.setMessage(t('Not found CVE !')).setDesc('').error();
       } else {
-        // Aks holda, modalni ochish
         setIsModalVisible(true);
       }
     }
   });
 
   const showModal = () => {
-    if (cve_id) {
+    if (source && cve_id) {
       setIsQueryEnabled(true); // useQuery ni ishga tushirish
     }
   };

@@ -6,6 +6,7 @@ import useVulnersOverview from '../../hooks/useVulnersOverview';
 import CardWrapper from '../CardWrapper';
 import CountCard from './components/CountCard';
 import ReportChart from './components/ReportChart';
+import { useNavigate } from 'react-router-dom';
 
 interface PropsInterface {
   rangeFields: {
@@ -16,6 +17,8 @@ interface PropsInterface {
 
 const RecentReports: React.FC<PropsInterface> = ({ rangeFields }) => {
   const { t } = useTranslation();
+
+  const navigate = useNavigate();
 
   const { data, isLoading } = useVulnersOverview(rangeFields);
 
@@ -34,6 +37,9 @@ const RecentReports: React.FC<PropsInterface> = ({ rangeFields }) => {
               scan_count={get(data, 'host_from_last_scan', 0)}
               icon={<RiServerLine />}
               loading={isLoading}
+              onClick={() => {
+                navigate('/monitoring/hosts');
+              }}
             />
           </Col>
           <Col span={8}>
@@ -44,6 +50,9 @@ const RecentReports: React.FC<PropsInterface> = ({ rangeFields }) => {
               scan_count={get(data, 'open_port_from_last_scan', 0)}
               icon={<RiFlowChart />}
               loading={isLoading}
+              onClick={() => {
+                navigate('/monitoring/vulners/vulner-hosts');
+              }}
             />
           </Col>
           <Col span={8}>
@@ -54,6 +63,9 @@ const RecentReports: React.FC<PropsInterface> = ({ rangeFields }) => {
               scan_count={get(data, 'vulnerabilities_from_last_scan', 0)}
               icon={<RiAlertLine />}
               loading={isLoading}
+              onClick={() => {
+                navigate('/monitoring/vulners/cves');
+              }}
             />
           </Col>
         </Row>
