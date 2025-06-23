@@ -12,25 +12,20 @@ const ChatButton = styled(Button)`
   bottom: 24px;
   right: 24px;
   z-index: 1000;
+  width: 50px !important;
+  height: 50px !important;
+  border-radius: 15px !important;
 `;
 
 const ChatDrawer = styled(Drawer)`
-  position: relative;
-  border-top-left-radius: ${(props) => props.theme.radius.radiusmd};
-  box-shadow: 0px 1px 2px 0px rgba(20, 21, 26, 0.05);
   .ant-drawer-header {
     border-bottom: 1px solid ${(props) => props.theme.colors.borderActionNormal};
-    padding: 16px;
-    .ant-drawer-header-title {
-      .ant-drawer-title {
-        color: ${(props) => props.theme.colors.textBasePrimary};
-        font-size: 16px;
-        font-style: normal;
-        font-weight: 600;
-        line-height: 20px;
-        letter-spacing: -0.24px;
-      }
-    }
+  }
+
+  .ant-drawer-title {
+    color: ${(props) => props.theme.colors.textBasePrimary};
+    font-size: 16px;
+    font-weight: 600;
   }
 
   .ant-drawer-body {
@@ -54,8 +49,7 @@ const ChatContainer = styled.div`
 const MessageBubble = styled.div<{ role: 'user' | 'assistant' }>`
   background-color: ${({ role, theme }) =>
     role === 'user' ? theme.colors.colorPrimary : theme.colors.backgroundSurfaceNeutral};
-  color: ${({ role, theme }) =>
-    role === 'user' ? 'white' : theme.colors.textBasePrimary};
+  color: ${({ role, theme }) => (role === 'user' ? 'white' : theme.colors.textBasePrimary)};
   align-self: ${({ role }) => (role === 'user' ? 'flex-end' : 'flex-start')};
   padding: 8px 12px;
   border-radius: 16px;
@@ -70,6 +64,7 @@ const InputFooter = styled.div`
   right: 0;
   width: 450px;
   padding: 12px 16px;
+  background-color: ${(props) => props.theme.globalColors.backgroundBaseColor};
   box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.08);
   display: flex;
   flex-direction: column;
@@ -90,22 +85,11 @@ interface Message {
   content: string;
 }
 
-const API_KEY = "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";
 const SESSION_KEY = 'chatbot_messages';
 
-const ChatBot = () => {
-
-  const {t} = useTranslation();
-
-  const [visible, setVisible] = useState(false);
-  const [messages, setMessages] = useState<Message[]>([]);
-  const [input, setInput] = useState('');
-  const [loading, setLoading] = useState(false);
-  const containerRef = useRef<HTMLDivElement | null>(null);
-
-  const systemPrompt = {
-    role: 'system',
-    content: `You are ChatSIEM, a multilingual technical assistant that answers only technical questions about cybersecurity, SIEM, networking, Linux, and programming.
+const systemPrompt = {
+  role: 'system',
+  content: `You are ChatSIEM, a multilingual technical assistant that answers only technical questions about cybersecurity, SIEM, networking, Linux, and programming.
 
 You support and respond only in three languages: Uzbek, English, and Russian.
 
@@ -118,25 +102,40 @@ If the message is in any other language, reply in English with:
 "Sorry, I am ChatSIEM and I only support Uzbek, English, or Russian."
 
 Always refer to yourself as ChatSIEM. Never call yourself ChatGPT. Respond in the same language the user used (if supported).`
-  };
+};
+
+const API_KEY =
+  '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';
+
+const ChatBot = () => {
+  const { t } = useTranslation();
+  const [visible, setVisible] = useState(false);
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [input, setInput] = useState('');
+  const [loading, setLoading] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const saved = sessionStorage.getItem(SESSION_KEY);
-    if (saved) {
-      setMessages(JSON.parse(saved));
-    }
+    if (saved) setMessages(JSON.parse(saved));
+
+    window.insertToChat = (text: string) => {
+      setVisible(true);
+      setInput((prev) => (prev ? prev + '\n' + text : text));
+    };
+
+    return () => {
+      delete window.insertToChat;
+    };
   }, []);
 
   useEffect(() => {
     sessionStorage.setItem(SESSION_KEY, JSON.stringify(messages));
-    if (containerRef.current) {
-      containerRef.current.scrollTop = containerRef.current.scrollHeight;
-    }
+    containerRef.current?.scrollTo({ top: containerRef.current.scrollHeight, behavior: 'smooth' });
   }, [messages]);
 
   const handleSend = async () => {
     if (!input.trim()) return;
-
     const newMessages = [...messages, { role: 'user', content: input }];
     setMessages(newMessages);
     setInput('');
@@ -151,12 +150,11 @@ Always refer to yourself as ChatSIEM. Never call yourself ChatGPT. Respond in th
         },
         {
           headers: {
-            Authorization: `Bearer ${API_KEY}`, // API kalitingizni kiriting
+            Authorization: `Bearer ${API_KEY}`,
             'Content-Type': 'application/json'
           }
         }
       );
-
       const reply = response.data.choices?.[0]?.message?.content;
       if (reply) {
         setMessages([...newMessages, { role: 'assistant', content: reply }]);
@@ -179,12 +177,10 @@ Always refer to yourself as ChatSIEM. Never call yourself ChatGPT. Respond in th
 
   return (
     <>
-      <Tooltip title={"ChatSIEM"}>
+      <Tooltip title={'ChatSIEM'}>
         <ChatButton
           type="primary"
-          shape="circle"
-          size="large"
-          icon={<MessageOutlined />}
+          icon={<MessageOutlined style={{ fontSize: 28 }} />}
           onClick={() => setVisible(true)}
         />
       </Tooltip>
@@ -193,16 +189,15 @@ Always refer to yourself as ChatSIEM. Never call yourself ChatGPT. Respond in th
         title="ChatSIEM"
         placement="right"
         width={450}
-        onClose={handleClose}
         open={visible}
-        closable={true}
-        // maskClosable={false}
+        onClose={handleClose}
+        closable
         extra={
-          messages.length > 0 ? (
+          messages.length > 0 && (
             <Button danger size="small" onClick={handleClear}>
               {t('Clear chat')}
             </Button>
-          ) : null
+          )
         }>
         <ChatContainer ref={containerRef}>
           {messages.length === 0 && !loading && (
