@@ -1,9 +1,10 @@
 import { MessageOutlined } from '@ant-design/icons';
 import { Button, Drawer, Input, Spin, Tooltip } from 'antd';
-import axios from 'axios';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import styled from 'styled-components';
+import { useMutation } from 'react-query';
+import ApiService from 'api/ApiService';
 
 const { TextArea } = Input;
 
@@ -87,33 +88,30 @@ interface Message {
 
 const SESSION_KEY = 'chatbot_messages';
 
-const systemPrompt = {
-  role: 'system',
-  content: `You are ChatSIEM, a multilingual technical assistant that answers only technical questions about cybersecurity, SIEM, networking, Linux, and programming.
-
-You support and respond only in three languages: Uzbek, English, and Russian.
-
-If the user's message is in:
-- Uzbek, and it's not technical, respond with: "Kechirasiz, men ChatSIEM man va faqat texnik savollarga o'zbek, ingliz yoki rus tillarida javob beraman."
-- Russian, and it's not technical, respond with: "Извините, я ChatSIEM и отвечаю только на технические вопросы на узбекском, английском или русском языках."
-- English, and it's not technical, respond with: "Sorry, I am ChatSIEM and I only respond to technical questions in Uzbek, English, or Russian."
-
-If the message is in any other language, reply in English with:
-"Sorry, I am ChatSIEM and I only support Uzbek, English, or Russian."
-
-Always refer to yourself as ChatSIEM. Never call yourself ChatGPT. Respond in the same language the user used (if supported).`
-};
-
-const API_KEY =
-  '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';
-
 const ChatBot = () => {
   const { t } = useTranslation();
   const [visible, setVisible] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
-  const [loading, setLoading] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
+
+  const mutation = useMutation({
+    mutationFn: (msgs: Message[]) => ApiService.AnyRequest('chat_siem.chat', { messages: msgs }),
+    onSuccess: (response) => {
+      if (response?.role === 'assistant' && response?.content) {
+        setMessages((prev) => [...prev, { role: 'assistant', content: response.content }]);
+      }
+    },
+    onError: () => {
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: 'assistant',
+          content: t('An error occurred. Please try again later.')
+        }
+      ]);
+    }
+  });
 
   useEffect(() => {
     const saved = sessionStorage.getItem(SESSION_KEY);
@@ -134,39 +132,12 @@ const ChatBot = () => {
     containerRef.current?.scrollTo({ top: containerRef.current.scrollHeight, behavior: 'smooth' });
   }, [messages]);
 
-  const handleSend = async () => {
+  const handleSend = () => {
     if (!input.trim()) return;
     const newMessages = [...messages, { role: 'user', content: input }];
     setMessages(newMessages);
     setInput('');
-    setLoading(true);
-
-    try {
-      const response = await axios.post(
-        'https://api.openai.com/v1/chat/completions',
-        {
-          model: 'gpt-4.1-nano',
-          messages: [systemPrompt, ...newMessages]
-        },
-        {
-          headers: {
-            Authorization: `Bearer ${API_KEY}`,
-            'Content-Type': 'application/json'
-          }
-        }
-      );
-      const reply = response.data.choices?.[0]?.message?.content;
-      if (reply) {
-        setMessages([...newMessages, { role: 'assistant', content: reply }]);
-      }
-    } catch (err) {
-      setMessages([
-        ...newMessages,
-        { role: 'assistant', content: t('An error occurred. Please try again later.') }
-      ]);
-    } finally {
-      setLoading(false);
-    }
+    mutation.mutate(newMessages);
   };
 
   const handleClose = () => setVisible(false);
@@ -200,7 +171,7 @@ const ChatBot = () => {
           )
         }>
         <ChatContainer ref={containerRef}>
-          {messages.length === 0 && !loading && (
+          {messages.length === 0 && !mutation.isLoading && (
             <EmptyState>💬 {t('Need help ? Write your technical question.')}</EmptyState>
           )}
           {messages.map((msg, idx) => (
@@ -208,7 +179,7 @@ const ChatBot = () => {
               {msg.content}
             </MessageBubble>
           ))}
-          {loading && <Spin />}
+          {mutation.isLoading && <Spin />}
         </ChatContainer>
 
         <InputFooter>
@@ -224,7 +195,11 @@ const ChatBot = () => {
             }}
             placeholder={t('Type your message here...') as string}
           />
-          <Button type="primary" block onClick={handleSend} disabled={loading || !input.trim()}>
+          <Button
+            type="primary"
+            block
+            onClick={handleSend}
+            disabled={mutation.isLoading || !input.trim()}>
             {t('Send')}
           </Button>
         </InputFooter>
