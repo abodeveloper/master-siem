@@ -92,6 +92,7 @@ const CveInfoModal: React.FC<CustomModalConfirmProps> = ({
           {t('View CVE Info')}
         </>
       ),
+      disabled: !cve_id || !source,
       onClick: showModal
     },
     {
@@ -114,15 +115,18 @@ const CveInfoModal: React.FC<CustomModalConfirmProps> = ({
       {cve_id}
     </Tag>
   ) : (
-    <Dropdown.Button
-      size="small"
-      menu={{ items: menuItems }}
-      onClick={showModal}
-      icon={<DownOutlined />}
-      style={{ padding: '0 8px', fontSize: 12 }}
-      trigger={['click']}>
-      {cve_id}
-    </Dropdown.Button>
+    <Dropdown menu={{ items: menuItems }} trigger={['click']}>
+      <Tag
+        color={source && cve_id ? 'processing' : 'default'}
+        style={{
+          display: 'inline-flex',
+          alignItems: 'center',
+          gap: 4
+        }}>
+        {cve_id}
+        <DownOutlined style={{ fontSize: 10, marginLeft: '5px' }} />
+      </Tag>
+    </Dropdown>
   );
 
   const DATA = useMemo(() => {
