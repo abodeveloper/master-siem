@@ -1,6 +1,6 @@
-import { DesktopOutlined, LaptopOutlined } from '@ant-design/icons';
-import { RiAdminFill, RiCpuLine, RiDeviceLine, RiFireLine, RiRouterLine, RiWebcamLine } from '@remixicon/react';
+import { RiAdminFill, RiCpuLine, RiDeviceLine, RiFireLine, RiPrinterLine, RiRouterLine, RiServerLine, RiWebcamLine, RiWifiLine } from '@remixicon/react';
 import { Col, Descriptions, Flex, Row, Table, Tabs, Tooltip, Typography } from 'antd';
+import ApiService from 'api/ApiService';
 import CustomBreadCrumb from 'components/atoms/custom-breadcrumb/CustomBreadCrumb';
 import CustomTitle from 'components/molecules/custom-title/CustomTitle';
 import DetailWrapper from 'components/molecules/detail-wrapper.tsx/DetailWrapper';
@@ -9,20 +9,10 @@ import CardWrapper from 'pages/monitoring/vulners/dashboard/_components/CardWrap
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Tree from 'react-d3-tree';
 import { useTranslation } from 'react-i18next';
+import { useQuery } from 'react-query';
 import { NavLink, useParams } from 'react-router-dom';
 import styled, { useTheme } from 'styled-components';
 import { renderItemWithLoading } from 'utils/helper-return-tsx';
-import useHostTopology from '../hooks/useHostTopology';
-import { useQuery } from 'react-query';
-import ApiService from 'api/ApiService';
-import {
-  RiServerLine,
-  RiPrinterLine,
-  RiBaseStationLine,
-  RiHardDriveLine,
-  RiWifiLine,
-  RiCameraLine
-} from '@remixicon/react';
 
 interface PortInterface {
   port: number;
@@ -372,7 +362,7 @@ const TopologyDetailPage: React.FC = () => {
           <CustomBreadCrumb items={BREADCRUMB_ITEMS} />
         </Col>
         <Col span={24}>
-          <DetailWrapper isError={isError} isLoading={isLoading}>
+          <DetailWrapper isError={isError || (!data && !isLoading)} isLoading={isLoading}>
             <>
               <Row gutter={[20, 20]}>
                 <Col span={24}>

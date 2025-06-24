@@ -41,7 +41,7 @@ const UpdateTopologyPage = () => {
 
   const mutationDelete = useMutation({
     mutationFn: (value: string | number | undefined) =>
-      ApiService.AnyRequest('nmap.topology_delete', {id: value}),
+      ApiService.AnyRequest('nmap.topology_delete', { topology_ids: [value] }),
     onSuccess: () => {
       scrollToTop();
       handleSuccessNotification(t('Topology deleted !') as string);

@@ -27,7 +27,8 @@ export const useFooterElements = (
   };
 
   const deleteMutate = useMutation({
-    mutationFn: () => ApiService.AnyRequest('nmap.topology_delete', {id: [...selectedRowKeys]}),
+    mutationFn: () =>
+      ApiService.AnyRequest('nmap.topology_delete', { topology_ids: [...selectedRowKeys] }),
     mutationKey: ['delete-topology'],
     onSuccess: () => {
       handleSuccess();
