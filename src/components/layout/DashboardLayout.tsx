@@ -12,7 +12,7 @@ const DashboardLayout: React.FC = () => {
         <Outlet />
       </S.Content>
       <S.Footer>
-        Updive SIEM - Developed by LLC "Updive", Uzbekistan V 1.5.3 ©{new Date().getFullYear()}
+        Master SIEM - Developed by LLC "Master", Uzbekistan V 1.5.3 ©{new Date().getFullYear()}
       </S.Footer>
       <ChatBot />
     </S.Layout>

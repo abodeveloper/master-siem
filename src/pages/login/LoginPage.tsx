@@ -148,7 +148,7 @@ const LoginPage: React.FC = () => {
         </Row>
       </S.Card>
       <S.FooterText>
-        {t('Copright 2024 Updive SIEM - Developed by ООО «UPDIVE»', { ns: 'auth' })}
+        {t('Copright 2025 Master SIEM - Developed by ООО «MASTER»', { ns: 'auth' })}
       </S.FooterText>
     </S.LoginPage>
   );
