@@ -45,11 +45,12 @@ const Container = styled.div`
   height: 450px;
   max-height: 100%;
   overflow-x: auto;
-  
 `;
 
 const Item = styled.div`
-  margin-bottom: 10px;
+  &:not(:last-child) {
+    margin-bottom: 10px;
+  }
 `;
 
 const Header = styled.div`
