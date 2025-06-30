@@ -43,28 +43,33 @@ const ScanHistory: React.FC<PropsInterface> = ({ rangeFields }) => {
     },
     xAxis: {
       type: 'category',
-      data: days
+      data: days,
+      boundaryGap: false,
+      axisLabel: {
+        margin: 20, // Belgilarning pastki chegaradan uzoqlashishi uchun masofa
+        align: 'center' // Belgilarni markazlash
+      }
     },
     yAxis: [
       {
         type: 'value',
-        // name: t('Detected Vulnerabilities', { ns: 'monitoring' }),
         min: vulnerabilities.length ? formatNumber(Math.min(...vulnerabilities) * 0.9) : 0,
         max: vulnerabilities.length ? formatNumber(Math.max(...vulnerabilities) * 1.1) : 450, // Adjusted max
         position: 'left',
         axisLabel: {
           formatter: (value: number) => formatNumber(value) // Format y-axis labels
-        }
+        },
+        boundaryGap: [0, 0]
       },
       {
         type: 'value',
-        // name: t('Risk Score', { ns: 'monitoring' }),
         min: risk_scores.length ? formatNumber(Math.min(...risk_scores) * 0.9) : 0,
         max: risk_scores.length ? formatNumber(Math.max(...risk_scores) * 1.1) : 65, // Adjusted max
         position: 'right',
         axisLabel: {
           formatter: (value: number) => formatNumber(value) // Format y-axis labels
-        }
+        },
+        boundaryGap: [0, 0]
       }
     ],
     series: [
