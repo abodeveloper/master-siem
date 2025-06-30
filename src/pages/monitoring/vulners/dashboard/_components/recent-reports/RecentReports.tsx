@@ -74,7 +74,7 @@ const RecentReports: React.FC<PropsInterface> = ({ rangeFields }) => {
             <Skeleton.Input active size="small" block style={{ height: '400px' }} />
           ) : (
             <>
-              <ReportChart />
+              <ReportChart rangeFields={rangeFields} />
             </>
           )}
         </Flex>

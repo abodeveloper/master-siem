@@ -35,8 +35,8 @@ const ScanHistory: React.FC<PropsInterface> = ({ rangeFields }) => {
       ]
     },
     grid: {
-      left: '0%', // Chap chetdan masofa (kichikroq qilish uchun)
-      right: '0%', // O'ng chetdan masofa (kichikroq qilish uchun)
+      left: '5%', // Chap chetdan masofa (kichikroq qilish uchun)
+      right: '5%', // O'ng chetdan masofa (kichikroq qilish uchun)
       top: '10%', // Yuqoridan masofa
       bottom: '0%', // Pastdan masofa
       containLabel: true // Belgilarni to'liq ko'rsatish uchun
@@ -47,14 +47,16 @@ const ScanHistory: React.FC<PropsInterface> = ({ rangeFields }) => {
       boundaryGap: false,
       axisLabel: {
         margin: 20, // Belgilarning pastki chegaradan uzoqlashishi uchun masofa
-        align: 'center' // Belgilarni markazlash
+        align: 'center', // Belgilarni markazlash,
       }
     },
     yAxis: [
       {
         type: 'value',
-        min: vulnerabilities.length ? formatNumber(Math.min(...vulnerabilities) * 0.9) : 0,
-        max: vulnerabilities.length ? formatNumber(Math.max(...vulnerabilities) * 1.1) : 450, // Adjusted max
+        min: vulnerabilities.length
+          ? Math.floor(formatNumber(Math.min(...vulnerabilities) * 0.9))
+          : 0,
+        max: vulnerabilities.length ? Math.floor(formatNumber(Math.max(...vulnerabilities) * 1.1)) : 450, // Adjusted max
         position: 'left',
         axisLabel: {
           formatter: (value: number) => formatNumber(value) // Format y-axis labels
@@ -63,8 +65,8 @@ const ScanHistory: React.FC<PropsInterface> = ({ rangeFields }) => {
       },
       {
         type: 'value',
-        min: risk_scores.length ? formatNumber(Math.min(...risk_scores) * 0.9) : 0,
-        max: risk_scores.length ? formatNumber(Math.max(...risk_scores) * 1.1) : 65, // Adjusted max
+        min: 0,
+        max: 100, // Adjusted max
         position: 'right',
         axisLabel: {
           formatter: (value: number) => formatNumber(value) // Format y-axis labels

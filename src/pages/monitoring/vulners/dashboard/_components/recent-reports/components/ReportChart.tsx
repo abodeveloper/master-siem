@@ -1,44 +1,108 @@
+import { Skeleton } from 'antd';
 import CustomReactEchart from 'components/atoms/custom-react-echart/CustomReactEchart';
+import { get } from 'lodash';
+import { useTranslation } from 'react-i18next';
+import useScanHistory from '../../../hooks/useScanHistory';
 
-const ReportChart = () => {
+interface PropsInterface {
+  rangeFields: {
+    time_from: string | number;
+    time_till: string | number;
+  };
+}
+
+const ReportChart: React.FC<PropsInterface> = ({ rangeFields }) => {
+  const { t } = useTranslation();
+  const { data, isLoading } = useScanHistory(rangeFields);
+
+  const vulnerabilities = get(data, 'vulnerabilities', []);
+  const risk_scores = get(data, 'risk_scores', []);
+  const days = get(data, 'days', []);
+
+  // Format numbers to avoid floating-point precision issues
+  const formatNumber = (num: number) => Number(num.toFixed(2));
+
+  // Prepare chart options dynamically based on API data or default values
   const option = {
-    //title: { text: 'Stacked Line' },
-    tooltip: { trigger: 'axis' },
-    legend: { show: false }, // ❌ Legend'ni yashirish
-    grid: { left: 0, right: 20, top: 10, bottom: 30, containLabel: true },
-    toolbox: { show: false },
+    tooltip: {
+      trigger: 'axis'
+    },
+    legend: {
+      data: [
+        t('Detected Vulnerabilities', { ns: 'monitoring' }),
+        t('Risk Score', { ns: 'monitoring' })
+      ],
+      left: '0%'
+    },
+    grid: {
+      left: '1%', // Chap chetdan masofa (kichikroq qilish uchun)
+      right: '1%', // O'ng chetdan masofa (kichikroq qilish uchun)
+      top: '15%', // Yuqoridan masofa
+      bottom: '0%', // Pastdan masofa
+      containLabel: true // Belgilarni to'liq ko'rsatish uchun
+    },
     xAxis: {
       type: 'category',
+      data: days,
       boundaryGap: false,
-      data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+      axisLabel: {
+        margin: 20, // Belgilarning pastki chegaradan uzoqlashishi uchun masofa
+        align: 'center' // Belgilarni markazlash,
+      }
     },
-    yAxis: { type: 'value' },
+    yAxis: [
+      {
+        type: 'value',
+        min: vulnerabilities.length
+          ? Math.floor(formatNumber(Math.min(...vulnerabilities) * 0.9))
+          : 0,
+        max: vulnerabilities.length
+          ? Math.floor(formatNumber(Math.max(...vulnerabilities) * 1.1))
+          : 450, // Adjusted max
+        position: 'left',
+        axisLabel: {
+          formatter: (value: number) => formatNumber(value) // Format y-axis labels
+        },
+        boundaryGap: [0, 0]
+      },
+      {
+        type: 'value',
+        min: 0,
+        max: 100, // Adjusted max
+        position: 'right',
+        axisLabel: {
+          formatter: (value: number) => formatNumber(value) // Format y-axis labels
+        },
+        boundaryGap: [0, 0]
+      }
+    ],
     series: [
       {
-        name: 'Email',
+        name: t('Detected Vulnerabilities', { ns: 'monitoring' }),
         type: 'line',
-        stack: 'Total',
-        data: [120, 132, 101, 134, 490, 230, 210],
-        itemStyle: { color: '#924FE8' } // 🔴 Qizil
+        data: vulnerabilities,
+        yAxisIndex: 0,
+        color: '#1890ff'
       },
       {
-        name: 'Union Ads',
+        name: t('Risk Score', { ns: 'monitoring' }),
         type: 'line',
-        stack: 'Total',
-        data: [220, 182, 191, 234, 290, 330, 310],
-        itemStyle: { color: '#F48E2F' }
-      },
-      {
-        name: 'Video Ads',
-        type: 'line',
-        stack: 'Total',
-        data: [150, 232, 401, 154, 190, 330, 410],
-        itemStyle: { color: '#E6483D' }
+        data: risk_scores,
+        yAxisIndex: 1,
+        color: '#ff4d4f'
       }
     ]
   };
 
-  return <CustomReactEchart option={option} style={{ height: '400px' }} />;
+  return (
+    <div style={{ width: '100%' }}>
+      {isLoading ? (
+        <Skeleton.Input active size="small" block style={{ height: '400px' }} />
+      ) : (
+        <CustomReactEchart option={option} style={{ height: '400px' }} />
+      )}
+    </div>
+  );
 };
 
 export default ReportChart;

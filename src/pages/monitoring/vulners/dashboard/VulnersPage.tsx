@@ -116,12 +116,12 @@ const VulnersPage = () => {
             <Col span={24}>
               <HostMonitoring rangeFields={RANGE_DATE} />
             </Col>
-            <Col span={15}>
+            <Col span={24}>
               <ProtocolAnalysis rangeFields={RANGE_DATE} />
             </Col>
-            <Col span={9}>
+            {/* <Col span={9}>
               <ScanHistory rangeFields={RANGE_DATE} />
-            </Col>
+            </Col> */}
           </Row>
         </Col>
       </Row>
