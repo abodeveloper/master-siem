@@ -21,6 +21,7 @@ import ProtocolAnalysis from './_components/ProtocolAnalysis';
 import RecentReports from './_components/recent-reports/RecentReports';
 import RiskScore from './_components/risk-score/RiskScore';
 import VulnerabilityReport from './_components/VulneralibityReport';
+import ScanHistory from './_components/scan-history/ScanHistory';
 
 const PAGE_KEY = 'MONITORING_VULNERS_DASHBOARD';
 
@@ -106,17 +107,20 @@ const VulnersPage = () => {
             <Col span={24}>
               <RecentReports rangeFields={RANGE_DATE} />
             </Col>
-            <Col span={18}>
+            <Col span={15}>
               <VulnerabilityReport rangeFields={RANGE_DATE} />
             </Col>
-            <Col span={6}>
+            <Col span={9}>
               <RiskScore rangeFields={RANGE_DATE} />
             </Col>
-            <Col lg={24} xl={24}>
+            <Col span={24}>
               <HostMonitoring rangeFields={RANGE_DATE} />
             </Col>
-            <Col lg={24} xl={24}>
+            <Col span={15}>
               <ProtocolAnalysis rangeFields={RANGE_DATE} />
+            </Col>
+            <Col span={9}>
+              <ScanHistory rangeFields={RANGE_DATE} />
             </Col>
           </Row>
         </Col>
