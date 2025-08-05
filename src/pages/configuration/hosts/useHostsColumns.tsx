@@ -16,7 +16,7 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
     () => [
       {
         title: t('Name'),
-        dataIndex: 'host',
+        dataIndex: 'name',
         sorter: {
           multiple: 1
         },

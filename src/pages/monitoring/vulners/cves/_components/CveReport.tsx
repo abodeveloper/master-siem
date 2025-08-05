@@ -85,12 +85,11 @@ const CveReport: React.FC<PropsInterface> = ({ DATA_COLUMNS, defaultFilters }) =
       row[t('Host name')] = get(item, 'interface.host.name', '');
       row[t('Port')] = get(item, 'port', '');
       row[t('Solved')] = get(item, 'solved', false) ? t('Resolved') : t('Unresolved');
-      row[t('Created at')] = get(item, 'created_at', '').slice(0, 19) || '';
-      row[t('Updated at')] = get(item, 'updated_at', '').slice(0, 19) || '';
+      row[t('Created at')] = get(item, 'created_at', '').slice(0, 19).replace('T', ' ') || '';
+      row[t('Updated at')] = get(item, 'updated_at', '').slice(0, 19).replace('T', ' ') || '';
+
       return row;
     });
-
-    console.log('Transformed Worksheet Data:', worksheetData); // Debug: Log transformed data
 
     if (!worksheetData.length) {
       message.error(t('No data to export to Excel'));
@@ -113,7 +112,7 @@ const CveReport: React.FC<PropsInterface> = ({ DATA_COLUMNS, defaultFilters }) =
         { wch: 10 }, // Port
         { wch: 10 }, // Solved
         { wch: 20 }, // Created at
-        { wch: 20 }, // Updated at
+        { wch: 20 } // Updated at
       ];
 
       // Step 4: Style headers

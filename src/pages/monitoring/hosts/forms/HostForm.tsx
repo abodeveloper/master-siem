@@ -161,6 +161,8 @@ const HostForm: React.FC<Props> = ({ readOnly }) => {
     }
   ];
 
+  const name = watch('host');
+
   return (
     <>
       <Row gutter={[20, 20]}>
@@ -189,7 +191,7 @@ const HostForm: React.FC<Props> = ({ readOnly }) => {
                   name="name"
                   control={control}
                   render={({ field }) => (
-                    <CustomInput {...field} disabled={readOnly} placeholder={t('Visible name')} />
+                    <CustomInput {...field} disabled={readOnly} placeholder={name} />
                   )}
                 />
               </Form.Item>

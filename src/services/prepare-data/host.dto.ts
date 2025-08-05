@@ -9,6 +9,9 @@ export function prepareHostDto(item: HostFormInterface) {
     type: item.type
   }));
 
+  const host = get(item, 'host', '');
+  const name = get(item, 'name', '');
+
   const filterMacros =
     macros.filter(
       (macro: { macro: string; value: string }) => macro.macro !== '' || macro.value !== ''
@@ -24,8 +27,8 @@ export function prepareHostDto(item: HostFormInterface) {
     ...(!isEmpty(filterMacros) && {
       macros: filterMacros
     }),
-    host: get(item, 'host', ''),
-    name: get(item, 'name', ''),
+    host,
+    name: name ? name : host,
     groups: get(item, 'groups', []).map((item: string) => ({ groupid: item })),
     templates: get(item, 'templates', []).map((item: string) => ({ templateid: item })),
     description: get(item, 'description', ''),
@@ -70,7 +73,6 @@ export function prepareHostDto(item: HostFormInterface) {
 }
 
 export function prepareHostForEditDto(item: HostInterface) {
-
   return {
     //Host form
     host: get(item, 'host', ''),

@@ -41,11 +41,11 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
     () => [
       {
         title: t('Name'),
-        dataIndex: 'host',
+        dataIndex: 'name',
         sorter: {
           multiple: 1
         },
-        defaultSortOrder: `${findSortOrderIndex('host', defaultFilters)}` as
+        defaultSortOrder: `${findSortOrderIndex('name', defaultFilters)}` as
           | 'ascend'
           | 'descend'
           | undefined,
