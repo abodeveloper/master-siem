@@ -13,7 +13,7 @@ const FilterForm = () => {
   return (
     <Row gutter={[16, 16]}>
       <Col span={24}>
-        <Form.Item label={t('Image type', { ns: 'administration' })} required={false}>
+        <Form.Item label={t('Image type')} required={false}>
           <Controller
             name="imagetype"
             control={control}
@@ -21,8 +21,8 @@ const FilterForm = () => {
               <CustomSelect
                 {...field}
                 options={[
-                  { label: t('Icon', { ns: 'administration' }), value: '1' },
-                  { label: t('Backgorund image', { ns: 'administration' }), value: '2' }
+                  { label: t('Icon'), value: '1' },
+                  { label: t('Backgorund image'), value: '2' }
                 ]}
               />
             )}

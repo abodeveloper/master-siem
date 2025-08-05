@@ -63,13 +63,13 @@ const MainForm: React.FC<MainFormInterface<TemplateFormInterface>> = ({
       <FormProvider {...methods}>
         <Flex vertical gap={'32px'}>
           <CustomTabs>
-            <Tabs.TabPane tab={t('Template', { ns: 'configuration' })} key="1">
+            <Tabs.TabPane tab={t('Template')} key="1">
               <TemplateForm readOnly={readOnly} />
             </Tabs.TabPane>
             <Tabs.TabPane
               tab={
                 <>
-                  {t('Tags', { ns: 'configuration' })}
+                  {t('Tags')}
                   {!isEmpty(get(defaultValues, 'tags', [])) &&
                     ` ${size(get(defaultValues, 'tags', []))}`}
                 </>
@@ -80,7 +80,7 @@ const MainForm: React.FC<MainFormInterface<TemplateFormInterface>> = ({
             <Tabs.TabPane
               tab={
                 <>
-                  {t('Macros', { ns: 'configuration' })}
+                  {t('Macros')}
                   {!isEmpty(get(defaultValues, 'macros', [])) &&
                     ` ${size(get(defaultValues, 'macros', []))}`}
                 </>
@@ -89,7 +89,7 @@ const MainForm: React.FC<MainFormInterface<TemplateFormInterface>> = ({
               <MacrosForm readOnly={readOnly} />
             </Tabs.TabPane>
 
-            {/* <Tabs.TabPane tab={t('Value mapping', { ns: 'monitoring' })} key="7">
+            {/* <Tabs.TabPane tab={t('Value mapping' )} key="7">
               Value mapping
             </Tabs.TabPane> */}
           </CustomTabs>

@@ -91,7 +91,7 @@ const MacrosPage = () => {
     <StyledPage>
       <Row gutter={[24, 24]}>
         <Col span={24}>
-          <CustomTitle>{t('Macros', { ns: 'administration' })}</CustomTitle>
+          <CustomTitle>{t('Macros')}</CustomTitle>
         </Col>
         <Col span={24}>
           <FormWrapper

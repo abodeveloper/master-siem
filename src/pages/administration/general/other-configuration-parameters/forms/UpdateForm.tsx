@@ -110,7 +110,7 @@ const UpdateForm: React.FC<MainFormInterface<SettingsFormInterface>> = ({
                 <Row gutter={[20, 20]}>
                   <Col span={6}>
                     <Form.Item
-                      label={t('Frontend URL', { ns: 'administration' })}
+                      label={t('Frontend URL')}
                       {...getValidationStatus(errors, 'url')}
                       required={false}>
                       <Controller
@@ -122,7 +122,7 @@ const UpdateForm: React.FC<MainFormInterface<SettingsFormInterface>> = ({
                   </Col>
                   <Col span={6}>
                     <Form.Item
-                      label={t('Group for discovered hosts', { ns: 'administration' })}
+                      label={t('Group for discovered hosts')}
                       {...getValidationStatus(errors, 'discovery_groupid')}
                       required={true}>
                       <Controller
@@ -138,7 +138,7 @@ const UpdateForm: React.FC<MainFormInterface<SettingsFormInterface>> = ({
                 <Row gutter={[20, 20]}>
                   <Col span={6}>
                     <Form.Item
-                      label={t('User group for database down message', { ns: 'administration' })}
+                      label={t('User group for database down message')}
                       {...getValidationStatus(errors, 'alert_usrgrpid')}
                       required={false}>
                       <Controller
@@ -152,7 +152,7 @@ const UpdateForm: React.FC<MainFormInterface<SettingsFormInterface>> = ({
                   </Col>
                   <Col span={6}>
                     <Form.Item
-                      label={t('Log unmatched SNMP traps', { ns: 'administration' })}
+                      label={t('Log unmatched SNMP traps')}
                       {...getValidationStatus(errors, 'snmptrap_logging')}
                       required={false}>
                       <Controller
@@ -171,7 +171,7 @@ const UpdateForm: React.FC<MainFormInterface<SettingsFormInterface>> = ({
                 <Row gutter={[20, 20]}>
                   <Col span={6}>
                     <Form.Item
-                      label={t('Login attempts', { ns: 'administration' })}
+                      label={t('Login attempts')}
                       {...getValidationStatus(errors, 'login_attempts')}
                       required={true}>
                       <Controller
@@ -183,7 +183,7 @@ const UpdateForm: React.FC<MainFormInterface<SettingsFormInterface>> = ({
                   </Col>
                   <Col span={6}>
                     <Form.Item
-                      label={t('Login blocking interval', { ns: 'administration' })}
+                      label={t('Login blocking interval')}
                       {...getValidationStatus(errors, 'login_block')}
                       required={true}>
                       <Controller
@@ -202,7 +202,7 @@ const UpdateForm: React.FC<MainFormInterface<SettingsFormInterface>> = ({
                 <Row gutter={[20, 20]}>
                   <Col span={6}>
                     <Form.Item
-                      label={t('Validate URI schemes', { ns: 'administration' })}
+                      label={t('Validate URI schemes')}
                       {...getValidationStatus(errors, 'validate_uri_schemes')}
                       required={false}>
                       <Controller
@@ -214,7 +214,7 @@ const UpdateForm: React.FC<MainFormInterface<SettingsFormInterface>> = ({
                   </Col>
                   <Col span={6}>
                     <Form.Item
-                      label={t('Valid URI schemes', { ns: 'administration' })}
+                      label={t('Valid URI schemes')}
                       {...getValidationStatus(errors, 'uri_valid_schemes')}
                       required={false}>
                       <Controller
@@ -233,7 +233,7 @@ const UpdateForm: React.FC<MainFormInterface<SettingsFormInterface>> = ({
                 <Row gutter={[20, 20]}>
                   <Col span={6}>
                     <Form.Item
-                      label={t('Use iframe sandboxing', { ns: 'administration' })}
+                      label={t('Use iframe sandboxing')}
                       {...getValidationStatus(errors, 'iframe_sandboxing_enabled')}
                       required={false}>
                       <Controller
@@ -245,7 +245,7 @@ const UpdateForm: React.FC<MainFormInterface<SettingsFormInterface>> = ({
                   </Col>
                   <Col span={6}>
                     <Form.Item
-                      label={t('Iframe sandboxing exceptions', { ns: 'administration' })}
+                      label={t('Iframe sandboxing exceptions')}
                       {...getValidationStatus(errors, 'iframe_sandboxing_exceptions')}
                       required={false}>
                       <Controller
@@ -264,7 +264,7 @@ const UpdateForm: React.FC<MainFormInterface<SettingsFormInterface>> = ({
                 <Row gutter={[20, 20]}>
                   <Col span={6}>
                     <Form.Item
-                      label={t('X-Frame-Options HTTP header', { ns: 'administration' })}
+                      label={t('X-Frame-Options HTTP header')}
                       {...getValidationStatus(errors, 'x_frame_options')}
                       required={true}>
                       <Controller
@@ -283,7 +283,7 @@ const UpdateForm: React.FC<MainFormInterface<SettingsFormInterface>> = ({
                 <Row gutter={[20, 20]}>
                   <Col span={6}>
                     <Form.Item
-                      label={t('Network timeout', { ns: 'administration' })}
+                      label={t('Network timeout')}
                       {...getValidationStatus(errors, 'socket_timeout')}
                       required={true}>
                       <Controller
@@ -295,7 +295,7 @@ const UpdateForm: React.FC<MainFormInterface<SettingsFormInterface>> = ({
                   </Col>
                   <Col span={6}>
                     <Form.Item
-                      label={t('Connection timeout', { ns: 'administration' })}
+                      label={t('Connection timeout')}
                       {...getValidationStatus(errors, 'connect_timeout')}
                       required={true}>
                       <Controller
@@ -309,7 +309,7 @@ const UpdateForm: React.FC<MainFormInterface<SettingsFormInterface>> = ({
                 <Row gutter={[20, 20]}>
                   <Col span={6}>
                     <Form.Item
-                      label={t('Network timeout for media type test', { ns: 'administration' })}
+                      label={t('Network timeout for media type test')}
                       {...getValidationStatus(errors, 'media_type_test_timeout')}
                       required={true}>
                       <Controller
@@ -321,7 +321,7 @@ const UpdateForm: React.FC<MainFormInterface<SettingsFormInterface>> = ({
                   </Col>
                   <Col span={6}>
                     <Form.Item
-                      label={t('Network timeout for script execution', { ns: 'administration' })}
+                      label={t('Network timeout for script execution')}
                       {...getValidationStatus(errors, 'script_timeout')}
                       required={true}>
                       <Controller
@@ -335,7 +335,7 @@ const UpdateForm: React.FC<MainFormInterface<SettingsFormInterface>> = ({
                 <Row gutter={[20, 20]}>
                   <Col span={6}>
                     <Form.Item
-                      label={t('Network timeout for item test', { ns: 'administration' })}
+                      label={t('Network timeout for item test')}
                       {...getValidationStatus(errors, 'item_test_timeout')}
                       required={true}>
                       <Controller

@@ -24,15 +24,15 @@ const RecentReports: React.FC<PropsInterface> = ({ rangeFields }) => {
 
   return (
     <CardWrapper
-      title={t('Overview', { ns: 'monitoring' })}
-      description={t('Overview of recent reports', { ns: 'monitoring' })}
+      title={t('Overview')}
+      description={t('Overview of recent reports')}
       loading={false}>
       <Flex vertical gap={20}>
         <Row gutter={[16, 16]}>
           <Col span={8}>
             <CountCard
               dotColor={'#924FE8'}
-              title={t('Total hosts', { ns: 'monitoring' })}
+              title={t('Total hosts')}
               count={get(data, 'total_hosts', 0)}
               scan_count={get(data, 'host_from_last_scan', 0)}
               icon={<RiServerLine />}
@@ -45,7 +45,7 @@ const RecentReports: React.FC<PropsInterface> = ({ rangeFields }) => {
           <Col span={8}>
             <CountCard
               dotColor={'#F48E2F'}
-              title={t('Open Ports', { ns: 'monitoring' })}
+              title={t('Open Ports')}
               count={get(data, 'open_port', 0)}
               scan_count={get(data, 'open_port_from_last_scan', 0)}
               icon={<RiFlowChart />}
@@ -58,7 +58,7 @@ const RecentReports: React.FC<PropsInterface> = ({ rangeFields }) => {
           <Col span={8}>
             <CountCard
               dotColor={'#E6483D'}
-              title={t('Vulnerabilities', { ns: 'monitoring' })}
+              title={t('Vulnerabilities')}
               count={get(data, 'vulnerabilities', 0)}
               scan_count={get(data, 'vulnerabilities_from_last_scan', 0)}
               icon={<RiAlertLine />}

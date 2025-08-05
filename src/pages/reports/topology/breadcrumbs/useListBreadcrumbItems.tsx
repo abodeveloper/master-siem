@@ -1,4 +1,4 @@
-import { RiAdminFill, RiDashboard3Fill } from '@remixicon/react';
+import { RiFileChartFill } from '@remixicon/react';
 import { useTranslation } from 'react-i18next';
 
 export const useListBreadcrumbItems = () => {
@@ -8,13 +8,13 @@ export const useListBreadcrumbItems = () => {
     {
       title: (
         <>
-          <RiAdminFill />
-          <span>{t('Administration', { ns: 'common' })}</span>
+          <RiFileChartFill />
+          <span>{t('Reports', { ns: 'common' })}</span>
         </>
       )
     },
     {
-      title: <>{t('Topology', { ns: 'common' })}</>
+      title: <>{t('Risk Heat Map', { ns: 'common' })}</>
     }
   ];
 };

@@ -133,25 +133,21 @@ const MainForm: React.FC<MainFormInterface<MaintenanceFormInterface>> = ({
               <Row gutter={[20, 20]}>
                 <Col span={6}>
                   <Form.Item
-                    label={t('Name', { ns: 'configuration' })}
+                    label={t('Name')}
                     {...getValidationStatus(errors, 'name')}
                     required={true}>
                     <Controller
                       name="name"
                       control={control}
                       render={({ field }) => (
-                        <CustomInput
-                          {...field}
-                          disabled={readOnly}
-                          placeholder={t('Name', { ns: 'configuration' })}
-                        />
+                        <CustomInput {...field} disabled={readOnly} placeholder={t('Name')} />
                       )}
                     />
                   </Form.Item>
                 </Col>
                 <Col span={6}>
                   <Form.Item
-                    label={t('Maintenance type', { ns: 'monitoring' })}
+                    label={t('Maintenance type')}
                     {...getValidationStatus(errors, 'maintenance_type')}
                     required={false}>
                     <Controller
@@ -182,7 +178,7 @@ const MainForm: React.FC<MainFormInterface<MaintenanceFormInterface>> = ({
               <Row gutter={[20, 20]}>
                 <Col span={6}>
                   <Form.Item
-                    label={t('Active since', { ns: 'configuration' })}
+                    label={t('Active since')}
                     {...getValidationStatus(errors, 'active_since')}
                     required={true}>
                     <Controller
@@ -194,7 +190,7 @@ const MainForm: React.FC<MainFormInterface<MaintenanceFormInterface>> = ({
                 </Col>
                 <Col span={6}>
                   <Form.Item
-                    label={t('Active till', { ns: 'configuration' })}
+                    label={t('Active till')}
                     {...getValidationStatus(errors, 'active_till')}
                     required={true}>
                     <Controller
@@ -210,7 +206,7 @@ const MainForm: React.FC<MainFormInterface<MaintenanceFormInterface>> = ({
             <Col span={24}>
               <Row gutter={[20, 20]}>
                 <Col span={12}>
-                  <Form.Item label={t('Periods', { ns: 'reports' })} required={true}>
+                  <Form.Item label={t('Periods')} required={true}>
                     <Flex vertical gap={'large'}>
                       <TimePeriods
                         setValue={setValue}
@@ -226,7 +222,7 @@ const MainForm: React.FC<MainFormInterface<MaintenanceFormInterface>> = ({
               <Row gutter={[20, 20]}>
                 <Col span={6}>
                   <Form.Item
-                    label={t('Host groups', { ns: 'monitoring' })}
+                    label={t('Host groups')}
                     {...getValidationStatus(errors, 'groups')}
                     required={false}>
                     <Controller
@@ -240,7 +236,7 @@ const MainForm: React.FC<MainFormInterface<MaintenanceFormInterface>> = ({
                 </Col>
                 <Col span={6}>
                   <Form.Item
-                    label={t('Hosts', { ns: 'monitoring' })}
+                    label={t('Hosts')}
                     {...getValidationStatus(errors, 'hosts')}
                     required={false}>
                     <Controller
@@ -260,7 +256,7 @@ const MainForm: React.FC<MainFormInterface<MaintenanceFormInterface>> = ({
               <Row gutter={[0, 0]}>
                 <Col span={12}>
                   <Form.Item
-                    label={t('Tags', { ns: 'monitoring' })}
+                    label={t('Tags')}
                     {...getValidationStatus(errors, 'tags_evaltype')}
                     required={false}>
                     <Row gutter={[10, 20]}>
@@ -295,7 +291,7 @@ const MainForm: React.FC<MainFormInterface<MaintenanceFormInterface>> = ({
                                   render={({ field }) => (
                                     <CustomInput
                                       {...field}
-                                      placeholder={t('Tag', { ns: 'monitoring' })}
+                                      placeholder={t('Tag')}
                                       disabled={readOnly || watch('maintenance_type') == '1'}
                                     />
                                   )}
@@ -329,7 +325,7 @@ const MainForm: React.FC<MainFormInterface<MaintenanceFormInterface>> = ({
                                   render={({ field }) => (
                                     <CustomInput
                                       {...field}
-                                      placeholder={t('value', { ns: 'monitoring' })}
+                                      placeholder={t('value')}
                                       disabled={readOnly || watch('maintenance_type') == '1'}
                                     />
                                   )}
@@ -369,7 +365,7 @@ const MainForm: React.FC<MainFormInterface<MaintenanceFormInterface>> = ({
               <Row gutter={[20, 20]}>
                 <Col span={12}>
                   <Form.Item
-                    label={t('Description', { ns: 'monitoring' })}
+                    label={t('Description')}
                     {...getValidationStatus(errors, 'description')}
                     required={false}>
                     <Controller

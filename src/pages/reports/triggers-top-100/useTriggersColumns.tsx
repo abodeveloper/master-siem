@@ -12,26 +12,26 @@ export const useTriggersColumns = ({ defaultFilters }: Record<string, any>): Col
   return useMemo(
     () => [
       {
-        title: t('Host', { ns: 'reports' }),
+        title: t('Host'),
         dataIndex: 'hosts',
         render: (hosts) => {
           return <>{get(hosts[0], 'name', '')}</>;
         }
       },
       {
-        title: t('Trigger', { ns: 'reports' }),
+        title: t('Trigger'),
         dataIndex: 'description',
         render: (description) => {
           return <>{description.replaceAll(/Zabbix|ZABBIX|zabbix/g, 'SIEM')}</>;
         }
       },
       {
-        title: t('Severity', { ns: 'reports' }),
+        title: t('Severity'),
         dataIndex: 'priority',
         render: (severity) => <SeverityTag severity={severity} />
       },
       {
-        title: t('Number of status changes', { ns: 'reports' }),
+        title: t('Number of status changes'),
         dataIndex: 'cnt_event'
       }
     ],

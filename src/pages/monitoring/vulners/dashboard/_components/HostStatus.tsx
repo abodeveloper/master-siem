@@ -16,11 +16,11 @@ const HostStatus: React.FC<PropsInterface> = ({ data, isLoading = false }) => {
   const prepareData = useMemo(
     () => [
       {
-        name: t('Down', { ns: 'monitoring' }),
+        name: t('Down'),
         value: get(data, 'down', 0)
       },
       {
-        name: t('High', { ns: 'monitoring' }),
+        name: t('High'),
         value: get(data, 'up', 0)
       }
     ],
@@ -36,7 +36,7 @@ const HostStatus: React.FC<PropsInterface> = ({ data, isLoading = false }) => {
 
   return (
     <CardWrapper
-      title={t('Host status', { ns: 'monitoring' })}
+      title={t('Host status')}
       icon={<RiPieChartLine className="icon" />}
       loading={isLoading}>
       <PieChart data={chartData} type="doughnut" sizeType="full" />

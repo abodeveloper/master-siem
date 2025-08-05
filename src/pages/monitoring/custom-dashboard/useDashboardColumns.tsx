@@ -13,7 +13,7 @@ export const useDashboardColumns = ({ defaultFilters }: Record<string, any>): Co
   return useMemo(
     () => [
       {
-        title: t('Name', { ns: 'monitoring' }),
+        title: t('Name'),
         dataIndex: 'name',
         sorter: {
           multiple: 1
@@ -36,7 +36,7 @@ export const useDashboardColumns = ({ defaultFilters }: Record<string, any>): Co
         }
       },
       {
-        title: t('View', { ns: 'monitoring' }),
+        title: t('View'),
         dataIndex: 'dashboardid',
         render: (dashboardid) => {
           return (
@@ -45,7 +45,7 @@ export const useDashboardColumns = ({ defaultFilters }: Record<string, any>): Co
                 to={{
                   pathname: `/monitoring/custom-dashboard/view/${dashboardid}`
                 }}>
-                {t('View dashboard', { ns: 'monitoring' })}
+                {t('View dashboard')}
               </Link>
             </>
           );

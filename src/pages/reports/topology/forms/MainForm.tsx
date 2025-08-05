@@ -23,7 +23,7 @@ const MainForm: React.FC<MainFormInterface<TopologyFormInterface>> = ({
   const validationSchema = yup.object().shape({
     ip: yup.string().required('Field is required !'),
     host_ip: yup.string().required('Field is required !'),
-    ip_range: yup.string().required('Field is required !'),
+    ip_range: yup.string().required('Field is required !')
   });
 
   const resolver = yupResolver(validationSchema);
@@ -71,10 +71,7 @@ const MainForm: React.FC<MainFormInterface<TopologyFormInterface>> = ({
           <Flex vertical gap={'20px'}>
             <Row gutter={[20, 20]}>
               <Col span={6}>
-                <Form.Item
-                  label={t('IP', { ns: 'configuration' })}
-                  {...getValidationStatus(errors, 'ip')}
-                  required={true}>
+                <Form.Item label={t('IP')} {...getValidationStatus(errors, 'ip')} required={true}>
                   <Controller
                     name="ip"
                     control={control}
@@ -84,7 +81,7 @@ const MainForm: React.FC<MainFormInterface<TopologyFormInterface>> = ({
               </Col>
               <Col span={6}>
                 <Form.Item
-                  label={t('Host IP', { ns: 'configuration' })}
+                  label={t('Host IP')}
                   {...getValidationStatus(errors, 'host_ip')}
                   required={true}>
                   <Controller
@@ -98,7 +95,7 @@ const MainForm: React.FC<MainFormInterface<TopologyFormInterface>> = ({
             <Row gutter={[20, 20]}>
               <Col span={6}>
                 <Form.Item
-                  label={t('IP range', { ns: 'configuration' })}
+                  label={t('IP range')}
                   {...getValidationStatus(errors, 'ip_range')}
                   required={true}>
                   <Controller

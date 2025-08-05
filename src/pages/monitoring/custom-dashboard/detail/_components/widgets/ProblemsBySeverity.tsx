@@ -36,7 +36,7 @@ const ProblemsBySeverity: React.FC<PropsInterface> = ({ widgetData }) => {
   const DATA_COLUMNS = useMemo(
     () => [
       {
-        title: t('Host groups', { ns: 'monitoring' }),
+        title: t('Host groups'),
         dataIndex: 'name',
         width: '10%',
         render: (value: string, row: object) => (
@@ -50,7 +50,7 @@ const ProblemsBySeverity: React.FC<PropsInterface> = ({ widgetData }) => {
         )
       },
       {
-        title: t('Disaster', { ns: 'monitoring' }),
+        title: t('Disaster'),
         dataIndex: ['stats', '5'],
         render: (value: object, item: object) => (
           <SeverityTag severity={'5'} data={value} item={item} />
@@ -58,7 +58,7 @@ const ProblemsBySeverity: React.FC<PropsInterface> = ({ widgetData }) => {
         hidden: !severities.includes('5') && !isEmpty(severities)
       },
       {
-        title: t('High', { ns: 'monitoring' }),
+        title: t('High'),
         dataIndex: ['stats', '4'],
         render: (value: object, item: object) => (
           <SeverityTag severity={'4'} data={value} item={item} />
@@ -66,7 +66,7 @@ const ProblemsBySeverity: React.FC<PropsInterface> = ({ widgetData }) => {
         hidden: !severities.includes('4') && !isEmpty(severities)
       },
       {
-        title: t('Average', { ns: 'monitoring' }),
+        title: t('Average'),
         dataIndex: ['stats', '3'],
         render: (value: object, item: object) => (
           <SeverityTag severity={'3'} data={value} item={item} />
@@ -74,7 +74,7 @@ const ProblemsBySeverity: React.FC<PropsInterface> = ({ widgetData }) => {
         hidden: !severities.includes('3') && !isEmpty(severities)
       },
       {
-        title: t('Warning', { ns: 'monitoring' }),
+        title: t('Warning'),
         dataIndex: ['stats', '2'],
         render: (value: object, item: object) => (
           <SeverityTag severity={'2'} data={value} item={item} />
@@ -82,7 +82,7 @@ const ProblemsBySeverity: React.FC<PropsInterface> = ({ widgetData }) => {
         hidden: !severities.includes('2') && !isEmpty(severities)
       },
       {
-        title: t('Information', { ns: 'monitoring' }),
+        title: t('Information'),
         dataIndex: ['stats', '1'],
         render: (value: object, item: object) => (
           <SeverityTag severity={'1'} data={value} item={item} />
@@ -90,7 +90,7 @@ const ProblemsBySeverity: React.FC<PropsInterface> = ({ widgetData }) => {
         hidden: !severities.includes('1') && !isEmpty(severities)
       },
       {
-        title: t('Not classified', { ns: 'monitoring' }),
+        title: t('Not classified'),
         dataIndex: ['stats', '0'],
         render: (value: object, item: object) => (
           <SeverityTag severity={'0'} data={value} item={item} />
@@ -160,19 +160,19 @@ const SeverityTag = ({
   const PROBLEM_COLUMNS = useMemo(
     () => [
       {
-        title: t('Time', { ns: 'monitoring' }),
+        title: t('Time'),
         dataIndex: 'clock',
         key: 'clock',
         width: '10%',
         render: (clock: string) => <>{formatDateTime(clock)}</>
       },
       {
-        title: t('Host', { ns: 'monitoring' }),
+        title: t('Host'),
         dataIndex: 'host',
         render: (host: object) => {
           const items: MenuProps['items'] = [
             {
-              label: <NavLink to={''}>{t('Inventory', { ns: 'monitoring' })}</NavLink>,
+              label: <NavLink to={''}>{t('Inventory')}</NavLink>,
               key: '1-1'
             },
             {
@@ -183,7 +183,7 @@ const SeverityTag = ({
                       pathname: '/monitoring/latest-data',
                       search: `?hostids=${JSON.stringify([get(host, 'hostid')])}`
                     }}>
-                    {t('Latest data', { ns: 'monitoring' })}
+                    {t('Latest data')}
                   </NavLink>
                 </>
               ),
@@ -197,28 +197,28 @@ const SeverityTag = ({
                       pathname: '/monitoring/problems',
                       search: `?hostids=${JSON.stringify([get(host, 'hostid')])}`
                     }}>
-                    {t('Problems', { ns: 'monitoring' })}
+                    {t('Problems')}
                   </NavLink>
                 </>
               ),
               key: '1-3'
             },
             {
-              label: <NavLink to={''}>{t('Graphs', { ns: 'monitoring' })}</NavLink>,
+              label: <NavLink to={''}>{t('Graphs')}</NavLink>,
               key: '1-4'
             },
             {
-              label: <NavLink to={''}>{t('Dashboards', { ns: 'monitoring' })}</NavLink>,
+              label: <NavLink to={''}>{t('Dashboards')}</NavLink>,
               key: '1-5'
             },
             {
-              label: <NavLink to={''}>{t('Web', { ns: 'monitoring' })}</NavLink>,
+              label: <NavLink to={''}>{t('Web')}</NavLink>,
               key: '1-6'
             },
             {
               label: (
                 <NavLink to={`/monitoring/hosts/update/${get(host, 'hostid')}`}>
-                  {t('Configuration', { ns: 'monitoring' })}
+                  {t('Configuration')}
                 </NavLink>
               ),
               key: '1-7'
@@ -232,13 +232,13 @@ const SeverityTag = ({
         }
       },
       {
-        title: t('Problem', { ns: 'monitoring' }),
+        title: t('Problem'),
         dataIndex: 'name',
         key: 'name',
         render: (name: string) => <>{name}</>
       },
       {
-        title: t('Duration', { ns: 'monitoring' }),
+        title: t('Duration'),
         dataIndex: 'clock',
         render: (value: number) => <>{durationCounter(Number(value))}</>
       }
@@ -282,19 +282,19 @@ const SeverityCard = ({ severity, data }: { severity: string; data: any }) => {
   const PROBLEM_COLUMNS = useMemo(
     () => [
       {
-        title: t('Time', { ns: 'monitoring' }),
+        title: t('Time'),
         dataIndex: 'clock',
         key: 'clock',
         width: '10%',
         render: (clock: string) => <>{formatDateTime(clock)}</>
       },
       {
-        title: t('Host', { ns: 'monitoring' }),
+        title: t('Host'),
         dataIndex: 'host',
         render: (host: object) => {
           const items: MenuProps['items'] = [
             {
-              label: <NavLink to={''}>{t('Inventory', { ns: 'monitoring' })}</NavLink>,
+              label: <NavLink to={''}>{t('Inventory')}</NavLink>,
               key: '1-1'
             },
             {
@@ -305,7 +305,7 @@ const SeverityCard = ({ severity, data }: { severity: string; data: any }) => {
                       pathname: '/monitoring/latest-data',
                       search: `?hostids=${JSON.stringify([get(host, 'hostid')])}`
                     }}>
-                    {t('Latest data', { ns: 'monitoring' })}
+                    {t('Latest data')}
                   </NavLink>
                 </>
               ),
@@ -319,28 +319,28 @@ const SeverityCard = ({ severity, data }: { severity: string; data: any }) => {
                       pathname: '/monitoring/problems',
                       search: `?hostids=${JSON.stringify([get(host, 'hostid')])}`
                     }}>
-                    {t('Problems', { ns: 'monitoring' })}
+                    {t('Problems')}
                   </NavLink>
                 </>
               ),
               key: '1-3'
             },
             {
-              label: <NavLink to={''}>{t('Graphs', { ns: 'monitoring' })}</NavLink>,
+              label: <NavLink to={''}>{t('Graphs')}</NavLink>,
               key: '1-4'
             },
             {
-              label: <NavLink to={''}>{t('Dashboards', { ns: 'monitoring' })}</NavLink>,
+              label: <NavLink to={''}>{t('Dashboards')}</NavLink>,
               key: '1-5'
             },
             {
-              label: <NavLink to={''}>{t('Web', { ns: 'monitoring' })}</NavLink>,
+              label: <NavLink to={''}>{t('Web')}</NavLink>,
               key: '1-6'
             },
             {
               label: (
                 <NavLink to={`/monitoring/hosts/update/${get(host, 'hostid')}`}>
-                  {t('Configuration', { ns: 'monitoring' })}
+                  {t('Configuration')}
                 </NavLink>
               ),
               key: '1-7'
@@ -354,13 +354,13 @@ const SeverityCard = ({ severity, data }: { severity: string; data: any }) => {
         }
       },
       {
-        title: t('Problem', { ns: 'monitoring' }),
+        title: t('Problem'),
         dataIndex: 'name',
         key: 'name',
         render: (name: string) => <>{name}</>
       },
       {
-        title: t('Duration', { ns: 'monitoring' }),
+        title: t('Duration'),
         dataIndex: 'clock',
         render: (value: number) => <>{durationCounter(Number(value))}</>
       }

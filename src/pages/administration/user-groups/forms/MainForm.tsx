@@ -64,11 +64,11 @@ const MainForm: React.FC<MainFormInterface<UserGroupFormInterface>> = ({
       <FormProvider {...methods}>
         <Flex vertical gap={'32px'}>
           <CustomTabs>
-            <Tabs.TabPane tab={t('User group', { ns: 'administration' })} key="1">
+            <Tabs.TabPane tab={t('User group')} key="1">
               <UserGroupForm readOnly={readOnly} />
             </Tabs.TabPane>
 
-            {/* <Tabs.TabPane tab={t('Permissions', { ns: 'administration' })} key="3">
+            {/* <Tabs.TabPane tab={t('Permissions')} key="3">
               <PermissionsForm readOnly={readOnly} />
             </Tabs.TabPane> */}
           </CustomTabs>

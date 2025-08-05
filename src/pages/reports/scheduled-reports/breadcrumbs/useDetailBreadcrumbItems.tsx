@@ -19,15 +19,13 @@ export const useDetailBreadcrumbItems = ({ data, loading = false }: PropsInterfa
         title: (
           <>
             <RiFileChartFill />
-            <span>{renderItemWithLoading(t('Reports', { ns: 'reports' }), loading)}</span>
+            <span>{renderItemWithLoading(t('Reports'), loading)}</span>
           </>
         )
       },
       {
         title: renderItemWithLoading(
-          <NavLink to={'/reports/scheduled-reports'}>
-            {t('Scheduled reports', { ns: 'reports' })}
-          </NavLink>,
+          <NavLink to={'/reports/scheduled-reports'}>{t('Scheduled reports')}</NavLink>,
           loading
         )
       },

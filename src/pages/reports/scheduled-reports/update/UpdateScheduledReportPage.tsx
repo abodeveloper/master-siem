@@ -116,9 +116,7 @@ const UpdateScheduledReportPage = () => {
       <Row gutter={[24, 24]}>
         <Col span={24}>
           <CustomTitle>
-            {!isClone
-              ? t('Update scheduled report', { ns: 'reports' })
-              : t('New scheduled report', { ns: 'reports' })}
+            {!isClone ? t('Update scheduled report') : t('New scheduled report')}
           </CustomTitle>
         </Col>
         <Col span={24}>

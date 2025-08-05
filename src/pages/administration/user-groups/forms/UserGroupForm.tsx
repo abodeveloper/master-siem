@@ -32,19 +32,19 @@ const UserGroupForm: React.FC<Props> = ({ readOnly }) => {
 
   const FRONTEND_ACCESS_OPTIONS = [
     {
-      label: t('System default', { ns: 'administration' }),
+      label: t('System default'),
       value: '0'
     },
     {
-      label: t('Internal', { ns: 'administration' }),
+      label: t('Internal'),
       value: '1'
     },
     {
-      label: t('LDAP', { ns: 'administration' }),
+      label: t('LDAP'),
       value: '2'
     },
     {
-      label: t('Disabled', { ns: 'administration' }),
+      label: t('Disabled'),
       value: '3'
     }
   ];
@@ -56,7 +56,7 @@ const UserGroupForm: React.FC<Props> = ({ readOnly }) => {
           <Row gutter={[20, 20]}>
             <Col span={6}>
               <Form.Item
-                label={t('Group name', { ns: 'administration' })}
+                label={t('Group name')}
                 {...getValidationStatus(errors, 'name')}
                 required={true}>
                 <Controller
@@ -68,7 +68,7 @@ const UserGroupForm: React.FC<Props> = ({ readOnly }) => {
             </Col>
             <Col span={6}>
               <Form.Item
-                label={t('Users', { ns: 'administration' })}
+                label={t('Users')}
                 {...getValidationStatus(errors, 'users')}
                 required={false}>
                 <Controller
@@ -86,7 +86,7 @@ const UserGroupForm: React.FC<Props> = ({ readOnly }) => {
           <Row gutter={[20, 20]}>
             <Col span={6}>
               <Form.Item
-                label={t('Frontend access', { ns: 'administration' })}
+                label={t('Frontend access')}
                 {...getValidationStatus(errors, 'gui_access')}
                 required={false}>
                 <Controller
@@ -100,7 +100,7 @@ const UserGroupForm: React.FC<Props> = ({ readOnly }) => {
             </Col>
             <Col span={6}>
               <Form.Item
-                label={t('Enabled', { ns: 'administration' })}
+                label={t('Enabled')}
                 {...getValidationStatus(errors, 'users_status')}
                 required={false}>
                 <Controller
@@ -116,7 +116,7 @@ const UserGroupForm: React.FC<Props> = ({ readOnly }) => {
           <Row gutter={[20, 20]}>
             <Col span={6}>
               <Form.Item
-                label={t('Debug mode', { ns: 'administration' })}
+                label={t('Debug mode')}
                 {...getValidationStatus(errors, 'debug_mode')}
                 required={false}>
                 <Controller

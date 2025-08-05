@@ -26,26 +26,26 @@ const ActionLog: React.FC<PropsInterface> = ({ widgetData }) => {
   const DATA_COLUMNS = useMemo(
     () => [
       {
-        title: t('Time', { ns: 'monitoring' }),
+        title: t('Time'),
         dataIndex: 'clock',
         render: (clock: string) => <>{formatDateTime(clock)}</>
       },
       {
-        title: t('Type', { ns: 'monitoring' }),
+        title: t('Type'),
         dataIndex: 'mediatype'
       },
       {
-        title: t('Action', { ns: 'monitoring' }),
+        title: t('Action'),
         dataIndex: ['alert', 'name'],
         render: (value: string) => <>{value}</>
       },
       {
-        title: t('Recipient', { ns: 'monitoring' }),
+        title: t('Recipient'),
         dataIndex: ['user'],
         render: (user: object) => <>{get(user, 'username')}</>
       },
       {
-        title: t('Message', { ns: 'reports' }),
+        title: t('Message'),
         dataIndex: 'message',
         render: (message: string, row: object) => {
           const problemString = message;
@@ -67,31 +67,25 @@ const ActionLog: React.FC<PropsInterface> = ({ widgetData }) => {
         }
       },
       {
-        title: t('Status', { ns: 'monitoring' }),
+        title: t('Status'),
         dataIndex: 'status',
         render: (status: string) => {
           switch (status) {
             case '0':
-              return <Tag color="success">{t('Message not sent', { ns: 'monitoring' })}</Tag>;
+              return <Tag color="success">{t('Message not sent')}</Tag>;
             case '1':
-              return <Tag color="success">{t('Message sent', { ns: 'monitoring' })}</Tag>;
+              return <Tag color="success">{t('Message sent')}</Tag>;
             case '2':
-              return (
-                <Tag color="error">
-                  {t('Failed after a number of retries', { ns: 'monitoring' })}
-                </Tag>
-              );
+              return <Tag color="error">{t('Failed after a number of retries')}</Tag>;
             case '3':
               return (
-                <Tag color="success">
-                  {t('New alert is not yet processed by alert manager', { ns: 'monitoring' })}
-                </Tag>
+                <Tag color="success">{t('New alert is not yet processed by alert manager')}</Tag>
               );
           }
         }
       },
       {
-        title: t('Info', { ns: 'monitoring' }),
+        title: t('Info'),
         dataIndex: 'error',
         render: (error: string) => (
           <>

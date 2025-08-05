@@ -163,7 +163,7 @@ const ItemHistoryPage = () => {
     if (item_value_type === '2') {
       return [
         {
-          title: t('Timestamp', { ns: 'monitoring' }),
+          title: t('Timestamp'),
           dataIndex: 'clock',
           width: 200,
           sorter: true,
@@ -174,47 +174,47 @@ const ItemHistoryPage = () => {
           render: (clock: string) => <>{formatDateTime(clock, 'YYYY-MM-DD HH:mm:ss')}</>
         },
         {
-          title: t('Local time', { ns: 'monitoring' }),
+          title: t('Local time'),
           dataIndex: 'timestamp',
           width: 200,
           render: (clock: string) => <>{formatDateTime(clock, 'YYYY-MM-DD HH:mm:ss')}</>
         },
         {
-          title: t('Source', { ns: 'monitoring' }),
+          title: t('Source'),
           dataIndex: 'source'
         },
         {
-          title: t('Severity', { ns: 'configuration' }),
+          title: t('Severity'),
           dataIndex: 'severity',
           render: (value: string) => {
             switch (value) {
               case '0':
-                return <>{t('Default', { ns: 'monitoring' })}</>;
+                return <>{t('Default')}</>;
               case '1':
-                return <>{t('Information', { ns: 'monitoring' })}</>;
+                return <>{t('Information')}</>;
               case '2':
-                return <>{t('Warning', { ns: 'monitoring' })}</>;
+                return <>{t('Warning')}</>;
               case '4':
-                return <>{t('Error', { ns: 'monitoring' })}</>;
+                return <>{t('Error')}</>;
               case '7':
-                return <>{t('Failure Audit', { ns: 'monitoring' })}</>;
+                return <>{t('Failure Audit')}</>;
               case '8':
-                return <>{t('Success Audit', { ns: 'monitoring' })}</>;
+                return <>{t('Success Audit')}</>;
               case '9':
-                return <>{t('Critical', { ns: 'monitoring' })}</>;
+                return <>{t('Critical')}</>;
               case '10':
-                return <>{t('Verbose', { ns: 'monitoring' })}</>;
+                return <>{t('Verbose')}</>;
               default:
-                return <>{t('Unknown', { ns: 'monitoring' })}</>;
+                return <>{t('Unknown')}</>;
             }
           }
         },
         {
-          title: t('Event ID', { ns: 'monitoring' }),
+          title: t('Event ID'),
           dataIndex: 'logeventid'
         },
         {
-          title: t('Value', { ns: 'monitoring' }),
+          title: t('Value'),
           dataIndex: 'value',
           render: (value: string) => <>{formatString(value)}</>
         }
@@ -222,7 +222,7 @@ const ItemHistoryPage = () => {
     } else {
       return [
         {
-          title: t('Timestamp', { ns: 'monitoring' }),
+          title: t('Timestamp'),
           dataIndex: 'clock',
           width: 200,
           sorter: true,
@@ -233,7 +233,7 @@ const ItemHistoryPage = () => {
           render: (clock: string) => <>{formatDateTime(clock, 'YYYY-MM-DD HH:mm:ss')}</>
         },
         {
-          title: t('Value', { ns: 'monitoring' }),
+          title: t('Value'),
           dataIndex: 'value',
           render: (value: string) => <>{formatString(value)}</>
         }
@@ -333,7 +333,7 @@ const FilterForm = ({ value_type }: { value_type: string }) => {
     <Row gutter={[16, 16]}>
       {(value_type === '1' || value_type === '2' || value_type === '4') && (
         <Col span={24}>
-          <Form.Item label={t('Value', { ns: 'monitoring' })} required={false}>
+          <Form.Item label={t('Value')} required={false}>
             <Controller
               name="value"
               control={control}

@@ -1,4 +1,4 @@
-import { RiAdminFill } from '@remixicon/react';
+import { RiDashboard3Fill } from '@remixicon/react';
 import { get } from 'lodash';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -18,21 +18,19 @@ export const useDetailBreadcrumbItems = ({ data, loading = false }: PropsInterfa
       {
         title: (
           <>
-            <RiAdminFill />
-            <span>{renderItemWithLoading(t('Administration', { ns: 'common' }), loading)}</span>
+            <RiDashboard3Fill />
+            <span>{renderItemWithLoading(t('Monitoring', { ns: 'common' }), loading)}</span>
           </>
         )
       },
       {
         title: renderItemWithLoading(
-          <NavLink to={'/administration/topology'}>
-            {t('Topology', { ns: 'common' })}
-          </NavLink>,
+          <NavLink to={'/monitoring/problems'}>{t('Problems', { ns: 'common' })}</NavLink>,
           loading
         )
       },
       {
-        title: renderItemWithLoading(<>{get(data, 'id', '')}</>, loading)
+        title: renderItemWithLoading(<>{get(data, 'name', '')}</>, loading)
       }
     ],
     [data, loading]

@@ -31,7 +31,6 @@ const MainForm: React.FC<MainFormInterface<DiscoveryRuleFormInterface>> = ({
 
   const resolver = yupResolver(validationSchema);
 
-
   const { options: proxyOptions } = useOptions({
     method: ProxyMethods.proxyGet,
     params: {},
@@ -87,25 +86,21 @@ const MainForm: React.FC<MainFormInterface<DiscoveryRuleFormInterface>> = ({
               <Row gutter={[20, 20]}>
                 <Col span={6}>
                   <Form.Item
-                    label={t('Name', { ns: 'configuration' })}
+                    label={t('Name')}
                     {...getValidationStatus(errors, 'name')}
                     required={true}>
                     <Controller
                       name="name"
                       control={control}
                       render={({ field }) => (
-                        <CustomInput
-                          {...field}
-                          disabled={readOnly}
-                          placeholder={t('Name', { ns: 'configuration' })}
-                        />
+                        <CustomInput {...field} disabled={readOnly} placeholder={t('Name')} />
                       )}
                     />
                   </Form.Item>
                 </Col>
                 <Col span={6}>
                   <Form.Item
-                    label={t('Discovery by proxy', { ns: 'configuration' })}
+                    label={t('Discovery by proxy')}
                     {...getValidationStatus(errors, 'proxy_hostid')}
                     required={false}>
                     <Controller
@@ -121,7 +116,7 @@ const MainForm: React.FC<MainFormInterface<DiscoveryRuleFormInterface>> = ({
               <Row gutter={[20, 20]}>
                 <Col span={6}>
                   <Form.Item
-                    label={t('IP range', { ns: 'configuration' })}
+                    label={t('IP range')}
                     {...getValidationStatus(errors, 'iprange')}
                     required={true}>
                     <Controller
@@ -133,7 +128,7 @@ const MainForm: React.FC<MainFormInterface<DiscoveryRuleFormInterface>> = ({
                 </Col>
                 <Col span={6}>
                   <Form.Item
-                    label={t('Update interval', { ns: 'configuration' })}
+                    label={t('Update interval')}
                     {...getValidationStatus(errors, 'delay')}
                     required={true}>
                     <Controller
@@ -149,7 +144,7 @@ const MainForm: React.FC<MainFormInterface<DiscoveryRuleFormInterface>> = ({
             <Col span={24}>
               <Row gutter={[20, 20]}>
                 <Col span={12}>
-                  <Form.Item label={t('Checks', { ns: 'reports' })} required={true}>
+                  <Form.Item label={t('Checks')} required={true}>
                     <Flex vertical gap={'large'}>
                       <Checks setValue={setValue} defaultData={get(defaultValues, 'dchecks', [])} />
                     </Flex>
@@ -162,7 +157,7 @@ const MainForm: React.FC<MainFormInterface<DiscoveryRuleFormInterface>> = ({
               <Row gutter={[20, 20]}>
                 <Col span={6}>
                   <Form.Item
-                    label={t('Enabled', { ns: 'reports' })}
+                    label={t('Enabled')}
                     {...getValidationStatus(errors, 'status')}
                     required={false}>
                     <Controller

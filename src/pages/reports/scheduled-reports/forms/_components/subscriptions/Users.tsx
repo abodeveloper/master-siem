@@ -57,28 +57,28 @@ const Users = ({ setValue, defaultData }: { setValue: any; defaultData: any[] })
 
   const columns = [
     {
-      title: t('Recipient', { ns: 'reports' }),
+      title: t('Recipient'),
       dataIndex: 'userid',
       render: (value: string) => {
         return <>{getLabelFromValue(userOptions, value)}</>;
       }
     },
     {
-      title: t('Generate report by', { ns: 'reports' }),
+      title: t('Generate report by'),
       dataIndex: 'access_userid',
       render: (value: string) => {
         return <>{getLabelFromValue(GENERATE_REPORT_BY_OPTIONS, value)}</>;
       }
     },
     {
-      title: t('Status', { ns: 'reports' }),
+      title: t('Status'),
       dataIndex: 'exclude',
       render: (value: string) => {
         return <>{getLabelFromValue(STATUS_OPTIONS, value)}</>;
       }
     },
     {
-      title: t('Actions', { ns: 'reports' }),
+      title: t('Actions'),
       width: '100px',
       render: (_, record: any, index: number) => (
         <Flex gap={'middle'}>
@@ -101,22 +101,22 @@ const Users = ({ setValue, defaultData }: { setValue: any; defaultData: any[] })
 
   const GENERATE_REPORT_BY_OPTIONS = [
     {
-      label: t('Current user', { ns: 'reports' }),
+      label: t('Current user'),
       value: '0'
     },
     {
-      label: t('Recipient', { ns: 'reports' }),
+      label: t('Recipient'),
       value: '1'
     }
   ];
 
   const STATUS_OPTIONS = [
     {
-      label: t('Include', { ns: 'reports' }),
+      label: t('Include'),
       value: '0'
     },
     {
-      label: t('Exclude', { ns: 'reports' }),
+      label: t('Exclude'),
       value: '1'
     }
   ];
@@ -143,11 +143,7 @@ const Users = ({ setValue, defaultData }: { setValue: any; defaultData: any[] })
         )}
       />
       <Modal
-        title={
-          editingIndex !== null
-            ? t('Edit Subscription', { ns: 'reports' })
-            : t('Add Subscription', { ns: 'reports' })
-        }
+        title={editingIndex !== null ? t('Edit Subscription') : t('Add Subscription')}
         width={450}
         open={isModalVisible}
         footer={null}

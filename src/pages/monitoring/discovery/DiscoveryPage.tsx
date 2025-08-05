@@ -124,7 +124,7 @@ const DiscoveryPage = () => {
       <Row gutter={[14, 14]}>
         <Col span={24}>
           <Flex align="center" justify="space-between" style={{ height: '100%' }}>
-            <CustomTitle>{t('Status of discovery', { ns: 'monitoring' })}</CustomTitle>
+            <CustomTitle>{t('Status of discovery')}</CustomTitle>
             <Flex gap="middle">
               <FilterButton onClick={() => setFilterOpen(true)} />
             </Flex>

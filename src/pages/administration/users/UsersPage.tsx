@@ -166,10 +166,10 @@ const UsersPage = () => {
       <Row gutter={[14, 14]}>
         <Col span={24}>
           <Flex align="center" justify="space-between" style={{ height: '100%' }}>
-            <CustomTitle>{t('Users', { ns: 'administration' })}</CustomTitle>
+            <CustomTitle>{t('Users')}</CustomTitle>
             <Flex gap="middle">
               <FilterButton onClick={() => setFilterOpen(true)} />
-              <CreateButton label={t('Create user', { ns: 'administration' })} />
+              <CreateButton label={t('Create user')} />
             </Flex>
           </Flex>
         </Col>

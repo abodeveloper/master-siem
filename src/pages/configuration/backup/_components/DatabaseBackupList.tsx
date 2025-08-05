@@ -42,15 +42,15 @@ const DatabaseBackupList = () => {
 
   const DATA_COLUMNS = [
     {
-      title: t('Date Time', { ns: 'configuration' }),
+      title: t('Date Time'),
       dataIndex: 'crated_at'
     },
     {
-      title: t('File', { ns: 'configuration' }),
+      title: t('File'),
       dataIndex: 'file'
     },
     {
-      title: t('Size', { ns: 'configuration' }),
+      title: t('Size'),
       dataIndex: 'size',
       render: (size: number) => {
         function formatBytes(bytes: number) {
@@ -67,7 +67,7 @@ const DatabaseBackupList = () => {
       }
     },
     {
-      title: t('Actions', { ns: 'configuration' }),
+      title: t('Actions'),
       dataIndex: 'file',
       render: (file: string) => (
         <>

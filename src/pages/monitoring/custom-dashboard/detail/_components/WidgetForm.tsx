@@ -94,131 +94,131 @@ const WidgetForm: React.FC<PropsInterface> = ({
   const WIDGET_TYPES = [
     {
       value: WidgetTypeEnum.problems,
-      label: t('Problems', { ns: 'monitoring' })
+      label: t('Problems')
     },
     {
       value: WidgetTypeEnum.problemsbysv,
-      label: t('Problems by Severity', { ns: 'monitoring' })
+      label: t('Problems by Severity')
     },
     {
       value: WidgetTypeEnum.graph,
-      label: t('Graph (classic)', { ns: 'monitoring' })
+      label: t('Graph (classic)')
     },
     {
       value: WidgetTypeEnum.item,
-      label: t('Item value', { ns: 'monitoring' })
+      label: t('Item value')
     },
     {
       value: WidgetTypeEnum.plaintext,
-      label: t('Plain Text', { ns: 'monitoring' })
+      label: t('Plain Text')
     },
     {
       value: WidgetTypeEnum.systeminfo,
-      label: t('System Information', { ns: 'monitoring' })
+      label: t('System Information')
     },
     {
       value: WidgetTypeEnum.url,
-      label: t('URL', { ns: 'monitoring' })
+      label: t('URL')
     },
     {
       value: WidgetTypeEnum.hostavail,
-      label: t('Host Availability', { ns: 'monitoring' })
+      label: t('Host Availability')
     },
     {
       value: WidgetTypeEnum.actionlog,
-      label: t('Action Log', { ns: 'monitoring' })
+      label: t('Action Log')
     },
     {
       value: WidgetTypeEnum.clock,
-      label: t('Clock', { ns: 'monitoring' })
+      label: t('Clock')
     },
     {
       value: WidgetTypeEnum.dataover,
-      label: t('Data Overview', { ns: 'monitoring' })
+      label: t('Data Overview')
     },
     {
       value: WidgetTypeEnum.discovery,
-      label: t('Discovery', { ns: 'monitoring' })
+      label: t('Discovery')
     },
     {
       value: WidgetTypeEnum.favgraphs,
-      label: t('Favorite Graphs', { ns: 'monitoring' })
+      label: t('Favorite Graphs')
     },
     {
       value: WidgetTypeEnum.favmaps,
-      label: t('Favorite Maps', { ns: 'monitoring' })
+      label: t('Favorite Maps')
     },
     {
       value: WidgetTypeEnum.geomap,
-      label: t('Geo Map', { ns: 'monitoring' })
+      label: t('Geo Map')
     },
     {
       value: WidgetTypeEnum.svggraph,
-      label: t('Graph', { ns: 'monitoring' })
+      label: t('Graph')
     },
 
     {
       value: WidgetTypeEnum.graphprototype,
-      label: t('Graph Prototype', { ns: 'monitoring' })
+      label: t('Graph Prototype')
     },
 
     {
       value: WidgetTypeEnum.map,
-      label: t('Map', { ns: 'monitoring' })
+      label: t('Map')
     },
     {
       value: WidgetTypeEnum.navtree,
-      label: t('Navigation Tree', { ns: 'monitoring' })
+      label: t('Navigation Tree')
     },
 
     {
       value: WidgetTypeEnum.problemhosts,
-      label: t('Problem Hosts', { ns: 'monitoring' })
+      label: t('Problem Hosts')
     },
 
     {
       value: WidgetTypeEnum.slareport,
-      label: t('SLA Report', { ns: 'monitoring' })
+      label: t('SLA Report')
     },
 
     {
       value: WidgetTypeEnum.tophosts,
-      label: t('Top Hosts', { ns: 'monitoring' })
+      label: t('Top Hosts')
     },
     {
       value: WidgetTypeEnum.trigover,
-      label: t('Trigger Overview', { ns: 'monitoring' })
+      label: t('Trigger Overview')
     },
 
     {
       value: WidgetTypeEnum.web,
-      label: t('Web', { ns: 'monitoring' })
+      label: t('Web')
     }
   ];
 
   const REFRESH_INTERVAL = [
     {
-      label: t('10 seconds', { ns: 'monitoring' }),
+      label: t('10 seconds'),
       value: '10'
     },
     {
-      label: t('30 seconds', { ns: 'monitoring' }),
+      label: t('30 seconds'),
       value: '30'
     },
     {
-      label: t('1 minute', { ns: 'monitoring' }),
+      label: t('1 minute'),
       value: '60'
     },
     {
-      label: t('2 minutes', { ns: 'monitoring' }),
+      label: t('2 minutes'),
       value: '120'
     },
     {
-      label: t('10 minutes', { ns: 'monitoring' }),
+      label: t('10 minutes'),
       value: '600'
     },
     {
-      label: t('15 minutes', { ns: 'monitoring' }),
+      label: t('15 minutes'),
       value: '900'
     }
   ];
@@ -226,69 +226,69 @@ const WidgetForm: React.FC<PropsInterface> = ({
   const TIME_TYPES = [
     {
       value: '0',
-      label: t('Local time', { ns: 'monitoring' })
+      label: t('Local time')
     },
     {
       value: '1',
-      label: t('Server time', { ns: 'monitoring' })
+      label: t('Server time')
     },
     {
       value: '2',
-      label: t('Host time', { ns: 'monitoring' })
+      label: t('Host time')
     }
   ];
 
   const INTERFACE_TYPES = [
     {
       value: '1',
-      label: t('SIEM agent', { ns: 'monitoring' })
+      label: t('SIEM agent')
     },
     {
       value: '2',
-      label: t('SNMP', { ns: 'monitoring' })
+      label: t('SNMP')
     },
     {
       value: '3',
-      label: t('IPMI', { ns: 'monitoring' })
+      label: t('IPMI')
     },
     {
       value: '4',
-      label: t('JMX', { ns: 'monitoring' })
+      label: t('JMX')
     }
   ];
 
   const SORT_TRIGGERS_OPTIONS = [
     {
       value: '3',
-      label: t('Time (ascending)', { ns: 'monitoring' })
+      label: t('Time (ascending)')
     },
     {
       value: '4',
-      label: t('Time (descending)', { ns: 'monitoring' })
+      label: t('Time (descending)')
     },
     {
       value: '5',
-      label: t('Type (ascending)', { ns: 'monitoring' })
+      label: t('Type (ascending)')
     },
     {
       value: '6',
-      label: t('Type (descending)', { ns: 'monitoring' })
+      label: t('Type (descending)')
     },
     {
       value: '7',
-      label: t('Status (ascending)', { ns: 'monitoring' })
+      label: t('Status (ascending)')
     },
     {
       value: '8',
-      label: t('Status (descending)', { ns: 'monitoring' })
+      label: t('Status (descending)')
     },
     {
       value: '11',
-      label: t('Recipient (ascending)', { ns: 'monitoring' })
+      label: t('Recipient (ascending)')
     },
     {
       value: '12',
-      label: t('Recipient (descending)', { ns: 'monitoring' })
+      label: t('Recipient (descending)')
     }
   ];
 
@@ -347,10 +347,7 @@ const WidgetForm: React.FC<PropsInterface> = ({
         <Flex vertical gap={'32px'} style={{ marginTop: '30px' }}>
           <Row gutter={[20, 20]}>
             <Col span={12}>
-              <Form.Item
-                label={t('Type', { ns: 'monitoring' })}
-                {...getValidationStatus(errors, 'type')}
-                required={true}>
+              <Form.Item label={t('Type')} {...getValidationStatus(errors, 'type')} required={true}>
                 <Controller
                   name="type"
                   control={control}
@@ -361,7 +358,7 @@ const WidgetForm: React.FC<PropsInterface> = ({
 
             <Col span={12}>
               <Form.Item
-                label={t('Refresh interval', { ns: 'monitoring' })}
+                label={t('Refresh interval')}
                 {...getValidationStatus(errors, 'rf_rate')}
                 required={false}>
                 <Controller
@@ -374,7 +371,7 @@ const WidgetForm: React.FC<PropsInterface> = ({
 
             <Col span={12}>
               <Form.Item
-                label={t('Name', { ns: 'monitoring' })}
+                label={t('Name')}
                 {...getValidationStatus(errors, 'name')}
                 required={false}>
                 <Controller
@@ -389,7 +386,7 @@ const WidgetForm: React.FC<PropsInterface> = ({
               <>
                 <Col span={12}>
                   <Form.Item
-                    label={t('Host groups', { ns: 'monitoring' })}
+                    label={t('Host groups')}
                     {...getValidationStatus(errors, 'groupids')}
                     required={false}>
                     <Controller
@@ -404,7 +401,7 @@ const WidgetForm: React.FC<PropsInterface> = ({
 
                 <Col span={12}>
                   <Form.Item
-                    label={t('Exclude host groups', { ns: 'monitoring' })}
+                    label={t('Exclude host groups')}
                     {...getValidationStatus(errors, 'exclude_groupids')}
                     required={false}>
                     <Controller
@@ -419,7 +416,7 @@ const WidgetForm: React.FC<PropsInterface> = ({
 
                 <Col span={12}>
                   <Form.Item
-                    label={t('Hosts', { ns: 'monitoring' })}
+                    label={t('Hosts')}
                     {...getValidationStatus(errors, 'hostids')}
                     required={false}>
                     <Controller
@@ -434,7 +431,7 @@ const WidgetForm: React.FC<PropsInterface> = ({
 
                 <Col span={12}>
                   <Form.Item
-                    label={t('Problem', { ns: 'monitoring' })}
+                    label={t('Problem')}
                     {...getValidationStatus(errors, 'problem')}
                     required={false}>
                     <Controller
@@ -446,7 +443,7 @@ const WidgetForm: React.FC<PropsInterface> = ({
                 </Col>
 
                 <Col span={12}>
-                  <Form.Item label={t('Show type', { ns: 'monitoring' })} required={false}>
+                  <Form.Item label={t('Show type')} required={false}>
                     <Controller
                       name="show_type"
                       control={control}
@@ -455,11 +452,11 @@ const WidgetForm: React.FC<PropsInterface> = ({
                           {...field}
                           options={[
                             {
-                              label: t('Host groups', { ns: 'monitoring' }),
+                              label: t('Host groups'),
                               value: '0'
                             },
                             {
-                              label: t('Totals', { ns: 'monitoring' }),
+                              label: t('Totals'),
                               value: '1'
                             }
                           ]}
@@ -470,7 +467,7 @@ const WidgetForm: React.FC<PropsInterface> = ({
                 </Col>
 
                 <Col span={24}>
-                  <Form.Item label={t('Severity', { ns: 'monitoring' })} required={false}>
+                  <Form.Item label={t('Severity')} required={false}>
                     <Controller
                       name="severities"
                       control={control}
@@ -487,7 +484,7 @@ const WidgetForm: React.FC<PropsInterface> = ({
               <>
                 <Col span={12}>
                   <Form.Item
-                    label={t('Sort entries by', { ns: 'monitoring' })}
+                    label={t('Sort entries by')}
                     {...getValidationStatus(errors, 'sort_triggers')}
                     required={false}>
                     <Controller
@@ -502,7 +499,7 @@ const WidgetForm: React.FC<PropsInterface> = ({
 
                 <Col span={12}>
                   <Form.Item
-                    label={t('Show lines', { ns: 'monitoring' })}
+                    label={t('Show lines')}
                     {...getValidationStatus(errors, 'show_lines')}
                     required={true}>
                     <Controller
@@ -519,7 +516,7 @@ const WidgetForm: React.FC<PropsInterface> = ({
               <>
                 <Col span={12}>
                   <Form.Item
-                    label={t('Time type', { ns: 'monitoring' })}
+                    label={t('Time type')}
                     {...getValidationStatus(errors, 'time_type')}
                     required={false}>
                     <Controller
@@ -532,7 +529,7 @@ const WidgetForm: React.FC<PropsInterface> = ({
                 {watch('time_type') === '2' && (
                   <Col span={12}>
                     <Form.Item
-                      label={t('Item', { ns: 'monitoring' })}
+                      label={t('Item')}
                       {...getValidationStatus(errors, 'itemid')}
                       required={true}>
                       <Controller
@@ -550,7 +547,7 @@ const WidgetForm: React.FC<PropsInterface> = ({
               <>
                 <Col span={12}>
                   <Form.Item
-                    label={t('Host groups', { ns: 'monitoring' })}
+                    label={t('Host groups')}
                     {...getValidationStatus(errors, 'groupids')}
                     required={false}>
                     <Controller
@@ -565,7 +562,7 @@ const WidgetForm: React.FC<PropsInterface> = ({
 
                 <Col span={24}>
                   <Form.Item
-                    label={t('Interface type', { ns: 'monitoring' })}
+                    label={t('Interface type')}
                     {...getValidationStatus(errors, 'interface_type')}
                     required={false}>
                     <Controller
@@ -580,7 +577,7 @@ const WidgetForm: React.FC<PropsInterface> = ({
 
                 <Col span={12}>
                   <Form.Item
-                    label={t('Layout', { ns: 'monitoring' })}
+                    label={t('Layout')}
                     {...getValidationStatus(errors, 'layout')}
                     required={false}>
                     <Controller
@@ -591,11 +588,11 @@ const WidgetForm: React.FC<PropsInterface> = ({
                           {...field}
                           options={[
                             {
-                              label: t('Horizontal', { ns: 'monitoring' }),
+                              label: t('Horizontal'),
                               value: '0'
                             },
                             {
-                              label: t('Vertical', { ns: 'monitoring' }),
+                              label: t('Vertical'),
                               value: '1'
                             }
                           ]}
@@ -607,7 +604,7 @@ const WidgetForm: React.FC<PropsInterface> = ({
 
                 <Col span={12}>
                   <Form.Item
-                    label={t('Show hosts in maintenance', { ns: 'monitoring' })}
+                    label={t('Show hosts in maintenance')}
                     {...getValidationStatus(errors, 'maintenance')}
                     required={false}>
                     <Controller
@@ -624,7 +621,7 @@ const WidgetForm: React.FC<PropsInterface> = ({
               <>
                 <Col span={12}>
                   <Form.Item
-                    label={t('Host groups', { ns: 'monitoring' })}
+                    label={t('Host groups')}
                     {...getValidationStatus(errors, 'groupids')}
                     required={false}>
                     <Controller
@@ -639,7 +636,7 @@ const WidgetForm: React.FC<PropsInterface> = ({
 
                 <Col span={12}>
                   <Form.Item
-                    label={t('Exclude host groups', { ns: 'monitoring' })}
+                    label={t('Exclude host groups')}
                     {...getValidationStatus(errors, 'exclude_groupids')}
                     required={false}>
                     <Controller
@@ -654,7 +651,7 @@ const WidgetForm: React.FC<PropsInterface> = ({
 
                 <Col span={12}>
                   <Form.Item
-                    label={t('Hosts', { ns: 'monitoring' })}
+                    label={t('Hosts')}
                     {...getValidationStatus(errors, 'hostids')}
                     required={false}>
                     <Controller
@@ -669,7 +666,7 @@ const WidgetForm: React.FC<PropsInterface> = ({
 
                 <Col span={12}>
                   <Form.Item
-                    label={t('Problem', { ns: 'monitoring' })}
+                    label={t('Problem')}
                     {...getValidationStatus(errors, 'problem')}
                     required={false}>
                     <Controller
@@ -682,7 +679,7 @@ const WidgetForm: React.FC<PropsInterface> = ({
 
                 <Col span={24}>
                   <Form.Item
-                    label={t('Severity', { ns: 'monitoring' })}
+                    label={t('Severity')}
                     {...getValidationStatus(errors, 'severities')}
                     required={false}>
                     <Controller
@@ -701,7 +698,7 @@ const WidgetForm: React.FC<PropsInterface> = ({
               <>
                 <Col span={12}>
                   <Form.Item
-                    label={t('Item', { ns: 'monitoring' })}
+                    label={t('Item')}
                     {...getValidationStatus(errors, 'itemid')}
                     required={true}>
                     <Controller
@@ -714,7 +711,7 @@ const WidgetForm: React.FC<PropsInterface> = ({
 
                 {/* <Col span={24}>
                   <Form.Item
-                    label={t('Show', { ns: 'monitoring' })}
+                    label={t('Show' )}
                     {...getValidationStatus(errors, 'show')}
                     required={true}>
                     <Controller
@@ -733,7 +730,7 @@ const WidgetForm: React.FC<PropsInterface> = ({
               <>
                 <Col span={12}>
                   <Form.Item
-                    label={t('Items', { ns: 'monitoring' })}
+                    label={t('Items')}
                     {...getValidationStatus(errors, 'itemids')}
                     required={true}>
                     <Controller
@@ -751,7 +748,7 @@ const WidgetForm: React.FC<PropsInterface> = ({
             {watch('type') === WidgetTypeEnum.graph && (
               <>
                 <Col span={12}>
-                  <Form.Item label={t('Source type', { ns: 'monitoring' })} required={false}>
+                  <Form.Item label={t('Source type')} required={false}>
                     <Controller
                       name="source_type"
                       control={control}
@@ -760,11 +757,11 @@ const WidgetForm: React.FC<PropsInterface> = ({
                           {...field}
                           options={[
                             {
-                              label: t('Graph', { ns: 'monitoring' }),
+                              label: t('Graph'),
                               value: '0'
                             },
                             {
-                              label: t('Simple graph', { ns: 'monitoring' }),
+                              label: t('Simple graph'),
                               value: '1'
                             }
                           ]}
@@ -777,7 +774,7 @@ const WidgetForm: React.FC<PropsInterface> = ({
                 {watch('source_type') === '1' ? (
                   <Col span={12}>
                     <Form.Item
-                      label={t('Item', { ns: 'monitoring' })}
+                      label={t('Item')}
                       {...getValidationStatus(errors, 'itemid')}
                       required={true}>
                       <Controller
@@ -790,7 +787,7 @@ const WidgetForm: React.FC<PropsInterface> = ({
                 ) : (
                   <Col span={12}>
                     <Form.Item
-                      label={t('Graph', { ns: 'monitoring' })}
+                      label={t('Graph')}
                       {...getValidationStatus(errors, 'graphid')}
                       required={true}>
                       <Controller
@@ -808,7 +805,7 @@ const WidgetForm: React.FC<PropsInterface> = ({
               <>
                 <Col span={12}>
                   <Form.Item
-                    label={t('Map', { ns: 'monitoring' })}
+                    label={t('Map')}
                     {...getValidationStatus(errors, 'sysmapid')}
                     required={true}>
                     <Controller
@@ -825,7 +822,7 @@ const WidgetForm: React.FC<PropsInterface> = ({
               <>
                 <Col span={12}>
                   <Form.Item
-                    label={t('URL', { ns: 'monitoring' })}
+                    label={t('URL')}
                     {...getValidationStatus(errors, 'url')}
                     required={true}>
                     <Controller
@@ -842,7 +839,7 @@ const WidgetForm: React.FC<PropsInterface> = ({
               <>
                 <Col span={12}>
                   <Form.Item
-                    label={t('Host groups', { ns: 'monitoring' })}
+                    label={t('Host groups')}
                     {...getValidationStatus(errors, 'groupids')}
                     required={false}>
                     <Controller
@@ -857,7 +854,7 @@ const WidgetForm: React.FC<PropsInterface> = ({
 
                 <Col span={12}>
                   <Form.Item
-                    label={t('Exclude host groups', { ns: 'monitoring' })}
+                    label={t('Exclude host groups')}
                     {...getValidationStatus(errors, 'exclude_groupids')}
                     required={false}>
                     <Controller
@@ -872,7 +869,7 @@ const WidgetForm: React.FC<PropsInterface> = ({
 
                 <Col span={12}>
                   <Form.Item
-                    label={t('Hosts', { ns: 'monitoring' })}
+                    label={t('Hosts')}
                     {...getValidationStatus(errors, 'hostids')}
                     required={false}>
                     <Controller
@@ -887,7 +884,7 @@ const WidgetForm: React.FC<PropsInterface> = ({
 
                 <Col span={12}>
                   <Form.Item
-                    label={t('Problem', { ns: 'monitoring' })}
+                    label={t('Problem')}
                     {...getValidationStatus(errors, 'problem')}
                     required={false}>
                     <Controller
@@ -900,7 +897,7 @@ const WidgetForm: React.FC<PropsInterface> = ({
 
                 <Col span={24}>
                   <Form.Item
-                    label={t('Severity', { ns: 'monitoring' })}
+                    label={t('Severity')}
                     {...getValidationStatus(errors, 'severities')}
                     required={false}>
                     <Controller
@@ -915,7 +912,7 @@ const WidgetForm: React.FC<PropsInterface> = ({
 
                 <Col span={12}>
                   <Form.Item
-                    label={t('Show suppressed problems', { ns: 'monitoring' })}
+                    label={t('Show suppressed problems')}
                     {...getValidationStatus(errors, 'show_suppressed')}
                     required={false}>
                     <Controller
@@ -928,7 +925,7 @@ const WidgetForm: React.FC<PropsInterface> = ({
 
                 <Col span={12}>
                   <Form.Item
-                    label={t('Hide groups without problems', { ns: 'monitoring' })}
+                    label={t('Hide groups without problems')}
                     {...getValidationStatus(errors, 'hide_empty_groups')}
                     required={false}>
                     <Controller
@@ -945,7 +942,7 @@ const WidgetForm: React.FC<PropsInterface> = ({
               <>
                 <Col span={12}>
                   <Form.Item
-                    label={t('Host groups', { ns: 'monitoring' })}
+                    label={t('Host groups')}
                     {...getValidationStatus(errors, 'groupids')}
                     required={false}>
                     <Controller
@@ -960,7 +957,7 @@ const WidgetForm: React.FC<PropsInterface> = ({
 
                 <Col span={12}>
                   <Form.Item
-                    label={t('Exclude host groups', { ns: 'monitoring' })}
+                    label={t('Exclude host groups')}
                     {...getValidationStatus(errors, 'exclude_groupids')}
                     required={false}>
                     <Controller
@@ -975,7 +972,7 @@ const WidgetForm: React.FC<PropsInterface> = ({
 
                 <Col span={12}>
                   <Form.Item
-                    label={t('Hosts', { ns: 'monitoring' })}
+                    label={t('Hosts')}
                     {...getValidationStatus(errors, 'hostids')}
                     required={false}>
                     <Controller
@@ -990,7 +987,7 @@ const WidgetForm: React.FC<PropsInterface> = ({
 
                 <Col span={12}>
                   <Form.Item
-                    label={t('Show hosts in maintenance', { ns: 'monitoring' })}
+                    label={t('Show hosts in maintenance')}
                     {...getValidationStatus(errors, 'maintenance')}
                     required={false}>
                     <Controller

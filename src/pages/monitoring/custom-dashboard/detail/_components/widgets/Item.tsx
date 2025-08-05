@@ -31,19 +31,19 @@ const Item: React.FC<PropsInterface> = ({ widgetData }) => {
 
   const DATA = [
     {
-      parameter: t('Host', { ns: 'monitoring' }),
+      parameter: t('Host'),
       value: <Typography.Text strong>{get(itemData, 'hosts[0].host')}</Typography.Text>
     },
     {
-      parameter: t('Item name', { ns: 'monitoring' }),
+      parameter: t('Item name'),
       value: <Typography.Text strong>{get(itemData, 'name')}</Typography.Text>
     },
     {
-      parameter: t('Description', { ns: 'monitoring' }),
+      parameter: t('Description'),
       value: <Typography.Text>{get(itemData, 'description')}</Typography.Text>
     },
     {
-      parameter: t('Item value', { ns: 'monitoring' }),
+      parameter: t('Item value'),
       value: (
         <Typography.Text>
           {get(valueData, 'value') ? (
@@ -51,13 +51,13 @@ const Item: React.FC<PropsInterface> = ({ widgetData }) => {
               {get(valueData, 'value')} {get(itemData, 'units')}
             </Typography.Text>
           ) : (
-            <Typography.Text type="danger">{t('No data', { ns: 'monitoring' })}</Typography.Text>
+            <Typography.Text type="danger">{t('No data')}</Typography.Text>
           )}
         </Typography.Text>
       )
     },
     {
-      parameter: t('Clock', { ns: 'monitoring' }),
+      parameter: t('Clock'),
       value: (
         <Typography.Text>
           {get(valueData, 'clock') ? (
@@ -65,7 +65,7 @@ const Item: React.FC<PropsInterface> = ({ widgetData }) => {
               {formatDateTime(get(valueData, 'clock'))}
             </Typography.Text>
           ) : (
-            <Typography.Text type="danger">{t('No data', { ns: 'monitoring' })}</Typography.Text>
+            <Typography.Text type="danger">{t('No data')}</Typography.Text>
           )}
         </Typography.Text>
       )
@@ -74,11 +74,11 @@ const Item: React.FC<PropsInterface> = ({ widgetData }) => {
 
   const DATA_COLUMNS = [
     {
-      title: t('Parameter', { ns: 'monitoring' }),
+      title: t('Parameter'),
       dataIndex: 'parameter'
     },
     {
-      title: t('Value', { ns: 'monitoring' }),
+      title: t('Value'),
       dataIndex: 'value'
     }
   ];

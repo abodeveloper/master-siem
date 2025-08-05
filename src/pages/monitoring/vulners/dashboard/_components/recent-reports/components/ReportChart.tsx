@@ -28,10 +28,7 @@ const ReportChart: React.FC<PropsInterface> = ({ rangeFields }) => {
       trigger: 'axis'
     },
     legend: {
-      data: [
-        t('Detected Vulnerabilities', { ns: 'monitoring' }),
-        t('Risk Score', { ns: 'monitoring' })
-      ],
+      data: [t('Detected Vulnerabilities'), t('Risk Score')],
       left: '0%'
     },
     grid: {
@@ -78,14 +75,14 @@ const ReportChart: React.FC<PropsInterface> = ({ rangeFields }) => {
     ],
     series: [
       {
-        name: t('Detected Vulnerabilities', { ns: 'monitoring' }),
+        name: t('Detected Vulnerabilities'),
         type: 'line',
         data: vulnerabilities,
         yAxisIndex: 0,
         color: '#1890ff'
       },
       {
-        name: t('Risk Score', { ns: 'monitoring' }),
+        name: t('Risk Score'),
         type: 'line',
         data: risk_scores,
         yAxisIndex: 1,

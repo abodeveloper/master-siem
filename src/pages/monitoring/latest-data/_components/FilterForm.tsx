@@ -68,25 +68,23 @@ const FilterForm = () => {
   return (
     <Row gutter={[16, 16]}>
       <Col span={24}>
-        <Form.Item label={t('Name', { ns: 'monitoring' })} required={false}>
+        <Form.Item label={t('Name')} required={false}>
           <Controller
             name="name"
             control={control}
-            render={({ field }) => (
-              <CustomInput {...field} placeholder={t('Name', { ns: 'monitoring' })} />
-            )}
+            render={({ field }) => <CustomInput {...field} placeholder={t('Name')} />}
           />
         </Form.Item>
       </Col>
       <Col span={24}>
-        <Form.Item label={t('Host groups', { ns: 'monitoring' })} required={false}>
+        <Form.Item label={t('Host groups')} required={false}>
           <Controller
             name="groupids"
             control={control}
             render={({ field }) => (
               <CustomSelectWithCheckModal
                 {...field}
-                label={t('Host groups', { ns: 'monitoring' })}
+                label={t('Host groups')}
                 options={hostGroupsOptions}
                 mode="multiple"
               />
@@ -95,14 +93,14 @@ const FilterForm = () => {
         </Form.Item>
       </Col>
       <Col span={24}>
-        <Form.Item label={t('Hosts', { ns: 'monitoring' })} required={false}>
+        <Form.Item label={t('Hosts')} required={false}>
           <Controller
             name="hostids"
             control={control}
             render={({ field }) => (
               <CustomSelectWithCheckModal
                 {...field}
-                label={t('Hosts', { ns: 'monitoring' })}
+                label={t('Hosts')}
                 options={hostsOptions}
                 mode="multiple"
               />
@@ -111,7 +109,7 @@ const FilterForm = () => {
         </Form.Item>
       </Col>
       <Col span={24}>
-        <Form.Item label={t('Tags', { ns: 'monitoring' })} required={false}>
+        <Form.Item label={t('Tags')} required={false}>
           <Row gutter={[10, 20]}>
             <Col span={24}>
               <Form.Item required={true}>
@@ -138,9 +136,7 @@ const FilterForm = () => {
                       <Controller
                         name={`tags.${index}.tag`}
                         control={control}
-                        render={({ field }) => (
-                          <CustomInput {...field} placeholder={t('Tag', { ns: 'monitoring' })} />
-                        )}
+                        render={({ field }) => <CustomInput {...field} placeholder={t('Tag')} />}
                       />
                     </Form.Item>
                   </Col>
@@ -160,9 +156,7 @@ const FilterForm = () => {
                       <Controller
                         name={`tags.${index}.value`}
                         control={control}
-                        render={({ field }) => (
-                          <CustomInput {...field} placeholder={t('value', { ns: 'monitoring' })} />
-                        )}
+                        render={({ field }) => <CustomInput {...field} placeholder={t('value')} />}
                       />
                     </Form.Item>
                   </Col>

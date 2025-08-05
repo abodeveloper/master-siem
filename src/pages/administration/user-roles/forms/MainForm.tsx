@@ -261,7 +261,7 @@ const MainForm: React.FC<MainFormInterface<UserRoleFormInterface>> = ({
             <Row gutter={[20, 20]}>
               <Col span={6}>
                 <Form.Item
-                  label={t('Name', { ns: 'administration' })}
+                  label={t('Name')}
                   {...getValidationStatus(errors, 'name')}
                   required={true}>
                   <Controller
@@ -273,7 +273,7 @@ const MainForm: React.FC<MainFormInterface<UserRoleFormInterface>> = ({
               </Col>
               <Col span={6}>
                 <Form.Item
-                  label={t('User type', { ns: 'administration' })}
+                  label={t('User type')}
                   {...getValidationStatus(errors, 'type')}
                   required={true}>
                   <Controller
@@ -284,15 +284,15 @@ const MainForm: React.FC<MainFormInterface<UserRoleFormInterface>> = ({
                         {...field}
                         options={[
                           {
-                            label: t('User', { ns: 'administration' }),
+                            label: t('User'),
                             value: '1'
                           },
                           {
-                            label: t('Admin', { ns: 'administration' }),
+                            label: t('Admin'),
                             value: '2'
                           },
                           {
-                            label: t('Super admin', { ns: 'administration' }),
+                            label: t('Super admin'),
                             value: '3'
                           }
                         ]}
@@ -304,12 +304,10 @@ const MainForm: React.FC<MainFormInterface<UserRoleFormInterface>> = ({
             </Row>
 
             <Flex vertical gap={'20px'}>
-              <Typography.Title level={4}>
-                {t('Access to UI elements', { ns: 'administration' })}
-              </Typography.Title>
+              <Typography.Title level={4}>{t('Access to UI elements')}</Typography.Title>
               <Row gutter={[20, 20]}>
                 <Col span={12}>
-                  <Form.Item label={t('Monitoring', { ns: 'administration' })} required={false}>
+                  <Form.Item label={t('Monitoring')} required={false}>
                     <Row gutter={[5, 5]}>
                       <Col span={8}>
                         <Controller
@@ -386,7 +384,7 @@ const MainForm: React.FC<MainFormInterface<UserRoleFormInterface>> = ({
               </Row>
               <Row gutter={[20, 20]}>
                 <Col span={12}>
-                  <Form.Item label={t('Services', { ns: 'administration' })} required={false}>
+                  <Form.Item label={t('Services')} required={false}>
                     <Row gutter={[5, 5]}>
                       <Col span={8}>
                         <Controller
@@ -444,7 +442,7 @@ const MainForm: React.FC<MainFormInterface<UserRoleFormInterface>> = ({
               </Row>
               <Row gutter={[20, 20]}>
                 <Col span={12}>
-                  <Form.Item label={t('Inventory', { ns: 'administration' })} required={false}>
+                  <Form.Item label={t('Inventory')} required={false}>
                     <Row gutter={[5, 5]}>
                       <Col span={8}>
                         <Controller
@@ -474,7 +472,7 @@ const MainForm: React.FC<MainFormInterface<UserRoleFormInterface>> = ({
               </Row>
               <Row gutter={[20, 20]}>
                 <Col span={12}>
-                  <Form.Item label={t('Reports', { ns: 'administration' })} required={false}>
+                  <Form.Item label={t('Reports')} required={false}>
                     <Row gutter={[5, 5]}>
                       <Col span={8}>
                         <Controller
@@ -574,7 +572,7 @@ const MainForm: React.FC<MainFormInterface<UserRoleFormInterface>> = ({
               </Row>
               <Row gutter={[20, 20]}>
                 <Col span={12}>
-                  <Form.Item label={t('Configuration', { ns: 'administration' })} required={false}>
+                  <Form.Item label={t('Configuration')} required={false}>
                     <Row gutter={[5, 5]}>
                       <Col span={8}>
                         <Controller
@@ -680,7 +678,7 @@ const MainForm: React.FC<MainFormInterface<UserRoleFormInterface>> = ({
               </Row>
               <Row gutter={[20, 20]}>
                 <Col span={12}>
-                  <Form.Item label={t('Administration', { ns: 'administration' })} required={false}>
+                  <Form.Item label={t('Administration')} required={false}>
                     <Row gutter={[5, 5]}>
                       <Col span={8}>
                         <Controller
@@ -812,15 +810,13 @@ const MainForm: React.FC<MainFormInterface<UserRoleFormInterface>> = ({
                   </Form.Item>
                 </Col>
               </Row>
-              <Typography.Text>
-                {t('At least one UI element must be checked.', { ns: 'administration' })}
-              </Typography.Text>
+              <Typography.Text>{t('At least one UI element must be checked.')}</Typography.Text>
             </Flex>
 
             <Row gutter={[20, 20]}>
               <Col span={6}>
                 <Form.Item
-                  label={t('Default access to new UI elements', { ns: 'administration' })}
+                  label={t('Default access to new UI elements')}
                   {...getValidationStatus(errors, 'ui_default_access')}
                   required={false}>
                   <Controller
@@ -833,14 +829,12 @@ const MainForm: React.FC<MainFormInterface<UserRoleFormInterface>> = ({
             </Row>
 
             <Flex vertical gap={'20px'}>
-              <Typography.Title level={4}>
-                {t('Access to API', { ns: 'administration' })}
-              </Typography.Title>
+              <Typography.Title level={4}>{t('Access to API')}</Typography.Title>
 
               <Row gutter={[20, 20]}>
                 <Col span={6}>
                   <Form.Item
-                    label={t('Enabled', { ns: 'administration' })}
+                    label={t('Enabled')}
                     {...getValidationStatus(errors, 'api_access')}
                     required={false}>
                     <Controller
@@ -852,7 +846,7 @@ const MainForm: React.FC<MainFormInterface<UserRoleFormInterface>> = ({
                 </Col>
                 <Col span={6}>
                   <Form.Item
-                    label={t('API methods', { ns: 'administration' })}
+                    label={t('API methods')}
                     {...getValidationStatus(errors, 'api_mode')}
                     required={false}>
                     <Controller
@@ -862,8 +856,8 @@ const MainForm: React.FC<MainFormInterface<UserRoleFormInterface>> = ({
                         <CustomRadioButtons
                           {...field}
                           options={[
-                            { label: t('Allow list', { ns: 'administration' }), value: '1' },
-                            { label: t('Deny list', { ns: 'administration' }), value: '0' }
+                            { label: t('Allow list'), value: '1' },
+                            { label: t('Deny list'), value: '0' }
                           ]}
                           disabled={watch('api_access') === false || readOnly}
                         />
@@ -875,7 +869,7 @@ const MainForm: React.FC<MainFormInterface<UserRoleFormInterface>> = ({
               <Row gutter={[20, 20]}>
                 <Col span={12}>
                   <Form.Item
-                    label={t('API methods', { ns: 'administration' })}
+                    label={t('API methods')}
                     {...getValidationStatus(errors, 'api')}
                     required={false}>
                     <Controller
@@ -897,9 +891,7 @@ const MainForm: React.FC<MainFormInterface<UserRoleFormInterface>> = ({
             </Flex>
 
             <Flex vertical gap={'20px'}>
-              <Typography.Title level={4}>
-                {t('Access to actions', { ns: 'administration' })}
-              </Typography.Title>
+              <Typography.Title level={4}>{t('Access to actions')}</Typography.Title>
               <Row gutter={[20, 20]}>
                 <Col span={12}>
                   <Row gutter={[5, 5]}>
@@ -1039,7 +1031,7 @@ const MainForm: React.FC<MainFormInterface<UserRoleFormInterface>> = ({
               <Row gutter={[20, 20]}>
                 <Col span={6}>
                   <Form.Item
-                    label={t('Default access to new actions', { ns: 'administration' })}
+                    label={t('Default access to new actions')}
                     {...getValidationStatus(errors, 'actions_default_access')}
                     required={false}>
                     <Controller

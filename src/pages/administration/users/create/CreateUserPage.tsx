@@ -45,7 +45,7 @@ const CreateUserPage = () => {
     <StyledPage>
       <Row gutter={[24, 24]}>
         <Col span={24}>
-          <CustomTitle>{t('Create user', { ns: 'administration' })}</CustomTitle>
+          <CustomTitle>{t('Create user')}</CustomTitle>
         </Col>
         <Col span={24}>
           <FormWrapper>

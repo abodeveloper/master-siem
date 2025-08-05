@@ -28,13 +28,10 @@ const OsFamilies: React.FC<PropsInterface> = () => {
 
   return (
     <CardWrapper
-      title={t('Os families', { ns: 'monitoring' })}
+      title={t('Os families')}
       icon={<RiPieChartLine className="icon" />}
       loading={isLoading}>
-      <BarChart
-        data={chartData}
-        seriesName={t('Count of hosts', { ns: 'monitoring' }) as string}
-      />
+      <BarChart data={chartData} seriesName={t('Count of hosts') as string} />
     </CardWrapper>
   );
 };

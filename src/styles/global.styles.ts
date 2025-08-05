@@ -5,21 +5,14 @@ import InterRegularTtf from 'styles/fonts/Inter/static/Inter-Regular.ttf';
 export default createGlobalStyle`
 
   .ant-menu-vertical {
-    border-radius: ${(props) => props.theme.radius.radiusmd} !important;
+    border-radius: 8px !important;
     border: 1px solid ${(props) => props.theme.colors.borderActionNormal} !important;
-    background-color: ${(props) => props.theme.colors.backgroundModalDefault} !important;
     box-shadow:
       0px 10px 16px -3px rgba(20, 21, 26, 0.08),
       0px 3px 6px -2px rgba(20, 21, 26, 0.05) !important;
 
-    .ant-menu-item{
-      &:hover{
-        background-color: ${(props) => props.theme.colors.backgroundOverlayHover} !important;
-      }
-    }
-
     li {
-      border-radius: ${(props) => props.theme.radius.radiusmd} !important;
+      border-radius: 8px !important;
       color: ${(props) => props.theme.colors.textBaseSecondary} !important;
       font-size: 14px;
       font-weight: 400;
@@ -28,16 +21,12 @@ export default createGlobalStyle`
       width: 100%;
 
       .ant-menu-submenu-title{
-        border-radius: ${(props) => props.theme.radius.radiusmd} !important;
+        border-radius: 8px !important;
         color: ${(props) => props.theme.colors.textBaseSecondary} !important;
-        &:hover{
-          background-color: ${(props) => props.theme.colors.backgroundOverlayHover} !important;
-        }
       }
     }
 
     .ant-menu-item-selected{
-      background-color: ${(props) => props.theme.colors.backgroundOverlayHover} !important;
       color: ${(props) => props.theme.colors.textBasePrimary} !important;
       font-weight: bold;
     }
@@ -46,13 +35,12 @@ export default createGlobalStyle`
   .ant-dropdown {
     .ant-dropdown-menu {
       top: 10px;
-      border-radius: ${(props) => props.theme.radius.radiusxl};
+      border-radius: 12px;
       border: 1px solid ${(props) => props.theme.colors.borderActionNormal};
-      background-color: ${(props) => props.theme.colors.backgroundModalDefault};
       box-shadow: 0px 10px 16px -3px rgba(20, 21, 26, 0.08), 0px 3px 6px -2px rgba(20, 21, 26, 0.05);
       .ant-dropdown-menu-item {
-         border-radius: ${(props) => props.theme.radius.radiuslg};
-         padding: ${(props) => props.theme.spacing.spacing8};
+         border-radius: 10px;
+         padding: 8px;
         .ant-dropdown-menu-item-icon{
            display: inline-block;
            width: 20px;
@@ -70,9 +58,6 @@ export default createGlobalStyle`
           .active-lang{
             font-weight: bold !important;
           }
-        }
-        &:hover{
-          background-color: ${(props) => props.theme.colors.backgroundOverlayHover};
         }
 
         .user{
@@ -132,8 +117,8 @@ export default createGlobalStyle`
     .ant-form-item-control-input{
       .ant-form-item-control-input-content{
         .ant-input-affix-wrapper{
-          padding: ${(props) => props.theme.spacing.spacing10} ${(props) => props.theme.spacing.spacing12};
-          border-radius: ${(props) => props.theme.radius.radiuslg};
+          padding: 10px 12px;
+          border-radius: 10px;
           .ant-input-prefix{
             svg{
               font-size: 15px;
@@ -160,7 +145,6 @@ export default createGlobalStyle`
   .ant-picker-presets {
 
     .ant-picker-presets-container{
-      background-color: yellow !important;
     }
 
     .ant-picker-presets-item {

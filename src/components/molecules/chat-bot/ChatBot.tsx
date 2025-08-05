@@ -49,7 +49,7 @@ const ChatContainer = styled.div`
 
 const MessageBubble = styled.div<{ role: 'user' | 'assistant' }>`
   background-color: ${({ role, theme }) =>
-    role === 'user' ? theme.colors.colorPrimary : theme.colors.backgroundSurfaceNeutral};
+    role === 'user' ? theme.colors.colorPrimary : theme.globalColors.colorBgBase};
   color: ${({ role, theme }) => (role === 'user' ? 'white' : theme.colors.textBasePrimary)};
   align-self: ${({ role }) => (role === 'user' ? 'flex-end' : 'flex-start')};
   padding: 8px 12px;

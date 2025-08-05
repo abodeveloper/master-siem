@@ -69,7 +69,9 @@ const ITEMS: MenuItem[] = [
       { key: '/reports/availability-report', label: 'Availability report' },
       { key: '/reports/triggers-top-100', label: 'Triggers top 100' },
       { key: '/reports/audit', label: 'Audit' },
-      { key: '/reports/action-log', label: 'Action log' }
+      { key: '/reports/action-log', label: 'Action log' },
+      { key: '/reports/topology', label: 'Risk Heat Map' },
+      { key: '/reports/critical-incident', label: 'Critical Incident Timeline & MTTR' }
       // { key: '/reports/notifications', label: 'Notifications' }
     ]
   },
@@ -131,7 +133,6 @@ const ITEMS: MenuItem[] = [
         ]
       },
       { key: '/administration/proxies', label: 'Proxies' },
-      { key: '/administration/topology', label: 'Topology' },
       { key: '/administration/user-groups', label: 'User groups' },
       { key: '/administration/user-roles', label: 'User roles' },
       { key: '/administration/users', label: 'Users' },

@@ -72,7 +72,7 @@ const FilterForm = () => {
   return (
     <Row gutter={[16, 16]}>
       <Col span={24}>
-        <Form.Item label={t('Status', { ns: 'monitoring' })} required={false}>
+        <Form.Item label={t('Status')} required={false}>
           <Controller
             name="status"
             control={control}
@@ -81,15 +81,15 @@ const FilterForm = () => {
                 {...field}
                 options={[
                   {
-                    label: t('Any', { ns: 'monitoring' }),
+                    label: t('Any'),
                     value: '-1'
                   },
                   {
-                    label: t('Enabled', { ns: 'monitoring' }),
+                    label: t('Enabled'),
                     value: '0'
                   },
                   {
-                    label: t('Disabeld', { ns: 'monitoring' }),
+                    label: t('Disabeld'),
                     value: '1'
                   }
                 ]}
@@ -99,58 +99,50 @@ const FilterForm = () => {
         </Form.Item>
       </Col>
       <Col span={12}>
-        <Form.Item label={t('Name', { ns: 'monitoring' })} required={false}>
+        <Form.Item label={t('Name')} required={false}>
           <Controller
             name="name"
             control={control}
-            render={({ field }) => (
-              <CustomInput {...field} placeholder={t('Name', { ns: 'monitoring' })} />
-            )}
+            render={({ field }) => <CustomInput {...field} placeholder={t('Name')} />}
           />
         </Form.Item>
       </Col>
       <Col span={12}>
-        <Form.Item label={t('IP', { ns: 'monitoring' })} required={false}>
+        <Form.Item label={t('IP')} required={false}>
           <Controller
             name="ip"
             control={control}
-            render={({ field }) => (
-              <CustomInput {...field} placeholder={t('IP', { ns: 'monitoring' })} />
-            )}
+            render={({ field }) => <CustomInput {...field} placeholder={t('IP')} />}
           />
         </Form.Item>
       </Col>
       <Col span={12}>
-        <Form.Item label={t('DNS', { ns: 'monitoring' })} required={false}>
+        <Form.Item label={t('DNS')} required={false}>
           <Controller
             name="dns"
             control={control}
-            render={({ field }) => (
-              <CustomInput {...field} placeholder={t('DNS', { ns: 'monitoring' })} />
-            )}
+            render={({ field }) => <CustomInput {...field} placeholder={t('DNS')} />}
           />
         </Form.Item>
       </Col>
       <Col span={12}>
-        <Form.Item label={t('Port', { ns: 'monitoring' })} required={false}>
+        <Form.Item label={t('Port')} required={false}>
           <Controller
             name="port"
             control={control}
-            render={({ field }) => (
-              <CustomInput {...field} placeholder={t('Port', { ns: 'monitoring' })} />
-            )}
+            render={({ field }) => <CustomInput {...field} placeholder={t('Port')} />}
           />
         </Form.Item>
       </Col>
       <Col span={24}>
-        <Form.Item label={t('Host groups', { ns: 'monitoring' })} required={false}>
+        <Form.Item label={t('Host groups')} required={false}>
           <Controller
             name="groupids"
             control={control}
             render={({ field }) => (
               <CustomSelectWithCheckModal
                 {...field}
-                label={t('Host groups', { ns: 'monitoring' })}
+                label={t('Host groups')}
                 options={hostGroupsOptions}
                 mode="multiple"
               />
@@ -159,7 +151,7 @@ const FilterForm = () => {
         </Form.Item>
       </Col>
       <Col span={24}>
-        <Form.Item label={t('Templates', { ns: 'monitoring' })} required={false}>
+        <Form.Item label={t('Templates')} required={false}>
           <Controller
             name="templateids"
             control={control}
@@ -167,7 +159,7 @@ const FilterForm = () => {
               <CustomSelectWithFilter
                 {...field}
                 options={templatesOptions}
-                label={t('Templates', { ns: 'monitoring' })}
+                label={t('Templates')}
                 mode="multiple"
                 filter={{
                   filterName: t('Host groups'),
@@ -182,7 +174,7 @@ const FilterForm = () => {
         </Form.Item>
       </Col>
       <Col span={24}>
-        <Form.Item label={t('Severity', { ns: 'monitoring' })} required={false}>
+        <Form.Item label={t('Severity')} required={false}>
           <Controller
             name="severities"
             control={control}
@@ -191,7 +183,7 @@ const FilterForm = () => {
         </Form.Item>
       </Col>
       <Col span={24}>
-        <Form.Item label={t('Tags', { ns: 'monitoring' })} required={false}>
+        <Form.Item label={t('Tags')} required={false}>
           <Row gutter={[10, 20]}>
             <Col span={24}>
               <Form.Item required={true}>
@@ -218,9 +210,7 @@ const FilterForm = () => {
                       <Controller
                         name={`tags.${index}.tag`}
                         control={control}
-                        render={({ field }) => (
-                          <CustomInput {...field} placeholder={t('Tag', { ns: 'monitoring' })} />
-                        )}
+                        render={({ field }) => <CustomInput {...field} placeholder={t('Tag')} />}
                       />
                     </Form.Item>
                   </Col>
@@ -240,9 +230,7 @@ const FilterForm = () => {
                       <Controller
                         name={`tags.${index}.value`}
                         control={control}
-                        render={({ field }) => (
-                          <CustomInput {...field} placeholder={t('value', { ns: 'monitoring' })} />
-                        )}
+                        render={({ field }) => <CustomInput {...field} placeholder={t('value')} />}
                       />
                     </Form.Item>
                   </Col>

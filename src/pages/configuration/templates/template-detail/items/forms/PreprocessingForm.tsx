@@ -282,7 +282,7 @@ const PreprocessingForm: React.FC<Props> = ({ readOnly }) => {
                               render={({ field }) => (
                                 <CustomInput
                                   {...field}
-                                  placeholder={t('pattern', { ns: 'monitoring' })}
+                                  placeholder={t('pattern')}
                                   disabled={readOnly}
                                 />
                               )}
@@ -302,7 +302,7 @@ const PreprocessingForm: React.FC<Props> = ({ readOnly }) => {
                               render={({ field }) => (
                                 <CustomInput
                                   {...field}
-                                  placeholder={t('output', { ns: 'monitoring' })}
+                                  placeholder={t('output')}
                                   disabled={readOnly}
                                 />
                               )}
@@ -326,7 +326,7 @@ const PreprocessingForm: React.FC<Props> = ({ readOnly }) => {
                               render={({ field }) => (
                                 <CustomInput
                                   {...field}
-                                  placeholder={t('search string', { ns: 'monitoring' })}
+                                  placeholder={t('search string')}
                                   disabled={readOnly}
                                 />
                               )}
@@ -346,7 +346,7 @@ const PreprocessingForm: React.FC<Props> = ({ readOnly }) => {
                               render={({ field }) => (
                                 <CustomInput
                                   {...field}
-                                  placeholder={t('replacement', { ns: 'monitoring' })}
+                                  placeholder={t('replacement')}
                                   disabled={readOnly}
                                 />
                               )}
@@ -366,7 +366,7 @@ const PreprocessingForm: React.FC<Props> = ({ readOnly }) => {
                             render={({ field }) => (
                               <CustomInput
                                 {...field}
-                                placeholder={t('list of characters', { ns: 'monitoring' })}
+                                placeholder={t('list of characters')}
                                 disabled={readOnly}
                               />
                             )}
@@ -383,7 +383,7 @@ const PreprocessingForm: React.FC<Props> = ({ readOnly }) => {
                             render={({ field }) => (
                               <CustomInput
                                 {...field}
-                                placeholder={t('XPath', { ns: 'monitoring' })}
+                                placeholder={t('XPath')}
                                 disabled={readOnly}
                               />
                             )}
@@ -400,7 +400,7 @@ const PreprocessingForm: React.FC<Props> = ({ readOnly }) => {
                             render={({ field }) => (
                               <CustomInput
                                 {...field}
-                                placeholder={t('$.path.to.node', { ns: 'monitoring' })}
+                                placeholder={t('$.path.to.node')}
                                 disabled={readOnly}
                               />
                             )}
@@ -424,7 +424,7 @@ const PreprocessingForm: React.FC<Props> = ({ readOnly }) => {
                                 render={({ field }) => (
                                   <CustomInput
                                     {...field}
-                                    placeholder={t(',', { ns: 'monitoring' })}
+                                    placeholder={t(',')}
                                     disabled={readOnly}
                                   />
                                 )}
@@ -444,7 +444,7 @@ const PreprocessingForm: React.FC<Props> = ({ readOnly }) => {
                                 render={({ field }) => (
                                   <CustomInput
                                     {...field}
-                                    placeholder={t('"', { ns: 'monitoring' })}
+                                    placeholder={t('"')}
                                     disabled={readOnly}
                                   />
                                 )}
@@ -484,7 +484,7 @@ const PreprocessingForm: React.FC<Props> = ({ readOnly }) => {
                             render={({ field }) => (
                               <CustomInput
                                 {...field}
-                                placeholder={t('number', { ns: 'monitoring' })}
+                                placeholder={t('number')}
                                 disabled={readOnly}
                               />
                             )}
@@ -499,10 +499,7 @@ const PreprocessingForm: React.FC<Props> = ({ readOnly }) => {
                             name={`preprocessing.${index}.param1`}
                             control={control}
                             render={({ field }) => (
-                              <CustomScriptInput
-                                {...field}
-                                disabled={readOnly}
-                              />
+                              <CustomScriptInput {...field} disabled={readOnly} />
                             )}
                           />
                         </Form.Item>
@@ -523,7 +520,7 @@ const PreprocessingForm: React.FC<Props> = ({ readOnly }) => {
                               render={({ field }) => (
                                 <CustomInput
                                   {...field}
-                                  placeholder={t('min', { ns: 'monitoring' })}
+                                  placeholder={t('min')}
                                   disabled={readOnly}
                                 />
                               )}
@@ -543,7 +540,7 @@ const PreprocessingForm: React.FC<Props> = ({ readOnly }) => {
                               render={({ field }) => (
                                 <CustomInput
                                   {...field}
-                                  placeholder={t('max', { ns: 'monitoring' })}
+                                  placeholder={t('max')}
                                   disabled={readOnly}
                                 />
                               )}
@@ -562,7 +559,7 @@ const PreprocessingForm: React.FC<Props> = ({ readOnly }) => {
                             render={({ field }) => (
                               <CustomInput
                                 {...field}
-                                placeholder={t('pattern', { ns: 'monitoring' })}
+                                placeholder={t('pattern')}
                                 disabled={readOnly}
                               />
                             )}
@@ -579,7 +576,7 @@ const PreprocessingForm: React.FC<Props> = ({ readOnly }) => {
                             render={({ field }) => (
                               <CustomInput
                                 {...field}
-                                placeholder={t('$.path.to.node', { ns: 'monitoring' })}
+                                placeholder={t('$.path.to.node')}
                                 disabled={readOnly}
                               />
                             )}
@@ -596,7 +593,7 @@ const PreprocessingForm: React.FC<Props> = ({ readOnly }) => {
                             render={({ field }) => (
                               <CustomInput
                                 {...field}
-                                placeholder={t('XPath', { ns: 'monitoring' })}
+                                placeholder={t('XPath')}
                                 disabled={readOnly}
                               />
                             )}
@@ -619,7 +616,7 @@ const PreprocessingForm: React.FC<Props> = ({ readOnly }) => {
                               render={({ field }) => (
                                 <CustomInput
                                   {...field}
-                                  placeholder={t('pattern', { ns: 'monitoring' })}
+                                  placeholder={t('pattern')}
                                   disabled={readOnly}
                                 />
                               )}
@@ -639,7 +636,7 @@ const PreprocessingForm: React.FC<Props> = ({ readOnly }) => {
                               render={({ field }) => (
                                 <CustomInput
                                   {...field}
-                                  placeholder={t('output', { ns: 'monitoring' })}
+                                  placeholder={t('output')}
                                   disabled={readOnly}
                                 />
                               )}
@@ -657,7 +654,7 @@ const PreprocessingForm: React.FC<Props> = ({ readOnly }) => {
                             render={({ field }) => (
                               <CustomInput
                                 {...field}
-                                placeholder={t('seconds', { ns: 'monitoring' })}
+                                placeholder={t('seconds')}
                                 disabled={readOnly}
                               />
                             )}
@@ -678,11 +675,7 @@ const PreprocessingForm: React.FC<Props> = ({ readOnly }) => {
                               name={`preprocessing.${index}.param1`}
                               control={control}
                               render={({ field }) => (
-                                <CustomInput
-                                  {...field}
-                                  placeholder={t('', { ns: 'monitoring' })}
-                                  disabled={readOnly}
-                                />
+                                <CustomInput {...field} placeholder={t('')} disabled={readOnly} />
                               )}
                             />
                           </Form.Item>
@@ -750,7 +743,7 @@ const PreprocessingForm: React.FC<Props> = ({ readOnly }) => {
                               render={({ field }) => (
                                 <CustomInput
                                   {...field}
-                                  placeholder={t('<label name>', { ns: 'monitoring' })}
+                                  placeholder={t('<label name>')}
                                   disabled={watch(`preprocessing.${index}.param2`) !== 'label'}
                                 />
                               )}
@@ -946,7 +939,7 @@ const PreprocessingForm: React.FC<Props> = ({ readOnly }) => {
           <Row gutter={[20, 20]} style={{ marginTop: '40px' }}>
             <Col span={6}>
               <Form.Item
-                label={t('Type of information', { ns: 'monitoring' })}
+                label={t('Type of information')}
                 {...getValidationStatus(errors, 'value_type')}
                 required={true}>
                 <Controller

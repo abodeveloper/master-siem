@@ -45,7 +45,7 @@ const CreateEventCorrelationPage = () => {
     <StyledPage>
       <Row gutter={[24, 24]}>
         <Col span={24}>
-          <CustomTitle>{t('Create correlation', { ns: 'reports' })}</CustomTitle>
+          <CustomTitle>{t('Create correlation')}</CustomTitle>
         </Col>
         <Col span={24}>
           <FormWrapper>

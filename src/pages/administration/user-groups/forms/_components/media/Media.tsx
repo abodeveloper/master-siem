@@ -71,22 +71,22 @@ const Media = ({ setValue, defaultData }: { setValue: any; defaultData: any[] })
 
   const columns = [
     {
-      title: t('Type', { ns: 'administration' }),
+      title: t('Type'),
       dataIndex: 'mediatypeid',
       render: (value: string) => {
         return <>{getLabelFromValue(mediaTypeOptions, value)}</>;
       }
     },
     {
-      title: t('Send to', { ns: 'administration' }),
+      title: t('Send to'),
       dataIndex: 'sendto'
     },
     {
-      title: t('When active', { ns: 'administration' }),
+      title: t('When active'),
       dataIndex: 'period'
     },
     {
-      title: t('Use if severity', { ns: 'administration' }),
+      title: t('Use if severity'),
       dataIndex: 'severity',
       render: (severity: string[]) => {
         const S_DATA = ['0', '1', '2', '3', '4', '5'];
@@ -101,19 +101,19 @@ const Media = ({ setValue, defaultData }: { setValue: any; defaultData: any[] })
       }
     },
     {
-      title: t('Status', { ns: 'administration' }),
+      title: t('Status'),
       dataIndex: 'active',
       render: (active: any) => {
         switch (active) {
           case true:
-            return <span style={{ color: 'green' }}>{t('Enabled', { ns: 'administration' })}</span>;
+            return <span style={{ color: 'green' }}>{t('Enabled')}</span>;
           case false:
-            return <span style={{ color: 'red' }}>{t('Disabled', { ns: 'administration' })}</span>;
+            return <span style={{ color: 'red' }}>{t('Disabled')}</span>;
         }
       }
     },
     {
-      title: t('Actions', { ns: 'administration' }),
+      title: t('Actions'),
       width: '100px',
       render: (_, record: any, index: number) => (
         <Flex gap={'middle'}>
@@ -158,11 +158,7 @@ const Media = ({ setValue, defaultData }: { setValue: any; defaultData: any[] })
         )}
       />
       <Modal
-        title={
-          editingIndex !== null
-            ? t('Edit', { ns: 'administration' })
-            : t('Add', { ns: 'administration' })
-        }
+        title={editingIndex !== null ? t('Edit') : t('Add')}
         width={450}
         open={isModalVisible}
         footer={null}
@@ -250,7 +246,7 @@ const MediaForm: React.FC<FormProps> = ({
         <Row gutter={[20, 20]} style={{ marginTop: '25px' }}>
           <Col span={24}>
             <Form.Item
-              label={t('Type', { ns: 'administration' })}
+              label={t('Type')}
               {...getValidationStatus(errors, 'mediatypeid')}
               required={true}>
               <Controller
@@ -262,7 +258,7 @@ const MediaForm: React.FC<FormProps> = ({
           </Col>
           <Col span={24}>
             <Form.Item
-              label={t('Send to', { ns: 'administration' })}
+              label={t('Send to')}
               {...getValidationStatus(errors, 'sendto')}
               required={true}>
               <Controller
@@ -274,7 +270,7 @@ const MediaForm: React.FC<FormProps> = ({
           </Col>
           <Col span={24}>
             <Form.Item
-              label={t('When active', { ns: 'administration' })}
+              label={t('When active')}
               {...getValidationStatus(errors, 'period')}
               required={true}>
               <Controller
@@ -286,7 +282,7 @@ const MediaForm: React.FC<FormProps> = ({
           </Col>
           <Col span={24}>
             <Form.Item
-              label={t('Use if severity', { ns: 'administration' })}
+              label={t('Use if severity')}
               {...getValidationStatus(errors, 'severity')}
               required={false}>
               <Controller
@@ -300,7 +296,7 @@ const MediaForm: React.FC<FormProps> = ({
           </Col>
           <Col span={24}>
             <Form.Item
-              label={t('Enabled', { ns: 'administration' })}
+              label={t('Enabled')}
               {...getValidationStatus(errors, 'status')}
               required={false}>
               <Controller

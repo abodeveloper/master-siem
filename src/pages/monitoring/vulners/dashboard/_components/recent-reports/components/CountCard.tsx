@@ -7,7 +7,7 @@ const { Title } = Typography;
 
 const StyledCountCard = styled(Card)`
   border-radius: 12px;
-  background: ${(props) => props.theme.colors.backgroundSurfaceNeutral};
+  background: ${(props) => props.theme.globalColors.colorBgBase};
   .ant-card-body {
     padding: 16px;
   }

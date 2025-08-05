@@ -131,21 +131,21 @@ const CveInfoModal: React.FC<CustomModalConfirmProps> = ({
 
   const DATA = useMemo(() => {
     return [
-      { parameter: t('ID', { ns: 'monitoring' }), value: get(data, 'id') },
-      { parameter: t('Name', { ns: 'monitoring' }), value: get(data, 'name') },
-      { parameter: t('Description', { ns: 'monitoring' }), value: get(data, 'description') },
-      { parameter: t('References', { ns: 'monitoring' }), value: get(data, 'references') },
-      { parameter: t('Phase', { ns: 'monitoring' }), value: get(data, 'phase') },
-      { parameter: t('Votes', { ns: 'monitoring' }), value: get(data, 'votes') },
-      { parameter: t('Comments', { ns: 'monitoring' }), value: get(data, 'comments') },
-      { parameter: t('Status', { ns: 'monitoring' }), value: get(data, 'status') }
+      { parameter: t('ID'), value: get(data, 'id') },
+      { parameter: t('Name'), value: get(data, 'name') },
+      { parameter: t('Description'), value: get(data, 'description') },
+      { parameter: t('References'), value: get(data, 'references') },
+      { parameter: t('Phase'), value: get(data, 'phase') },
+      { parameter: t('Votes'), value: get(data, 'votes') },
+      { parameter: t('Comments'), value: get(data, 'comments') },
+      { parameter: t('Status'), value: get(data, 'status') }
     ];
   }, [data, t]);
 
   const DATA_COLUMNS = useMemo(() => {
     return [
-      { title: t('Parameter', { ns: 'monitoring' }), dataIndex: 'parameter', width: '25%' },
-      { title: t('Value', { ns: 'monitoring' }), dataIndex: 'value' }
+      { title: t('Parameter'), dataIndex: 'parameter', width: '25%' },
+      { title: t('Value'), dataIndex: 'value' }
     ];
   }, [t]);
 

@@ -16,7 +16,7 @@ function getSeveritiesFromBinary(binaryValue: number): string[] {
     .map((severity) => String(severity.label)); // Mos severitylarni 0 dan 5 gacha bo'lgan qiymatlarda qaytarish
 }
 
-function convertSeverityToBinary(severity: string[]): number {
+export function convertSeverityToBinary(severity: string[]): number {
   return severity.reduce((acc, curr) => acc | (1 << Number(curr)), 0);
 }
 

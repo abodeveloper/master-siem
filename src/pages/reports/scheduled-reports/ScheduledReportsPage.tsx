@@ -140,10 +140,10 @@ const ScheduledReportsPage = () => {
       <Row gutter={[14, 14]}>
         <Col span={24}>
           <Flex align="center" justify="space-between" style={{ height: '100%' }}>
-            <CustomTitle>{t('Scheduled reports', { ns: 'reports' })}</CustomTitle>
+            <CustomTitle>{t('Scheduled reports')}</CustomTitle>
             <Flex gap="middle">
               <FilterButton onClick={() => setFilterOpen(true)} />
-              <CreateButton label={t('Create report', { ns: 'reports' })} />
+              <CreateButton label={t('Create report')} />
             </Flex>
           </Flex>
         </Col>

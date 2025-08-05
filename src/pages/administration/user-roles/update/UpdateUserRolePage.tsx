@@ -113,11 +113,7 @@ const UpdateUserRolePage = () => {
     <StyledPage>
       <Row gutter={[24, 24]}>
         <Col span={24}>
-          <CustomTitle>
-            {!isClone
-              ? t('Update user role', { ns: 'administration' })
-              : t('New user role', { ns: 'administration' })}
-          </CustomTitle>
+          <CustomTitle>{!isClone ? t('Update user role') : t('New user role')}</CustomTitle>
         </Col>
         <Col span={24}>
           <CustomBreadCrumb items={BREADCRUMB_ITEMS} />

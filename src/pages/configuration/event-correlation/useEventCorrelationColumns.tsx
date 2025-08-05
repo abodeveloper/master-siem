@@ -39,7 +39,7 @@ export const useEventCorrelationColumns = ({
   return useMemo(
     () => [
       {
-        title: t('Name', { ns: 'configuration' }),
+        title: t('Name'),
         dataIndex: 'name',
         sorter: {
           multiple: 1
@@ -62,7 +62,7 @@ export const useEventCorrelationColumns = ({
         }
       },
       {
-        title: t('Conditions', { ns: 'configuration' }),
+        title: t('Conditions'),
         dataIndex: 'filter',
         render: (operations) => {
           const conditions = get(operations, 'conditions', []);
@@ -132,7 +132,7 @@ export const useEventCorrelationColumns = ({
         }
       },
       {
-        title: t('Operations', { ns: 'configuration' }),
+        title: t('Operations'),
         dataIndex: 'operations',
         render: (operations) => {
           return (
@@ -142,17 +142,13 @@ export const useEventCorrelationColumns = ({
                   case '0':
                     return (
                       <div>
-                        <Typography.Text>
-                          {t('Close old events', { ns: 'configuration' })}
-                        </Typography.Text>
+                        <Typography.Text>{t('Close old events')}</Typography.Text>
                       </div>
                     );
                   case '1':
                     return (
                       <div>
-                        <Typography.Text>
-                          {t('Close new events', { ns: 'configuration' })}
-                        </Typography.Text>
+                        <Typography.Text>{t('Close new events')}</Typography.Text>
                       </div>
                     );
                 }
@@ -162,16 +158,14 @@ export const useEventCorrelationColumns = ({
         }
       },
       {
-        title: t('Status', { ns: 'configuration' }),
+        title: t('Status'),
         dataIndex: 'status',
         render: (status) => {
           switch (status) {
             case '0':
-              return (
-                <span style={{ color: 'green' }}>{t('Enabled', { ns: 'configuration' })}</span>
-              );
+              return <span style={{ color: 'green' }}>{t('Enabled')}</span>;
             case '1':
-              return <span style={{ color: 'red' }}>{t('Disabled', { ns: 'configuration' })}</span>;
+              return <span style={{ color: 'red' }}>{t('Disabled')}</span>;
           }
         }
       }

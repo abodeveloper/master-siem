@@ -45,7 +45,7 @@ const CreateTemlatePage = () => {
     <StyledPage>
       <Row gutter={[24, 24]}>
         <Col span={24}>
-          <CustomTitle>{t('Create template', { ns: 'configuration' })}</CustomTitle>
+          <CustomTitle>{t('Create template')}</CustomTitle>
         </Col>
         <Col span={24}>
           <FormWrapper>

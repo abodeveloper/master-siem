@@ -187,15 +187,15 @@ const HostTriggersPage = () => {
       <Row gutter={[14, 14]}>
         <Col span={24}>
           <Flex align="center" justify="space-between" style={{ height: '100%' }}>
-            <CustomTitle>{t('Triggers', { ns: 'monitoring' })}</CustomTitle>
+            <CustomTitle>{t('Triggers' )}</CustomTitle>
             <Flex gap="middle">
               <FilterButton onClick={() => setFilterOpen(true)} />
               {/* <CreateButton
                 disabled={!hostid}
                 label={
                   hostid
-                    ? t('Create trigger', { ns: 'monitoring' })
-                    : t('Create trigger (select host first)', { ns: 'monitoring' })
+                    ? t('Create trigger' )
+                    : t('Create trigger (select host first)' )
                 }
               /> */}
             </Flex>

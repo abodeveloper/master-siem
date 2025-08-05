@@ -89,8 +89,8 @@ const ProtocolAnalysis: React.FC<PropsInterface> = ({ rangeFields }) => {
 
   return (
     <CardWrapper
-      title={t('Protocol analysis', { ns: 'monitoring' })}
-      description={t('Network protocols distribution', { ns: 'monitoring' })}
+      title={t('Protocol analysis')}
+      description={t('Network protocols distribution')}
       icon={<RiPieChartLine className="icon" />}
       loading={isLoading}>
       <CustomReactEchart option={defaultOptionDoughnut} style={{ height: '400px' }} />

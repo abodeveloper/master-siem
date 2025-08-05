@@ -33,7 +33,7 @@ const OperationsForm: React.FC<Props> = ({ readOnly }) => {
             <Row gutter={[20, 20]}>
               <Col span={12}>
                 <Form.Item
-                  label={t('Default operation step duration', { ns: 'configuration' })}
+                  label={t('Default operation step duration')}
                   {...getValidationStatus(errors, 'esc_period')}
                   required={true}>
                   <Controller
@@ -51,7 +51,7 @@ const OperationsForm: React.FC<Props> = ({ readOnly }) => {
           <Row gutter={[20, 20]}>
             <Col span={12}>
               <Form.Item
-                label={t('Operations', { ns: 'reports' })}
+                label={t('Operations')}
                 {...getValidationStatus(errors, 'operations')}
                 required={true}>
                 <Flex vertical gap={'large'}>
@@ -70,7 +70,7 @@ const OperationsForm: React.FC<Props> = ({ readOnly }) => {
             <Row gutter={[20, 20]}>
               <Col span={12}>
                 <Form.Item
-                  label={t('Recovery operations', { ns: 'reports' })}
+                  label={t('Recovery operations')}
                   {...getValidationStatus(errors, 'recovery_operations')}
                   required={false}>
                   <Flex vertical gap={'large'}>
@@ -90,7 +90,7 @@ const OperationsForm: React.FC<Props> = ({ readOnly }) => {
             <Row gutter={[20, 20]}>
               <Col span={12}>
                 <Form.Item
-                  label={t('Update operations', { ns: 'reports' })}
+                  label={t('Update operations')}
                   {...getValidationStatus(errors, 'update_operations')}
                   required={false}>
                   <Flex vertical gap={'large'}>
@@ -110,7 +110,7 @@ const OperationsForm: React.FC<Props> = ({ readOnly }) => {
             <Row gutter={[20, 20]}>
               <Col span={6}>
                 <Form.Item
-                  label={t('Pause operations for suppressed problems', { ns: 'reports' })}
+                  label={t('Pause operations for suppressed problems')}
                   {...getValidationStatus(errors, 'pause_suppressed')}
                   required={false}>
                   <Controller
@@ -122,7 +122,7 @@ const OperationsForm: React.FC<Props> = ({ readOnly }) => {
               </Col>
               <Col span={6}>
                 <Form.Item
-                  label={t('Notify about canceled escalations', { ns: 'reports' })}
+                  label={t('Notify about canceled escalations')}
                   {...getValidationStatus(errors, 'notify_if_canceled')}
                   required={false}>
                   <Controller

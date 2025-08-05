@@ -32,28 +32,28 @@ const HostAvailability: React.FC<PropsInterface> = ({ widgetData }) => {
   const DATA_COLUMNS_HORIZONTAL = useMemo(
     () => [
       {
-        title: t('', { ns: 'monitoring' }),
+        title: t(''),
         dataIndex: 'name',
         width: '10%',
         render: (value: string) => <>{value}</>
       },
       {
-        title: t('Available', { ns: 'monitoring' }),
+        title: t('Available'),
         dataIndex: 'counts',
         render: (value: object) => <Tag color="success">{get(value, 'available.count', 0)}</Tag>
       },
       {
-        title: t('Not available', { ns: 'monitoring' }),
+        title: t('Not available'),
         dataIndex: 'counts',
         render: (value: object) => <Tag color="error">{get(value, 'not_available.count', 0)}</Tag>
       },
       {
-        title: t('Unknown', { ns: 'monitoring' }),
+        title: t('Unknown'),
         dataIndex: 'counts',
         render: (value: object) => <Tag color="processing">{get(value, 'unknown.count', 0)}</Tag>
       },
       {
-        title: t('Total', { ns: 'monitoring' }),
+        title: t('Total'),
         dataIndex: 'total',
         render: (value: string) => <Tag>{value}</Tag>
       }
@@ -64,31 +64,31 @@ const HostAvailability: React.FC<PropsInterface> = ({ widgetData }) => {
   const DATA_COLUMNS_VERTICAL = useMemo(() => {
     const columns = [
       {
-        title: t('', { ns: 'monitoring' }),
+        title: t(''),
         dataIndex: 'name',
         width: '10%',
         render: (value: string) => <>{value}</>
       },
       {
-        title: t('SIEM agent', { ns: 'monitoring' }),
+        title: t('SIEM agent'),
         dataIndex: 'counts',
         render: (value: object) => <>{get(value, 'agent.count', 0)}</>,
         key: 'zabbix_agent'
       },
       {
-        title: t('SNMP', { ns: 'monitoring' }),
+        title: t('SNMP'),
         dataIndex: 'counts',
         render: (value: object) => <>{get(value, 'snmp.count', 0)}</>,
         key: 'snmp'
       },
       {
-        title: t('IPMI', { ns: 'monitoring' }),
+        title: t('IPMI'),
         dataIndex: 'counts',
         render: (value: object) => <>{get(value, 'ipmi.count', 0)}</>,
         key: 'ipmi'
       },
       {
-        title: t('JMX', { ns: 'monitoring' }),
+        title: t('JMX'),
         dataIndex: 'counts',
         render: (value: object) => <>{get(value, 'jmx.count', 0)}</>,
         key: 'jmx'
@@ -111,15 +111,15 @@ const HostAvailability: React.FC<PropsInterface> = ({ widgetData }) => {
   const VALUES = {
     unknown: {
       type: 0,
-      name: t('Unknown', { ns: 'monitoring' })
+      name: t('Unknown')
     },
     available: {
       type: 1,
-      name: t('Available', { ns: 'monitoring' })
+      name: t('Available')
     },
     not_available: {
       type: 2,
-      name: t('Not available', { ns: 'monitoring' })
+      name: t('Not available')
     }
   };
 
@@ -154,7 +154,7 @@ const HostAvailability: React.FC<PropsInterface> = ({ widgetData }) => {
         };
       }),
       {
-        name: t('Total', { ns: 'monitoring' }),
+        name: t('Total'),
         counts: {
           agent: {
             count: get(data, `hosts_types.zabbix_agent.total`, 0),

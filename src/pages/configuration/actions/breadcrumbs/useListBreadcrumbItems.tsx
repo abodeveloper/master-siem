@@ -19,13 +19,13 @@ export const useListBreadcrumbItems = () => {
       title: (
         <>
           {eventsource == '0'
-            ? t('Trigger actions', { ns: 'monitoring' })
+            ? t('Trigger actions')
             : eventsource == '1'
-              ? t('Discovery actions', { ns: 'monitoring' })
+              ? t('Discovery actions')
               : eventsource == '2'
-                ? t('Autoregistration actions', { ns: 'monitoring' })
+                ? t('Autoregistration actions')
                 : eventsource == '3'
-                  ? t('Internal actions', { ns: 'monitoring' })
+                  ? t('Internal actions')
                   : ''}
         </>
       )

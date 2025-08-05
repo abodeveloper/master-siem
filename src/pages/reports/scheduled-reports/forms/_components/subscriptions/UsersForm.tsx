@@ -78,7 +78,7 @@ const UsersForm: React.FC<SubscriptionsFormProps> = ({
         <Row gutter={[20, 20]} style={{ marginTop: '25px' }}>
           <Col span={24}>
             <Form.Item
-              label={t('Recipient', { ns: 'reports' })}
+              label={t('Recipient')}
               {...getValidationStatus(errors, 'userid')}
               required={true}>
               <Controller
@@ -90,7 +90,7 @@ const UsersForm: React.FC<SubscriptionsFormProps> = ({
           </Col>
           <Col span={24}>
             <Form.Item
-              label={t('Generate report by', { ns: 'reports' })}
+              label={t('Generate report by')}
               {...getValidationStatus(errors, 'access_userid')}
               required={false}>
               <Controller
@@ -108,7 +108,7 @@ const UsersForm: React.FC<SubscriptionsFormProps> = ({
           </Col>
           <Col span={24}>
             <Form.Item
-              label={t('Status', { ns: 'reports' })}
+              label={t('Status')}
               {...getValidationStatus(errors, 'exclude')}
               required={false}>
               <Controller

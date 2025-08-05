@@ -12,7 +12,7 @@ export const useListOfHostsColumns = ({ defaultFilters }: Record<string, any>): 
   return useMemo(
     () => [
       {
-        title: t('IP', { ns: 'monitoring' }),
+        title: t('IP'),
         dataIndex: 'ip',
         width: '10%',
         render: (ip, item) => {
@@ -29,7 +29,7 @@ export const useListOfHostsColumns = ({ defaultFilters }: Record<string, any>): 
         }
       },
       {
-        title: t('Host name', { ns: 'monitoring' }),
+        title: t('Host name'),
         dataIndex: 'names',
         width: '10%',
         render: (names, item) => {
@@ -37,23 +37,23 @@ export const useListOfHostsColumns = ({ defaultFilters }: Record<string, any>): 
         }
       },
       {
-        title: t('Port', { ns: 'monitoring' }),
+        title: t('Port'),
         dataIndex: 'port'
       },
       {
-        title: t('Protocol', { ns: 'monitoring' }),
+        title: t('Protocol'),
         dataIndex: 'protocol'
       },
       {
-        title: t('Service', { ns: 'monitoring' }),
+        title: t('Service'),
         dataIndex: 'service'
       },
       {
-        title: t('Port state', { ns: 'monitoring' }),
+        title: t('Port state'),
         dataIndex: 'state'
       },
       {
-        title: t('CVE count', { ns: 'monitoring' }),
+        title: t('CVE count'),
         dataIndex: 'cve_count',
         render: (value) => {
           const has_cve = get(defaultFilters, 'has_cve', '-1');
@@ -70,7 +70,7 @@ export const useListOfHostsColumns = ({ defaultFilters }: Record<string, any>): 
         }
       },
       {
-        title: t('Scan date', { ns: 'monitoring' }),
+        title: t('Scan date'),
         dataIndex: 'scan_date',
         render: (value) => {
           return (

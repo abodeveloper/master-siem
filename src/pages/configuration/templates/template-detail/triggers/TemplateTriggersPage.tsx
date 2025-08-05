@@ -188,16 +188,14 @@ const TemplateTriggersPage = () => {
       <Row gutter={[14, 14]}>
         <Col span={24}>
           <Flex align="center" justify="space-between" style={{ height: '100%' }}>
-            <CustomTitle>{t('Triggers', { ns: 'monitoring' })}</CustomTitle>
+            <CustomTitle>{t('Triggers')}</CustomTitle>
             <Flex gap="middle">
               <FilterButton onClick={() => setFilterOpen(true)} />
               <CreateButton
                 disabled={!templateid}
                 path={`/configuration/templates/triggers/${templateid}/create`}
                 label={
-                  templateid
-                    ? t('Create trigger', { ns: 'monitoring' })
-                    : t('Create trigger (select template first)', { ns: 'monitoring' })
+                  templateid ? t('Create trigger') : t('Create trigger (select template first)')
                 }
               />
             </Flex>

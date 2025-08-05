@@ -55,7 +55,7 @@ const TimePeriods = ({ setValue, defaultData }: { setValue: any; defaultData: an
 
   const columns = [
     {
-      title: t('Period type', { ns: 'reports' }),
+      title: t('Period type'),
       dataIndex: 'timeperiod_type',
       render: (name: string, item: Record<string, any>) => {
         const timeperiod_type = get(item, 'timeperiod_type');
@@ -89,7 +89,7 @@ const TimePeriods = ({ setValue, defaultData }: { setValue: any; defaultData: an
       }
     },
     {
-      title: t('Actions', { ns: 'reports' }),
+      title: t('Actions'),
       width: '100px',
       render: (_, record: any, index: number) => (
         <Flex gap={'middle'}>
@@ -133,7 +133,7 @@ const TimePeriods = ({ setValue, defaultData }: { setValue: any; defaultData: an
         )}
       />
       <Modal
-        title={editingIndex !== null ? t('Edit', { ns: 'reports' }) : t('Add', { ns: 'reports' })}
+        title={editingIndex !== null ? t('Edit') : t('Add')}
         width={450}
         open={isModalVisible}
         footer={null}

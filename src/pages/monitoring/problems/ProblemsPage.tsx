@@ -169,7 +169,7 @@ const ProblemsPage = () => {
       <Row gutter={[14, 14]}>
         <Col span={24}>
           <Flex align="center" justify="space-between" style={{ height: '100%' }}>
-            <CustomTitle>{t('Problems', { ns: 'monitoring' })}</CustomTitle>
+            <CustomTitle>{t('Problems')}</CustomTitle>
             <Flex gap="middle">
               <FilterButton onClick={() => setFilterOpen(true)} />
             </Flex>

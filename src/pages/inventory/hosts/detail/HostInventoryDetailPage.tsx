@@ -45,7 +45,7 @@ const HostInventoryDetailPage = () => {
       <Row gutter={[24, 24]}>
         <Col span={24}>
           <Flex align="center" justify="space-between" style={{ height: '100%' }}>
-            <CustomTitle>{t('Host inventory', { ns: 'monitoring' })}</CustomTitle>
+            <CustomTitle>{t('Host inventory' )}</CustomTitle>
             <BackButton />
           </Flex>
         </Col>
@@ -175,7 +175,7 @@ const Overview = ({ host, isLoading }: any) => {
                                         </Form.Item>
                                       </Col>
                                       <Col span={3}>
-                                        <Form.Item label={t('Connect to', { ns: 'monitoring' })}>
+                                        <Form.Item label={t('Connect to' )}>
                                           <Controller
                                             name={`interfaces.${index}.useip`}
                                             control={control}
@@ -185,11 +185,11 @@ const Overview = ({ host, isLoading }: any) => {
                                                 disabled={true}
                                                 options={[
                                                   {
-                                                    label: t('IP', { ns: 'monitoring' }),
+                                                    label: t('IP' ),
                                                     value: '1'
                                                   },
                                                   {
-                                                    label: t('DNS', { ns: 'monitoring' }),
+                                                    label: t('DNS' ),
                                                     value: '0'
                                                   }
                                                 ]}
@@ -202,7 +202,7 @@ const Overview = ({ host, isLoading }: any) => {
                                   </Col>
                                   <Col span={3}>
                                     <Form.Item
-                                      label={t('Default', { ns: 'monitoring' })}
+                                      label={t('Default' )}
                                       required={false}>
                                       <Controller
                                         name={`interfaces.${index}.main`}
@@ -280,7 +280,7 @@ const Overview = ({ host, isLoading }: any) => {
                                         </Form.Item>
                                       </Col>
                                       <Col span={3}>
-                                        <Form.Item label={t('Connect to', { ns: 'monitoring' })}>
+                                        <Form.Item label={t('Connect to' )}>
                                           <Controller
                                             name={`interfaces.${index}.useip`}
                                             control={control}
@@ -290,11 +290,11 @@ const Overview = ({ host, isLoading }: any) => {
                                                 disabled={true}
                                                 options={[
                                                   {
-                                                    label: t('IP', { ns: 'monitoring' }),
+                                                    label: t('IP' ),
                                                     value: '1'
                                                   },
                                                   {
-                                                    label: t('DNS', { ns: 'monitoring' }),
+                                                    label: t('DNS' ),
                                                     value: '0'
                                                   }
                                                 ]}
@@ -306,7 +306,7 @@ const Overview = ({ host, isLoading }: any) => {
                                     </Row>
                                     <Row style={{ marginTop: '20px' }} gutter={[20, 20]}>
                                       <Col span={7}>
-                                        <Form.Item label={t('SNMP version', { ns: 'monitoring' })}>
+                                        <Form.Item label={t('SNMP version' )}>
                                           <Controller
                                             name={`interfaces.${index}.details.version`}
                                             control={control}
@@ -358,7 +358,7 @@ const Overview = ({ host, isLoading }: any) => {
                                         <>
                                           <Col span={7}>
                                             <Form.Item
-                                              label={t('Context name', { ns: 'monitoring' })}
+                                              label={t('Context name' )}
                                               required={false}>
                                               <Controller
                                                 name={`interfaces.${index}.details.contextname`}
@@ -371,7 +371,7 @@ const Overview = ({ host, isLoading }: any) => {
                                           </Col>
                                           <Col span={7}>
                                             <Form.Item
-                                              label={t('Security name', { ns: 'monitoring' })}
+                                              label={t('Security name' )}
                                               required={false}>
                                               <Controller
                                                 name={`interfaces.${index}.details.securityname`}
@@ -552,7 +552,7 @@ const Overview = ({ host, isLoading }: any) => {
                                       )}
                                       <Col span={7}>
                                         <Form.Item
-                                          label={t('Use bulk requests', { ns: 'monitoring' })}>
+                                          label={t('Use bulk requests' )}>
                                           <Controller
                                             name={`interfaces.${index}.details.bulk`}
                                             control={control}
@@ -566,7 +566,7 @@ const Overview = ({ host, isLoading }: any) => {
                                   </Col>
                                   <Col span={3}>
                                     <Form.Item
-                                      label={t('Default', { ns: 'monitoring' })}
+                                      label={t('Default' )}
                                       required={false}>
                                       <Controller
                                         name={`interfaces.${index}.main`}
@@ -644,7 +644,7 @@ const Overview = ({ host, isLoading }: any) => {
                                         </Form.Item>
                                       </Col>
                                       <Col span={3}>
-                                        <Form.Item label={t('Connect to', { ns: 'monitoring' })}>
+                                        <Form.Item label={t('Connect to' )}>
                                           <Controller
                                             name={`interfaces.${index}.useip`}
                                             control={control}
@@ -654,11 +654,11 @@ const Overview = ({ host, isLoading }: any) => {
                                                 disabled={true}
                                                 options={[
                                                   {
-                                                    label: t('IP', { ns: 'monitoring' }),
+                                                    label: t('IP' ),
                                                     value: '1'
                                                   },
                                                   {
-                                                    label: t('DNS', { ns: 'monitoring' }),
+                                                    label: t('DNS' ),
                                                     value: '0'
                                                   }
                                                 ]}
@@ -671,7 +671,7 @@ const Overview = ({ host, isLoading }: any) => {
                                   </Col>
                                   <Col span={3}>
                                     <Form.Item
-                                      label={t('Default', { ns: 'monitoring' })}
+                                      label={t('Default' )}
                                       required={false}>
                                       <Controller
                                         name={`interfaces.${index}.main`}
@@ -749,7 +749,7 @@ const Overview = ({ host, isLoading }: any) => {
                                         </Form.Item>
                                       </Col>
                                       <Col span={3}>
-                                        <Form.Item label={t('Connect to', { ns: 'monitoring' })}>
+                                        <Form.Item label={t('Connect to' )}>
                                           <Controller
                                             name={`interfaces.${index}.useip`}
                                             control={control}
@@ -759,11 +759,11 @@ const Overview = ({ host, isLoading }: any) => {
                                                 disabled={true}
                                                 options={[
                                                   {
-                                                    label: t('IP', { ns: 'monitoring' }),
+                                                    label: t('IP' ),
                                                     value: '1'
                                                   },
                                                   {
-                                                    label: t('DNS', { ns: 'monitoring' }),
+                                                    label: t('DNS' ),
                                                     value: '0'
                                                   }
                                                 ]}
@@ -776,7 +776,7 @@ const Overview = ({ host, isLoading }: any) => {
                                   </Col>
                                   <Col span={3}>
                                     <Form.Item
-                                      label={t('Default', { ns: 'monitoring' })}
+                                      label={t('Default' )}
                                       required={false}>
                                       <Controller
                                         name={`interfaces.${index}.main`}

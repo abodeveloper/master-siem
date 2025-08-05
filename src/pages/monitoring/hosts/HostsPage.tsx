@@ -198,11 +198,11 @@ const HostsPage = () => {
       <Row gutter={[14, 14]}>
         <Col span={24}>
           <Flex align="center" justify="space-between" style={{ height: '100%' }}>
-            <CustomTitle>{t('Hosts', { ns: 'monitoring' })}</CustomTitle>
+            <CustomTitle>{t('Hosts')}</CustomTitle>
             <Flex gap="middle">
               <FilterButton onClick={() => setFilterOpen(true)} />
               <ImportHosts refetch={refetch} />
-              <CreateButton label={t('Create host', { ns: 'monitoring' })} />
+              <CreateButton label={t('Create host')} />
             </Flex>
           </Flex>
         </Col>

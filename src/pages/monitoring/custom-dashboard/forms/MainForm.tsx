@@ -70,31 +70,31 @@ const MainForm: React.FC<MainFormInterface<any>> = ({
 
   const DISPLAY_PERIODS = [
     {
-      label: t('10 seconds', { ns: 'monitoring' }),
+      label: t('10 seconds'),
       value: '10'
     },
     {
-      label: t('30 seconds', { ns: 'monitoring' }),
+      label: t('30 seconds'),
       value: '30'
     },
     {
-      label: t('1 minute', { ns: 'monitoring' }),
+      label: t('1 minute'),
       value: '60'
     },
     {
-      label: t('2 minutes', { ns: 'monitoring' }),
+      label: t('2 minutes'),
       value: '120'
     },
     {
-      label: t('10 minutes', { ns: 'monitoring' }),
+      label: t('10 minutes'),
       value: '600'
     },
     {
-      label: t('30 minutes', { ns: 'monitoring' }),
+      label: t('30 minutes'),
       value: '1800'
     },
     {
-      label: t('1 hour', { ns: 'monitoring' }),
+      label: t('1 hour'),
       value: '3600'
     }
   ];
@@ -111,7 +111,7 @@ const MainForm: React.FC<MainFormInterface<any>> = ({
           <Row gutter={[20, 20]}>
             <Col span={6}>
               <Form.Item
-                label={t('Owner', { ns: 'monitoring' })}
+                label={t('Owner')}
                 {...getValidationStatus(errors, 'users')}
                 required={true}>
                 <Controller
@@ -121,7 +121,7 @@ const MainForm: React.FC<MainFormInterface<any>> = ({
                     <CustomSelectWithCheckModal
                       {...field}
                       options={usersOptions}
-                      label={t('Owner', { ns: 'monitoring' }) as string}
+                      label={t('Owner') as string}
                       columns={[
                         {
                           title: t('Username'),
@@ -143,10 +143,7 @@ const MainForm: React.FC<MainFormInterface<any>> = ({
             </Col>
 
             <Col span={6}>
-              <Form.Item
-                label={t('Name', { ns: 'monitoring' })}
-                {...getValidationStatus(errors, 'name')}
-                required={true}>
+              <Form.Item label={t('Name')} {...getValidationStatus(errors, 'name')} required={true}>
                 <Controller
                   name="name"
                   control={control}
@@ -158,7 +155,7 @@ const MainForm: React.FC<MainFormInterface<any>> = ({
           <Row gutter={[20, 20]}>
             <Col span={6}>
               <Form.Item
-                label={t('Default page display period', { ns: 'monitoring' })}
+                label={t('Default page display period')}
                 {...getValidationStatus(errors, 'display_period')}
                 required={true}>
                 <Controller
@@ -171,7 +168,7 @@ const MainForm: React.FC<MainFormInterface<any>> = ({
 
             <Col span={6}>
               <Form.Item
-                label={t('Start slideshow automatically', { ns: 'monitoring' })}
+                label={t('Start slideshow automatically')}
                 {...getValidationStatus(errors, 'auto_start')}
                 required={false}>
                 <Controller

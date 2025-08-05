@@ -241,7 +241,7 @@ export const useActionColumns = ({ defaultFilters }: Record<string, any>): Colum
   return useMemo(
     () => [
       {
-        title: t('Name', { ns: 'configuration' }),
+        title: t('Name'),
         dataIndex: 'name',
         sorter: {
           multiple: 1
@@ -264,7 +264,7 @@ export const useActionColumns = ({ defaultFilters }: Record<string, any>): Colum
         }
       },
       {
-        title: t('Conditions', { ns: 'configuration' }),
+        title: t('Conditions'),
         dataIndex: 'filter',
         render: (filter) => {
           const conditions = get(filter, 'conditions', []);
@@ -525,7 +525,7 @@ export const useActionColumns = ({ defaultFilters }: Record<string, any>): Colum
         }
       },
       {
-        title: t('Operations', { ns: 'configuration' }),
+        title: t('Operations'),
         dataIndex: 'operations',
         render: (operations) => {
           return (
@@ -649,16 +649,14 @@ export const useActionColumns = ({ defaultFilters }: Record<string, any>): Colum
         }
       },
       {
-        title: t('Status', { ns: 'configuration' }),
+        title: t('Status'),
         dataIndex: 'status',
         render: (status) => {
           switch (status) {
             case '0':
-              return (
-                <span style={{ color: 'green' }}>{t('Enabled', { ns: 'configuration' })}</span>
-              );
+              return <span style={{ color: 'green' }}>{t('Enabled')}</span>;
             case '1':
-              return <span style={{ color: 'red' }}>{t('Disabled', { ns: 'configuration' })}</span>;
+              return <span style={{ color: 'red' }}>{t('Disabled')}</span>;
           }
         }
       }

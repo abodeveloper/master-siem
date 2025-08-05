@@ -58,21 +58,21 @@ const UserGroups = ({ setValue, defaultData }: { setValue: any; defaultData: any
 
   const columns = [
     {
-      title: t('Recipient', { ns: 'reports' }),
+      title: t('Recipient'),
       dataIndex: 'usrgrpid',
       render: (value: string) => {
         return <>{getLabelFromValue(userGroupOptions, value)}</>;
       }
     },
     {
-      title: t('Generate report by', { ns: 'reports' }),
+      title: t('Generate report by'),
       dataIndex: 'access_userid',
       render: (value: string) => {
         return <>{getLabelFromValue(GENERATE_REPORT_BY_OPTIONS, value)}</>;
       }
     },
     {
-      title: t('Actions', { ns: 'reports' }),
+      title: t('Actions'),
       width: '100px',
       render: (_, record: any, index: number) => (
         <Flex gap={'middle'}>
@@ -95,11 +95,11 @@ const UserGroups = ({ setValue, defaultData }: { setValue: any; defaultData: any
 
   const GENERATE_REPORT_BY_OPTIONS = [
     {
-      label: t('Current user', { ns: 'reports' }),
+      label: t('Current user'),
       value: '0'
     },
     {
-      label: t('Recipient', { ns: 'reports' }),
+      label: t('Recipient'),
       value: '1'
     }
   ];
@@ -126,11 +126,7 @@ const UserGroups = ({ setValue, defaultData }: { setValue: any; defaultData: any
         )}
       />
       <Modal
-        title={
-          editingIndex !== null
-            ? t('Edit Subscription', { ns: 'reports' })
-            : t('Add Subscription', { ns: 'reports' })
-        }
+        title={editingIndex !== null ? t('Edit Subscription') : t('Add Subscription')}
         width={450}
         open={isModalVisible}
         footer={null}

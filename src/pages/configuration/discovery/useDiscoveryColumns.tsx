@@ -13,7 +13,7 @@ export const useDiscoveryColumns = ({ defaultFilters }: Record<string, any>): Co
   return useMemo(
     () => [
       {
-        title: t('Name', { ns: 'configuration' }),
+        title: t('Name'),
         dataIndex: 'name',
         sorter: {
           multiple: 1
@@ -36,17 +36,17 @@ export const useDiscoveryColumns = ({ defaultFilters }: Record<string, any>): Co
         }
       },
       {
-        title: t('IP range', { ns: 'configuration' }),
+        title: t('IP range'),
         dataIndex: 'iprange',
         render: (value) => <>{value}</>
       },
       {
-        title: t('Interval', { ns: 'configuration' }),
+        title: t('Interval'),
         dataIndex: 'delay',
         render: (value) => <>{value}</>
       },
       {
-        title: t('Checks', { ns: 'configuration' }),
+        title: t('Checks'),
         dataIndex: 'dchecks',
         render: (dchecks) => {
           const checks = dchecks.map((item: any) => {
@@ -90,16 +90,14 @@ export const useDiscoveryColumns = ({ defaultFilters }: Record<string, any>): Co
         }
       },
       {
-        title: t('Status', { ns: 'configuration' }),
+        title: t('Status'),
         dataIndex: 'status',
         render: (status) => {
           switch (status) {
             case '0':
-              return (
-                <span style={{ color: 'green' }}>{t('Enabled', { ns: 'configuration' })}</span>
-              );
+              return <span style={{ color: 'green' }}>{t('Enabled')}</span>;
             case '1':
-              return <span style={{ color: 'red' }}>{t('Disabled', { ns: 'configuration' })}</span>;
+              return <span style={{ color: 'red' }}>{t('Disabled')}</span>;
           }
         }
       }

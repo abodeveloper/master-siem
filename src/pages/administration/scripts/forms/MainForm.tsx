@@ -108,7 +108,7 @@ const MainForm: React.FC<MainFormInterface<ScriptFormInterface>> = ({
               <Row gutter={[20, 20]}>
                 <Col span={6}>
                   <Form.Item
-                    label={t('Name', { ns: 'configuration' })}
+                    label={t('Name')}
                     {...getValidationStatus(errors, 'name')}
                     required={true}>
                     <Controller
@@ -124,7 +124,7 @@ const MainForm: React.FC<MainFormInterface<ScriptFormInterface>> = ({
               <Row gutter={[20, 20]}>
                 <Col span={12}>
                   <Form.Item
-                    label={t('Scope', { ns: 'monitoring' })}
+                    label={t('Scope')}
                     {...getValidationStatus(errors, 'scope')}
                     required={false}>
                     <Controller
@@ -135,15 +135,15 @@ const MainForm: React.FC<MainFormInterface<ScriptFormInterface>> = ({
                           {...field}
                           options={[
                             {
-                              label: t('Action operation', { ns: 'administration' }),
+                              label: t('Action operation'),
                               value: '1'
                             },
                             {
-                              label: t('Manual host action', { ns: 'administration' }),
+                              label: t('Manual host action'),
                               value: '2'
                             },
                             {
-                              label: t('Manual event action', { ns: 'administration' }),
+                              label: t('Manual event action'),
                               value: '4'
                             }
                           ]}
@@ -160,7 +160,7 @@ const MainForm: React.FC<MainFormInterface<ScriptFormInterface>> = ({
                 <Row gutter={[20, 20]}>
                   <Col span={12}>
                     <Form.Item
-                      label={t('Menu path', { ns: 'monitoring' })}
+                      label={t('Menu path')}
                       {...getValidationStatus(errors, 'menu_path')}
                       required={false}>
                       <Controller
@@ -180,7 +180,7 @@ const MainForm: React.FC<MainFormInterface<ScriptFormInterface>> = ({
               <Row gutter={[20, 20]}>
                 <Col span={12}>
                   <Form.Item
-                    label={t('Type', { ns: 'monitoring' })}
+                    label={t('Type')}
                     {...getValidationStatus(errors, 'type')}
                     required={false}>
                     <Controller
@@ -191,23 +191,23 @@ const MainForm: React.FC<MainFormInterface<ScriptFormInterface>> = ({
                           {...field}
                           options={[
                             {
-                              label: t('Webhook', { ns: 'administration' }),
+                              label: t('Webhook'),
                               value: '5'
                             },
                             {
-                              label: t('Script', { ns: 'administration' }),
+                              label: t('Script'),
                               value: '0'
                             },
                             {
-                              label: t('SSH', { ns: 'administration' }),
+                              label: t('SSH'),
                               value: '2'
                             },
                             {
-                              label: t('Telnet', { ns: 'administration' }),
+                              label: t('Telnet'),
                               value: '3'
                             },
                             {
-                              label: t('IPMI', { ns: 'administration' }),
+                              label: t('IPMI'),
                               value: '1'
                             }
                           ]}
@@ -226,7 +226,7 @@ const MainForm: React.FC<MainFormInterface<ScriptFormInterface>> = ({
                     <Col span={12}>
                       <Card>
                         <Form.Item
-                          label={t('Parameters', { ns: 'monitoring' })}
+                          label={t('Parameters')}
                           {...getValidationStatus(errors, 'parameters')}
                           required={false}>
                           <Row gutter={[20, 20]}>
@@ -248,7 +248,7 @@ const MainForm: React.FC<MainFormInterface<ScriptFormInterface>> = ({
                                         render={({ field }) => (
                                           <CustomInput
                                             {...field}
-                                            placeholder={t('Name', { ns: 'monitoring' })}
+                                            placeholder={t('Name')}
                                             disabled={readOnly}
                                           />
                                         )}
@@ -270,7 +270,7 @@ const MainForm: React.FC<MainFormInterface<ScriptFormInterface>> = ({
                                         render={({ field }) => (
                                           <CustomInput
                                             {...field}
-                                            placeholder={t('value', { ns: 'monitoring' })}
+                                            placeholder={t('value')}
                                             disabled={readOnly}
                                           />
                                         )}
@@ -310,13 +310,15 @@ const MainForm: React.FC<MainFormInterface<ScriptFormInterface>> = ({
                   <Row gutter={[20, 20]}>
                     <Col span={12}>
                       <Form.Item
-                        label={t('Script', { ns: 'monitoring' })}
+                        label={t('Script')}
                         {...getValidationStatus(errors, 'command')}
                         required={true}>
                         <Controller
                           name="command"
                           control={control}
-                          render={({ field }) => <CustomScriptInput {...field} disabled={readOnly} />}
+                          render={({ field }) => (
+                            <CustomScriptInput {...field} disabled={readOnly} />
+                          )}
                         />
                       </Form.Item>
                     </Col>
@@ -326,7 +328,7 @@ const MainForm: React.FC<MainFormInterface<ScriptFormInterface>> = ({
                   <Row gutter={[20, 20]}>
                     <Col span={6}>
                       <Form.Item
-                        label={t('Timeout', { ns: 'monitoring' })}
+                        label={t('Timeout')}
                         {...getValidationStatus(errors, 'timeout')}
                         required={true}>
                         <Controller
@@ -347,7 +349,7 @@ const MainForm: React.FC<MainFormInterface<ScriptFormInterface>> = ({
                   <Row gutter={[20, 20]}>
                     <Col span={12}>
                       <Form.Item
-                        label={t('Execute on', { ns: 'monitoring' })}
+                        label={t('Execute on')}
                         {...getValidationStatus(errors, 'execute_on')}
                         required={false}>
                         <Controller
@@ -358,15 +360,15 @@ const MainForm: React.FC<MainFormInterface<ScriptFormInterface>> = ({
                               {...field}
                               options={[
                                 {
-                                  label: t('SIEM agent', { ns: 'administration' }),
+                                  label: t('SIEM agent'),
                                   value: '0'
                                 },
                                 {
-                                  label: t('SIEM server', { ns: 'administration' }),
+                                  label: t('SIEM server'),
                                   value: '1'
                                 },
                                 {
-                                  label: t('SIEM server (proxy)', { ns: 'administration' }),
+                                  label: t('SIEM server (proxy)'),
                                   value: '2'
                                 }
                               ]}
@@ -381,7 +383,7 @@ const MainForm: React.FC<MainFormInterface<ScriptFormInterface>> = ({
                   <Row gutter={[20, 20]}>
                     <Col span={12}>
                       <Form.Item
-                        label={t('Commands', { ns: 'monitoring' })}
+                        label={t('Commands')}
                         {...getValidationStatus(errors, 'command')}
                         required={true}>
                         <Controller
@@ -402,7 +404,7 @@ const MainForm: React.FC<MainFormInterface<ScriptFormInterface>> = ({
                   <Row gutter={[20, 20]}>
                     <Col span={6}>
                       <Form.Item
-                        label={t('Authentication method', { ns: 'monitoring' })}
+                        label={t('Authentication method')}
                         {...getValidationStatus(errors, 'authtype')}
                         required={false}>
                         <Controller
@@ -413,11 +415,11 @@ const MainForm: React.FC<MainFormInterface<ScriptFormInterface>> = ({
                               {...field}
                               options={[
                                 {
-                                  label: t('Password', { ns: 'administration' }),
+                                  label: t('Password'),
                                   value: '0'
                                 },
                                 {
-                                  label: t('Public key', { ns: 'administration' }),
+                                  label: t('Public key'),
                                   value: '1'
                                 }
                               ]}
@@ -435,7 +437,7 @@ const MainForm: React.FC<MainFormInterface<ScriptFormInterface>> = ({
                       <Row gutter={[20, 20]}>
                         <Col span={4}>
                           <Form.Item
-                            label={t('Username', { ns: 'monitoring' })}
+                            label={t('Username')}
                             {...getValidationStatus(errors, 'username')}
                             required={true}>
                             <Controller
@@ -447,7 +449,7 @@ const MainForm: React.FC<MainFormInterface<ScriptFormInterface>> = ({
                         </Col>
                         <Col span={4}>
                           <Form.Item
-                            label={t('Password', { ns: 'monitoring' })}
+                            label={t('Password')}
                             {...getValidationStatus(errors, 'password')}
                             required={false}>
                             <Controller
@@ -459,7 +461,7 @@ const MainForm: React.FC<MainFormInterface<ScriptFormInterface>> = ({
                         </Col>
                         <Col span={4}>
                           <Form.Item
-                            label={t('Port', { ns: 'monitoring' })}
+                            label={t('Port')}
                             {...getValidationStatus(errors, 'port')}
                             required={false}>
                             <Controller
@@ -478,7 +480,7 @@ const MainForm: React.FC<MainFormInterface<ScriptFormInterface>> = ({
                       <Row gutter={[20, 20]}>
                         <Col span={3}>
                           <Form.Item
-                            label={t('Username', { ns: 'monitoring' })}
+                            label={t('Username')}
                             {...getValidationStatus(errors, 'username')}
                             required={true}>
                             <Controller
@@ -490,7 +492,7 @@ const MainForm: React.FC<MainFormInterface<ScriptFormInterface>> = ({
                         </Col>
                         <Col span={3}>
                           <Form.Item
-                            label={t('Public key file', { ns: 'monitoring' })}
+                            label={t('Public key file')}
                             {...getValidationStatus(errors, 'publickey')}
                             required={true}>
                             <Controller
@@ -502,7 +504,7 @@ const MainForm: React.FC<MainFormInterface<ScriptFormInterface>> = ({
                         </Col>
                         <Col span={3}>
                           <Form.Item
-                            label={t('Pricate key file', { ns: 'monitoring' })}
+                            label={t('Pricate key file')}
                             {...getValidationStatus(errors, 'privatekey')}
                             required={true}>
                             <Controller
@@ -514,7 +516,7 @@ const MainForm: React.FC<MainFormInterface<ScriptFormInterface>> = ({
                         </Col>
                         <Col span={3}>
                           <Form.Item
-                            label={t('Port', { ns: 'monitoring' })}
+                            label={t('Port')}
                             {...getValidationStatus(errors, 'port')}
                             required={false}>
                             <Controller
@@ -533,7 +535,7 @@ const MainForm: React.FC<MainFormInterface<ScriptFormInterface>> = ({
                   <Row gutter={[20, 20]}>
                     <Col span={12}>
                       <Form.Item
-                        label={t('Commands', { ns: 'monitoring' })}
+                        label={t('Commands')}
                         {...getValidationStatus(errors, 'command')}
                         required={true}>
                         <Controller
@@ -554,7 +556,7 @@ const MainForm: React.FC<MainFormInterface<ScriptFormInterface>> = ({
                   <Row gutter={[20, 20]}>
                     <Col span={4}>
                       <Form.Item
-                        label={t('Username', { ns: 'monitoring' })}
+                        label={t('Username')}
                         {...getValidationStatus(errors, 'username')}
                         required={true}>
                         <Controller
@@ -566,7 +568,7 @@ const MainForm: React.FC<MainFormInterface<ScriptFormInterface>> = ({
                     </Col>
                     <Col span={4}>
                       <Form.Item
-                        label={t('Password', { ns: 'monitoring' })}
+                        label={t('Password')}
                         {...getValidationStatus(errors, 'password')}
                         required={false}>
                         <Controller
@@ -578,7 +580,7 @@ const MainForm: React.FC<MainFormInterface<ScriptFormInterface>> = ({
                     </Col>
                     <Col span={4}>
                       <Form.Item
-                        label={t('Port', { ns: 'monitoring' })}
+                        label={t('Port')}
                         {...getValidationStatus(errors, 'port')}
                         required={false}>
                         <Controller
@@ -595,7 +597,7 @@ const MainForm: React.FC<MainFormInterface<ScriptFormInterface>> = ({
                   <Row gutter={[20, 20]}>
                     <Col span={12}>
                       <Form.Item
-                        label={t('Commands', { ns: 'monitoring' })}
+                        label={t('Commands')}
                         {...getValidationStatus(errors, 'command')}
                         required={true}>
                         <Controller
@@ -616,7 +618,7 @@ const MainForm: React.FC<MainFormInterface<ScriptFormInterface>> = ({
                   <Row gutter={[20, 20]}>
                     <Col span={12}>
                       <Form.Item
-                        label={t('Command', { ns: 'monitoring' })}
+                        label={t('Command')}
                         {...getValidationStatus(errors, 'command')}
                         required={true}>
                         <Controller
@@ -635,7 +637,7 @@ const MainForm: React.FC<MainFormInterface<ScriptFormInterface>> = ({
               <Row gutter={[20, 20]}>
                 <Col span={12}>
                   <Form.Item
-                    label={t('Description', { ns: 'monitoring' })}
+                    label={t('Description')}
                     {...getValidationStatus(errors, 'description')}
                     required={false}>
                     <Controller
@@ -654,7 +656,7 @@ const MainForm: React.FC<MainFormInterface<ScriptFormInterface>> = ({
                   <Row gutter={[20, 20]}>
                     <Col span={6}>
                       <Form.Item
-                        label={t('Required host permissions', { ns: 'monitoring' })}
+                        label={t('Required host permissions')}
                         {...getValidationStatus(errors, 'host_access')}
                         required={false}>
                         <Controller
@@ -665,11 +667,11 @@ const MainForm: React.FC<MainFormInterface<ScriptFormInterface>> = ({
                               {...field}
                               options={[
                                 {
-                                  label: t('Read', { ns: 'administration' }),
+                                  label: t('Read'),
                                   value: '2'
                                 },
                                 {
-                                  label: t('Write', { ns: 'administration' }),
+                                  label: t('Write'),
                                   value: '3'
                                 }
                               ]}
@@ -687,7 +689,7 @@ const MainForm: React.FC<MainFormInterface<ScriptFormInterface>> = ({
               <Row gutter={[20, 20]}>
                 <Col span={6}>
                   <Form.Item
-                    label={t('Host groups', { ns: 'monitoring' })}
+                    label={t('Host groups')}
                     {...getValidationStatus(errors, 'groupid')}
                     required={false}>
                     <Controller
@@ -707,7 +709,7 @@ const MainForm: React.FC<MainFormInterface<ScriptFormInterface>> = ({
                 {(watch('scope') === '2' || watch('scope') === '4') && (
                   <Col span={6}>
                     <Form.Item
-                      label={t('User groups', { ns: 'monitoring' })}
+                      label={t('User groups')}
                       {...getValidationStatus(errors, 'usrgrpid')}
                       required={false}>
                       <Controller

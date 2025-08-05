@@ -13,7 +13,7 @@ export const useTemplateItemsColumns = ({ defaultFilters }: Record<string, any>)
   return useMemo(
     () => [
       {
-        title: t('Name', { ns: 'configuration' }),
+        title: t('Name'),
         dataIndex: 'name',
         sorter: {
           multiple: 1
@@ -37,7 +37,7 @@ export const useTemplateItemsColumns = ({ defaultFilters }: Record<string, any>)
         }
       },
       {
-        title: t('Triggers', { ns: 'configuration' }),
+        title: t('Triggers'),
         dataIndex: 'triggers',
         render: (items, item) => {
           const SeverityTag = ({ severity }: { severity: string }) => {
@@ -47,61 +47,45 @@ export const useTemplateItemsColumns = ({ defaultFilters }: Record<string, any>)
 
           const DATA_COLUMNS = [
             {
-              title: t('Severity', { ns: 'monitoring' }),
+              title: t('Severity'),
               dataIndex: 'priority',
               render: (severity: string) => <SeverityTag severity={severity} />
             },
             {
-              title: t('Value', { ns: 'configuration' }),
+              title: t('Value'),
               dataIndex: 'value',
               render: (value: string) => {
                 switch (value) {
                   case '0':
-                    return (
-                      <Typography.Text type="success">
-                        {t('OK', { ns: 'configuration' })}
-                      </Typography.Text>
-                    );
+                    return <Typography.Text type="success">{t('OK')}</Typography.Text>;
                   case '1':
-                    return (
-                      <Typography.Text type="danger">
-                        {t('PROBLEM', { ns: 'configuration' })}
-                      </Typography.Text>
-                    );
+                    return <Typography.Text type="danger">{t('PROBLEM')}</Typography.Text>;
                 }
               }
             },
             {
-              title: t('Name', { ns: 'configuration' }),
+              title: t('Name'),
               dataIndex: 'description',
               render: (name: string, item: Record<string, any>) => {
                 return <>{`${name}`}</>;
               }
             },
             {
-              title: t('Expression', { ns: 'configuration' }),
+              title: t('Expression'),
               dataIndex: 'expression',
               render: (value: string) => {
                 return <Typography.Text>{value}</Typography.Text>;
               }
             },
             {
-              title: t('Status', { ns: 'configuration' }),
+              title: t('Status'),
               dataIndex: 'status',
               render: (value: string) => {
                 switch (value) {
                   case '0':
-                    return (
-                      <Typography.Text type="success">
-                        {t('Enabled', { ns: 'configuration' })}
-                      </Typography.Text>
-                    );
+                    return <Typography.Text type="success">{t('Enabled')}</Typography.Text>;
                   case '1':
-                    return (
-                      <Typography.Text type="danger">
-                        {t('Disabled', { ns: 'configuration' })}
-                      </Typography.Text>
-                    );
+                    return <Typography.Text type="danger">{t('Disabled')}</Typography.Text>;
                 }
               }
             }
@@ -126,7 +110,7 @@ export const useTemplateItemsColumns = ({ defaultFilters }: Record<string, any>)
                         pathname: '/configuration/triggers',
                         search: `?hostids=${JSON.stringify([item.hostid])}`
                       }}>
-                      {t('Triggers', { ns: 'configuration' })} {items?.length}
+                      {t('Triggers')} {items?.length}
                     </Link>
                   </Popover>
                 </>
@@ -136,86 +120,74 @@ export const useTemplateItemsColumns = ({ defaultFilters }: Record<string, any>)
         }
       },
       {
-        title: t('Key', { ns: 'configuration' }),
+        title: t('Key'),
         dataIndex: 'key_',
         render: (value) => {
           return <Typography.Text>{value}</Typography.Text>;
         }
       },
       {
-        title: t('Interval', { ns: 'configuration' }),
+        title: t('Interval'),
         dataIndex: 'delay',
         render: (value) => {
           return <Typography.Text>{value}</Typography.Text>;
         }
       },
       {
-        title: t('History', { ns: 'configuration' }),
+        title: t('History'),
         dataIndex: 'history',
         render: (value) => {
           return <Typography.Text>{value}</Typography.Text>;
         }
       },
       {
-        title: t('Trends', { ns: 'configuration' }),
+        title: t('Trends'),
         dataIndex: 'trends',
         render: (value) => {
           return <Typography.Text>{value}</Typography.Text>;
         }
       },
       {
-        title: t('Type', { ns: 'configuration' }),
+        title: t('Type'),
         dataIndex: 'type',
         render: (value) => {
           const typeMap: Record<string, any> = {
-            '0': t('SIEM agent', { ns: 'configuration' }),
-            '2': t('SIEM trapper', { ns: 'configuration' }),
-            '3': t('Simple check', { ns: 'configuration' }),
-            '5': t('SIEM internal', { ns: 'configuration' }),
-            '7': t('SIEM agent (active)', { ns: 'configuration' }),
-            '9': t('Web item', { ns: 'configuration' }),
-            '10': t('External check', { ns: 'configuration' }),
-            '11': t('Database monitor', { ns: 'configuration' }),
-            '12': t('IPMI agent', { ns: 'configuration' }),
-            '13': t('SSH agent', { ns: 'configuration' }),
-            '14': t('Telnet agent', { ns: 'configuration' }),
-            '15': t('Calculated', { ns: 'configuration' }),
-            '16': t('JMX agent', { ns: 'configuration' }),
-            '17': t('SNMP trap', { ns: 'configuration' }),
-            '18': t('Dependent item', { ns: 'configuration' }),
-            '19': t('HTTP agent', { ns: 'configuration' }),
-            '20': t('SNMP agent', { ns: 'configuration' }),
-            '21': t('Script', { ns: 'configuration' })
+            '0': t('SIEM agent'),
+            '2': t('SIEM trapper'),
+            '3': t('Simple check'),
+            '5': t('SIEM internal'),
+            '7': t('SIEM agent (active)'),
+            '9': t('Web item'),
+            '10': t('External check'),
+            '11': t('Database monitor'),
+            '12': t('IPMI agent'),
+            '13': t('SSH agent'),
+            '14': t('Telnet agent'),
+            '15': t('Calculated'),
+            '16': t('JMX agent'),
+            '17': t('SNMP trap'),
+            '18': t('Dependent item'),
+            '19': t('HTTP agent'),
+            '20': t('SNMP agent'),
+            '21': t('Script')
           };
-          return (
-            <Typography.Text>
-              {typeMap[value] || t('Unknown', { ns: 'configuration' })}
-            </Typography.Text>
-          );
+          return <Typography.Text>{typeMap[value] || t('Unknown')}</Typography.Text>;
         }
       },
       {
-        title: t('Status', { ns: 'configuration' }),
+        title: t('Status'),
         dataIndex: 'status',
         render: (value) => {
           switch (value) {
             case '0':
-              return (
-                <Typography.Text type="success">
-                  {t('Enabled', { ns: 'configuration' })}
-                </Typography.Text>
-              );
+              return <Typography.Text type="success">{t('Enabled')}</Typography.Text>;
             case '1':
-              return (
-                <Typography.Text type="danger">
-                  {t('Disabled', { ns: 'configuration' })}
-                </Typography.Text>
-              );
+              return <Typography.Text type="danger">{t('Disabled')}</Typography.Text>;
           }
         }
       },
       {
-        title: t('Tags', { ns: 'configuration' }),
+        title: t('Tags'),
         dataIndex: 'tags',
         width: 200,
         render: (tags) => (

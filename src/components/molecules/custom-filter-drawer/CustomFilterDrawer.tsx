@@ -9,7 +9,7 @@ import styled from 'styled-components';
 
 const StyledCustomFilterDrawer = styled(Drawer)`
   position: relative;
-  border-top-left-radius: ${(props) => props.theme.radius.radiusmd};
+  border-top-left-radius: 8px;
   box-shadow: 0px 1px 2px 0px rgba(20, 21, 26, 0.05);
   .ant-drawer-header {
     border-bottom: 1px solid ${(props) => props.theme.colors.borderActionNormal};

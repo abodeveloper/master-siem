@@ -12,14 +12,14 @@ export const useTopologyColumns = ({ defaultFilters }: Record<string, any>): Col
   return useMemo(
     () => [
       {
-        title: t('IP', { ns: 'administration' }),
+        title: t('IP'),
         dataIndex: 'ip',
         width: '10%',
         render: (ip, item, index) => {
           return (
             <Link
               to={{
-                pathname: `/administration/topology/update/${get(item, 'id', '')}`
+                pathname: `/reports/topology/update/${get(item, 'id', '')}`
               }}>
               {ip}
             </Link>
@@ -27,34 +27,34 @@ export const useTopologyColumns = ({ defaultFilters }: Record<string, any>): Col
         }
       },
       {
-        title: t('Host IP', { ns: 'administration' }),
+        title: t('Host IP'),
         dataIndex: 'host_ip',
         render: (host_ip) => {
           return <Typography.Text>{host_ip}</Typography.Text>;
         }
       },
       {
-        title: t('IP range', { ns: 'administration' }),
+        title: t('IP range'),
         dataIndex: 'ip_range',
         render: (ip_range) => {
           return <Typography.Text>{ip_range}</Typography.Text>;
         }
       },
       {
-        title: t('Completed', { ns: 'administration' }),
+        title: t('Completed'),
         dataIndex: 'completed',
         render: (completed) => {
           return <Typography.Text>{JSON.stringify(completed)}</Typography.Text>;
         }
       },
       {
-        title: t('View', { ns: 'administration' }),
+        title: t('View'),
         dataIndex: 'id',
         render: (id) => {
           return (
             <Link
               to={{
-                pathname: `/administration/topology/detail/${id}`
+                pathname: `/reports/topology/detail/${id}`
               }}>
               {t('View')}
             </Link>

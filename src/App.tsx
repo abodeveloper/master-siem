@@ -34,20 +34,21 @@ function App() {
 
   const config: ThemeConfig = {
     token: {
-      colorPrimary: '#8400FF',
-      colorBgBase: THEME.globalColors.backgroundBaseColor,
+      colorPrimary: '#722ED1',
+      colorBgContainer: THEME.globalColors.colorBgContainer,
+      colorBgBase: THEME.globalColors.colorBgBase,
       colorTextBase: THEME.globalColors.textBaseColor,
+      colorText: THEME.colors.textBasePrimary,
       borderRadius: 6,
       fontFamily: 'Inter',
-      fontSize: 14,
-
-      colorText: THEME.colors.textBasePrimary,
-      colorTextSecondary: THEME.colors.textBaseSecondary,
-      colorTextTertiary: THEME.colors.textBaseTertiary
+      fontSize: 14
     },
-    algorithm: [theme.compactAlgorithm]
+    algorithm:
+      settings?.default_theme === 'dark-theme'
+        ? [theme.darkAlgorithm, theme.compactAlgorithm]
+        : [theme.compactAlgorithm]
   };
-
+  
   return (
     <ConfigProvider theme={config} locale={currentLocale()}>
       <ThemeProvider theme={THEME}>

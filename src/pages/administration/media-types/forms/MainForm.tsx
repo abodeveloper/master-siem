@@ -101,13 +101,13 @@ const MainForm: React.FC<MainFormInterface<MediaTypeFormInterface>> = ({
       <FormProvider {...methods}>
         <Flex vertical gap={'32px'}>
           <CustomTabs>
-            <Tabs.TabPane tab={t('Media type', { ns: 'monitoring' })} key="1">
+            <Tabs.TabPane tab={t('Media type' )} key="1">
               <MediaTypeForm readOnly={readOnly} />
             </Tabs.TabPane>
-            <Tabs.TabPane tab={t('Message templates', { ns: 'monitoring' })} key="2">
+            <Tabs.TabPane tab={t('Message templates' )} key="2">
               <MessageTemplatesForm readOnly={readOnly} defaultValues={defaultValues}/>
             </Tabs.TabPane>
-            <Tabs.TabPane tab={t('Options', { ns: 'monitoring' })} key="3">
+            <Tabs.TabPane tab={t('Options' )} key="3">
               <OptionsForm readOnly={readOnly} />
             </Tabs.TabPane>
           </CustomTabs>

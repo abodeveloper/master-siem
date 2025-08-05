@@ -77,7 +77,7 @@ const TriggerForm: React.FC<Props> = ({ readOnly }) => {
           <Row gutter={[20, 20]}>
             <Col span={12}>
               <Form.Item
-                label={t('Name', { ns: 'monitoring' })}
+                label={t('Name')}
                 {...getValidationStatus(errors, 'description')}
                 required={true}>
                 <Controller
@@ -94,7 +94,7 @@ const TriggerForm: React.FC<Props> = ({ readOnly }) => {
           <Row gutter={[20, 20]}>
             <Col span={12}>
               <Form.Item
-                label={t('Event name', { ns: 'monitoring' })}
+                label={t('Event name')}
                 {...getValidationStatus(errors, 'event_name')}
                 required={false}>
                 <Controller
@@ -111,7 +111,7 @@ const TriggerForm: React.FC<Props> = ({ readOnly }) => {
           <Row gutter={[20, 20]}>
             <Col span={12}>
               <Form.Item
-                label={t('Operational data', { ns: 'monitoring' })}
+                label={t('Operational data')}
                 {...getValidationStatus(errors, 'opdata')}
                 required={false}>
                 <Controller
@@ -127,7 +127,7 @@ const TriggerForm: React.FC<Props> = ({ readOnly }) => {
           <Row gutter={[20, 20]}>
             <Col span={12}>
               <Form.Item
-                label={t('Severity', { ns: 'monitoring' })}
+                label={t('Severity')}
                 {...getValidationStatus(errors, 'priority')}
                 required={false}>
                 <Controller
@@ -159,9 +159,7 @@ const TriggerForm: React.FC<Props> = ({ readOnly }) => {
                 <Col span={12}>
                   <Form.Item
                     label={
-                      watch('recovery_mode') == '1'
-                        ? t('Problem expression', { ns: 'monitoring' })
-                        : t('Expression', { ns: 'monitoring' })
+                      watch('recovery_mode') == '1' ? t('Problem expression') : t('Expression')
                     }
                     {...getValidationStatus(errors, 'expression')}
                     required={true}>
@@ -181,7 +179,7 @@ const TriggerForm: React.FC<Props> = ({ readOnly }) => {
           <Row gutter={[20, 20]}>
             <Col span={12}>
               <Form.Item
-                label={t('OK event generation', { ns: 'monitoring' })}
+                label={t('OK event generation')}
                 {...getValidationStatus(errors, 'recovery_mode')}
                 required={false}>
                 <Controller
@@ -220,7 +218,7 @@ const TriggerForm: React.FC<Props> = ({ readOnly }) => {
                   <Row gutter={[20, 20]}>
                     <Col span={12}>
                       <Form.Item
-                        label={t('Recovery expression', { ns: 'monitoring' })}
+                        label={t('Recovery expression')}
                         {...getValidationStatus(errors, 'recovery_expression')}
                         required={true}>
                         <Controller
@@ -241,7 +239,7 @@ const TriggerForm: React.FC<Props> = ({ readOnly }) => {
           <Row gutter={[20, 20]}>
             <Col span={12}>
               <Form.Item
-                label={t('PROBLEM event generation mode', { ns: 'monitoring' })}
+                label={t('PROBLEM event generation mode')}
                 {...getValidationStatus(errors, 'type')}
                 required={false}>
                 <Controller
@@ -274,7 +272,7 @@ const TriggerForm: React.FC<Props> = ({ readOnly }) => {
               <Row gutter={[20, 20]}>
                 <Col span={12}>
                   <Form.Item
-                    label={t('POK event closes', { ns: 'monitoring' })}
+                    label={t('POK event closes')}
                     {...getValidationStatus(errors, 'correlation_mode')}
                     required={false}>
                     <Controller
@@ -307,7 +305,7 @@ const TriggerForm: React.FC<Props> = ({ readOnly }) => {
                   <Row gutter={[20, 20]}>
                     <Col span={12}>
                       <Form.Item
-                        label={t('Tag for matching', { ns: 'monitoring' })}
+                        label={t('Tag for matching')}
                         {...getValidationStatus(errors, 'correlation_tag')}
                         required={true}>
                         <Controller
@@ -344,10 +342,7 @@ const TriggerForm: React.FC<Props> = ({ readOnly }) => {
         <Col span={24}>
           <Row gutter={[20, 20]}>
             <Col span={12}>
-              <Form.Item
-                label={t('URL', { ns: 'monitoring' })}
-                {...getValidationStatus(errors, 'url')}
-                required={false}>
+              <Form.Item label={t('URL')} {...getValidationStatus(errors, 'url')} required={false}>
                 <Controller
                   name="url"
                   control={control}
@@ -364,7 +359,7 @@ const TriggerForm: React.FC<Props> = ({ readOnly }) => {
               <Row gutter={[20, 20]}>
                 <Col span={12}>
                   <Form.Item
-                    label={t('Description', { ns: 'monitoring' })}
+                    label={t('Description')}
                     {...getValidationStatus(errors, 'comments')}
                     required={false}>
                     <Controller

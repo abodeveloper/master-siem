@@ -81,11 +81,7 @@ const ImageNode = ({ data }) => {
       label: t('HOST'),
       children: [
         {
-          label: (
-            <NavLink to={`/inventory/hosts/${get(item, 'hostid')}`}>
-              {t('Inventory', { ns: 'monitoring' })}
-            </NavLink>
-          ),
+          label: <NavLink to={`/inventory/hosts/${get(item, 'hostid')}`}>{t('Inventory')}</NavLink>,
           key: '1-1'
         },
         {
@@ -95,7 +91,7 @@ const ImageNode = ({ data }) => {
                 pathname: '/monitoring/latest-data',
                 search: `?hostids=${JSON.stringify([item.hostid])}`
               }}>
-              {t('Latest Data', { ns: 'monitoring' })}
+              {t('Latest Data')}
             </NavLink>
           ),
           key: '1-2'
@@ -107,7 +103,7 @@ const ImageNode = ({ data }) => {
                 pathname: '/monitoring/problems',
                 search: `?hostids=${JSON.stringify([item.hostid])}`
               }}>
-              {t('Problems', { ns: 'monitoring' })}
+              {t('Problems')}
             </NavLink>
           ),
           key: '1-3'
@@ -118,7 +114,7 @@ const ImageNode = ({ data }) => {
               to={{
                 pathname: `/monitoring/hosts/graphs/${item.hostid}`
               }}>
-              {t('Graphs', { ns: 'monitoring' })}
+              {t('Graphs')}
             </NavLink>
           ),
           key: '1-4'
@@ -129,7 +125,7 @@ const ImageNode = ({ data }) => {
               to={{
                 pathname: `/monitoring/hosts/dashboards/${item.hostid}`
               }}>
-              {t('Dashboards', { ns: 'monitoring' })}
+              {t('Dashboards')}
             </NavLink>
           ),
           key: '1-5'
@@ -141,16 +137,14 @@ const ImageNode = ({ data }) => {
                 pathname: `/monitoring/hosts/web-scenarios`,
                 search: `?hostids=${JSON.stringify([item.hostid])}`
               }}>
-              {t('Web', { ns: 'monitoring' })}
+              {t('Web')}
             </NavLink>
           ),
           key: '1-6'
         },
         {
           label: (
-            <NavLink to={`/monitoring/hosts/update/${item.hostid}`}>
-              {t('Configuration', { ns: 'monitoring' })}
-            </NavLink>
+            <NavLink to={`/monitoring/hosts/update/${item.hostid}`}>{t('Configuration')}</NavLink>
           ),
           key: '1-7'
         }
@@ -166,26 +160,16 @@ const ImageNode = ({ data }) => {
       children: [
         {
           label: (
-            <ScriptComponent
-              hostid={get(item, 'hostid')}
-              name={t('Detect operating system', { ns: 'monitoring' })}
-            />
+            <ScriptComponent hostid={get(item, 'hostid')} name={t('Detect operating system')} />
           ),
           key: '2-0'
         },
         {
-          label: (
-            <ScriptComponent hostid={get(item, 'hostid')} name={t('Ping', { ns: 'monitoring' })} />
-          ),
+          label: <ScriptComponent hostid={get(item, 'hostid')} name={t('Ping')} />,
           key: '2-1'
         },
         {
-          label: (
-            <ScriptComponent
-              hostid={get(item, 'hostid')}
-              name={t('Traceroute', { ns: 'monitoring' })}
-            />
-          ),
+          label: <ScriptComponent hostid={get(item, 'hostid')} name={t('Traceroute')} />,
           key: '2-2'
         }
       ]
@@ -428,7 +412,7 @@ const MapProblemsPage = () => {
       <Row gutter={[14, 14]}>
         <Col span={24}>
           <Flex align="center" justify="space-between" style={{ height: '100%' }}>
-            <CustomTitle>{t('Network maps', { ns: 'monitoring' })}</CustomTitle>
+            <CustomTitle>{t('Network maps')}</CustomTitle>
             <Flex align="center" gap={'middle'}>
               <Flex align="center" gap={'middle'}>
                 <Typography.Text

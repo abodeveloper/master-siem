@@ -87,31 +87,31 @@ const EditPage = ({
 
   const DISPLAY_PERIODS = [
     {
-      label: t('10 seconds', { ns: 'monitoring' }),
+      label: t('10 seconds'),
       value: '10'
     },
     {
-      label: t('30 seconds', { ns: 'monitoring' }),
+      label: t('30 seconds'),
       value: '30'
     },
     {
-      label: t('1 minute', { ns: 'monitoring' }),
+      label: t('1 minute'),
       value: '60'
     },
     {
-      label: t('2 minutes', { ns: 'monitoring' }),
+      label: t('2 minutes'),
       value: '120'
     },
     {
-      label: t('10 minutes', { ns: 'monitoring' }),
+      label: t('10 minutes'),
       value: '600'
     },
     {
-      label: t('30 minutes', { ns: 'monitoring' }),
+      label: t('30 minutes'),
       value: '1800'
     },
     {
-      label: t('1 hour', { ns: 'monitoring' }),
+      label: t('1 hour'),
       value: '3600'
     }
   ];
@@ -138,10 +138,7 @@ const EditPage = ({
         <Form layout="vertical" onFinish={handleSubmit(onSubmit)} style={{ margin: '30px 0px' }}>
           <Row gutter={[20, 20]}>
             <Col span={24}>
-              <Form.Item
-                label={t('Name', { ns: 'monitoring' })}
-                {...getValidationStatus(errors, 'name')}
-                required={true}>
+              <Form.Item label={t('Name')} {...getValidationStatus(errors, 'name')} required={true}>
                 <Controller
                   name="name"
                   control={control}
@@ -151,7 +148,7 @@ const EditPage = ({
             </Col>
             <Col span={24}>
               <Form.Item
-                label={t('Default page display period', { ns: 'monitoring' })}
+                label={t('Default page display period')}
                 {...getValidationStatus(errors, 'display_period')}
                 required={true}>
                 <Controller

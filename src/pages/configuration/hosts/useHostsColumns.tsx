@@ -15,7 +15,7 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
   return useMemo(
     () => [
       {
-        title: t('Name', { ns: 'configuration' }),
+        title: t('Name'),
         dataIndex: 'host',
         sorter: {
           multiple: 1
@@ -39,7 +39,7 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
         }
       },
       {
-        title: t('Items', { ns: 'configuration' }),
+        title: t('Items'),
         dataIndex: 'items',
         render: (items, item) => {
           return (
@@ -50,17 +50,17 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
                     pathname: '/configuration/hosts/items',
                     search: `?hostids=${JSON.stringify([item.hostid])}`
                   }}>
-                  {t('Items', { ns: 'configuration' })} {items}
+                  {t('Items')} {items}
                 </Link>
               ) : (
-                <span>{t('Items', { ns: 'configuration' })}</span>
+                <span>{t('Items')}</span>
               )}
             </>
           );
         }
       },
       {
-        title: t('Triggers', { ns: 'configuration' }),
+        title: t('Triggers'),
         dataIndex: 'triggers',
         render: (items, item) => {
           return (
@@ -71,17 +71,17 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
                     pathname: '/configuration/hosts/triggers',
                     search: `?hostids=${JSON.stringify([item.hostid])}`
                   }}>
-                  {t('Triggers', { ns: 'configuration' })} {items}
+                  {t('Triggers')} {items}
                 </Link>
               ) : (
-                <span>{t('Triggers', { ns: 'configuration' })}</span>
+                <span>{t('Triggers')}</span>
               )}
             </>
           );
         }
       },
       {
-        title: t('Graphs', { ns: 'configuration' }),
+        title: t('Graphs'),
         dataIndex: 'graphs',
         render: (items, item) => {
           return (
@@ -92,17 +92,17 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
                     pathname: '/configuration/hosts/graphs',
                     search: `?hostids=${JSON.stringify([item.hostid])}`
                   }}>
-                  {t('Graphs', { ns: 'configuration' })} {items}
+                  {t('Graphs')} {items}
                 </Link>
               ) : (
-                <span>{t('Graphs', { ns: 'configuration' })}</span>
+                <span>{t('Graphs')}</span>
               )}
             </>
           );
         }
       },
       {
-        title: t('Discovery', { ns: 'configuration' }),
+        title: t('Discovery'),
         dataIndex: 'discoveries',
         render: (items, item) => {
           return (
@@ -113,17 +113,17 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
                     pathname: '/configuration/hosts/discovery-rules',
                     search: `?hostids=${JSON.stringify([item.hostid])}`
                   }}>
-                  {t('Discovery', { ns: 'configuration' })} {items}
+                  {t('Discovery')} {items}
                 </Link>
               ) : (
-                <span>{t('Discovery', { ns: 'configuration' })}</span>
+                <span>{t('Discovery')}</span>
               )}
             </>
           );
         }
       },
       {
-        title: t('Web', { ns: 'configuration' }),
+        title: t('Web'),
         dataIndex: 'httpTests',
         render: (items, item) => {
           return (
@@ -134,17 +134,17 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
                     pathname: '/configuration/hosts/web-scenarios',
                     search: `?hostids=${JSON.stringify([item.hostid])}`
                   }}>
-                  {t('Web', { ns: 'configuration' })} {items}
+                  {t('Web')} {items}
                 </Link>
               ) : (
-                <span>{t('Web', { ns: 'configuration' })}</span>
+                <span>{t('Web')}</span>
               )}
             </>
           );
         }
       },
       {
-        title: t('Interfaces', { ns: 'monitoring' }),
+        title: t('Interfaces'),
         dataIndex: 'interfaces',
         render: (interfaces) => {
           return (
@@ -157,7 +157,7 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
         }
       },
       {
-        title: t('Templates', { ns: 'configuration' }),
+        title: t('Templates'),
         dataIndex: 'parentTemplates',
         width: 350,
         render: (items, item) => {
@@ -176,21 +176,19 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
         }
       },
       {
-        title: t('Status', { ns: 'configuration' }),
+        title: t('Status'),
         dataIndex: 'status',
         render: (status) => {
           switch (status) {
             case '0':
-              return (
-                <span style={{ color: 'green' }}>{t('Enabled', { ns: 'configuration' })}</span>
-              );
+              return <span style={{ color: 'green' }}>{t('Enabled')}</span>;
             case '1':
-              return <span style={{ color: 'red' }}>{t('Disabled', { ns: 'configuration' })}</span>;
+              return <span style={{ color: 'red' }}>{t('Disabled')}</span>;
           }
         }
       },
       {
-        title: t('Availability', { ns: 'configuration' }),
+        title: t('Availability'),
         dataIndex: 'interfaces',
         render: (interfaces) => {
           // Group interfaces by type
@@ -228,7 +226,7 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
 
                   const columns = [
                     {
-                      title: t('Interface', { ns: 'configuration' }),
+                      title: t('Interface'),
                       dataIndex: 'ip',
                       render: (status: any, row: any) => {
                         return (
@@ -239,21 +237,21 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
                       }
                     },
                     {
-                      title: t('Status', { ns: 'configuration' }),
+                      title: t('Status'),
                       dataIndex: 'available',
                       render: (status: any) => {
                         switch (status) {
                           case '0':
-                            return <Tag>{t('Unknown', { ns: 'configuration' })}</Tag>;
+                            return <Tag>{t('Unknown')}</Tag>;
                           case '1':
-                            return <Tag>{t('Available', { ns: 'configuration' })}</Tag>;
+                            return <Tag>{t('Available')}</Tag>;
                           case '2':
-                            return <Tag>{t('Unavailable', { ns: 'configuration' })}</Tag>;
+                            return <Tag>{t('Unavailable')}</Tag>;
                         }
                       }
                     },
                     {
-                      title: t('Error', { ns: 'configuration' }),
+                      title: t('Error'),
                       dataIndex: 'error'
                     }
                   ];
@@ -279,7 +277,7 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
         }
       },
       {
-        title: t('Agent encryption', { ns: 'configuration' }),
+        title: t('Agent encryption'),
         dataIndex: 'encryption',
         render: (_, row) => {
           const tls_accept = get(row, 'tls_accept');
@@ -292,54 +290,54 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
             case '7':
               TLS_ACCEPT_OUTPUT = (
                 <Flex>
-                  <Tag color={'green'}>{t('None', { ns: 'configuration' })}</Tag>
-                  <Tag color={'green'}>{t('PSK', { ns: 'configuration' })}</Tag>
-                  <Tag color={'green'}>{t('CEFR', { ns: 'configuration' })}</Tag>
+                  <Tag color={'green'}>{t('None')}</Tag>
+                  <Tag color={'green'}>{t('PSK')}</Tag>
+                  <Tag color={'green'}>{t('CEFR')}</Tag>
                 </Flex>
               );
               break;
             case '6':
               TLS_ACCEPT_OUTPUT = (
                 <Flex>
-                  <Tag color={'green'}>{t('PSK', { ns: 'configuration' })}</Tag>
-                  <Tag color={'green'}>{t('CEFR', { ns: 'configuration' })}</Tag>
+                  <Tag color={'green'}>{t('PSK')}</Tag>
+                  <Tag color={'green'}>{t('CEFR')}</Tag>
                 </Flex>
               );
               break;
             case '5':
               TLS_ACCEPT_OUTPUT = (
                 <Flex>
-                  <Tag color={'green'}>{t('None', { ns: 'configuration' })}</Tag>
-                  <Tag color={'green'}>{t('CEFR', { ns: 'configuration' })}</Tag>
+                  <Tag color={'green'}>{t('None')}</Tag>
+                  <Tag color={'green'}>{t('CEFR')}</Tag>
                 </Flex>
               );
               break;
             case '4':
               TLS_ACCEPT_OUTPUT = (
                 <Flex>
-                  <Tag color={'green'}>{t('CEFR', { ns: 'configuration' })}</Tag>
+                  <Tag color={'green'}>{t('CEFR')}</Tag>
                 </Flex>
               );
               break;
             case '3':
               TLS_ACCEPT_OUTPUT = (
                 <Flex>
-                  <Tag color={'green'}>{t('None', { ns: 'configuration' })}</Tag>
-                  <Tag color={'green'}>{t('PSK', { ns: 'configuration' })}</Tag>
+                  <Tag color={'green'}>{t('None')}</Tag>
+                  <Tag color={'green'}>{t('PSK')}</Tag>
                 </Flex>
               );
               break;
             case '2':
               TLS_ACCEPT_OUTPUT = (
                 <Flex>
-                  <Tag color={'green'}>{t('PSK', { ns: 'configuration' })}</Tag>
+                  <Tag color={'green'}>{t('PSK')}</Tag>
                 </Flex>
               );
               break;
             case '1':
               TLS_ACCEPT_OUTPUT = (
                 <Flex>
-                  <Tag color={'green'}>{t('None', { ns: 'configuration' })}</Tag>
+                  <Tag color={'green'}>{t('None')}</Tag>
                 </Flex>
               );
               break;
@@ -349,21 +347,21 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
             case '1':
               TLS_CONNECT_OUTPUT = (
                 <Flex>
-                  <Tag color={'green'}>{t('None', { ns: 'configuration' })}</Tag>
+                  <Tag color={'green'}>{t('None')}</Tag>
                 </Flex>
               );
               break;
             case '2':
               TLS_CONNECT_OUTPUT = (
                 <Flex>
-                  <Tag color={'green'}>{t('PSK', { ns: 'configuration' })}</Tag>
+                  <Tag color={'green'}>{t('PSK')}</Tag>
                 </Flex>
               );
               break;
             case '4':
               TLS_CONNECT_OUTPUT = (
                 <Flex>
-                  <Tag color={'green'}>{t('CEFR', { ns: 'configuration' })}</Tag>
+                  <Tag color={'green'}>{t('CEFR')}</Tag>
                 </Flex>
               );
               break;
@@ -380,7 +378,7 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
         }
       },
       {
-        title: t('Tags', { ns: 'configuration' }),
+        title: t('Tags'),
         dataIndex: 'tags',
         width: 200,
         render: (inheritedTags) => (

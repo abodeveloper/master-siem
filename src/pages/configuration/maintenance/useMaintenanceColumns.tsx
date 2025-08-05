@@ -14,7 +14,7 @@ export const useMaintenanceColumns = ({ defaultFilters }: Record<string, any>): 
   return useMemo(
     () => [
       {
-        title: t('Name', { ns: 'configuration' }),
+        title: t('Name'),
         dataIndex: 'name',
         sorter: {
           multiple: 1
@@ -37,19 +37,19 @@ export const useMaintenanceColumns = ({ defaultFilters }: Record<string, any>): 
         }
       },
       {
-        title: t('Type', { ns: 'configuration' }),
+        title: t('Type'),
         dataIndex: 'maintenance_type',
         render: (maintenance_type) => {
           switch (maintenance_type) {
             case '0':
-              return <>{t('With data collection', { ns: 'configuration' })}</>;
+              return <>{t('With data collection')}</>;
             case '1':
-              return <>{t('Without data collection', { ns: 'configuration' })}</>;
+              return <>{t('Without data collection')}</>;
           }
         }
       },
       {
-        title: t('Active since', { ns: 'configuration' }),
+        title: t('Active since'),
         dataIndex: 'active_since',
         key: 'active_since',
         sorter: {
@@ -62,7 +62,7 @@ export const useMaintenanceColumns = ({ defaultFilters }: Record<string, any>): 
         render: (clock) => <>{formatDateTime(clock)}</>
       },
       {
-        title: t('Active till', { ns: 'configuration' }),
+        title: t('Active till'),
         dataIndex: 'active_till',
         key: 'active_till',
         sorter: {
@@ -75,7 +75,7 @@ export const useMaintenanceColumns = ({ defaultFilters }: Record<string, any>): 
         render: (clock) => <>{formatDateTime(clock)}</>
       },
       {
-        title: t('State', { ns: 'configuration' }),
+        title: t('State'),
         key: 'status',
         render: (_, item) => {
           const startDate = new Date(item.active_since * 1000);
@@ -83,16 +83,16 @@ export const useMaintenanceColumns = ({ defaultFilters }: Record<string, any>): 
           const currentDate = new Date();
 
           if (startDate < currentDate && currentDate < endDate) {
-            return <Tag color="success">{t('Active', { ns: 'configuration' })}</Tag>;
+            return <Tag color="success">{t('Active')}</Tag>;
           } else if (endDate < currentDate) {
-            return <Tag color="error">{t('Expired', { ns: 'configuration' })}</Tag>;
+            return <Tag color="error">{t('Expired')}</Tag>;
           } else if (startDate > currentDate) {
-            return <Tag>{t('Approaching', { ns: 'configuration' })}</Tag>;
+            return <Tag>{t('Approaching')}</Tag>;
           }
         }
       },
       {
-        title: t('Description', { ns: 'configuration' }),
+        title: t('Description'),
         dataIndex: 'description',
         render: (value) => <>{value}</>
       }

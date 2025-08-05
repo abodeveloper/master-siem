@@ -85,7 +85,7 @@ const PeriodsForm: React.FC<FormProps> = ({
         <Row gutter={[20, 20]} style={{ marginTop: '25px' }}>
           <Col span={24}>
             <Form.Item
-              label={t('Period type', { ns: 'reports' })}
+              label={t('Period type')}
               {...getValidationStatus(errors, 'timeperiod_type')}
               required={true}>
               <Controller
@@ -101,7 +101,7 @@ const PeriodsForm: React.FC<FormProps> = ({
           {watch('timeperiod_type') == '0' && (
             <Col span={24}>
               <Form.Item
-                label={t('Date', { ns: 'configuration' })}
+                label={t('Date')}
                 {...getValidationStatus(errors, 'start_date')}
                 required={true}>
                 <Controller
@@ -117,7 +117,7 @@ const PeriodsForm: React.FC<FormProps> = ({
             <>
               <Col span={12}>
                 <Form.Item
-                  label={t('Every day(s)', { ns: 'reports' })}
+                  label={t('Every day(s)')}
                   {...getValidationStatus(errors, 'every')}
                   required={true}>
                   <Controller
@@ -129,7 +129,7 @@ const PeriodsForm: React.FC<FormProps> = ({
               </Col>
               <Col span={12}>
                 <Form.Item
-                  label={t('At', { ns: 'reports' })}
+                  label={t('At')}
                   {...getValidationStatus(errors, 'start_time')}
                   required={false}>
                   <Controller
@@ -153,7 +153,7 @@ const PeriodsForm: React.FC<FormProps> = ({
             <>
               <Col span={12}>
                 <Form.Item
-                  label={t('Every week(s)', { ns: 'reports' })}
+                  label={t('Every week(s)')}
                   {...getValidationStatus(errors, 'every')}
                   required={true}>
                   <Controller
@@ -165,7 +165,7 @@ const PeriodsForm: React.FC<FormProps> = ({
               </Col>
               <Col span={12}>
                 <Form.Item
-                  label={t('At', { ns: 'reports' })}
+                  label={t('At')}
                   {...getValidationStatus(errors, 'start_time')}
                   required={false}>
                   <Controller
@@ -184,7 +184,7 @@ const PeriodsForm: React.FC<FormProps> = ({
               </Col>
               <Col span={24}>
                 <Form.Item
-                  label={t('Day of week', { ns: 'reports' })}
+                  label={t('Day of week')}
                   {...getValidationStatus(errors, 'dayofweek')}
                   required={true}>
                   <Controller
@@ -236,7 +236,7 @@ const PeriodsForm: React.FC<FormProps> = ({
             <>
               <Col span={24}>
                 <Form.Item
-                  label={t('Month', { ns: 'reports' })}
+                  label={t('Month')}
                   {...getValidationStatus(errors, 'month')}
                   required={true}>
                   <Controller
@@ -304,7 +304,7 @@ const PeriodsForm: React.FC<FormProps> = ({
 
               <Col span={24}>
                 <Form.Item
-                  label={t('Date', { ns: 'reports' })}
+                  label={t('Date')}
                   {...getValidationStatus(errors, 'date_type')}
                   required={false}>
                   <Controller
@@ -334,7 +334,7 @@ const PeriodsForm: React.FC<FormProps> = ({
                 <>
                   <Col span={12}>
                     <Form.Item
-                      label={t('Day of month', { ns: 'reports' })}
+                      label={t('Day of month')}
                       {...getValidationStatus(errors, 'day')}
                       required={true}>
                       <Controller
@@ -346,7 +346,7 @@ const PeriodsForm: React.FC<FormProps> = ({
                   </Col>
                   <Col span={12}>
                     <Form.Item
-                      label={t('At', { ns: 'reports' })}
+                      label={t('At')}
                       {...getValidationStatus(errors, 'start_time')}
                       required={false}>
                       <Controller
@@ -370,7 +370,7 @@ const PeriodsForm: React.FC<FormProps> = ({
                 <>
                   <Col span={12}>
                     <Form.Item
-                      label={t('Every', { ns: 'reports' })}
+                      label={t('Every')}
                       {...getValidationStatus(errors, 'every')}
                       required={true}>
                       <Controller
@@ -409,7 +409,7 @@ const PeriodsForm: React.FC<FormProps> = ({
                   </Col>
                   <Col span={24}>
                     <Form.Item
-                      label={t('Day of week', { ns: 'reports' })}
+                      label={t('Day of week')}
                       {...getValidationStatus(errors, 'dayofweek')}
                       required={true}>
                       <Controller
@@ -461,11 +461,11 @@ const PeriodsForm: React.FC<FormProps> = ({
 
           <>
             <Col span={24}>
-              <Form.Item label={t('Maintenance period length', { ns: 'reports' })} required={true}>
+              <Form.Item label={t('Maintenance period length')} required={true}>
                 <Row gutter={[20, 20]}>
                   <Col span={8}>
                     <Form.Item
-                      label={t('Days', { ns: 'reports' })}
+                      label={t('Days')}
                       {...getValidationStatus(errors, 'days')}
                       required={false}>
                       <Controller
@@ -477,7 +477,7 @@ const PeriodsForm: React.FC<FormProps> = ({
                   </Col>
                   <Col span={8}>
                     <Form.Item
-                      label={t('Hours', { ns: 'reports' })}
+                      label={t('Hours')}
                       {...getValidationStatus(errors, 'hours')}
                       required={false}>
                       <Controller
@@ -498,7 +498,7 @@ const PeriodsForm: React.FC<FormProps> = ({
                   </Col>
                   <Col span={8}>
                     <Form.Item
-                      label={t('Minutes', { ns: 'reports' })}
+                      label={t('Minutes')}
                       {...getValidationStatus(errors, 'minutes')}
                       required={false}>
                       <Controller

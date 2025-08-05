@@ -80,14 +80,14 @@ const MainForm: React.FC<MainFormInterface<UserFormInterface>> = ({
       <FormProvider {...methods}>
         <Flex vertical gap={'32px'}>
           <CustomTabs>
-            <Tabs.TabPane tab={t('User', { ns: 'administration' })} key="1">
+            <Tabs.TabPane tab={t('User')} key="1">
               <UserForm readOnly={readOnly} />
             </Tabs.TabPane>
 
             <Tabs.TabPane
               tab={
                 <>
-                  {t('Media', { ns: 'administration' })}
+                  {t('Media')}
                   {!isEmpty(get(defaultValues, 'medias', [])) &&
                     ` ${size(get(defaultValues, 'medias', []))}`}
                 </>
@@ -96,7 +96,7 @@ const MainForm: React.FC<MainFormInterface<UserFormInterface>> = ({
               <MediaForm readOnly={readOnly} />
             </Tabs.TabPane>
 
-            <Tabs.TabPane tab={t('Permissions', { ns: 'administration' })} key="3">
+            <Tabs.TabPane tab={t('Permissions')} key="3">
               <PermissionsForm readOnly={readOnly} />
             </Tabs.TabPane>
           </CustomTabs>

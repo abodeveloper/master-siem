@@ -69,18 +69,14 @@ const MainForm: React.FC<MainFormInterface<HostGroupFormInterface>> = ({
           <Row gutter={[20, 20]}>
             <Col span={6}>
               <Form.Item
-                label={t('Group name', { ns: 'configuration' })}
+                label={t('Group name')}
                 {...getValidationStatus(errors, 'name')}
                 required={true}>
                 <Controller
                   name="name"
                   control={control}
                   render={({ field }) => (
-                    <CustomInput
-                      {...field}
-                      disabled={readOnly}
-                      placeholder={t('Group name', { ns: 'configuration' })}
-                    />
+                    <CustomInput {...field} disabled={readOnly} placeholder={t('Group name')} />
                   )}
                 />
               </Form.Item>

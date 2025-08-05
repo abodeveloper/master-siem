@@ -91,6 +91,13 @@ const TriggersTop100Page = lazy(() => import('pages/reports/triggers-top-100/Tri
 const AuditPage = lazy(() => import('pages/reports/audit/AuditPage'));
 const ActionLogPage = lazy(() => import('pages/reports/action-log/ActionLogPage'));
 
+const TopologyPage = lazy(() => import('pages/reports/topology/TopologyPage'));
+const CreateTopologyPage = lazy(() => import('pages/reports/topology/create/CreateTopologyPage'));
+const UpdateTopologyPage = lazy(() => import('pages/reports/topology/update/UpdateTopologyPage'));
+const TopologyDetailPage = lazy(() => import('pages/reports/topology/detail/TopologyDetailPage'));
+
+const CriticalIncidentsPage = lazy(() => import('pages/reports/critical-incident/ProblemsPage'));
+
 // CONFIGURATION pages
 
 // Host groups pages
@@ -242,17 +249,6 @@ const UpdateUserGroupPage = lazy(
   () => import('pages/administration/user-groups/update/UpdateUserGroupPage')
 );
 
-const TopologyPage = lazy(() => import('pages/administration/topology/TopologyPage'));
-const CreateTopologyPage = lazy(
-  () => import('pages/administration/topology/create/CreateTopologyPage')
-);
-const UpdateTopologyPage = lazy(
-  () => import('pages/administration/topology/update/UpdateTopologyPage')
-);
-const TopologyDetailPage = lazy(
-  () => import('pages/administration/topology/detail/TopologyDetailPage')
-);
-
 const ProxiesPage = lazy(() => import('pages/administration/proxies/ProxiesPage'));
 const CreateProxyPage = lazy(() => import('pages/administration/proxies/create/CreateProxyPage'));
 const UpdateProxyPage = lazy(() => import('pages/administration/proxies/update/UpdateProxyPage'));
@@ -284,6 +280,8 @@ const ComponentsPage = lazy(() => import('pages/ComponentsPage'));
 
 // Not found page
 const NotFoundPage = lazy(() => import('pages/not-found/NotFoundPage'));
+
+const ProfilePage = lazy(() => import('pages/profile/ProfilePage'));
 
 const Router = () => {
   return (
@@ -386,6 +384,15 @@ const Router = () => {
                 <Route path={'triggers-top-100'} index element={<TriggersTop100Page />} />
                 <Route path={'audit'} index element={<AuditPage />} />
                 <Route path={'action-log'} index element={<ActionLogPage />} />
+
+                <Route path="topology">
+                  <Route index element={<TopologyPage />} />
+                  <Route path={`create`} element={<CreateTopologyPage />} />
+                  <Route path={`update/:id/`} element={<UpdateTopologyPage />} />
+                  <Route path={`detail/:id/`} element={<TopologyDetailPage />} />
+                </Route>
+
+                <Route path={'critical-incident'} index element={<CriticalIncidentsPage />} />
               </Route>
 
               <Route path={'configuration'}>
@@ -536,6 +543,9 @@ const Router = () => {
               </Route>
 
               <Route path={'/'} element={<Navigate to={'/monitoring'} replace />} />
+              <Route path={'/profile'} element={<ProfilePage />} />
+
+
               <Route path={'*'} element={<NotFoundPage />} />
             </Route>
           </Routes>

@@ -89,7 +89,7 @@ const TemplateForm: React.FC<Props> = ({
         <Row gutter={[20, 20]} style={{ marginTop: '25px' }}>
           <Col span={24}>
             <Form.Item
-              label={t('Message type', { ns: 'reports' })}
+              label={t('Message type')}
               {...getValidationStatus(errors, 'type')}
               required={false}>
               <Controller
@@ -104,7 +104,7 @@ const TemplateForm: React.FC<Props> = ({
 
           <Col span={24}>
             <Form.Item
-              label={t('Subject', { ns: 'reports' })}
+              label={t('Subject')}
               {...getValidationStatus(errors, 'subject')}
               required={false}>
               <Controller
@@ -117,7 +117,7 @@ const TemplateForm: React.FC<Props> = ({
 
           <Col span={24}>
             <Form.Item
-              label={t('Message', { ns: 'reports' })}
+              label={t('Message')}
               {...getValidationStatus(errors, 'message')}
               required={false}>
               <Controller

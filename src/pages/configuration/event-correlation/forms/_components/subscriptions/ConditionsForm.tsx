@@ -77,10 +77,7 @@ const ConditionsForm: React.FC<FormProps> = ({
       <FormProvider {...methods}>
         <Row gutter={[20, 20]} style={{ marginTop: '25px' }}>
           <Col span={24}>
-            <Form.Item
-              label={t('Type', { ns: 'reports' })}
-              {...getValidationStatus(errors, 'type')}
-              required={false}>
+            <Form.Item label={t('Type')} {...getValidationStatus(errors, 'type')} required={false}>
               <Controller
                 name="type"
                 control={control}
@@ -95,7 +92,7 @@ const ConditionsForm: React.FC<FormProps> = ({
             <>
               <Col span={24}>
                 <Form.Item
-                  label={t('Operator', { ns: 'monitoring' })}
+                  label={t('Operator')}
                   {...getValidationStatus(errors, 'operator')}
                   required={false}>
                   <Controller
@@ -118,7 +115,7 @@ const ConditionsForm: React.FC<FormProps> = ({
               </Col>
               <Col span={24}>
                 <Form.Item
-                  label={t('Tag', { ns: 'reports' })}
+                  label={t('Tag')}
                   {...getValidationStatus(errors, 'tag')}
                   required={false}>
                   <Controller
@@ -135,7 +132,7 @@ const ConditionsForm: React.FC<FormProps> = ({
             <>
               <Col span={24}>
                 <Form.Item
-                  label={t('Operator', { ns: 'monitoring' })}
+                  label={t('Operator')}
                   {...getValidationStatus(errors, 'operator')}
                   required={false}>
                   <Controller
@@ -162,7 +159,7 @@ const ConditionsForm: React.FC<FormProps> = ({
               </Col>
               <Col span={24}>
                 <Form.Item
-                  label={t('Host group', { ns: 'reports' })}
+                  label={t('Host group')}
                   {...getValidationStatus(errors, 'groupid')}
                   required={false}>
                   <Controller
@@ -186,7 +183,7 @@ const ConditionsForm: React.FC<FormProps> = ({
             <>
               <Col span={24}>
                 <Form.Item
-                  label={t('Old tag name', { ns: 'reports' })}
+                  label={t('Old tag name')}
                   {...getValidationStatus(errors, 'oldtag')}
                   required={false}>
                   <Controller
@@ -198,7 +195,7 @@ const ConditionsForm: React.FC<FormProps> = ({
               </Col>
               <Col span={24}>
                 <Form.Item
-                  label={t('Operator', { ns: 'monitoring' })}
+                  label={t('Operator')}
                   {...getValidationStatus(errors, 'operator')}
                   required={false}>
                   <Controller
@@ -221,7 +218,7 @@ const ConditionsForm: React.FC<FormProps> = ({
               </Col>
               <Col span={24}>
                 <Form.Item
-                  label={t('New tag name', { ns: 'reports' })}
+                  label={t('New tag name')}
                   {...getValidationStatus(errors, 'newtag')}
                   required={false}>
                   <Controller
@@ -238,7 +235,7 @@ const ConditionsForm: React.FC<FormProps> = ({
             <>
               <Col span={24}>
                 <Form.Item
-                  label={t('Tag', { ns: 'reports' })}
+                  label={t('Tag')}
                   {...getValidationStatus(errors, 'tag')}
                   required={false}>
                   <Controller
@@ -250,7 +247,7 @@ const ConditionsForm: React.FC<FormProps> = ({
               </Col>
               <Col span={24}>
                 <Form.Item
-                  label={t('Operator', { ns: 'monitoring' })}
+                  label={t('Operator')}
                   {...getValidationStatus(errors, 'operator')}
                   required={false}>
                   <Controller
@@ -285,7 +282,7 @@ const ConditionsForm: React.FC<FormProps> = ({
               </Col>
               <Col span={24}>
                 <Form.Item
-                  label={t('Value', { ns: 'reports' })}
+                  label={t('Value')}
                   {...getValidationStatus(errors, 'value')}
                   required={false}>
                   <Controller

@@ -163,7 +163,7 @@ const UpdateForm: React.FC<MainFormInterface<any>> = ({
             <Row gutter={[20, 20]}>
               <Col span={6}>
                 <Form.Item
-                  label={t('Days (7-365)', { ns: 'configuration' })}
+                  label={t('Days (7-365)')}
                   {...getValidationStatus(errors, 'days')}
                   required={true}>
                   <Controller
@@ -175,7 +175,7 @@ const UpdateForm: React.FC<MainFormInterface<any>> = ({
               </Col>
               <Col span={6}>
                 <Form.Item
-                  label={t('Hours', { ns: 'configuration' })}
+                  label={t('Hours')}
                   {...getValidationStatus(errors, 'hours')}
                   required={true}>
                   <Controller
@@ -196,7 +196,7 @@ const UpdateForm: React.FC<MainFormInterface<any>> = ({
             <Row gutter={[20, 20]}>
               <Col span={6}>
                 <Form.Item
-                  label={t('File type', { ns: 'configuration' })}
+                  label={t('File type')}
                   {...getValidationStatus(errors, 'file_type')}
                   required={true}>
                   <Controller
@@ -224,7 +224,7 @@ const UpdateForm: React.FC<MainFormInterface<any>> = ({
               </Col>
               <Col span={6}>
                 <Form.Item
-                  label={t('Enabled', { ns: 'configuration' })}
+                  label={t('Enabled')}
                   {...getValidationStatus(errors, 'is_active')}
                   required={false}>
                   <Controller
@@ -238,7 +238,7 @@ const UpdateForm: React.FC<MainFormInterface<any>> = ({
             <Row gutter={[20, 20]}>
               <Col span={6}>
                 <Form.Item
-                  label={t('Sync Enabled', { ns: 'configuration' })}
+                  label={t('Sync Enabled')}
                   {...getValidationStatus(errors, 'sync_enabled')}
                   required={false}>
                   <Controller
@@ -254,7 +254,7 @@ const UpdateForm: React.FC<MainFormInterface<any>> = ({
                 <Row gutter={[20, 20]}>
                   <Col span={6}>
                     <Form.Item
-                      label={t('Port', { ns: 'configuration' })}
+                      label={t('Port')}
                       {...getValidationStatus(errors, 'port')}
                       required={true}>
                       <Controller
@@ -266,7 +266,7 @@ const UpdateForm: React.FC<MainFormInterface<any>> = ({
                   </Col>
                   <Col span={6}>
                     <Form.Item
-                      label={t('Host address', { ns: 'configuration' })}
+                      label={t('Host address')}
                       {...getValidationStatus(errors, 'host_addr')}
                       required={true}>
                       <Controller
@@ -280,7 +280,7 @@ const UpdateForm: React.FC<MainFormInterface<any>> = ({
                 <Row gutter={[20, 20]}>
                   <Col span={6}>
                     <Form.Item
-                      label={t('Username', { ns: 'configuration' })}
+                      label={t('Username')}
                       {...getValidationStatus(errors, 'username')}
                       required={true}>
                       <Controller
@@ -292,7 +292,7 @@ const UpdateForm: React.FC<MainFormInterface<any>> = ({
                   </Col>
                   <Col span={6}>
                     <Form.Item
-                      label={t('Password', { ns: 'configuration' })}
+                      label={t('Password')}
                       {...getValidationStatus(errors, 'password')}
                       required={true}>
                       <Controller
@@ -306,7 +306,7 @@ const UpdateForm: React.FC<MainFormInterface<any>> = ({
                 <Row gutter={[20, 20]}>
                   <Col span={12}>
                     <Form.Item
-                      label={t('Remote path', { ns: 'configuration' })}
+                      label={t('Remote path')}
                       {...getValidationStatus(errors, 'remote_path')}
                       required={true}>
                       <Controller

@@ -84,7 +84,7 @@ const GuiPage = () => {
     <StyledPage>
       <Row gutter={[24, 24]}>
         <Col span={24}>
-          <CustomTitle>{t('GUI', { ns: 'administration' })}</CustomTitle>
+          <CustomTitle>{t('GUI')}</CustomTitle>
         </Col>
         <Col span={24}>
           <FormWrapper

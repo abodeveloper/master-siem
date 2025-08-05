@@ -13,7 +13,7 @@ export const useUserRolesColumns = ({ defaultFilters }: Record<string, any>): Co
   return useMemo(
     () => [
       {
-        title: t('Name', { ns: 'administration' }),
+        title: t('Name'),
         dataIndex: 'name',
         sorter: {
           multiple: 1
@@ -34,7 +34,7 @@ export const useUserRolesColumns = ({ defaultFilters }: Record<string, any>): Co
         }
       },
       {
-        title: t('#', { ns: 'monitoring' }),
+        title: t('#'),
         dataIndex: 'users',
         width: 100,
         render: (items, item) => {
@@ -46,17 +46,17 @@ export const useUserRolesColumns = ({ defaultFilters }: Record<string, any>): Co
                     pathname: '/administration/users',
                     search: `?roleids=${JSON.stringify([item.roleid])}`
                   }}>
-                  {t('Users', { ns: 'administration' })} {items?.length}
+                  {t('Users')} {items?.length}
                 </Link>
               ) : (
-                <span>{t('Users', { ns: 'administration' })}</span>
+                <span>{t('Users')}</span>
               )}
             </>
           );
         }
       },
       {
-        title: t('Users', { ns: 'administration' }),
+        title: t('Users'),
         dataIndex: 'users',
         width: 250,
         render: (items, item) => {

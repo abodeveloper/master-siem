@@ -44,7 +44,7 @@ const CreateMapPage = () => {
     <StyledPage>
       <Row gutter={[24, 24]}>
         <Col span={24}>
-          <CustomTitle>{t('Create network map', { ns: 'monitoring' })}</CustomTitle>
+          <CustomTitle>{t('Create network map')}</CustomTitle>
         </Col>
         <Col span={24}>
           <FormWrapper>

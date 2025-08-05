@@ -16,8 +16,8 @@ const RiskScore: React.FC<PropsInterface> = ({ rangeFields }) => {
 
   return (
     <CardWrapper
-      title={t('Risk Score', { ns: 'monitoring' })}
-      description={t('Overall security risk assessment', { ns: 'monitoring' })}
+      title={t('Risk Score')}
+      description={t('Overall security risk assessment')}
       loading={isLoading}>
       <ProgressList data={data} />
     </CardWrapper>

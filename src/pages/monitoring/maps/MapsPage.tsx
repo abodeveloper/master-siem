@@ -127,11 +127,11 @@ const MapsPage = () => {
       <Row gutter={[14, 14]}>
         <Col span={24}>
           <Flex align="center" justify="space-between" style={{ height: '100%' }}>
-            <CustomTitle>{t('Maps', { ns: 'monitoring' })}</CustomTitle>
+            <CustomTitle>{t('Maps')}</CustomTitle>
             <Flex gap="middle">
               <FilterButton onClick={() => setFilterOpen(true)} />
               <ImportMaps refetch={refetch} />
-              <CreateButton label={t('Create map', { ns: 'monitoring' })} />
+              <CreateButton label={t('Create map')} />
             </Flex>
           </Flex>
         </Col>

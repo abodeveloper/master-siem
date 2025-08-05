@@ -71,7 +71,7 @@ const MapNetwork = () => {
 
   return (
     <CardWrapper
-      title={t('Map network', { ns: 'monitoring' })}
+      title={t('Map network')}
       icon={<RiTableAltLine className="icon" />}
       loading={isLoading}>
       {JSON.stringify(data)}

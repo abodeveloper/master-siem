@@ -173,15 +173,15 @@ const HostDiscoveryRulesPage = () => {
       <Row gutter={[14, 14]}>
         <Col span={24}>
           <Flex align="center" justify="space-between" style={{ height: '100%' }}>
-            <CustomTitle>{t('Discovery rules', { ns: 'monitoring' })}</CustomTitle>
+            <CustomTitle>{t('Discovery rules' )}</CustomTitle>
             <Flex gap="middle">
               <FilterButton onClick={() => setFilterOpen(true)} />
               {/* <CreateButton
                 disabled={!hostid}
                 label={
                   hostid
-                    ? t('Create discovery rule', { ns: 'monitoring' })
-                    : t('Create discovery rule (select host first)', { ns: 'monitoring' })
+                    ? t('Create discovery rule' )
+                    : t('Create discovery rule (select host first)' )
                 }
               /> */}
             </Flex>

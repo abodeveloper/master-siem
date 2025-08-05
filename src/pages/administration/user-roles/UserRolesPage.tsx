@@ -128,10 +128,10 @@ const UserRolesPage = () => {
       <Row gutter={[14, 14]}>
         <Col span={24}>
           <Flex align="center" justify="space-between" style={{ height: '100%' }}>
-            <CustomTitle>{t('User roles', { ns: 'administration' })}</CustomTitle>
+            <CustomTitle>{t('User roles')}</CustomTitle>
             <Flex gap="middle">
               <FilterButton onClick={() => setFilterOpen(true)} />
-              <CreateButton label={t('Create user role', { ns: 'administration' })} />
+              <CreateButton label={t('Create user role')} />
             </Flex>
           </Flex>
         </Col>

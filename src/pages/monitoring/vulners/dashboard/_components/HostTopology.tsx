@@ -95,84 +95,84 @@ const HostTopology: React.FC<Props> = () => {
     setTranslate({ x, y });
   };
 
- const renderCustomNodeElement = ({ nodeDatum, toggleNode }) => {
+  const renderCustomNodeElement = ({ nodeDatum, toggleNode }) => {
+    const DATA = [
+      {
+        parameter: t('IP'),
+        value: <Typography.Text>{get(nodeDatum, 'attributes.ip')}</Typography.Text>
+      },
+      {
+        parameter: t('State'),
+        value: <Typography.Text>{get(nodeDatum, 'attributes.state')}</Typography.Text>
+      },
+      {
+        parameter: t('Closed ports'),
+        value: <Typography.Text>{get(nodeDatum, 'attributes.closed_ports')}</Typography.Text>
+      },
+      {
+        parameter: t('Filtered ports'),
+        value: <Typography.Text>{get(nodeDatum, 'attributes.filtered_ports')}</Typography.Text>
+      },
+      {
+        parameter: t('Open ports'),
+        value: <Typography.Text>{get(nodeDatum, 'attributes.open_ports')}</Typography.Text>
+      }
+    ];
 
-   const DATA = [
-     {
-       parameter: t('IP', { ns: 'monitoring' }),
-       value: <Typography.Text>{get(nodeDatum, 'attributes.ip')}</Typography.Text>
-     },
-     {
-       parameter: t('State', { ns: 'monitoring' }),
-       value: <Typography.Text>{get(nodeDatum, 'attributes.state')}</Typography.Text>
-     },
-     {
-       parameter: t('Closed ports', { ns: 'monitoring' }),
-       value: <Typography.Text>{get(nodeDatum, 'attributes.closed_ports')}</Typography.Text>
-     },
-     {
-       parameter: t('Filtered ports', { ns: 'monitoring' }),
-       value: <Typography.Text>{get(nodeDatum, 'attributes.filtered_ports')}</Typography.Text>
-     },
-     {
-       parameter: t('Open ports', { ns: 'monitoring' }),
-       value: <Typography.Text>{get(nodeDatum, 'attributes.open_ports')}</Typography.Text>
-     }
-   ];
-  
     const DATA_COLUMNS = [
       {
-        title: t('Parameter', { ns: 'monitoring' }),
+        title: t('Parameter'),
         dataIndex: 'parameter'
       },
       {
-        title: t('Value', { ns: 'monitoring' }),
+        title: t('Value'),
         dataIndex: 'value'
       }
     ];
 
-   // Atributlarni tooltip uchun formatlash
-   const tooltipContent = (
-     <div>
-       <Table
-         rowKey={'parameter'}
-         columns={DATA_COLUMNS}
-         dataSource={DATA}
-         loading={isLoading}
-         pagination={false}
-         showHeader={false}
-         title={() => t('Host status')}
-       />
-     </div>
-   );
+    // Atributlarni tooltip uchun formatlash
+    const tooltipContent = (
+      <div>
+        <Table
+          rowKey={'parameter'}
+          columns={DATA_COLUMNS}
+          dataSource={DATA}
+          loading={isLoading}
+          pagination={false}
+          showHeader={false}
+          title={() => t('Host status')}
+        />
+      </div>
+    );
 
-   const IconWrapper = styled.div<{isParent: boolean}>`
-     font-size: 50px;
-     color: ${({ theme, isParent }) => isParent ? theme.colors.nodeRoot : theme.colors.nodeBranch};
-   `;
-   const IconComponent = nodeDatum.children ? DesktopOutlined : LaptopOutlined;
+    const IconWrapper = styled.div<{ isParent: boolean }>`
+      font-size: 50px;
+      color: ${({ theme, isParent }) =>
+        isParent ? theme.colors.nodeRoot : theme.colors.nodeBranch};
+    `;
+    const IconComponent = nodeDatum.children ? DesktopOutlined : LaptopOutlined;
 
-   return (
-     <g>
-       <foreignObject x={-50} y={-20} width={100} height={100}>
-         <Tooltip title={tooltipContent} placement="top" color="transparent">
-           <Flex vertical align="center" justify="center" gap={'0px'}>
-             <IconWrapper isParent={nodeDatum.children ? true : false}>
-               <IconComponent onClick={() => toggleNode()} />
-             </IconWrapper>
-             <Typography.Title level={5}>{nodeDatum.name}</Typography.Title>
-           </Flex>
-         </Tooltip>
-       </foreignObject>
-     </g>
-   );
- };
+    return (
+      <g>
+        <foreignObject x={-50} y={-20} width={100} height={100}>
+          <Tooltip title={tooltipContent} placement="top" color="transparent">
+            <Flex vertical align="center" justify="center" gap={'0px'}>
+              <IconWrapper isParent={nodeDatum.children ? true : false}>
+                <IconComponent onClick={() => toggleNode()} />
+              </IconWrapper>
+              <Typography.Title level={5}>{nodeDatum.name}</Typography.Title>
+            </Flex>
+          </Tooltip>
+        </foreignObject>
+      </g>
+    );
+  };
 
   return (
     <div style={{ height: '700px' }}>
       <CardWrapper
-        title={t('Host topology', { ns: 'monitoring' })}
-        description={t('Network nodes and their relationships', { ns: 'monitoring' })}
+        title={t('Host topology')}
+        description={t('Network nodes and their relationships')}
         loading={isLoading}>
         <TreeWrapper ref={treeContainer} style={{ width: '100%', height: '100%' }}>
           {treeData && (

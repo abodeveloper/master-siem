@@ -36,47 +36,47 @@ const VulnerHostDetailPage = () => {
 
   const DATA = [
     {
-      parameter: t('ID', { ns: 'monitoring' }),
+      parameter: t('ID'),
       value: <>{get(data, 'id')}</>
     },
     {
-      parameter: t('Host name', { ns: 'monitoring' }),
+      parameter: t('Host name'),
       value: <>{get(data, 'host_names[0].name')}</>
     },
     {
-      parameter: t('IP', { ns: 'monitoring' }),
+      parameter: t('IP'),
       value: <>{get(data, 'host_ip')}</>
     },
     {
-      parameter: t('Protocol', { ns: 'monitoring' }),
+      parameter: t('Protocol'),
       value: <>{get(data, 'ports[0].protocol')}</>
     },
     {
-      parameter: t('Host state', { ns: 'monitoring' }),
+      parameter: t('Host state'),
       value: <>{get(data, 'ports[0].state')}</>
     },
     {
-      parameter: t('Reason', { ns: 'monitoring' }),
+      parameter: t('Reason'),
       value: <>{get(data, 'ports[0].state_reason')}</>
     },
     {
-      parameter: t('Reason TTL', { ns: 'monitoring' }),
+      parameter: t('Reason TTL'),
       value: <>{get(data, 'ports[0].state_reason_ttl')}</>
     },
     {
-      parameter: t('Cve count', { ns: 'monitoring' }),
+      parameter: t('Cve count'),
       value: <>{get(data, 'ports[0].cves', []).length}</>
     }
   ];
 
   const DATA_COLUMNS = [
     {
-      title: t('Parameter', { ns: 'monitoring' }),
+      title: t('Parameter'),
       dataIndex: 'parameter',
       width: '10%'
     },
     {
-      title: t('Value', { ns: 'monitoring' }),
+      title: t('Value'),
       dataIndex: 'value'
     }
   ];
@@ -96,7 +96,7 @@ const VulnerHostDetailPage = () => {
         }
       },
       {
-        title: t('Severity', { ns: 'monitoring' }),
+        title: t('Severity'),
         dataIndex: 'cvss',
         render: (value: string | number) => {
           const CVES = Number(value);
@@ -138,11 +138,11 @@ const VulnerHostDetailPage = () => {
         }
       },
       {
-        title: t('Type', { ns: 'monitoring' }),
+        title: t('Type'),
         dataIndex: 'type'
       },
       {
-        title: t('Is exploit', { ns: 'monitoring' }),
+        title: t('Is exploit'),
         dataIndex: 'is_exploit',
         render: (value: boolean) => {
           switch (value) {
@@ -161,7 +161,7 @@ const VulnerHostDetailPage = () => {
     <StyledPage>
       <Row gutter={[24, 24]}>
         <Col span={24}>
-          <CustomTitle>{t('Vulner host', { ns: 'monitoring' })}</CustomTitle>
+          <CustomTitle>{t('Vulner host')}</CustomTitle>
         </Col>
         <Col span={24}>
           <CustomBreadCrumb items={BREADCRUMB_ITEMS} />

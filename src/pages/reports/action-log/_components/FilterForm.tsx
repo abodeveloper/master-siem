@@ -21,7 +21,7 @@ const FilterForm = () => {
   return (
     <Row gutter={[16, 16]}>
       <Col span={24}>
-        <Form.Item label={t('Recipients', { ns: 'reports' })} required={false}>
+        <Form.Item label={t('Recipients')} required={false}>
           <Controller
             name="recipients"
             control={control}

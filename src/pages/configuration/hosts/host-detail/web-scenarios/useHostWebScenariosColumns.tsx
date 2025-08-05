@@ -14,7 +14,7 @@ export const useHostWebScenariosColumns = ({
   return useMemo(
     () => [
       {
-        title: t('Name', { ns: 'configuration' }),
+        title: t('Name'),
         dataIndex: 'name',
         sorter: {
           multiple: 1
@@ -38,71 +38,59 @@ export const useHostWebScenariosColumns = ({
         }
       },
       {
-        title: t('Number of steps', { ns: 'configuration' }),
+        title: t('Number of steps'),
         dataIndex: 'steps',
         render: (items, item) => {
           return <>{!isEmpty(items) && <>{items.length}</>}</>;
         }
       },
       {
-        title: t('Interval', { ns: 'configuration' }),
+        title: t('Interval'),
         dataIndex: 'delay',
         render: (value) => {
           return <Typography.Text>{value}</Typography.Text>;
         }
       },
       {
-        title: t('Attempts', { ns: 'configuration' }),
+        title: t('Attempts'),
         dataIndex: 'retries',
         render: (value) => {
           return <Typography.Text>{value}</Typography.Text>;
         }
       },
       {
-        title: t('Authentication', { ns: 'configuration' }),
+        title: t('Authentication'),
         dataIndex: 'authentication',
         render: (value) => {
           const typeMap: Record<string, any> = {
-            '0': t('None', { ns: 'configuration' }),
-            '1': t('basic HTTP authentication', { ns: 'configuration' }),
-            '2': t('NTLM authentication', { ns: 'configuration' })
+            '0': t('None'),
+            '1': t('basic HTTP authentication'),
+            '2': t('NTLM authentication')
           };
-          return (
-            <Typography.Text>
-              {typeMap[value] || t('Unknown', { ns: 'configuration' })}
-            </Typography.Text>
-          );
+          return <Typography.Text>{typeMap[value] || t('Unknown')}</Typography.Text>;
         }
       },
       {
-        title: t('HTTP proxy', { ns: 'configuration' }),
+        title: t('HTTP proxy'),
         dataIndex: 'http_proxy',
         render: (value) => {
           return <Typography.Text>{value}</Typography.Text>;
         }
       },
       {
-        title: t('Status', { ns: 'configuration' }),
+        title: t('Status'),
         dataIndex: 'status',
         render: (value) => {
           switch (value) {
             case '0':
-              return (
-                <Typography.Text type="success">
-                  {t('Enabled', { ns: 'configuration' })}
-                </Typography.Text>
-              );
+              return <Typography.Text type="success">{t('Enabled')}</Typography.Text>;
             case '1':
-              return (
-                <Typography.Text type="danger">
-                  {t('Disabled', { ns: 'configuration' })}
-                </Typography.Text>
-              );
+              return <Typography.Text type="danger">{t('Disabled')}</Typography.Text>;
           }
         }
       },
       {
-        title: t('Tags', { ns: 'configuration' }),
+        title: t('Tags'),
         dataIndex: 'tags',
         width: 200,
         render: (tags) => (

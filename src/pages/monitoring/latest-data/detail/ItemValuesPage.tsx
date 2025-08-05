@@ -173,7 +173,7 @@ const ItemValuesPage = () => {
   const DATA_COLUMNS = useMemo(
     () => [
       {
-        title: t('Timestamp', { ns: 'monitoring' }),
+        title: t('Timestamp'),
         dataIndex: 'clock',
         width: 200,
         sorter: true,
@@ -184,7 +184,7 @@ const ItemValuesPage = () => {
         render: (clock: string) => <>{formatDateTime(clock)}</>
       },
       {
-        title: t('Value', { ns: 'monitoring' }),
+        title: t('Value'),
         dataIndex: 'value',
         render: (value: string) => {
           if (item_value_type === '0' || item_value_type === '3') {
@@ -270,7 +270,7 @@ const ItemValuesPage = () => {
         <Col span={24}>
           <CustomTabs activeKey={activeTab} onChange={handleTabChange}>
             {(item_value_type === '0' || item_value_type === '3') && (
-              <Tabs.TabPane tab={t('Graph', { ns: 'monitoring' })} key="1">
+              <Tabs.TabPane tab={t('Graph')} key="1">
                 <Card>
                   <ItemGraph
                     data={itemValueData}
@@ -280,7 +280,7 @@ const ItemValuesPage = () => {
                 </Card>
               </Tabs.TabPane>
             )}
-            <Tabs.TabPane tab={t('Values', { ns: 'monitoring' })} key="2">
+            <Tabs.TabPane tab={t('Values')} key="2">
               <CustomDataTable
                 rowKey={(record, index) => `row-${index}-${record.ns}`}
                 columns={DATA_COLUMNS}
@@ -323,7 +323,7 @@ const FilterForm = ({ value_type }: { value_type: string }) => {
     <Row gutter={[16, 16]}>
       {(value_type === '1' || value_type === '2' || value_type === '4') && (
         <Col span={24}>
-          <Form.Item label={t('Value', { ns: 'monitoring' })} required={false}>
+          <Form.Item label={t('Value')} required={false}>
             <Controller
               name="value"
               control={control}

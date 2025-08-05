@@ -48,99 +48,99 @@ const WidgetManager: React.FC<PropsInterface> = ({
   const WIDGETS = [
     {
       type: WidgetTypeEnum.actionlog,
-      name: t('Action Log', { ns: 'monitoring' })
+      name: t('Action Log')
     },
     {
       type: WidgetTypeEnum.clock,
-      name: t('Clock', { ns: 'monitoring' })
+      name: t('Clock')
     },
     {
       type: WidgetTypeEnum.dataover,
-      name: t('Data Overview', { ns: 'monitoring' })
+      name: t('Data Overview')
     },
     {
       type: WidgetTypeEnum.discovery,
-      name: t('Discovery', { ns: 'monitoring' })
+      name: t('Discovery')
     },
     {
       type: WidgetTypeEnum.favgraphs,
-      name: t('Favorite Graphs', { ns: 'monitoring' })
+      name: t('Favorite Graphs')
     },
     {
       type: WidgetTypeEnum.favmaps,
-      name: t('Favorite Maps', { ns: 'monitoring' })
+      name: t('Favorite Maps')
     },
     {
       type: WidgetTypeEnum.geomap,
-      name: t('Geo Map', { ns: 'monitoring' })
+      name: t('Geo Map')
     },
     {
       type: WidgetTypeEnum.svggraph,
-      name: t('Graph', { ns: 'monitoring' })
+      name: t('Graph')
     },
     {
       type: WidgetTypeEnum.graph,
-      name: t('Graph (classic)', { ns: 'monitoring' })
+      name: t('Graph (classic)')
     },
     {
       type: WidgetTypeEnum.graphprototype,
-      name: t('Graph Prototype', { ns: 'monitoring' })
+      name: t('Graph Prototype')
     },
     {
       type: WidgetTypeEnum.hostavail,
-      name: t('Host Availability', { ns: 'monitoring' })
+      name: t('Host Availability')
     },
     {
       type: WidgetTypeEnum.item,
-      name: t('Item value', { ns: 'monitoring' })
+      name: t('Item value')
     },
     {
       type: WidgetTypeEnum.map,
-      name: t('Map', { ns: 'monitoring' })
+      name: t('Map')
     },
     {
       type: WidgetTypeEnum.navtree,
-      name: t('Navigation Tree', { ns: 'monitoring' })
+      name: t('Navigation Tree')
     },
     {
       type: WidgetTypeEnum.plaintext,
-      name: t('Plain Text', { ns: 'monitoring' })
+      name: t('Plain Text')
     },
     {
       type: WidgetTypeEnum.problemhosts,
-      name: t('Problem Hosts', { ns: 'monitoring' })
+      name: t('Problem Hosts')
     },
     {
       type: WidgetTypeEnum.problems,
-      name: t('Problems', { ns: 'monitoring' })
+      name: t('Problems')
     },
     {
       type: WidgetTypeEnum.problemsbysv,
-      name: t('Problems by Severity', { ns: 'monitoring' })
+      name: t('Problems by Severity')
     },
     {
       type: WidgetTypeEnum.slareport,
-      name: t('SLA Report', { ns: 'monitoring' })
+      name: t('SLA Report')
     },
     {
       type: WidgetTypeEnum.systeminfo,
-      name: t('System Information', { ns: 'monitoring' })
+      name: t('System Information')
     },
     {
       type: WidgetTypeEnum.tophosts,
-      name: t('Top Hosts', { ns: 'monitoring' })
+      name: t('Top Hosts')
     },
     {
       type: WidgetTypeEnum.trigover,
-      name: t('Trigger Overview', { ns: 'monitoring' })
+      name: t('Trigger Overview')
     },
     {
       type: WidgetTypeEnum.url,
-      name: t('URL', { ns: 'monitoring' })
+      name: t('URL')
     },
     {
       type: WidgetTypeEnum.web,
-      name: t('Web', { ns: 'monitoring' })
+      name: t('Web')
     }
   ];
 

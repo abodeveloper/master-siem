@@ -113,11 +113,7 @@ const UpdateCustomDashboardPage = () => {
     <StyledPage>
       <Row gutter={[24, 24]}>
         <Col span={24}>
-          <CustomTitle>
-            {!isClone
-              ? t('Update dashboard', { ns: 'monitoring' })
-              : t('New dashboard', { ns: 'monitoring' })}
-          </CustomTitle>
+          <CustomTitle>{!isClone ? t('Update dashboard') : t('New dashboard')}</CustomTitle>
         </Col>
         <Col span={24}>
           <CustomBreadCrumb items={BREADCRUMB_ITEMS} />

@@ -45,7 +45,7 @@ const CreateMaintenancePage = () => {
     <StyledPage>
       <Row gutter={[24, 24]}>
         <Col span={24}>
-          <CustomTitle>{t('Create maintenance', { ns: 'reports' })}</CustomTitle>
+          <CustomTitle>{t('Create maintenance')}</CustomTitle>
         </Col>
         <Col span={24}>
           <FormWrapper>

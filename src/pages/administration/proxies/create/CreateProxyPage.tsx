@@ -45,7 +45,7 @@ const CreateProxyPage = () => {
     <StyledPage>
       <Row gutter={[24, 24]}>
         <Col span={24}>
-          <CustomTitle>{t('Create proxy', { ns: 'administration' })}</CustomTitle>
+          <CustomTitle>{t('Create proxy')}</CustomTitle>
         </Col>
         <Col span={24}>
           <FormWrapper>

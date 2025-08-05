@@ -113,8 +113,8 @@ const UpdateProxyPage = () => {
         <Col span={24}>
           <CustomTitle>
             {!isClone
-              ? t('Update proxy', { ns: 'monitoring' })
-              : t('New proxy', { ns: 'monitoring' })}
+              ? t('Update proxy' )
+              : t('New proxy' )}
           </CustomTitle>
         </Col>
         <Col span={24}>

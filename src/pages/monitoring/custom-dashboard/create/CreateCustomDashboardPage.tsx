@@ -43,7 +43,7 @@ const CreateCustomDashboardPage = () => {
     <StyledPage>
       <Row gutter={[24, 24]}>
         <Col span={24}>
-          <CustomTitle>{t('Create dashboard', { ns: 'configuration' })}</CustomTitle>
+          <CustomTitle>{t('Create dashboard')}</CustomTitle>
         </Col>
         <Col span={24}>
           <FormWrapper>

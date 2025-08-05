@@ -1,6 +1,6 @@
 import type { MenuProps } from 'antd';
 import { Col, Dropdown, Flex, Form, Row } from 'antd';
-import { HostGroupMethods, TemplateMethods } from 'api/Methods';
+import { HostGroupMethods, ProxyMethods, TemplateMethods } from 'api/Methods';
 import CustomButton from 'components/atoms/custom-button/CustomButton';
 import CustomInput from 'components/form-elements/custom-input/CustomInput';
 import CustomRadioButtons from 'components/form-elements/custom-radio-buttons/CustomRadioButtons';
@@ -13,7 +13,7 @@ import CustomTextarea from 'components/form-elements/custom-textarea/CustomTexta
 import CardForForm from 'components/molecules/card-for-form/CardForForm';
 import { group } from 'console';
 import useOptions from 'hooks/api/useOptions';
-import { get, isEmpty } from 'lodash';
+import { get, isArray, isEmpty } from 'lodash';
 import { Controller, useFieldArray, useFormContext } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { getValidationStatus, getValidationStatusForArray } from 'utils/helper';
@@ -38,6 +38,12 @@ const HostForm: React.FC<Props> = ({ readOnly }) => {
     method: HostGroupMethods.hostGroupGet,
     params: { output: ['name', 'groupid'] },
     options: { label: 'name', value: 'groupid' }
+  });
+
+  const { options: proxyOptions } = useOptions({
+    method: ProxyMethods.proxyGet,
+    params: { output: ['host', 'proxyid'] },
+    options: { label: 'host', value: 'proxyid' }
   });
 
   const { options: templatesOptions } = useOptions({
@@ -158,27 +164,42 @@ const HostForm: React.FC<Props> = ({ readOnly }) => {
   return (
     <>
       <Row gutter={[20, 20]}>
-        <Col span={6}>
-          <Form.Item
-            label={t('Host name', { ns: 'monitoring' })}
-            {...getValidationStatus(errors, 'host')}
-            required={true}>
-            <Controller
-              name="host"
-              control={control}
-              render={({ field }) => (
-                <CustomInput
-                  {...field}
-                  disabled={readOnly}
-                  placeholder={t('Host name', { ns: 'monitoring' })}
+        <Col span={24}>
+          <Row gutter={[20, 20]}>
+            <Col span={6}>
+              <Form.Item
+                label={t('Host name')}
+                {...getValidationStatus(errors, 'host')}
+                required={true}>
+                <Controller
+                  name="host"
+                  control={control}
+                  render={({ field }) => (
+                    <CustomInput {...field} disabled={readOnly} placeholder={t('Host name')} />
+                  )}
                 />
-              )}
-            />
-          </Form.Item>
+              </Form.Item>
+            </Col>
+            <Col span={6}>
+              <Form.Item
+                label={t('Visible name')}
+                {...getValidationStatus(errors, 'name')}
+                required={false}>
+                <Controller
+                  name="name"
+                  control={control}
+                  render={({ field }) => (
+                    <CustomInput {...field} disabled={readOnly} placeholder={t('Visible name')} />
+                  )}
+                />
+              </Form.Item>
+            </Col>
+          </Row>
         </Col>
+
         <Col span={6}>
           <Form.Item
-            label={t('Templates', { ns: 'monitoring' })}
+            label={t('Templates')}
             {...getValidationStatus(errors, 'templates')}
             required={false}>
             <Controller
@@ -188,7 +209,7 @@ const HostForm: React.FC<Props> = ({ readOnly }) => {
                 <CustomSelectWithFilter
                   {...field}
                   options={templatesOptions}
-                  label={t('Templates', { ns: 'monitoring' })}
+                  label={t('Templates')}
                   mode="multiple"
                   filter={{
                     filterName: t('Host groups'),
@@ -204,7 +225,7 @@ const HostForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={6}>
           <Form.Item
-            label={t('Host groups', { ns: 'monitoring' })}
+            label={t('Host groups')}
             {...getValidationStatus(errors, 'groups')}
             required={true}>
             <Controller
@@ -222,7 +243,7 @@ const HostForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={24}>
           <Form.Item
-            label={t('Interfaces', { ns: 'monitoring' })}
+            label={t('Interfaces')}
             {...getValidationStatus(errors, 'interfaces')}
             required={false}>
             <Flex vertical gap={'large'}>
@@ -312,7 +333,7 @@ const HostForm: React.FC<Props> = ({ readOnly }) => {
                                           </Col>
                                           <Col span={3}>
                                             <Form.Item
-                                              label={t('Connect to', { ns: 'monitoring' })}
+                                              label={t('Connect to')}
                                               {...getValidationStatusForArray(
                                                 errors,
                                                 'interfaces',
@@ -327,11 +348,11 @@ const HostForm: React.FC<Props> = ({ readOnly }) => {
                                                     {...field}
                                                     options={[
                                                       {
-                                                        label: t('IP', { ns: 'monitoring' }),
+                                                        label: t('IP'),
                                                         value: '1'
                                                       },
                                                       {
-                                                        label: t('DNS', { ns: 'monitoring' }),
+                                                        label: t('DNS'),
                                                         value: '0'
                                                       }
                                                     ]}
@@ -344,7 +365,7 @@ const HostForm: React.FC<Props> = ({ readOnly }) => {
                                       </Col>
                                       <Col span={3}>
                                         <Form.Item
-                                          label={t('Default', { ns: 'monitoring' })}
+                                          label={t('Default')}
                                           {...getValidationStatusForArray(
                                             errors,
                                             'interfaces',
@@ -463,7 +484,7 @@ const HostForm: React.FC<Props> = ({ readOnly }) => {
                                           </Col>
                                           <Col span={3}>
                                             <Form.Item
-                                              label={t('Connect to', { ns: 'monitoring' })}
+                                              label={t('Connect to')}
                                               {...getValidationStatusForArray(
                                                 errors,
                                                 'interfaces',
@@ -478,11 +499,11 @@ const HostForm: React.FC<Props> = ({ readOnly }) => {
                                                     {...field}
                                                     options={[
                                                       {
-                                                        label: t('IP', { ns: 'monitoring' }),
+                                                        label: t('IP'),
                                                         value: '1'
                                                       },
                                                       {
-                                                        label: t('DNS', { ns: 'monitoring' }),
+                                                        label: t('DNS'),
                                                         value: '0'
                                                       }
                                                     ]}
@@ -495,7 +516,7 @@ const HostForm: React.FC<Props> = ({ readOnly }) => {
                                         <Row style={{ marginTop: '20px' }} gutter={[20, 20]}>
                                           <Col span={7}>
                                             <Form.Item
-                                              label={t('SNMP version', { ns: 'monitoring' })}
+                                              label={t('SNMP version')}
                                               {...getValidationStatusForArray(
                                                 errors,
                                                 'interfaces',
@@ -520,7 +541,7 @@ const HostForm: React.FC<Props> = ({ readOnly }) => {
                                             <>
                                               <Col span={7}>
                                                 <Form.Item
-                                                  label={t('SNMP community', { ns: 'monitoring' })}
+                                                  label={t('SNMP community')}
                                                   {...getValidationStatusForArray(
                                                     errors,
                                                     'interfaces',
@@ -543,7 +564,7 @@ const HostForm: React.FC<Props> = ({ readOnly }) => {
                                             <>
                                               <Col span={7}>
                                                 <Form.Item
-                                                  label={t('Context name', { ns: 'monitoring' })}
+                                                  label={t('Context name')}
                                                   {...getValidationStatusForArray(
                                                     errors,
                                                     'interfaces',
@@ -562,7 +583,7 @@ const HostForm: React.FC<Props> = ({ readOnly }) => {
                                               </Col>
                                               <Col span={7}>
                                                 <Form.Item
-                                                  label={t('Security name', { ns: 'monitoring' })}
+                                                  label={t('Security name')}
                                                   {...getValidationStatusForArray(
                                                     errors,
                                                     'interfaces',
@@ -581,7 +602,7 @@ const HostForm: React.FC<Props> = ({ readOnly }) => {
                                               </Col>
                                               <Col span={7}>
                                                 <Form.Item
-                                                  label={t('Security level', { ns: 'monitoring' })}
+                                                  label={t('Security level')}
                                                   {...getValidationStatusForArray(
                                                     errors,
                                                     'interfaces',
@@ -772,7 +793,7 @@ const HostForm: React.FC<Props> = ({ readOnly }) => {
                                           )}
                                           <Col span={7}>
                                             <Form.Item
-                                              label={t('Use bulk requests', { ns: 'monitoring' })}
+                                              label={t('Use bulk requests')}
                                               {...getValidationStatusForArray(
                                                 errors,
                                                 'interfaces',
@@ -792,7 +813,7 @@ const HostForm: React.FC<Props> = ({ readOnly }) => {
                                       </Col>
                                       <Col span={3}>
                                         <Form.Item
-                                          label={t('Default', { ns: 'monitoring' })}
+                                          label={t('Default')}
                                           {...getValidationStatusForArray(
                                             errors,
                                             'interfaces',
@@ -911,7 +932,7 @@ const HostForm: React.FC<Props> = ({ readOnly }) => {
                                           </Col>
                                           <Col span={3}>
                                             <Form.Item
-                                              label={t('Connect to', { ns: 'monitoring' })}
+                                              label={t('Connect to')}
                                               {...getValidationStatusForArray(
                                                 errors,
                                                 'interfaces',
@@ -926,11 +947,11 @@ const HostForm: React.FC<Props> = ({ readOnly }) => {
                                                     {...field}
                                                     options={[
                                                       {
-                                                        label: t('IP', { ns: 'monitoring' }),
+                                                        label: t('IP'),
                                                         value: '1'
                                                       },
                                                       {
-                                                        label: t('DNS', { ns: 'monitoring' }),
+                                                        label: t('DNS'),
                                                         value: '0'
                                                       }
                                                     ]}
@@ -943,7 +964,7 @@ const HostForm: React.FC<Props> = ({ readOnly }) => {
                                       </Col>
                                       <Col span={3}>
                                         <Form.Item
-                                          label={t('Default', { ns: 'monitoring' })}
+                                          label={t('Default')}
                                           {...getValidationStatusForArray(
                                             errors,
                                             'interfaces',
@@ -1062,7 +1083,7 @@ const HostForm: React.FC<Props> = ({ readOnly }) => {
                                           </Col>
                                           <Col span={3}>
                                             <Form.Item
-                                              label={t('Connect to', { ns: 'monitoring' })}
+                                              label={t('Connect to')}
                                               {...getValidationStatusForArray(
                                                 errors,
                                                 'interfaces',
@@ -1077,11 +1098,11 @@ const HostForm: React.FC<Props> = ({ readOnly }) => {
                                                     {...field}
                                                     options={[
                                                       {
-                                                        label: t('IP', { ns: 'monitoring' }),
+                                                        label: t('IP'),
                                                         value: '1'
                                                       },
                                                       {
-                                                        label: t('DNS', { ns: 'monitoring' }),
+                                                        label: t('DNS'),
                                                         value: '0'
                                                       }
                                                     ]}
@@ -1094,7 +1115,7 @@ const HostForm: React.FC<Props> = ({ readOnly }) => {
                                       </Col>
                                       <Col span={3}>
                                         <Form.Item
-                                          label={t('Default', { ns: 'monitoring' })}
+                                          label={t('Default')}
                                           {...getValidationStatusForArray(
                                             errors,
                                             'interfaces',
@@ -1145,29 +1166,58 @@ const HostForm: React.FC<Props> = ({ readOnly }) => {
             </Flex>
           </Form.Item>
         </Col>
-        <Col span={6}>
-          <Form.Item
-            label={t('Description', { ns: 'monitoring' })}
-            {...getValidationStatus(errors, 'description')}
-            required={false}>
-            <Controller
-              name="description"
-              control={control}
-              render={({ field }) => <CustomTextarea {...field} disabled={readOnly} />}
-            />
-          </Form.Item>
+
+        <Col span={24}>
+          <Row gutter={[20, 20]}>
+            <Col span={12}>
+              <Form.Item
+                label={t('Description')}
+                {...getValidationStatus(errors, 'description')}
+                required={false}>
+                <Controller
+                  name="description"
+                  control={control}
+                  render={({ field }) => <CustomTextarea {...field} disabled={readOnly} />}
+                />
+              </Form.Item>
+            </Col>
+          </Row>
         </Col>
-        <Col span={6}>
-          <Form.Item
-            label={t('Enabled', { ns: 'monitoring' })}
-            {...getValidationStatus(errors, 'status')}
-            required={false}>
-            <Controller
-              name="status"
-              control={control}
-              render={({ field }) => <CustomSwitch {...field} disabled={readOnly} />}
-            />
-          </Form.Item>
+
+        <Col span={24}>
+          <Row gutter={[20, 20]}>
+            <Col span={6}>
+              <Form.Item
+                label={t('Monitored by proxy')}
+                {...getValidationStatus(errors, 'proxy_hostid')}
+                required={false}>
+                <Controller
+                  name="proxy_hostid"
+                  control={control}
+                  render={({ field }) => (
+                    <CustomSelect
+                      {...field}
+                      options={[{ label: t('No proxy'), value: '0' }, ...(proxyOptions ?? [])]}
+                      showSearch={false}
+                      disabled={readOnly}
+                    />
+                  )}
+                />
+              </Form.Item>
+            </Col>
+            <Col span={6}>
+              <Form.Item
+                label={t('Enabled')}
+                {...getValidationStatus(errors, 'status')}
+                required={false}>
+                <Controller
+                  name="status"
+                  control={control}
+                  render={({ field }) => <CustomSwitch {...field} disabled={readOnly} />}
+                />
+              </Form.Item>
+            </Col>
+          </Row>
         </Col>
       </Row>
     </>

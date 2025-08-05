@@ -43,8 +43,8 @@ const VulnerProgress: React.FC<PropsInterface> = ({ rangeFields }) => {
     {
       title: t('Medium'),
       total: get(data, 'medium.total', 0),
-      current: get(data, 'medium.fixed',0 ),
-      percent: get(data, 'medium.percent',0 ),
+      current: get(data, 'medium.fixed', 0),
+      percent: get(data, 'medium.percent', 0),
       color: '#F1DA63',
       onClick: () =>
         navigate(
@@ -53,9 +53,9 @@ const VulnerProgress: React.FC<PropsInterface> = ({ rangeFields }) => {
     },
     {
       title: t('High'),
-      total: get(data, 'high.total',0 ),
-      current: get(data, 'high.fixed',0 ),
-      percent: get(data, 'high.percent',0 ),
+      total: get(data, 'high.total', 0),
+      current: get(data, 'high.fixed', 0),
+      percent: get(data, 'high.percent', 0),
       color: '#F19F63',
       onClick: () =>
         navigate(
@@ -66,7 +66,7 @@ const VulnerProgress: React.FC<PropsInterface> = ({ rangeFields }) => {
       title: t('Critical'),
       total: get(data, 'critical.total', 0),
       current: get(data, 'critical.fixed', 0),
-      percent: get(data, 'critical.percent',0 ),
+      percent: get(data, 'critical.percent', 0),
       color: '#F16363',
       onClick: () =>
         navigate(
@@ -77,8 +77,8 @@ const VulnerProgress: React.FC<PropsInterface> = ({ rangeFields }) => {
 
   return (
     <CardWrapper
-      title={t('Risk Score', { ns: 'monitoring' })}
-      description={t('Overall security risk assessment', { ns: 'monitoring' })}
+      title={t('Risk Score')}
+      description={t('Overall security risk assessment')}
       loading={isLoading}>
       <ProgressList data={DATA} />
     </CardWrapper>

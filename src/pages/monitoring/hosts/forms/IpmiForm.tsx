@@ -82,7 +82,7 @@ const IpmiForm: React.FC<Props> = ({ readOnly }) => {
           <Row gutter={[20, 20]}>
             <Col span={6}>
               <Form.Item
-                label={t('Authentication algorithm', { ns: 'monitoring' })}
+                label={t('Authentication algorithm')}
                 {...getValidationStatus(errors, 'ipmi_authtype')}
                 required={false}>
                 <Controller
@@ -101,7 +101,7 @@ const IpmiForm: React.FC<Props> = ({ readOnly }) => {
             </Col>
             <Col span={6}>
               <Form.Item
-                label={t('Privilege level', { ns: 'monitoring' })}
+                label={t('Privilege level')}
                 {...getValidationStatus(errors, 'ipmi_privilege')}
                 required={false}>
                 <Controller
@@ -124,36 +124,28 @@ const IpmiForm: React.FC<Props> = ({ readOnly }) => {
           <Row gutter={[20, 20]}>
             <Col span={6}>
               <Form.Item
-                label={t('Username', { ns: 'monitoring' })}
+                label={t('Username')}
                 {...getValidationStatus(errors, 'ipmi_username')}
                 required={false}>
                 <Controller
                   name="ipmi_username"
                   control={control}
                   render={({ field }) => (
-                    <CustomInput
-                      {...field}
-                      disabled={readOnly}
-                      placeholder={t('Username', { ns: 'monitoring' })}
-                    />
+                    <CustomInput {...field} disabled={readOnly} placeholder={t('Username')} />
                   )}
                 />
               </Form.Item>
             </Col>
             <Col span={6}>
               <Form.Item
-                label={t('Password', { ns: 'monitoring' })}
+                label={t('Password')}
                 {...getValidationStatus(errors, 'ipmi_password')}
                 required={false}>
                 <Controller
                   name="ipmi_password"
                   control={control}
                   render={({ field }) => (
-                    <CustomInput
-                      {...field}
-                      disabled={readOnly}
-                      placeholder={t('Password', { ns: 'monitoring' })}
-                    />
+                    <CustomInput {...field} disabled={readOnly} placeholder={t('Password')} />
                   )}
                 />
               </Form.Item>

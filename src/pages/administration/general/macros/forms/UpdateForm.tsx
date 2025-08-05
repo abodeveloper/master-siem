@@ -57,7 +57,7 @@ const UpdateForm: React.FC<MainFormInterface<MacrosFormInterface>> = ({
 
   useEffect(() => {
     reset(defaultValues);
-  }, [JSON.stringify(defaultValues)]);  
+  }, [JSON.stringify(defaultValues)]);
 
   const VALUE_TYPES = [
     {
@@ -106,7 +106,7 @@ const UpdateForm: React.FC<MainFormInterface<MacrosFormInterface>> = ({
                               render={({ field }) => (
                                 <CustomInput
                                   {...field}
-                                  placeholder={t('{$MACRO}', { ns: 'monitoring' })}
+                                  placeholder={t('{$MACRO}')}
                                   disabled={readOnly}
                                 />
                               )}
@@ -129,7 +129,7 @@ const UpdateForm: React.FC<MainFormInterface<MacrosFormInterface>> = ({
                                           {...field}
                                           prefix={null}
                                           visibilityToggle={false}
-                                          placeholder={t('value', { ns: 'administration' })}
+                                          placeholder={t('value')}
                                           disabled={readOnly}
                                         />
                                       </>
@@ -145,7 +145,7 @@ const UpdateForm: React.FC<MainFormInterface<MacrosFormInterface>> = ({
                                       <>
                                         <CustomInput
                                           {...field}
-                                          placeholder={t('value', { ns: 'administration' })}
+                                          placeholder={t('value')}
                                           disabled={readOnly}
                                         />
                                       </>
@@ -179,7 +179,7 @@ const UpdateForm: React.FC<MainFormInterface<MacrosFormInterface>> = ({
                               render={({ field }) => (
                                 <CustomInput
                                   {...field}
-                                  placeholder={t('description', { ns: 'monitoring' })}
+                                  placeholder={t('description')}
                                   disabled={readOnly}
                                 />
                               )}

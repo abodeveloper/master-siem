@@ -21,23 +21,23 @@ const HostCVEBySeverity: React.FC<PropsInterface> = ({ rangeFields }) => {
   const prepareData = useMemo(
     () => [
       {
-        name: t('Critical', { ns: 'monitoring' }),
+        name: t('Critical'),
         ...get(data, 'critical', {})
       },
       {
-        name: t('High', { ns: 'monitoring' }),
+        name: t('High'),
         ...get(data, 'high', {})
       },
       {
-        name: t('Medium', { ns: 'monitoring' }),
+        name: t('Medium'),
         ...get(data, 'medium', {})
       },
       {
-        name: t('Low', { ns: 'monitoring' }),
+        name: t('Low'),
         ...get(data, 'low', {})
       },
       {
-        name: t('None', { ns: 'monitoring' }),
+        name: t('None'),
         ...get(data, 'none', {})
       }
     ],
@@ -53,7 +53,7 @@ const HostCVEBySeverity: React.FC<PropsInterface> = ({ rangeFields }) => {
 
   return (
     <CardWrapper
-      title={t('CVE counts by severity', { ns: 'monitoring' })}
+      title={t('CVE counts by severity')}
       icon={<RiPieChartLine className="icon" />}
       loading={isLoading}>
       <PieChart data={chartData} type="doughnut" sizeType="full" />

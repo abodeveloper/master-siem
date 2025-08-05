@@ -14,21 +14,21 @@ export const useActionLogColumns = ({ defaultFilters }: Record<string, any>): Co
   return useMemo(
     () => [
       {
-        title: t('Time', { ns: 'reports' }),
+        title: t('Time'),
         dataIndex: 'clock',
         key: 'clock',
         width: '10%',
         render: (clock) => <>{formatDateTime(clock)}</>
       },
       {
-        title: t('Action', { ns: 'reports' }),
+        title: t('Action'),
         dataIndex: 'action',
         render: (value) => {
           return <>{get(value, 'name')}</>;
         }
       },
       {
-        title: t('Type', { ns: 'reports' }),
+        title: t('Type'),
         dataIndex: 'alerttype',
         render: (value) => {
           switch (value) {
@@ -40,45 +40,39 @@ export const useActionLogColumns = ({ defaultFilters }: Record<string, any>): Co
         }
       },
       {
-        title: t('Recipient', { ns: 'reports' }),
+        title: t('Recipient'),
         dataIndex: 'user',
         render: (value) => {
           return <>{get(value, 'username')}</>;
         }
       },
       {
-        title: t('Message', { ns: 'reports' }),
+        title: t('Message'),
         dataIndex: 'message',
         render: (message) => {
           return <Typography.Text>{formatString(message)}</Typography.Text>;
         }
       },
       {
-        title: t('Status', { ns: 'monitoring' }),
+        title: t('Status'),
         dataIndex: 'status',
         render: (status: string) => {
           switch (status) {
             case '0':
-              return <Tag color="success">{t('Message not sent', { ns: 'monitoring' })}</Tag>;
+              return <Tag color="success">{t('Message not sent')}</Tag>;
             case '1':
-              return <Tag color="success">{t('Message sent', { ns: 'monitoring' })}</Tag>;
+              return <Tag color="success">{t('Message sent')}</Tag>;
             case '2':
-              return (
-                <Tag color="error">
-                  {t('Failed after a number of retries', { ns: 'monitoring' })}
-                </Tag>
-              );
+              return <Tag color="error">{t('Failed after a number of retries')}</Tag>;
             case '3':
               return (
-                <Tag color="success">
-                  {t('New alert is not yet processed by alert manager', { ns: 'monitoring' })}
-                </Tag>
+                <Tag color="success">{t('New alert is not yet processed by alert manager')}</Tag>
               );
           }
         }
       },
       {
-        title: t('Info', { ns: 'monitoring' }),
+        title: t('Info'),
         dataIndex: 'error',
         render: (error) => (
           <>

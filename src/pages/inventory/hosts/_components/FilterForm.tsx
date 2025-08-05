@@ -45,7 +45,7 @@ const FilterForm = () => {
   return (
     <Row gutter={[16, 16]}>
       <Col span={24}>
-        <Form.Item label={t('Host groups', { ns: 'inventory' })} required={false}>
+        <Form.Item label={t('Host groups')} required={false}>
           <Controller
             name="groups"
             control={control}
@@ -56,7 +56,7 @@ const FilterForm = () => {
         </Form.Item>
       </Col>
       <Col span={24}>
-        <Form.Item label={t('Field', { ns: 'inventory' })} required={false}>
+        <Form.Item label={t('Field')} required={false}>
           <Space.Compact style={{ width: '100%' }}>
             <Controller
               name="field"

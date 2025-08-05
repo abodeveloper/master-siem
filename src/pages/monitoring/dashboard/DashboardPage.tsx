@@ -34,7 +34,7 @@ const DashboardPage = () => {
       <Row gutter={[14, 14]}>
         <Col span={24}>
           <Flex align="center" justify="space-between" style={{ height: '100%' }}>
-            <CustomTitle>{t('Dashboard', { ns: 'monitoring' })}</CustomTitle>
+            <CustomTitle>{t('Dashboard')}</CustomTitle>
           </Flex>
         </Col>
         <Col span={24}>

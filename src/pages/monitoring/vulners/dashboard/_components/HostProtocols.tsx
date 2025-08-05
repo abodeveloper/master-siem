@@ -29,7 +29,7 @@ const HostProtocols: React.FC<PropsInterface> = ({ data, isLoading = false }) =>
 
   return (
     <CardWrapper
-      title={t('Host protocols', { ns: 'monitoring' })}
+      title={t('Host protocols')}
       icon={<RiPieChartLine className="icon" />}
       loading={isLoading}>
       <PieChart data={chartData} type="doughnut" sizeType="full" />

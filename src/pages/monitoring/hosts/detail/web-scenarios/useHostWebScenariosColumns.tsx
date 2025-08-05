@@ -15,7 +15,7 @@ export const useHostWebScenariosColumns = ({
   return useMemo(
     () => [
       {
-        title: t('Name', { ns: 'configuration' }),
+        title: t('Name'),
         dataIndex: 'name',
         sorter: {
           multiple: 1
@@ -39,46 +39,46 @@ export const useHostWebScenariosColumns = ({
         }
       },
       {
-        title: t('Number of steps', { ns: 'configuration' }),
+        title: t('Number of steps'),
         dataIndex: 'steps',
         render: (items, item) => {
           return <>{!isEmpty(items) && <>{items.length}</>}</>;
         }
       },
       {
-        title: t('Last check', { ns: 'configuration' }),
+        title: t('Last check'),
         dataIndex: 'nextcheck',
         render: (value) => {
           return <>{durationCounter(value)}</>;
         }
       },
       {
-        title: t('Status', { ns: 'configuration' }),
+        title: t('Status'),
         dataIndex: 'check_status',
         render: (value) => {
           return <Typography.Text>{value}</Typography.Text>;
         }
       },
       // {
-      //   title: t('Status', { ns: 'configuration' }),
+      //   title: t('Status'),
       //   dataIndex: 'check_status',
       //   render: (value) => {
       //     switch (value) {
       //       case 'ok':
       //         return (
-      //           <Typography.Text type="success">{t('OK', { ns: 'configuration' })}</Typography.Text>
+      //           <Typography.Text type="success">{t('OK')}</Typography.Text>
       //         );
       //       case '1':
       //         return (
       //           <Typography.Text type="danger">
-      //             {t('Disabled', { ns: 'configuration' })}
+      //             {t('Disabled')}
       //           </Typography.Text>
       //         );
       //     }
       //   }
       // },
       {
-        title: t('Tags', { ns: 'configuration' }),
+        title: t('Tags'),
         dataIndex: 'tags',
         width: 200,
         render: (tags) => (

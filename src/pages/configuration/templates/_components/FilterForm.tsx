@@ -62,18 +62,16 @@ const FilterForm = () => {
   return (
     <Row gutter={[16, 16]}>
       <Col span={24}>
-        <Form.Item label={t('Name', { ns: 'configuration' })} required={false}>
+        <Form.Item label={t('Name')} required={false}>
           <Controller
             name="name"
             control={control}
-            render={({ field }) => (
-              <CustomInput {...field} placeholder={t('Name', { ns: 'configuration' })} />
-            )}
+            render={({ field }) => <CustomInput {...field} placeholder={t('Name')} />}
           />
         </Form.Item>
       </Col>
       <Col span={24}>
-        <Form.Item label={t('Host groups', { ns: 'configuration' })} required={false}>
+        <Form.Item label={t('Host groups')} required={false}>
           <Controller
             name="groupids"
             control={control}
@@ -84,7 +82,7 @@ const FilterForm = () => {
         </Form.Item>
       </Col>
       <Col span={24}>
-        <Form.Item label={t('Tags', { ns: 'monitoring' })} required={false}>
+        <Form.Item label={t('Tags')} required={false}>
           <Row gutter={[10, 20]}>
             <Col span={24}>
               <Form.Item required={true}>
@@ -111,9 +109,7 @@ const FilterForm = () => {
                       <Controller
                         name={`tags.${index}.tag`}
                         control={control}
-                        render={({ field }) => (
-                          <CustomInput {...field} placeholder={t('Tag', { ns: 'monitoring' })} />
-                        )}
+                        render={({ field }) => <CustomInput {...field} placeholder={t('Tag')} />}
                       />
                     </Form.Item>
                   </Col>
@@ -133,9 +129,7 @@ const FilterForm = () => {
                       <Controller
                         name={`tags.${index}.value`}
                         control={control}
-                        render={({ field }) => (
-                          <CustomInput {...field} placeholder={t('value', { ns: 'monitoring' })} />
-                        )}
+                        render={({ field }) => <CustomInput {...field} placeholder={t('value')} />}
                       />
                     </Form.Item>
                   </Col>

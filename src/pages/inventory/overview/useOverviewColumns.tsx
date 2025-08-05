@@ -10,11 +10,11 @@ export const useOverviewColumns = ({ defaultFilters }: Record<string, any>): Col
   return useMemo(
     () => [
       {
-        title: t('Field', { ns: 'inventory' }),
+        title: t('Field'),
         dataIndex: 'inventory_field'
       },
       {
-        title: t('Host count', { ns: 'inventory' }),
+        title: t('Host count'),
         dataIndex: 'host_count'
       }
     ],

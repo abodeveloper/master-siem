@@ -106,10 +106,10 @@ const ImagesPage = () => {
       <Row gutter={[14, 14]}>
         <Col span={24}>
           <Flex align="center" justify="space-between" style={{ height: '100%' }}>
-            <CustomTitle>{t('Images', { ns: 'administration' })}</CustomTitle>
+            <CustomTitle>{t('Images')}</CustomTitle>
             <Flex gap="middle">
               <FilterButton onClick={() => setFilterOpen(true)} />
-              <CreateButton label={t('Create image', { ns: 'administration' })} />
+              <CreateButton label={t('Create image')} />
             </Flex>
           </Flex>
         </Col>

@@ -15,7 +15,7 @@ export const useProblemsColumns = ({ defaultFilters }: Record<string, any>): Col
   return useMemo(
     () => [
       {
-        title: t('Time', { ns: 'monitoring' }),
+        title: t('Time'),
         dataIndex: 'clock',
         key: 'clock',
         width: '10%',
@@ -32,17 +32,17 @@ export const useProblemsColumns = ({ defaultFilters }: Record<string, any>): Col
         )
       },
       {
-        title: t('Severity', { ns: 'monitoring' }),
+        title: t('Severity'),
         dataIndex: 'severity',
         render: (severity) => <SeverityTag severity={severity} />
       },
       {
-        title: t('Host', { ns: 'monitoring' }),
+        title: t('Host'),
         dataIndex: 'hosts',
         render: (hosts) => <>{get(hosts[0], 'name', '')}</>
       },
       {
-        title: t('Problem', { ns: 'monitoring' }),
+        title: t('Problem'),
         dataIndex: 'name',
         key: 'name',
         // sorter: true,
@@ -54,19 +54,19 @@ export const useProblemsColumns = ({ defaultFilters }: Record<string, any>): Col
           <>
             {name}
             {/* <NavLink to={`/monitoring/latest-data/${get(item, 'items[0].itemid')}?activeTab=1`}>
-              {t('Graph', { ns: 'monitoring' })}
+              {t('Graph' )}
             </NavLink>{' '}
             {JSON.stringify(item.items)} */}
           </>
         )
       },
       {
-        title: t('Duration', { ns: 'monitoring' }),
+        title: t('Duration'),
         dataIndex: 'status',
         render: (value, row) => <>{durationCounter(row.clock)}</>
       },
       {
-        title: t('Tags', { ns: 'monitoring' }),
+        title: t('Tags'),
         dataIndex: 'tags',
         width: 400,
         render: (tags) => (

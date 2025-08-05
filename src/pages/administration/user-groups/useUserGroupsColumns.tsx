@@ -13,7 +13,7 @@ export const useUserGroupsColumns = ({ defaultFilters }: Record<string, any>): C
   return useMemo(
     () => [
       {
-        title: t('Name', { ns: 'administration' }),
+        title: t('Name'),
         dataIndex: 'name',
         sorter: {
           multiple: 1
@@ -35,7 +35,7 @@ export const useUserGroupsColumns = ({ defaultFilters }: Record<string, any>): C
         }
       },
       {
-        title: t('#', { ns: 'monitoring' }),
+        title: t('#'),
         dataIndex: 'users',
         render: (items, item) => {
           return (
@@ -46,17 +46,17 @@ export const useUserGroupsColumns = ({ defaultFilters }: Record<string, any>): C
                     pathname: '/administration/users',
                     search: `?usrgrpids=${JSON.stringify([item.usrgrpid])}`
                   }}>
-                  {t('Users', { ns: 'administration' })} {items?.length}
+                  {t('Users')} {items?.length}
                 </Link>
               ) : (
-                <span>{t('Users', { ns: 'administration' })}</span>
+                <span>{t('Users')}</span>
               )}
             </>
           );
         }
       },
       {
-        title: t('Members', { ns: 'administration' }),
+        title: t('Members'),
         dataIndex: 'users',
         width: 250,
         render: (items, item) => {
@@ -80,66 +80,58 @@ export const useUserGroupsColumns = ({ defaultFilters }: Record<string, any>): C
         }
       },
       {
-        title: t('Frontend access', { ns: 'administration' }),
+        title: t('Frontend access'),
         dataIndex: 'gui_access',
         render: (value, item) => {
           switch (value) {
             case '0':
               return (
                 <Typography.Text type={item.users_status === '1' ? 'danger' : 'success'}>
-                  {t('System default', { ns: 'administration' })}
+                  {t('System default')}
                 </Typography.Text>
               );
             case '1':
               return (
                 <Typography.Text type={item.users_status === '1' ? 'danger' : 'success'}>
-                  {t('Internal', { ns: 'administration' })}
+                  {t('Internal')}
                 </Typography.Text>
               );
             case '2':
               return (
                 <Typography.Text type={item.users_status === '1' ? 'danger' : 'success'}>
-                  {t('LDAP', { ns: 'administration' })}
+                  {t('LDAP')}
                 </Typography.Text>
               );
             case '3':
               return (
                 <Typography.Text type={item.users_status === '1' ? 'danger' : 'success'}>
-                  {t('Disabled', { ns: 'administration' })}
+                  {t('Disabled')}
                 </Typography.Text>
               );
           }
         }
       },
       {
-        title: t('Debug mode', { ns: 'administration' }),
+        title: t('Debug mode'),
         dataIndex: 'debug_mode',
         render: (value) => {
           switch (value) {
             case '0':
-              return (
-                <Typography.Text type={'success'}>
-                  {t('Disabled', { ns: 'administration' })}
-                </Typography.Text>
-              );
+              return <Typography.Text type={'success'}>{t('Disabled')}</Typography.Text>;
             case '1':
-              return (
-                <Typography.Text type={'danger'}>
-                  {t('Enabled', { ns: 'administration' })}
-                </Typography.Text>
-              );
+              return <Typography.Text type={'danger'}>{t('Enabled')}</Typography.Text>;
           }
         }
       },
       {
-        title: t('Status', { ns: 'administration' }),
+        title: t('Status'),
         dataIndex: 'users_status',
         render: (status) => {
           switch (status) {
             case '0':
-              return <Tag color={'green'}>{t('Enabled', { ns: 'administration' })}</Tag>;
+              return <Tag color={'green'}>{t('Enabled')}</Tag>;
             case '1':
-              return <Tag color={'red'}>{t('Disabled', { ns: 'administration' })}</Tag>;
+              return <Tag color={'red'}>{t('Disabled')}</Tag>;
           }
         }
       }

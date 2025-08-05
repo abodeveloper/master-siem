@@ -45,7 +45,7 @@ const UpdateTopologyPage = () => {
     onSuccess: () => {
       scrollToTop();
       handleSuccessNotification(t('Topology deleted !') as string);
-      navigate('/administration/topology');
+      navigate('/reports/topology');
     },
     onError: (error: unknown) => {
       scrollToTop();
@@ -63,7 +63,7 @@ const UpdateTopologyPage = () => {
     onSuccess: () => {
       scrollToTop();
       handleSuccessNotification(t('Topology created !') as string);
-      navigate('/administration/topology');
+      navigate('/reports/topology');
     },
     onError: (error: unknown) => {
       scrollToTop();
@@ -77,7 +77,7 @@ const UpdateTopologyPage = () => {
     onSuccess: () => {
       scrollToTop();
       handleSuccessNotification(t('Topology updated !') as string);
-      navigate('/administration/topology');
+      navigate('/reports/topology');
       // if (formReset) {
       //   formReset();
       // }
@@ -107,11 +107,7 @@ const UpdateTopologyPage = () => {
     <StyledPage>
       <Row gutter={[24, 24]}>
         <Col span={24}>
-          <CustomTitle>
-            {!isClone
-              ? t('Update topology', { ns: 'administration' })
-              : t('New topology', { ns: 'administration' })}
-          </CustomTitle>
+          <CustomTitle>{!isClone ? t('Update topology') : t('New topology')}</CustomTitle>
         </Col>
         <Col span={24}>
           <CustomBreadCrumb items={BREADCRUMB_ITEMS} />
@@ -131,7 +127,7 @@ const UpdateTopologyPage = () => {
                   <CustomButton
                     htmlType="button"
                     onClick={() => {
-                      navigate('/administration/topology');
+                      navigate('/reports/topology');
                     }}>
                     {t('Cancel')}
                   </CustomButton>

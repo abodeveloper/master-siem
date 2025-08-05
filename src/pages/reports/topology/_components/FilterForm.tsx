@@ -14,7 +14,7 @@ const FilterForm = () => {
   return (
     <Row gutter={[16, 16]}>
       <Col span={24}>
-        <Form.Item label={t('Name', { ns: 'administration' })} required={false}>
+        <Form.Item label={t('Name')} required={false}>
           <Controller
             name="name"
             control={control}
@@ -23,7 +23,7 @@ const FilterForm = () => {
         </Form.Item>
       </Col>
       <Col span={24}>
-        <Form.Item label={t('Status', { ns: 'administration' })} required={false}>
+        <Form.Item label={t('Status')} required={false}>
           <Controller
             name="users_status"
             control={control}
@@ -32,15 +32,15 @@ const FilterForm = () => {
                 {...field}
                 options={[
                   {
-                    label: t('Any', { ns: 'administration' }),
+                    label: t('Any'),
                     value: '-1'
                   },
                   {
-                    label: t('Enabled', { ns: 'administration' }),
+                    label: t('Enabled'),
                     value: '0'
                   },
                   {
-                    label: t('Disabeld', { ns: 'administration' }),
+                    label: t('Disabeld'),
                     value: ' 1'
                   }
                 ]}

@@ -115,9 +115,7 @@ const UpdateDiscoveryRulePage = () => {
       <Row gutter={[24, 24]}>
         <Col span={24}>
           <CustomTitle>
-            {!isClone
-              ? t('Update discovery rule', { ns: 'reports' })
-              : t('New discovery rule', { ns: 'reports' })}
+            {!isClone ? t('Update discovery rule') : t('New discovery rule')}
           </CustomTitle>
         </Col>
         <Col span={24}>

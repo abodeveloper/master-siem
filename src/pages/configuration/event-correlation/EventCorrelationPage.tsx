@@ -141,10 +141,10 @@ const EventCorrelationPage = () => {
       <Row gutter={[14, 14]}>
         <Col span={24}>
           <Flex align="center" justify="space-between" style={{ height: '100%' }}>
-            <CustomTitle>{t('Event correlation', { ns: 'monitoring' })}</CustomTitle>
+            <CustomTitle>{t('Event correlation')}</CustomTitle>
             <Flex gap="middle">
               <FilterButton onClick={() => setFilterOpen(true)} />
-              <CreateButton label={t('Create correlation', { ns: 'monitoring' })} />
+              <CreateButton label={t('Create correlation')} />
             </Flex>
           </Flex>
         </Col>

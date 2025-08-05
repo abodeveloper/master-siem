@@ -116,11 +116,7 @@ const UpdateImagesPage = () => {
     <StyledPage>
       <Row gutter={[24, 24]}>
         <Col span={24}>
-          <CustomTitle>
-            {!isClone
-              ? t('Update image', { ns: 'administration' })
-              : t('New image', { ns: 'administration' })}
-          </CustomTitle>
+          <CustomTitle>{!isClone ? t('Update image') : t('New image')}</CustomTitle>
         </Col>
         <Col span={24}>
           <CustomBreadCrumb items={BREADCRUMB_ITEMS} />

@@ -33,14 +33,14 @@ const FilterForm = () => {
   return (
     <Row gutter={[16, 16]}>
       <Col span={24}>
-        <Form.Item label={t('Host groups', { ns: 'inventory' })} required={false}>
+        <Form.Item label={t('Host groups')} required={false}>
           <Controller
             name="groups"
             control={control}
             render={({ field }) => (
               <CustomSelectWithCheckModal
                 {...field}
-                label={t('Host groups', { ns: 'inventory' })}
+                label={t('Host groups')}
                 options={hostGroupsOptions}
                 mode="multiple"
               />
@@ -49,7 +49,7 @@ const FilterForm = () => {
         </Form.Item>
       </Col>
       <Col span={24}>
-        <Form.Item label={t('Grouping by', { ns: 'inventory' })} required={false}>
+        <Form.Item label={t('Grouping by')} required={false}>
           <Controller
             name="groupby"
             control={control}

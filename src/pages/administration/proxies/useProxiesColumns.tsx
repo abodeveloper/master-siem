@@ -14,7 +14,7 @@ export const useProxiesColumns = ({ defaultFilters }: Record<string, any>): Colu
   return useMemo(
     () => [
       {
-        title: t('Name', { ns: 'administration' }),
+        title: t('Name'),
         dataIndex: 'host',
         sorter: {
           multiple: 1
@@ -36,27 +36,19 @@ export const useProxiesColumns = ({ defaultFilters }: Record<string, any>): Colu
         }
       },
       {
-        title: t('Mode', { ns: 'administration' }),
+        title: t('Mode'),
         dataIndex: 'status',
         render: (value) => {
           switch (value) {
             case '5':
-              return (
-                <Typography.Text type={'success'}>
-                  {t('Active', { ns: 'administration' })}
-                </Typography.Text>
-              );
+              return <Typography.Text type={'success'}>{t('Active')}</Typography.Text>;
             case '6':
-              return (
-                <Typography.Text type={'danger'}>
-                  {t('Passive', { ns: 'administration' })}
-                </Typography.Text>
-              );
+              return <Typography.Text type={'danger'}>{t('Passive')}</Typography.Text>;
           }
         }
       },
       {
-        title: t('Encryption', { ns: 'administration' }),
+        title: t('Encryption'),
         dataIndex: 'encryption',
         render: (_, record) => {
           if (record.status === '5') {
@@ -64,49 +56,49 @@ export const useProxiesColumns = ({ defaultFilters }: Record<string, any>): Colu
               case '7':
                 return (
                   <>
-                    <Tag color="success">{t('None', { ns: 'administration' })}</Tag>
-                    <Tag color="success">{t('PSK', { ns: 'administration' })}</Tag>
-                    <Tag color="success">{t('CEFR', { ns: 'administration' })}</Tag>
+                    <Tag color="success">{t('None')}</Tag>
+                    <Tag color="success">{t('PSK')}</Tag>
+                    <Tag color="success">{t('CEFR')}</Tag>
                   </>
                 );
               case '6':
                 return (
                   <>
-                    <Tag color="success">{t('PSK', { ns: 'administration' })}</Tag>
-                    <Tag color="success">{t('CEFR', { ns: 'administration' })}</Tag>
+                    <Tag color="success">{t('PSK')}</Tag>
+                    <Tag color="success">{t('CEFR')}</Tag>
                   </>
                 );
               case '5':
                 return (
                   <>
-                    <Tag color="success">{t('None', { ns: 'administration' })}</Tag>
-                    <Tag color="success">{t('CEFR', { ns: 'administration' })}</Tag>
+                    <Tag color="success">{t('None')}</Tag>
+                    <Tag color="success">{t('CEFR')}</Tag>
                   </>
                 );
               case '4':
-                return <Tag color="success">{t('CEFR', { ns: 'administration' })}</Tag>;
+                return <Tag color="success">{t('CEFR')}</Tag>;
               case '3':
                 return (
                   <>
-                    <Tag color="success">{t('None', { ns: 'administration' })}</Tag>
-                    <Tag color="success">{t('PSK', { ns: 'administration' })}</Tag>
+                    <Tag color="success">{t('None')}</Tag>
+                    <Tag color="success">{t('PSK')}</Tag>
                   </>
                 );
               case '2':
-                return <Tag color="success">{t('PSK', { ns: 'administration' })}</Tag>;
+                return <Tag color="success">{t('PSK')}</Tag>;
               case '1':
-                return <Tag color="success">{t('None', { ns: 'administration' })}</Tag>;
+                return <Tag color="success">{t('None')}</Tag>;
               default:
                 return null;
             }
           } else if (record.status === '6') {
             switch (record.tls_connect) {
               case '1':
-                return <Tag color="success">{t('None', { ns: 'administration' })}</Tag>;
+                return <Tag color="success">{t('None')}</Tag>;
               case '2':
-                return <Tag color="success">{t('PSK', { ns: 'administration' })}</Tag>;
+                return <Tag color="success">{t('PSK')}</Tag>;
               case '4':
-                return <Tag color="success">{t('CEFR', { ns: 'administration' })}</Tag>;
+                return <Tag color="success">{t('CEFR')}</Tag>;
               default:
                 return null;
             }
@@ -115,29 +107,29 @@ export const useProxiesColumns = ({ defaultFilters }: Record<string, any>): Colu
         }
       },
       {
-        title: t('Compression', { ns: 'administration' }),
+        title: t('Compression'),
         dataIndex: 'auto_compress',
         render: (status) => {
           switch (status) {
             case '1':
-              return <Tag color={'green'}>{t('ON', { ns: 'administration' })}</Tag>;
+              return <Tag color={'green'}>{t('ON')}</Tag>;
             case '0':
-              return <Tag color={'red'}>{t('OFF', { ns: 'administration' })}</Tag>;
+              return <Tag color={'red'}>{t('OFF')}</Tag>;
           }
         }
       },
       {
-        title: t('Last seen', { ns: 'administration' }),
+        title: t('Last seen'),
         dataIndex: 'lastaccess',
         render: (value, row) => <>{durationCounter(value)}</>
       },
       {
-        title: t('Host count', { ns: 'administration' }),
+        title: t('Host count'),
         dataIndex: 'hosts',
         render: (value) => <>{value?.length}</>
       },
       {
-        title: t('Hosts', { ns: 'administration' }),
+        title: t('Hosts'),
         dataIndex: 'hosts',
         render: (items, item) => {
           return (

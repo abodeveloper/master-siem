@@ -29,7 +29,7 @@ export const useHostInventoryColumns = ({ defaultFilters }: Record<string, any>)
         }
       },
       {
-        title: t('Group', { ns: 'inventory' }),
+        title: t('Group'),
         dataIndex: 'groups',
         render: (groups) => {
           const namesString = groups.map((item: any) => item.name).join(', ');
@@ -37,42 +37,42 @@ export const useHostInventoryColumns = ({ defaultFilters }: Record<string, any>)
         }
       },
       {
-        title: t('Name', { ns: 'inventory' }),
+        title: t('Name'),
         dataIndex: 'inventory',
         render: (value) => {
           return <>{get(value, 'name', '')}</>;
         }
       },
       {
-        title: t('Type', { ns: 'inventory' }),
+        title: t('Type'),
         dataIndex: 'inventory',
         render: (value) => {
           return <>{get(value, 'type', '')}</>;
         }
       },
       {
-        title: t('OS', { ns: 'inventory' }),
+        title: t('OS'),
         dataIndex: 'inventory',
         render: (value) => {
           return <>{get(value, 'os', '')}</>;
         }
       },
       {
-        title: t('Serial number A', { ns: 'inventory' }),
+        title: t('Serial number A'),
         dataIndex: 'inventory',
         render: (value) => {
           return <>{get(value, 'serialno_a', '')}</>;
         }
       },
       {
-        title: t('Tag', { ns: 'inventory' }),
+        title: t('Tag'),
         dataIndex: 'inventory',
         render: (value) => {
           return <>{get(value, 'tag', '')}</>;
         }
       },
       {
-        title: t('MAC address A', { ns: 'inventory' }),
+        title: t('MAC address A'),
         dataIndex: 'inventory',
         render: (value) => {
           return <>{get(value, 'macaddress_a', '')}</>;

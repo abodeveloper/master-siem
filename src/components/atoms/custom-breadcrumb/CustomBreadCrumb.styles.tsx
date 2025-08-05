@@ -24,9 +24,6 @@ export const StyledBreadcrumb = styled(Breadcrumb)`
           align-items: center;
           padding: 12px 4px;
           color: ${(props) => props.theme.colors.textBaseSecondary};
-          &:hover {
-            background-color: ${(props) => props.theme.colors.backgroundOverlayHover};
-          }
         }
       }
       &:last-child .ant-breadcrumb-link {

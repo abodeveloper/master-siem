@@ -124,11 +124,7 @@ const UpdateHostPage = () => {
     <StyledPage>
       <Row gutter={[24, 24]}>
         <Col span={24}>
-          <CustomTitle>
-            {!isClone
-              ? t('Update host', { ns: 'monitoring' })
-              : t('New host', { ns: 'monitoring' })}
-          </CustomTitle>
+          <CustomTitle>{!isClone ? t('Update host') : t('New host')}</CustomTitle>
         </Col>
         <Col span={24}>
           <CustomBreadCrumb items={BREADCRUMB_ITEMS} />

@@ -115,11 +115,7 @@ const UpdateEventCorrelationPage = () => {
     <StyledPage>
       <Row gutter={[24, 24]}>
         <Col span={24}>
-          <CustomTitle>
-            {!isClone
-              ? t('Update correlation', { ns: 'reports' })
-              : t('New correlation', { ns: 'reports' })}
-          </CustomTitle>
+          <CustomTitle>{!isClone ? t('Update correlation') : t('New correlation')}</CustomTitle>
         </Col>
         <Col span={24}>
           <CustomBreadCrumb items={BREADCRUMB_ITEMS} />

@@ -62,7 +62,7 @@ const MapForm: React.FC<Props> = ({ readOnly }) => {
           <Row gutter={[20, 20]}>
             <Col span={6}>
               <Form.Item
-                label={t('Owner', { ns: 'monitoring' })}
+                label={t('Owner')}
                 {...getValidationStatus(errors, 'userid')}
                 required={true}>
                 <Controller
@@ -73,10 +73,7 @@ const MapForm: React.FC<Props> = ({ readOnly }) => {
               </Form.Item>
             </Col>
             <Col span={6}>
-              <Form.Item
-                label={t('Name', { ns: 'monitoring' })}
-                {...getValidationStatus(errors, 'name')}
-                required={true}>
+              <Form.Item label={t('Name')} {...getValidationStatus(errors, 'name')} required={true}>
                 <Controller
                   name="name"
                   control={control}
@@ -91,7 +88,7 @@ const MapForm: React.FC<Props> = ({ readOnly }) => {
           <Row gutter={[20, 20]}>
             <Col span={6}>
               <Form.Item
-                label={t('Width', { ns: 'monitoring' })}
+                label={t('Width')}
                 {...getValidationStatus(errors, 'width')}
                 required={true}>
                 <Controller
@@ -103,7 +100,7 @@ const MapForm: React.FC<Props> = ({ readOnly }) => {
             </Col>
             <Col span={6}>
               <Form.Item
-                label={t('Height', { ns: 'monitoring' })}
+                label={t('Height')}
                 {...getValidationStatus(errors, 'height')}
                 required={true}>
                 <Controller
@@ -120,7 +117,7 @@ const MapForm: React.FC<Props> = ({ readOnly }) => {
           <Row gutter={[20, 20]}>
             <Col span={6}>
               <Form.Item
-                label={t('Background image', { ns: 'monitoring' })}
+                label={t('Background image')}
                 {...getValidationStatus(errors, 'backgroundid')}
                 required={true}>
                 <Controller
@@ -142,7 +139,7 @@ const MapForm: React.FC<Props> = ({ readOnly }) => {
           <Row gutter={[20, 20]}>
             <Col span={6}>
               <Form.Item
-                label={t('Icon highlight', { ns: 'monitoring' })}
+                label={t('Icon highlight')}
                 {...getValidationStatus(errors, 'highlight')}
                 required={false}>
                 <Controller
@@ -154,7 +151,7 @@ const MapForm: React.FC<Props> = ({ readOnly }) => {
             </Col>
             <Col span={6}>
               <Form.Item
-                label={t('Mark elements on trigger status change', { ns: 'monitoring' })}
+                label={t('Mark elements on trigger status change')}
                 {...getValidationStatus(errors, 'markelements')}
                 required={false}>
                 <Controller
@@ -171,7 +168,7 @@ const MapForm: React.FC<Props> = ({ readOnly }) => {
           <Row gutter={[20, 20]}>
             <Col span={18}>
               <Form.Item
-                label={t('Display problems', { ns: 'monitoring' })}
+                label={t('Display problems')}
                 {...getValidationStatus(errors, 'expandproblem')}
                 required={false}>
                 <Controller
@@ -182,11 +179,11 @@ const MapForm: React.FC<Props> = ({ readOnly }) => {
                       {...field}
                       options={[
                         {
-                          label: t('Expand single problems', { ns: 'monitoring' }),
+                          label: t('Expand single problems'),
                           value: '1'
                         },
                         {
-                          label: t('Number of problems', { ns: 'monitoring' }),
+                          label: t('Number of problems'),
                           value: '0'
                         },
                         {
@@ -208,7 +205,7 @@ const MapForm: React.FC<Props> = ({ readOnly }) => {
           <Row gutter={[20, 20]}>
             <Col span={6}>
               <Form.Item
-                label={t('Advanced labels', { ns: 'monitoring' })}
+                label={t('Advanced labels')}
                 {...getValidationStatus(errors, 'label_format')}
                 required={false}>
                 <Controller
@@ -227,7 +224,7 @@ const MapForm: React.FC<Props> = ({ readOnly }) => {
               <Row gutter={[20, 20]}>
                 <Col span={6}>
                   <Form.Item
-                    label={t('Host group label type', { ns: 'monitoring' })}
+                    label={t('Host group label type')}
                     {...getValidationStatus(errors, 'label_type_hostgroup')}
                     required={false}>
                     <Flex gap={'20px'} vertical>
@@ -239,23 +236,23 @@ const MapForm: React.FC<Props> = ({ readOnly }) => {
                             {...field}
                             options={[
                               {
-                                label: t('Label', { ns: 'monitoring' }),
+                                label: t('Label'),
                                 value: '0'
                               },
                               {
-                                label: t('Element name', { ns: 'monitoring' }),
+                                label: t('Element name'),
                                 value: '2'
                               },
                               {
-                                label: t('Status only', { ns: 'monitoring' }),
+                                label: t('Status only'),
                                 value: '3'
                               },
                               {
-                                label: t('Nothing', { ns: 'monitoring' }),
+                                label: t('Nothing'),
                                 value: '4'
                               },
                               {
-                                label: t('Custom', { ns: 'monitoring' }),
+                                label: t('Custom'),
                                 value: '5'
                               }
                             ]}
@@ -274,7 +271,7 @@ const MapForm: React.FC<Props> = ({ readOnly }) => {
                 </Col>
                 <Col span={6}>
                   <Form.Item
-                    label={t('Host label type', { ns: 'monitoring' })}
+                    label={t('Host label type')}
                     {...getValidationStatus(errors, 'label_type_host')}
                     required={false}>
                     <Flex gap={'20px'} vertical>
@@ -286,23 +283,23 @@ const MapForm: React.FC<Props> = ({ readOnly }) => {
                             {...field}
                             options={[
                               {
-                                label: t('Label', { ns: 'monitoring' }),
+                                label: t('Label'),
                                 value: '0'
                               },
                               {
-                                label: t('Element name', { ns: 'monitoring' }),
+                                label: t('Element name'),
                                 value: '2'
                               },
                               {
-                                label: t('Status only', { ns: 'monitoring' }),
+                                label: t('Status only'),
                                 value: '3'
                               },
                               {
-                                label: t('Nothing', { ns: 'monitoring' }),
+                                label: t('Nothing'),
                                 value: '4'
                               },
                               {
-                                label: t('Custom', { ns: 'monitoring' }),
+                                label: t('Custom'),
                                 value: '5'
                               }
                             ]}
@@ -325,7 +322,7 @@ const MapForm: React.FC<Props> = ({ readOnly }) => {
               <Row gutter={[20, 20]}>
                 <Col span={6}>
                   <Form.Item
-                    label={t('Trigger label type', { ns: 'monitoring' })}
+                    label={t('Trigger label type')}
                     {...getValidationStatus(errors, 'label_type_trigger')}
                     required={false}>
                     <Flex gap={'20px'} vertical>
@@ -337,23 +334,23 @@ const MapForm: React.FC<Props> = ({ readOnly }) => {
                             {...field}
                             options={[
                               {
-                                label: t('Label', { ns: 'monitoring' }),
+                                label: t('Label'),
                                 value: '0'
                               },
                               {
-                                label: t('Element name', { ns: 'monitoring' }),
+                                label: t('Element name'),
                                 value: '2'
                               },
                               {
-                                label: t('Status only', { ns: 'monitoring' }),
+                                label: t('Status only'),
                                 value: '3'
                               },
                               {
-                                label: t('Nothing', { ns: 'monitoring' }),
+                                label: t('Nothing'),
                                 value: '4'
                               },
                               {
-                                label: t('Custom', { ns: 'monitoring' }),
+                                label: t('Custom'),
                                 value: '5'
                               }
                             ]}
@@ -372,7 +369,7 @@ const MapForm: React.FC<Props> = ({ readOnly }) => {
                 </Col>
                 <Col span={6}>
                   <Form.Item
-                    label={t('Map label type', { ns: 'monitoring' })}
+                    label={t('Map label type')}
                     {...getValidationStatus(errors, 'label_type_map')}
                     required={false}>
                     <Flex gap={'20px'} vertical>
@@ -384,23 +381,23 @@ const MapForm: React.FC<Props> = ({ readOnly }) => {
                             {...field}
                             options={[
                               {
-                                label: t('Label', { ns: 'monitoring' }),
+                                label: t('Label'),
                                 value: '0'
                               },
                               {
-                                label: t('Element name', { ns: 'monitoring' }),
+                                label: t('Element name'),
                                 value: '2'
                               },
                               {
-                                label: t('Status only', { ns: 'monitoring' }),
+                                label: t('Status only'),
                                 value: '3'
                               },
                               {
-                                label: t('Nothing', { ns: 'monitoring' }),
+                                label: t('Nothing'),
                                 value: '4'
                               },
                               {
-                                label: t('Custom', { ns: 'monitoring' }),
+                                label: t('Custom'),
                                 value: '5'
                               }
                             ]}
@@ -423,7 +420,7 @@ const MapForm: React.FC<Props> = ({ readOnly }) => {
               <Row gutter={[20, 20]}>
                 <Col span={6}>
                   <Form.Item
-                    label={t('Image label type', { ns: 'monitoring' })}
+                    label={t('Image label type')}
                     {...getValidationStatus(errors, 'label_type_image')}
                     required={false}>
                     <Flex gap={'20px'} vertical>
@@ -435,23 +432,23 @@ const MapForm: React.FC<Props> = ({ readOnly }) => {
                             {...field}
                             options={[
                               {
-                                label: t('Label', { ns: 'monitoring' }),
+                                label: t('Label'),
                                 value: '0'
                               },
                               {
-                                label: t('Element name', { ns: 'monitoring' }),
+                                label: t('Element name'),
                                 value: '2'
                               },
                               {
-                                label: t('Status only', { ns: 'monitoring' }),
+                                label: t('Status only'),
                                 value: '3'
                               },
                               {
-                                label: t('Nothing', { ns: 'monitoring' }),
+                                label: t('Nothing'),
                                 value: '4'
                               },
                               {
-                                label: t('Custom', { ns: 'monitoring' }),
+                                label: t('Custom'),
                                 value: '5'
                               }
                             ]}
@@ -479,7 +476,7 @@ const MapForm: React.FC<Props> = ({ readOnly }) => {
               <Row gutter={[20, 20]}>
                 <Col span={6}>
                   <Form.Item
-                    label={t('Map element label type', { ns: 'monitoring' })}
+                    label={t('Map element label type')}
                     {...getValidationStatus(errors, 'label_type')}
                     required={false}>
                     <Controller
@@ -490,23 +487,23 @@ const MapForm: React.FC<Props> = ({ readOnly }) => {
                           {...field}
                           options={[
                             {
-                              label: t('Label', { ns: 'monitoring' }),
+                              label: t('Label'),
                               value: '0'
                             },
                             {
-                              label: t('IP address', { ns: 'monitoring' }),
+                              label: t('IP address'),
                               value: '1'
                             },
                             {
-                              label: t('Element name', { ns: 'monitoring' }),
+                              label: t('Element name'),
                               value: '2'
                             },
                             {
-                              label: t('Status only', { ns: 'monitoring' }),
+                              label: t('Status only'),
                               value: '3'
                             },
                             {
-                              label: t('Nothing', { ns: 'monitoring' }),
+                              label: t('Nothing'),
                               value: '4'
                             }
                           ]}
@@ -524,7 +521,7 @@ const MapForm: React.FC<Props> = ({ readOnly }) => {
           <Row gutter={[20, 20]}>
             <Col span={6}>
               <Form.Item
-                label={t('Map element label location', { ns: 'monitoring' })}
+                label={t('Map element label location')}
                 {...getValidationStatus(errors, 'label_location')}
                 required={false}>
                 <Controller
@@ -535,19 +532,19 @@ const MapForm: React.FC<Props> = ({ readOnly }) => {
                       {...field}
                       options={[
                         {
-                          label: t('Bottom', { ns: 'monitoring' }),
+                          label: t('Bottom'),
                           value: '0'
                         },
                         {
-                          label: t('Left', { ns: 'monitoring' }),
+                          label: t('Left'),
                           value: '1'
                         },
                         {
-                          label: t('Right', { ns: 'monitoring' }),
+                          label: t('Right'),
                           value: '2'
                         },
                         {
-                          label: t('Top', { ns: 'monitoring' }),
+                          label: t('Top'),
                           value: '3'
                         }
                       ]}
@@ -558,7 +555,7 @@ const MapForm: React.FC<Props> = ({ readOnly }) => {
             </Col>
             <Col span={6}>
               <Form.Item
-                label={t('Problem display', { ns: 'monitoring' })}
+                label={t('Problem display')}
                 {...getValidationStatus(errors, 'show_unack')}
                 required={false}>
                 <Controller
@@ -569,15 +566,15 @@ const MapForm: React.FC<Props> = ({ readOnly }) => {
                       {...field}
                       options={[
                         {
-                          label: t('All', { ns: 'monitoring' }),
+                          label: t('All'),
                           value: '0'
                         },
                         {
-                          label: t('Unacknowledged only', { ns: 'monitoring' }),
+                          label: t('Unacknowledged only'),
                           value: '1'
                         },
                         {
-                          label: t('Separately', { ns: 'monitoring' }),
+                          label: t('Separately'),
                           value: '2'
                         }
                       ]}
@@ -593,7 +590,7 @@ const MapForm: React.FC<Props> = ({ readOnly }) => {
           <Row gutter={[20, 20]}>
             <Col span={12}>
               <Form.Item
-                label={t('Minimum severity', { ns: 'monitoring' })}
+                label={t('Minimum severity')}
                 {...getValidationStatus(errors, 'severity_min')}
                 required={false}>
                 <Controller
@@ -604,27 +601,27 @@ const MapForm: React.FC<Props> = ({ readOnly }) => {
                       {...field}
                       options={[
                         {
-                          label: t('Not classified', { ns: 'monitoring' }),
+                          label: t('Not classified'),
                           value: '0'
                         },
                         {
-                          label: t('Information', { ns: 'monitoring' }),
+                          label: t('Information'),
                           value: '1'
                         },
                         {
-                          label: t('Warning', { ns: 'monitoring' }),
+                          label: t('Warning'),
                           value: '2'
                         },
                         {
-                          label: t('Average', { ns: 'monitoring' }),
+                          label: t('Average'),
                           value: '3'
                         },
                         {
-                          label: t('High', { ns: 'monitoring' }),
+                          label: t('High'),
                           value: '4'
                         },
                         {
-                          label: t('Disaster', { ns: 'monitoring' }),
+                          label: t('Disaster'),
                           value: '5'
                         }
                       ]}
@@ -640,7 +637,7 @@ const MapForm: React.FC<Props> = ({ readOnly }) => {
           <Row gutter={[20, 20]}>
             <Col span={6}>
               <Form.Item
-                label={t('Show suppressed problems', { ns: 'monitoring' })}
+                label={t('Show suppressed problems')}
                 {...getValidationStatus(errors, 'show_suppressed')}
                 required={false}>
                 <Controller
@@ -657,7 +654,7 @@ const MapForm: React.FC<Props> = ({ readOnly }) => {
           <Row gutter={[20, 20]}>
             <Col span={12}>
               <Card>
-                <Form.Item label={t('URLs', { ns: 'monitoring' })} required={false}>
+                <Form.Item label={t('URLs')} required={false}>
                   <Flex vertical gap={'large'} style={{ marginTop: '15px' }}>
                     <Row gutter={[20, 20]}>
                       <Col span={7}>{t('Name')}</Col>
@@ -712,23 +709,23 @@ const MapForm: React.FC<Props> = ({ readOnly }) => {
                                       {...field}
                                       options={[
                                         {
-                                          label: t('Host', { ns: 'monitoring' }),
+                                          label: t('Host'),
                                           value: '0'
                                         },
                                         {
-                                          label: t('Host group', { ns: 'monitoring' }),
+                                          label: t('Host group'),
                                           value: '3'
                                         },
                                         {
-                                          label: t('Image', { ns: 'monitoring' }),
+                                          label: t('Image'),
                                           value: '4'
                                         },
                                         {
-                                          label: t('Map', { ns: 'monitoring' }),
+                                          label: t('Map'),
                                           value: '1'
                                         },
                                         {
-                                          label: t('Trigger', { ns: 'monitoring' }),
+                                          label: t('Trigger'),
                                           value: '2'
                                         }
                                       ]}

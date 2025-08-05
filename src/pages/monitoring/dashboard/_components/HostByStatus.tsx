@@ -16,7 +16,7 @@ const HostByStatus = () => {
 
   return (
     <CardWrapper
-      title={t('Availability of host interface', { ns: 'monitoring' })}
+      title={t('Availability of host interface')}
       icon={<RiPieChartLine className="icon" />}
       loading={isLoading}>
       <PieChart data={chartData} type="basic" sizeType="full" />

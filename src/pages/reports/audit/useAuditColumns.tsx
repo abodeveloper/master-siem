@@ -15,22 +15,22 @@ export const useAuditColumns = ({ defaultFilters }: Record<string, any>): Column
   return useMemo(
     () => [
       {
-        title: t('Time', { ns: 'reports' }),
+        title: t('Time'),
         dataIndex: 'clock',
         key: 'clock',
         width: '10%',
         render: (clock) => <>{formatDateTime(clock)}</>
       },
       {
-        title: t('User', { ns: 'reports' }),
+        title: t('User'),
         dataIndex: 'username'
       },
       {
-        title: t('IP', { ns: 'reports' }),
+        title: t('IP'),
         dataIndex: 'ip'
       },
       {
-        title: t('Resource', { ns: 'reports' }),
+        title: t('Resource'),
         dataIndex: 'resourcetype',
         render: (value) => {
           const item = RESOURCE_TYPES?.find(
@@ -40,19 +40,19 @@ export const useAuditColumns = ({ defaultFilters }: Record<string, any>): Column
         }
       },
       {
-        title: t('Resource name', { ns: 'reports' }),
+        title: t('Resource name'),
         dataIndex: 'resourcename'
       },
       {
-        title: t('Resource ID', { ns: 'reports' }),
+        title: t('Resource ID'),
         dataIndex: 'resourceid'
       },
       {
-        title: t('User ID', { ns: 'reports' }),
+        title: t('User ID'),
         dataIndex: 'userid'
       },
       {
-        title: t('Action', { ns: 'reports' }),
+        title: t('Action'),
         dataIndex: 'action',
         render: (value) => {
           const item = ACTIONS?.find((i: { label: string; value: string }) => i?.value == value);
@@ -60,11 +60,11 @@ export const useAuditColumns = ({ defaultFilters }: Record<string, any>): Column
         }
       },
       {
-        title: t('Recordset ID', { ns: 'reports' }),
+        title: t('Recordset ID'),
         dataIndex: 'recordsetid'
       },
       {
-        title: t('Details', { ns: 'reports' }),
+        title: t('Details'),
         dataIndex: 'details'
       }
     ],

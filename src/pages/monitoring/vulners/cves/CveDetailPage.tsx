@@ -33,47 +33,47 @@ const CveDetailPage = () => {
 
   const DATA = [
     {
-      parameter: t('ID', { ns: 'monitoring' }),
+      parameter: t('ID'),
       value: <>{get(data, 'id')}</>
     },
     {
-      parameter: t('Name', { ns: 'monitoring' }),
+      parameter: t('Name'),
       value: <>{get(data, 'name')}</>
     },
     {
-      parameter: t('Description', { ns: 'monitoring' }),
+      parameter: t('Description'),
       value: <>{get(data, 'description')}</>
     },
     {
-      parameter: t('References', { ns: 'monitoring' }),
+      parameter: t('References'),
       value: <>{get(data, 'references')}</>
     },
     {
-      parameter: t('Phase', { ns: 'monitoring' }),
+      parameter: t('Phase'),
       value: <>{get(data, 'phase')}</>
     },
     {
-      parameter: t('Votes', { ns: 'monitoring' }),
+      parameter: t('Votes'),
       value: <>{get(data, 'votes')}</>
     },
     {
-      parameter: t('Comments', { ns: 'monitoring' }),
+      parameter: t('Comments'),
       value: <>{get(data, 'comments')}</>
     },
     {
-      parameter: t('Status', { ns: 'monitoring' }),
+      parameter: t('Status'),
       value: <>{get(data, 'status')}</>
     }
   ];
 
   const DATA_COLUMNS = [
     {
-      title: t('Parameter', { ns: 'monitoring' }),
+      title: t('Parameter'),
       dataIndex: 'parameter',
       width: '10%'
     },
     {
-      title: t('Value', { ns: 'monitoring' }),
+      title: t('Value'),
       dataIndex: 'value'
     }
   ];
@@ -82,7 +82,7 @@ const CveDetailPage = () => {
     <StyledPage>
       <Row gutter={[24, 24]}>
         <Col span={24}>
-          <CustomTitle>{t('CVE', { ns: 'monitoring' })}</CustomTitle>
+          <CustomTitle>{t('CVE')}</CustomTitle>
         </Col>
         <Col span={24}>
           <CustomBreadCrumb items={BREADCRUMB_ITEMS} />

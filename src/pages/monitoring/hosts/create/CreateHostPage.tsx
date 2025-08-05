@@ -45,7 +45,7 @@ const CreateHostPage = () => {
     <StyledPage>
       <Row gutter={[24, 24]}>
         <Col span={24}>
-          <CustomTitle>{t('Create host', { ns: 'monitoring' })}</CustomTitle>
+          <CustomTitle>{t('Create host')}</CustomTitle>
         </Col>
         <Col span={24}>
           <FormWrapper>

@@ -42,7 +42,7 @@ const FilterForm = () => {
   return (
     <Row gutter={[16, 16]}>
       <Col span={24}>
-        <Form.Item label={t('Status', { ns: 'monitoring' })} required={false}>
+        <Form.Item label={t('Status')} required={false}>
           <Controller
             name="has_cve"
             control={control}
@@ -51,15 +51,15 @@ const FilterForm = () => {
                 {...field}
                 options={[
                   {
-                    label: t('All', { ns: 'monitoring' }),
+                    label: t('All'),
                     value: '-1'
                   },
                   {
-                    label: t('Vulnerable', { ns: 'monitoring' }),
+                    label: t('Vulnerable'),
                     value: '1'
                   },
                   {
-                    label: t('Secure', { ns: 'monitoring' }),
+                    label: t('Secure'),
                     value: '0'
                   }
                 ]}
@@ -69,7 +69,7 @@ const FilterForm = () => {
         </Form.Item>
       </Col>
       <Col span={24}>
-        <Form.Item label={t('Host', { ns: 'monitoring' })} required={false}>
+        <Form.Item label={t('Host')} required={false}>
           <Controller
             name="hostname"
             control={control}
@@ -78,7 +78,7 @@ const FilterForm = () => {
         </Form.Item>
       </Col>
       <Col span={24}>
-        <Form.Item label={t('Host IP', { ns: 'monitoring' })} required={false}>
+        <Form.Item label={t('Host IP')} required={false}>
           <Controller
             name="host_ip"
             control={control}
@@ -87,7 +87,7 @@ const FilterForm = () => {
         </Form.Item>
       </Col>
       <Col span={24}>
-        <Form.Item label={t('Port', { ns: 'monitoring' })} required={false}>
+        <Form.Item label={t('Port')} required={false}>
           <Controller
             name="port"
             control={control}
@@ -96,7 +96,7 @@ const FilterForm = () => {
         </Form.Item>
       </Col>
       <Col span={24}>
-        <Form.Item label={t('Port state', { ns: 'monitoring' })} required={false}>
+        <Form.Item label={t('Port state')} required={false}>
           <Controller
             name="state"
             control={control}

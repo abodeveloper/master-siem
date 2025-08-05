@@ -170,7 +170,7 @@ const HostDashboardPage = () => {
         <Col span={24}>
           <Flex align="center" justify="space-between" style={{ height: '100%' }}>
             <CustomTitle>
-              {t('Dashboards', { ns: 'monitoring' })} ({get(data, 'name')})
+              {t('Dashboards')} ({get(data, 'name')})
             </CustomTitle>
             <Flex gap="middle" align="center" justify="end">
               <CustomDateRangePicker
@@ -250,19 +250,19 @@ const WidgetManager: React.FC<PropsInterface> = ({ widgetData, rangeDate, isLoad
   const WIDGETS = [
     {
       type: WidgetTypeEnum.graph,
-      name: t('Graph', { ns: 'monitoring' })
+      name: t('Graph')
     },
     {
       type: WidgetTypeEnum.item,
-      name: t('Item value', { ns: 'monitoring' })
+      name: t('Item value')
     },
     {
       type: WidgetTypeEnum.plaintext,
-      name: t('Plain Text', { ns: 'monitoring' })
+      name: t('Plain Text')
     },
     {
       type: WidgetTypeEnum.url,
-      name: t('URL', { ns: 'monitoring' })
+      name: t('URL')
     }
   ];
 

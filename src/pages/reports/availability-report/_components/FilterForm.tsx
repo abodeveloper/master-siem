@@ -13,7 +13,7 @@ const FilterForm = () => {
   return (
     <Row gutter={[16, 16]}>
       <Col span={24}>
-        <Form.Item label={t('Mode', { ns: 'configuration' })} required={false}>
+        <Form.Item label={t('Mode')} required={false}>
           <Controller
             name="mode"
             control={control}
@@ -21,8 +21,8 @@ const FilterForm = () => {
               <CustomSelect
                 {...field}
                 options={[
-                  { label: t('By host', { ns: 'reports' }), value: '0' },
-                  { label: t('By trigger template', { ns: 'reports' }), value: '1' }
+                  { label: t('By host'), value: '0' },
+                  { label: t('By trigger template'), value: '1' }
                 ]}
                 showSearch={false}
               />
@@ -31,7 +31,7 @@ const FilterForm = () => {
         </Form.Item>
       </Col>
       {/* <Col span={24}>
-        <Form.Item label={t('Host groups', { ns: 'configuration' })} required={false}>
+        <Form.Item label={t('Host groups')} required={false}>
           <Controller
             name="groups"
             control={control}
@@ -42,7 +42,7 @@ const FilterForm = () => {
         </Form.Item>
       </Col>
       <Col span={24}>
-        <Form.Item label={t('Hosts', { ns: 'configuration' })} required={false}>
+        <Form.Item label={t('Hosts')} required={false}>
           <Controller
             name="hostids"
             control={control}

@@ -90,7 +90,7 @@ const ChecksForm: React.FC<SubscriptionsFormProps> = ({
         <Row gutter={[20, 20]} style={{ marginTop: '25px' }}>
           <Col span={24}>
             <Form.Item
-              label={t('Check type', { ns: 'reports' })}
+              label={t('Check type')}
               {...getValidationStatus(errors, 'type')}
               required={false}>
               <Controller
@@ -107,7 +107,7 @@ const ChecksForm: React.FC<SubscriptionsFormProps> = ({
             <>
               <Col span={24}>
                 <Form.Item
-                  label={t('Port range', { ns: 'reports' })}
+                  label={t('Port range')}
                   {...getValidationStatus(errors, 'ports')}
                   required={true}>
                   <Controller
@@ -124,7 +124,7 @@ const ChecksForm: React.FC<SubscriptionsFormProps> = ({
             <>
               <Col span={24}>
                 <Form.Item
-                  label={t('SNMP community', { ns: 'reports' })}
+                  label={t('SNMP community')}
                   {...getValidationStatus(errors, 'snmp_community')}
                   required={true}>
                   <Controller
@@ -136,7 +136,7 @@ const ChecksForm: React.FC<SubscriptionsFormProps> = ({
               </Col>
               <Col span={24}>
                 <Form.Item
-                  label={t('SNMP OID', { ns: 'reports' })}
+                  label={t('SNMP OID')}
                   {...getValidationStatus(errors, 'key_')}
                   required={true}>
                   <Controller
@@ -153,7 +153,7 @@ const ChecksForm: React.FC<SubscriptionsFormProps> = ({
             <>
               <Col span={24}>
                 <Form.Item
-                  label={t('SNMP OID', { ns: 'reports' })}
+                  label={t('SNMP OID')}
                   {...getValidationStatus(errors, 'key_')}
                   required={true}>
                   <Controller
@@ -165,7 +165,7 @@ const ChecksForm: React.FC<SubscriptionsFormProps> = ({
               </Col>
               <Col span={24}>
                 <Form.Item
-                  label={t('Context name', { ns: 'reports' })}
+                  label={t('Context name')}
                   {...getValidationStatus(errors, 'snmpv3_contextname')}
                   required={false}>
                   <Controller
@@ -177,7 +177,7 @@ const ChecksForm: React.FC<SubscriptionsFormProps> = ({
               </Col>
               <Col span={24}>
                 <Form.Item
-                  label={t('Security name', { ns: 'reports' })}
+                  label={t('Security name')}
                   {...getValidationStatus(errors, 'snmpv3_securityname')}
                   required={false}>
                   <Controller
@@ -189,7 +189,7 @@ const ChecksForm: React.FC<SubscriptionsFormProps> = ({
               </Col>
               <Col span={24}>
                 <Form.Item
-                  label={t('Security level', { ns: 'monitoring' })}
+                  label={t('Security level')}
                   {...getValidationStatus(errors, 'snmpv3_securitylevel')}>
                   <Controller
                     name={`snmpv3_securitylevel`}
@@ -231,7 +231,7 @@ const ChecksForm: React.FC<SubscriptionsFormProps> = ({
                   </Col>
                   <Col span={24}>
                     <Form.Item
-                      label={t('Authentication passphrase', { ns: 'reports' })}
+                      label={t('Authentication passphrase')}
                       {...getValidationStatus(errors, 'snmpv3_authpassphrase')}
                       required={false}>
                       <Controller
@@ -274,7 +274,7 @@ const ChecksForm: React.FC<SubscriptionsFormProps> = ({
                   </Col>
                   <Col span={24}>
                     <Form.Item
-                      label={t('Authentication passphrase', { ns: 'reports' })}
+                      label={t('Authentication passphrase')}
                       {...getValidationStatus(errors, 'snmpv3_authpassphrase')}
                       required={false}>
                       <Controller
@@ -312,7 +312,7 @@ const ChecksForm: React.FC<SubscriptionsFormProps> = ({
                   </Col>
                   <Col span={24}>
                     <Form.Item
-                      label={t('Privacy passphrase', { ns: 'reports' })}
+                      label={t('Privacy passphrase')}
                       {...getValidationStatus(errors, 'snmpv3_privpassphrase')}
                       required={true}>
                       <Controller
@@ -331,7 +331,7 @@ const ChecksForm: React.FC<SubscriptionsFormProps> = ({
             <>
               <Col span={24}>
                 <Form.Item
-                  label={t('Key', { ns: 'reports' })}
+                  label={t('Key')}
                   {...getValidationStatus(errors, 'key_')}
                   required={true}>
                   <Controller

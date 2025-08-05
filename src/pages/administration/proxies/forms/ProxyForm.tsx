@@ -29,7 +29,7 @@ const ProxyForm: React.FC<Props> = ({ readOnly }) => {
           <Row gutter={[20, 20]}>
             <Col span={6}>
               <Form.Item
-                label={t('Proxy name', { ns: 'monitoring' })}
+                label={t('Proxy name' )}
                 {...getValidationStatus(errors, 'host')}
                 required={true}>
                 <Controller
@@ -41,7 +41,7 @@ const ProxyForm: React.FC<Props> = ({ readOnly }) => {
             </Col>
             <Col span={6}>
               <Form.Item
-                label={t('Proxy mode', { ns: 'monitoring' })}
+                label={t('Proxy mode' )}
                 {...getValidationStatus(errors, 'status')}
                 required={false}>
                 <Controller
@@ -52,11 +52,11 @@ const ProxyForm: React.FC<Props> = ({ readOnly }) => {
                       {...field}
                       options={[
                         {
-                          label: t('Active', { ns: 'monitoring' }),
+                          label: t('Active' ),
                           value: '5'
                         },
                         {
-                          label: t('Passive', { ns: 'monitoring' }),
+                          label: t('Passive' ),
                           value: '6'
                         }
                       ]}
@@ -70,12 +70,12 @@ const ProxyForm: React.FC<Props> = ({ readOnly }) => {
 
         {watch('status') == '6' && (
           <Col span={12}>
-            <Form.Item label={t('Interface', { ns: 'monitoring' })} required={true}>
+            <Form.Item label={t('Interface' )} required={true}>
               <>
                 <Row gutter={[20, 20]}>
                   <Col span={7}>
                     <Form.Item
-                      label={t('IP address', { ns: 'monitoring' })}
+                      label={t('IP address' )}
                       {...getValidationStatus(errors, 'interface.ip')}
                       required={false}>
                       <Controller
@@ -87,7 +87,7 @@ const ProxyForm: React.FC<Props> = ({ readOnly }) => {
                   </Col>
                   <Col span={7}>
                     <Form.Item
-                      label={t('DNS name', { ns: 'monitoring' })}
+                      label={t('DNS name' )}
                       {...getValidationStatus(errors, 'interface.dns')}
                       required={false}>
                       <Controller
@@ -99,7 +99,7 @@ const ProxyForm: React.FC<Props> = ({ readOnly }) => {
                   </Col>
                   <Col span={6}>
                     <Form.Item
-                      label={t('Port', { ns: 'monitoring' })}
+                      label={t('Port' )}
                       {...getValidationStatus(errors, 'interface.port')}
                       required={false}>
                       <Controller
@@ -111,7 +111,7 @@ const ProxyForm: React.FC<Props> = ({ readOnly }) => {
                   </Col>
                   <Col span={4}>
                     <Form.Item
-                      label={t('Connect to', { ns: 'monitoring' })}
+                      label={t('Connect to' )}
                       {...getValidationStatus(errors, 'interface.useip')}
                       required={false}>
                       <Controller
@@ -122,11 +122,11 @@ const ProxyForm: React.FC<Props> = ({ readOnly }) => {
                             {...field}
                             options={[
                               {
-                                label: t('IP', { ns: 'monitoring' }),
+                                label: t('IP' ),
                                 value: '1'
                               },
                               {
-                                label: t('DNS', { ns: 'monitoring' }),
+                                label: t('DNS' ),
                                 value: '0'
                               }
                             ]}
@@ -145,7 +145,7 @@ const ProxyForm: React.FC<Props> = ({ readOnly }) => {
           <Row gutter={[20, 20]}>
             <Col span={12}>
               <Form.Item
-                label={t('Proxy address', { ns: 'monitoring' })}
+                label={t('Proxy address' )}
                 {...getValidationStatus(errors, 'proxy_address')}
                 required={false}>
                 <Controller
@@ -164,7 +164,7 @@ const ProxyForm: React.FC<Props> = ({ readOnly }) => {
               <Row gutter={[20, 20]}>
                 <Col span={12}>
                   <Form.Item
-                    label={t('Description', { ns: 'monitoring' })}
+                    label={t('Description' )}
                     {...getValidationStatus(errors, 'description')}
                     required={false}>
                     <Controller

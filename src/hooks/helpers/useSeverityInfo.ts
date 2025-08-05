@@ -13,38 +13,43 @@ const useSeverityInfo = ({ severity }: FormatSeverityProps) => {
   let name = '';
   let color = '';
 
+  const sanitizeColor = (hex?: string) => {
+    if (!hex) return '#000000';
+    return hex.startsWith('#') ? hex : `#${hex}`;
+  };
+
   switch (Number(severity)) {
     case ProblemSevertyEnum.NotClassfield:
-      name = t('Not Classfield');
-      color = settings.severity_color_0;
+      name = t('Not Classified'); // corrected typo
+      color = sanitizeColor(settings?.severity_color_0);
       break;
     case ProblemSevertyEnum.Information:
       name = t('Information');
-      color = settings.severity_color_1;
+      color = sanitizeColor(settings?.severity_color_1);
       break;
     case ProblemSevertyEnum.Warning:
       name = t('Warning');
-      color = settings.severity_color_2;
+      color = sanitizeColor(settings?.severity_color_2);
       break;
     case ProblemSevertyEnum.Average:
       name = t('Average');
-      color = settings.severity_color_3;
+      color = sanitizeColor(settings?.severity_color_3);
       break;
     case ProblemSevertyEnum.High:
       name = t('High');
-      color = settings.severity_color_4;
+      color = sanitizeColor(settings?.severity_color_4);
       break;
     case ProblemSevertyEnum.Disaster:
       name = t('Disaster');
-      color = settings.severity_color_5;
+      color = sanitizeColor(settings?.severity_color_5);
       break;
     default:
-      name = 'Unknown';
+      name = t('Unknown');
       color = '#000000';
       break;
   }
 
-  return { severityName: name, severityColor: `#${color}` };
+  return { severityName: name, severityColor: color };
 };
 
 export default useSeverityInfo;

@@ -40,11 +40,10 @@ export const useCveColumns = ({ defaultFilters }: Record<string, any>): ColumnsT
   return useMemo(
     () => [
       {
-        title: t('Name', { ns: 'monitoring' }),
+        title: t('Name'),
         dataIndex: 'cve',
         width: '10%',
         render: (cve) => {
-
           const cve_id = get(cve, 'name', '');
           const source = get(cve, 'source', '');
           return (
@@ -55,7 +54,7 @@ export const useCveColumns = ({ defaultFilters }: Record<string, any>): ColumnsT
         }
       },
       {
-        title: t('Severity', { ns: 'monitoring' }),
+        title: t('Severity'),
         dataIndex: 'cve',
         render: (value) => {
           const CVES = Number(get(value, 'severity', 0));
@@ -97,7 +96,7 @@ export const useCveColumns = ({ defaultFilters }: Record<string, any>): ColumnsT
         }
       },
       {
-        title: t('Type', { ns: 'monitoring' }),
+        title: t('Type'),
         dataIndex: 'cve',
         render: (cve) => {
           const type = get(cve, 'type', 'Unknown');
@@ -105,7 +104,7 @@ export const useCveColumns = ({ defaultFilters }: Record<string, any>): ColumnsT
         }
       },
       {
-        title: t('Is exploit', { ns: 'monitoring' }),
+        title: t('Is exploit'),
         dataIndex: 'cve',
         width: 80,
         render: (value) => {
@@ -120,7 +119,7 @@ export const useCveColumns = ({ defaultFilters }: Record<string, any>): ColumnsT
         }
       },
       {
-        title: t('IP', { ns: 'monitoring' }),
+        title: t('IP'),
         dataIndex: 'interface',
         render: (value) => {
           const hostIp = get(value, 'ip', '');
@@ -129,7 +128,7 @@ export const useCveColumns = ({ defaultFilters }: Record<string, any>): ColumnsT
         }
       },
       {
-        title: t('Host name', { ns: 'monitoring' }),
+        title: t('Host name'),
         dataIndex: 'interface',
         render: (value) => {
           const hostName = get(value, 'host.name', '');
@@ -138,12 +137,12 @@ export const useCveColumns = ({ defaultFilters }: Record<string, any>): ColumnsT
         }
       },
       {
-        title: t('Port', { ns: 'monitoring' }),
+        title: t('Port'),
         dataIndex: 'port',
         width: 60
       },
       {
-        title: t('Solved', { ns: 'monitoring' }),
+        title: t('Solved'),
         dataIndex: 'solved',
         render: (value) => {
           switch (value) {
@@ -155,7 +154,7 @@ export const useCveColumns = ({ defaultFilters }: Record<string, any>): ColumnsT
         }
       },
       {
-        title: t('Created at', { ns: 'monitoring' }),
+        title: t('Created at'),
         dataIndex: 'created_at',
         render: (value) => {
           return (
@@ -166,7 +165,7 @@ export const useCveColumns = ({ defaultFilters }: Record<string, any>): ColumnsT
         }
       },
       {
-        title: t('Updated at', { ns: 'monitoring' }),
+        title: t('Updated at'),
         dataIndex: 'updated_at',
         render: (value) => {
           return (
@@ -177,7 +176,7 @@ export const useCveColumns = ({ defaultFilters }: Record<string, any>): ColumnsT
         }
       },
       {
-        title: t('Rescan', { ns: 'monitoring' }),
+        title: t('Rescan'),
         dataIndex: 'cve',
         render: (cveId: string, item) => {
           const ip = get(item, 'interface.ip');

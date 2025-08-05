@@ -44,7 +44,7 @@ const OptionsForm: React.FC<Props> = ({ readOnly }) => {
           <Row gutter={[20, 20]}>
             <Col span={6}>
               <Form.Item
-                label={t('Concurrent sessions', { ns: 'monitoring' })}
+                label={t('Concurrent sessions' )}
                 {...getValidationStatus(errors, 'maxsessions')}
                 required={false}>
                 <Controller
@@ -63,7 +63,7 @@ const OptionsForm: React.FC<Props> = ({ readOnly }) => {
             {watch('maxsessions') === 'custom' && (
               <Col span={6}>
                 <Form.Item
-                  label={t('Custom (0-100)', { ns: 'monitoring' })}
+                  label={t('Custom (0-100)' )}
                   {...getValidationStatus(errors, 'custom_maxsessions')}
                   required={false}>
                   <Controller
@@ -80,7 +80,7 @@ const OptionsForm: React.FC<Props> = ({ readOnly }) => {
           <Row gutter={[20, 20]}>
             <Col span={6}>
               <Form.Item
-                label={t('Attempts', { ns: 'monitoring' })}
+                label={t('Attempts' )}
                 {...getValidationStatus(errors, 'maxattempts')}
                 required={true}>
                 <Controller
@@ -92,7 +92,7 @@ const OptionsForm: React.FC<Props> = ({ readOnly }) => {
             </Col>
             <Col span={6}>
               <Form.Item
-                label={t('Attempt interval', { ns: 'monitoring' })}
+                label={t('Attempt interval' )}
                 {...getValidationStatus(errors, 'attempt_interval')}
                 required={true}>
                 <Controller

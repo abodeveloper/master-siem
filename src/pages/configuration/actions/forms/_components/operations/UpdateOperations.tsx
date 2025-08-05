@@ -106,7 +106,7 @@ const UpdateOperations = ({ setValue, defaultData }: { setValue: any; defaultDat
       }
     },
     {
-      title: t('Actions', { ns: 'reports' }),
+      title: t('Actions'),
       width: '100px',
       render: (_, record: any, index: number) => (
         <Flex gap={'middle'}>
@@ -256,7 +256,7 @@ const UpdateOperations = ({ setValue, defaultData }: { setValue: any; defaultDat
         )}
       />
       <Modal
-        title={editingIndex !== null ? t('Edit', { ns: 'reports' }) : t('Add', { ns: 'reports' })}
+        title={editingIndex !== null ? t('Edit') : t('Add')}
         width={600}
         open={isModalVisible}
         footer={null}
@@ -266,7 +266,7 @@ const UpdateOperations = ({ setValue, defaultData }: { setValue: any; defaultDat
             <Row gutter={[20, 20]} style={{ marginTop: '25px' }}>
               <Col span={24}>
                 <Form.Item
-                  label={t('Operation', { ns: 'reports' })}
+                  label={t('Operation')}
                   {...getValidationStatus(errors, 'operationtype')}
                   required={true}>
                   <Controller
@@ -283,7 +283,7 @@ const UpdateOperations = ({ setValue, defaultData }: { setValue: any; defaultDat
                 <>
                   <Col span={24}>
                     <Form.Item
-                      label={t('Send to user groups', { ns: 'reports' })}
+                      label={t('Send to user groups')}
                       {...getValidationStatus(errors, 'opmessage_grp')}
                       required={false}>
                       <Controller
@@ -302,7 +302,7 @@ const UpdateOperations = ({ setValue, defaultData }: { setValue: any; defaultDat
 
                   <Col span={24}>
                     <Form.Item
-                      label={t('Send to users', { ns: 'reports' })}
+                      label={t('Send to users')}
                       {...getValidationStatus(errors, 'opmessage_usr')}
                       required={false}>
                       <Controller
@@ -335,7 +335,7 @@ const UpdateOperations = ({ setValue, defaultData }: { setValue: any; defaultDat
 
                   <Col span={24}>
                     <Form.Item
-                      label={t('Send only to', { ns: 'monitoring' })}
+                      label={t('Send only to')}
                       {...getValidationStatus(errors, 'mediatypeid')}
                       required={false}>
                       <Controller
@@ -356,7 +356,7 @@ const UpdateOperations = ({ setValue, defaultData }: { setValue: any; defaultDat
 
                   <Col span={24}>
                     <Form.Item
-                      label={t('Custom message', { ns: 'reports' })}
+                      label={t('Custom message')}
                       {...getValidationStatus(errors, 'default_msg')}
                       required={false}>
                       <Controller
@@ -371,7 +371,7 @@ const UpdateOperations = ({ setValue, defaultData }: { setValue: any; defaultDat
                     <>
                       <Col span={24}>
                         <Form.Item
-                          label={t('Subject', { ns: 'reports' })}
+                          label={t('Subject')}
                           {...getValidationStatus(errors, 'subject')}
                           required={false}>
                           <Controller
@@ -383,7 +383,7 @@ const UpdateOperations = ({ setValue, defaultData }: { setValue: any; defaultDat
                       </Col>
                       <Col span={24}>
                         <Form.Item
-                          label={t('Message', { ns: 'reports' })}
+                          label={t('Message')}
                           {...getValidationStatus(errors, 'message')}
                           required={false}>
                           <Controller
@@ -402,7 +402,7 @@ const UpdateOperations = ({ setValue, defaultData }: { setValue: any; defaultDat
                 <>
                   <Col span={24}>
                     <Form.Item
-                      label={t('Custom message', { ns: 'reports' })}
+                      label={t('Custom message')}
                       {...getValidationStatus(errors, 'default_msg')}
                       required={false}>
                       <Controller
@@ -417,7 +417,7 @@ const UpdateOperations = ({ setValue, defaultData }: { setValue: any; defaultDat
                     <>
                       <Col span={24}>
                         <Form.Item
-                          label={t('Subject', { ns: 'reports' })}
+                          label={t('Subject')}
                           {...getValidationStatus(errors, 'subject')}
                           required={false}>
                           <Controller
@@ -429,7 +429,7 @@ const UpdateOperations = ({ setValue, defaultData }: { setValue: any; defaultDat
                       </Col>
                       <Col span={24}>
                         <Form.Item
-                          label={t('Message', { ns: 'reports' })}
+                          label={t('Message')}
                           {...getValidationStatus(errors, 'message')}
                           required={false}>
                           <Controller

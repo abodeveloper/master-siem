@@ -76,18 +76,14 @@ const MainForm: React.FC<MainFormInterface<EventCorrelationFormInterface>> = ({
               <Row gutter={[20, 20]}>
                 <Col span={12}>
                   <Form.Item
-                    label={t('Name', { ns: 'configuration' })}
+                    label={t('Name')}
                     {...getValidationStatus(errors, 'name')}
                     required={true}>
                     <Controller
                       name="name"
                       control={control}
                       render={({ field }) => (
-                        <CustomInput
-                          {...field}
-                          disabled={readOnly}
-                          placeholder={t('Name', { ns: 'configuration' })}
-                        />
+                        <CustomInput {...field} disabled={readOnly} placeholder={t('Name')} />
                       )}
                     />
                   </Form.Item>
@@ -98,7 +94,7 @@ const MainForm: React.FC<MainFormInterface<EventCorrelationFormInterface>> = ({
             <Col span={24}>
               <Row gutter={[20, 20]}>
                 <Col span={12}>
-                  <Form.Item label={t('Conditions', { ns: 'reports' })} required={true}>
+                  <Form.Item label={t('Conditions')} required={true}>
                     <Flex vertical gap={'large'}>
                       <Conditions
                         setValue={setValue}
@@ -114,7 +110,7 @@ const MainForm: React.FC<MainFormInterface<EventCorrelationFormInterface>> = ({
               <Row gutter={[20, 20]}>
                 <Col span={12}>
                   <Form.Item
-                    label={t('Description', { ns: 'monitoring' })}
+                    label={t('Description')}
                     {...getValidationStatus(errors, 'description')}
                     required={false}>
                     <Controller
@@ -130,11 +126,11 @@ const MainForm: React.FC<MainFormInterface<EventCorrelationFormInterface>> = ({
             <Col span={24}>
               <Row gutter={[20, 20]}>
                 <Col span={12}>
-                  <Form.Item label={t('Operations', { ns: 'reports' })} required={false}>
+                  <Form.Item label={t('Operations')} required={false}>
                     <Row gutter={[20, 20]}>
                       <Col span={12}>
                         <Form.Item
-                          label={t('Close old events', { ns: 'reports' })}
+                          label={t('Close old events')}
                           {...getValidationStatus(errors, 'close_old_events')}
                           required={false}>
                           <Controller
@@ -146,7 +142,7 @@ const MainForm: React.FC<MainFormInterface<EventCorrelationFormInterface>> = ({
                       </Col>
                       <Col span={12}>
                         <Form.Item
-                          label={t('Close new events', { ns: 'reports' })}
+                          label={t('Close new events')}
                           {...getValidationStatus(errors, 'close_new_events')}
                           required={false}>
                           <Controller
@@ -156,9 +152,7 @@ const MainForm: React.FC<MainFormInterface<EventCorrelationFormInterface>> = ({
                           />
                         </Form.Item>
                       </Col>
-                      <Col span={12}>
-                        {t('At least one operation must be selected.', { ns: 'configuration' })}
-                      </Col>
+                      <Col span={12}>{t('At least one operation must be selected.')}</Col>
                     </Row>
                   </Form.Item>
                 </Col>
@@ -169,7 +163,7 @@ const MainForm: React.FC<MainFormInterface<EventCorrelationFormInterface>> = ({
               <Row gutter={[20, 20]}>
                 <Col span={6}>
                   <Form.Item
-                    label={t('Enabled', { ns: 'reports' })}
+                    label={t('Enabled')}
                     {...getValidationStatus(errors, 'status')}
                     required={false}>
                     <Controller

@@ -79,10 +79,7 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
         <Col span={24}>
           <Row gutter={[20, 20]}>
             <Col span={6}>
-              <Form.Item
-                label={t('Name', { ns: 'monitoring' })}
-                {...getValidationStatus(errors, 'name')}
-                required={true}>
+              <Form.Item label={t('Name')} {...getValidationStatus(errors, 'name')} required={true}>
                 <Controller
                   name="name"
                   control={control}
@@ -91,10 +88,7 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
               </Form.Item>
             </Col>
             <Col span={6}>
-              <Form.Item
-                label={t('Type', { ns: 'monitoring' })}
-                {...getValidationStatus(errors, 'type')}
-                required={true}>
+              <Form.Item label={t('Type')} {...getValidationStatus(errors, 'type')} required={true}>
                 <Controller
                   name="type"
                   control={control}
@@ -133,10 +127,7 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
         <Col span={24}>
           <Row gutter={[20, 20]}>
             <Col span={6}>
-              <Form.Item
-                label={t('Key', { ns: 'monitoring' })}
-                {...getValidationStatus(errors, 'key_')}
-                required={true}>
+              <Form.Item label={t('Key')} {...getValidationStatus(errors, 'key_')} required={true}>
                 <Controller
                   name="key_"
                   control={control}
@@ -178,7 +169,7 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
           <Row gutter={[20, 20]}>
             <Col span={6}>
               <Form.Item
-                label={t('Type of information', { ns: 'monitoring' })}
+                label={t('Type of information')}
                 {...getValidationStatus(errors, 'value_type')}
                 required={true}>
                 <Controller
@@ -208,7 +199,7 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
               <Row gutter={[20, 20]}>
                 <Col span={6}>
                   <Form.Item
-                    label={t('Username', { ns: 'monitoring' })}
+                    label={t('Username')}
                     {...getValidationStatus(errors, 'username')}
                     required={false}>
                     <Controller
@@ -220,7 +211,7 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
                 </Col>
                 <Col span={6}>
                   <Form.Item
-                    label={t('Password', { ns: 'monitoring' })}
+                    label={t('Password')}
                     {...getValidationStatus(errors, 'password')}
                     required={false}>
                     <Controller
@@ -241,7 +232,7 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
               <Row gutter={[20, 20]}>
                 <Col span={12}>
                   <Form.Item
-                    label={t('SNMP OID', { ns: 'monitoring' })}
+                    label={t('SNMP OID')}
                     {...getValidationStatus(errors, 'snmp_oid')}
                     required={true}>
                     <Controller
@@ -262,7 +253,7 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
               <Row gutter={[20, 20]}>
                 <Col span={6}>
                   <Form.Item
-                    label={t('Username', { ns: 'monitoring' })}
+                    label={t('Username')}
                     {...getValidationStatus(errors, 'username')}
                     required={false}>
                     <Controller
@@ -274,7 +265,7 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
                 </Col>
                 <Col span={6}>
                   <Form.Item
-                    label={t('Password', { ns: 'monitoring' })}
+                    label={t('Password')}
                     {...getValidationStatus(errors, 'password')}
                     required={false}>
                     <Controller
@@ -290,7 +281,7 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
               <Row gutter={[20, 20]}>
                 <Col span={12}>
                   <Form.Item
-                    label={t('SQL query', { ns: 'monitoring' })}
+                    label={t('SQL query')}
                     {...getValidationStatus(errors, 'params')}
                     required={true}>
                     <Controller
@@ -305,14 +296,13 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
           </>
         )}
 
-       
         {watch('type') === '19' && (
           <>
             <Col span={24}>
               <Row gutter={[20, 20]}>
                 <Col span={12}>
                   <Form.Item
-                    label={t('URL', { ns: 'monitoring' })}
+                    label={t('URL')}
                     {...getValidationStatus(errors, 'url')}
                     required={true}>
                     <Controller
@@ -329,7 +319,7 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
               <Row gutter={[20, 20]}>
                 <Col span={12}>
                   <Card>
-                    <Form.Item label={t('Query fields', { ns: 'monitoring' })} required={false}>
+                    <Form.Item label={t('Query fields')} required={false}>
                       <Flex vertical gap={'large'} style={{ marginTop: '15px' }}>
                         <Row gutter={[20, 20]}>
                           <Col span={10}>{t('Name')}</Col>
@@ -412,7 +402,7 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
               <Row gutter={[20, 20]}>
                 <Col span={6}>
                   <Form.Item
-                    label={t('Request type', { ns: 'monitoring' })}
+                    label={t('Request type')}
                     {...getValidationStatus(errors, 'request_method')}
                     required={false}>
                     <Controller
@@ -435,7 +425,7 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
                 </Col>
                 <Col span={6}>
                   <Form.Item
-                    label={t('Timeout', { ns: 'monitoring' })}
+                    label={t('Timeout')}
                     {...getValidationStatus(errors, 'timeout')}
                     required={true}>
                     <Controller
@@ -452,7 +442,7 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
               <Row gutter={[20, 20]}>
                 <Col span={12}>
                   <Form.Item
-                    label={t('Request body type', { ns: 'monitoring' })}
+                    label={t('Request body type')}
                     {...getValidationStatus(errors, 'post_type')}
                     required={false}>
                     <Controller
@@ -479,7 +469,7 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
               <Row gutter={[20, 20]}>
                 <Col span={12}>
                   <Form.Item
-                    label={t('Request body', { ns: 'monitoring' })}
+                    label={t('Request body')}
                     {...getValidationStatus(errors, 'posts')}
                     required={false}>
                     <Controller
@@ -496,7 +486,7 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
               <Row gutter={[20, 20]}>
                 <Col span={12}>
                   <Card>
-                    <Form.Item label={t('Headers', { ns: 'monitoring' })} required={false}>
+                    <Form.Item label={t('Headers')} required={false}>
                       <Flex vertical gap={'large'} style={{ marginTop: '15px' }}>
                         <Row gutter={[20, 20]}>
                           <Col span={10}>{t('Name')}</Col>
@@ -579,7 +569,7 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
               <Row gutter={[20, 20]}>
                 <Col span={6}>
                   <Form.Item
-                    label={t('Required status codes', { ns: 'monitoring' })}
+                    label={t('Required status codes')}
                     {...getValidationStatus(errors, 'status_codes')}
                     required={false}>
                     <Controller
@@ -591,7 +581,7 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
                 </Col>
                 <Col span={6}>
                   <Form.Item
-                    label={t('Follow redirects', { ns: 'monitoring' })}
+                    label={t('Follow redirects')}
                     {...getValidationStatus(errors, 'follow_redirects')}
                     required={false}>
                     <Controller
@@ -608,7 +598,7 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
               <Row gutter={[20, 20]}>
                 <Col span={6}>
                   <Form.Item
-                    label={t('Retrive mode', { ns: 'monitoring' })}
+                    label={t('Retrive mode')}
                     {...getValidationStatus(errors, 'retrieve_mode')}
                     required={false}>
                     <Controller
@@ -630,7 +620,7 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
                 </Col>
                 <Col span={6}>
                   <Form.Item
-                    label={t('Convert to JSON', { ns: 'monitoring' })}
+                    label={t('Convert to JSON')}
                     {...getValidationStatus(errors, 'output_format')}
                     required={false}>
                     <Controller
@@ -647,7 +637,7 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
               <Row gutter={[20, 20]}>
                 <Col span={12}>
                   <Form.Item
-                    label={t('HTTP proxy', { ns: 'monitoring' })}
+                    label={t('HTTP proxy')}
                     {...getValidationStatus(errors, 'http_proxy')}
                     required={false}>
                     <Controller
@@ -670,7 +660,7 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
               <Row gutter={[20, 20]}>
                 <Col span={6}>
                   <Form.Item
-                    label={t('HTTP authentication', { ns: 'monitoring' })}
+                    label={t('HTTP authentication')}
                     {...getValidationStatus(errors, 'authtype')}
                     required={false}>
                     <Controller
@@ -701,7 +691,7 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
                   <Row gutter={[20, 20]}>
                     <Col span={6}>
                       <Form.Item
-                        label={t('Username', { ns: 'monitoring' })}
+                        label={t('Username')}
                         {...getValidationStatus(errors, 'username')}
                         required={false}>
                         <Controller
@@ -713,7 +703,7 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
                     </Col>
                     <Col span={6}>
                       <Form.Item
-                        label={t('Password', { ns: 'monitoring' })}
+                        label={t('Password')}
                         {...getValidationStatus(errors, 'password')}
                         required={false}>
                         <Controller
@@ -732,7 +722,7 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
               <Row gutter={[20, 20]}>
                 <Col span={6}>
                   <Form.Item
-                    label={t('SSL verify peer', { ns: 'monitoring' })}
+                    label={t('SSL verify peer')}
                     {...getValidationStatus(errors, 'verify_peer')}
                     required={false}>
                     <Controller
@@ -744,7 +734,7 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
                 </Col>
                 <Col span={6}>
                   <Form.Item
-                    label={t('SSL verify host', { ns: 'monitoring' })}
+                    label={t('SSL verify host')}
                     {...getValidationStatus(errors, 'verify_host')}
                     required={false}>
                     <Controller
@@ -761,7 +751,7 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
               <Row gutter={[20, 20]}>
                 <Col span={12}>
                   <Form.Item
-                    label={t('SSL certificate file', { ns: 'monitoring' })}
+                    label={t('SSL certificate file')}
                     {...getValidationStatus(errors, 'ssl_cert_file')}
                     required={false}>
                     <Controller
@@ -777,7 +767,7 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
               <Row gutter={[20, 20]}>
                 <Col span={12}>
                   <Form.Item
-                    label={t('SSL key file', { ns: 'monitoring' })}
+                    label={t('SSL key file')}
                     {...getValidationStatus(errors, 'ssl_key_file')}
                     required={false}>
                     <Controller
@@ -793,7 +783,7 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
               <Row gutter={[20, 20]}>
                 <Col span={12}>
                   <Form.Item
-                    label={t('SSL key password', { ns: 'monitoring' })}
+                    label={t('SSL key password')}
                     {...getValidationStatus(errors, 'ssl_key_password')}
                     required={false}>
                     <Controller
@@ -814,7 +804,7 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
               <Row gutter={[20, 20]}>
                 <Col span={12}>
                   <Form.Item
-                    label={t('IPMI sensor', { ns: 'monitoring' })}
+                    label={t('IPMI sensor')}
                     {...getValidationStatus(errors, 'ipmi_sensor')}
                     required={false}>
                     <Controller
@@ -835,7 +825,7 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
               <Row gutter={[20, 20]}>
                 <Col span={6}>
                   <Form.Item
-                    label={t('Authentication method', { ns: 'monitoring' })}
+                    label={t('Authentication method')}
                     {...getValidationStatus(errors, 'authtype')}
                     required={false}>
                     <Controller
@@ -862,7 +852,7 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
                   <Row gutter={[20, 20]}>
                     <Col span={6}>
                       <Form.Item
-                        label={t('Public key file', { ns: 'monitoring' })}
+                        label={t('Public key file')}
                         {...getValidationStatus(errors, 'publickey')}
                         required={true}>
                         <Controller
@@ -874,7 +864,7 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
                     </Col>
                     <Col span={6}>
                       <Form.Item
-                        label={t('Private key file', { ns: 'monitoring' })}
+                        label={t('Private key file')}
                         {...getValidationStatus(errors, 'privatekey')}
                         required={true}>
                         <Controller
@@ -892,7 +882,7 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
               <Row gutter={[20, 20]}>
                 <Col span={6}>
                   <Form.Item
-                    label={t('Username', { ns: 'monitoring' })}
+                    label={t('Username')}
                     {...getValidationStatus(errors, 'username')}
                     required={true}>
                     <Controller
@@ -904,7 +894,7 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
                 </Col>
                 <Col span={6}>
                   <Form.Item
-                    label={t('Password', { ns: 'monitoring' })}
+                    label={t('Password')}
                     {...getValidationStatus(errors, 'password')}
                     required={false}>
                     <Controller
@@ -920,7 +910,7 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
               <Row gutter={[20, 20]}>
                 <Col span={12}>
                   <Form.Item
-                    label={t('Executed script', { ns: 'monitoring' })}
+                    label={t('Executed script')}
                     {...getValidationStatus(errors, 'params')}
                     required={true}>
                     <Controller
@@ -941,7 +931,7 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
               <Row gutter={[20, 20]}>
                 <Col span={6}>
                   <Form.Item
-                    label={t('Username', { ns: 'monitoring' })}
+                    label={t('Username')}
                     {...getValidationStatus(errors, 'username')}
                     required={true}>
                     <Controller
@@ -953,7 +943,7 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
                 </Col>
                 <Col span={6}>
                   <Form.Item
-                    label={t('Password', { ns: 'monitoring' })}
+                    label={t('Password')}
                     {...getValidationStatus(errors, 'password')}
                     required={false}>
                     <Controller
@@ -969,7 +959,7 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
               <Row gutter={[20, 20]}>
                 <Col span={12}>
                   <Form.Item
-                    label={t('Executed script', { ns: 'monitoring' })}
+                    label={t('Executed script')}
                     {...getValidationStatus(errors, 'params')}
                     required={true}>
                     <Controller
@@ -990,7 +980,7 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
               <Row gutter={[20, 20]}>
                 <Col span={12}>
                   <Form.Item
-                    label={t('JMX endpoint', { ns: 'monitoring' })}
+                    label={t('JMX endpoint')}
                     {...getValidationStatus(errors, 'jmx_endpoint')}
                     required={true}>
                     <Controller
@@ -1006,7 +996,7 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
               <Row gutter={[20, 20]}>
                 <Col span={6}>
                   <Form.Item
-                    label={t('Username', { ns: 'monitoring' })}
+                    label={t('Username')}
                     {...getValidationStatus(errors, 'username')}
                     required={false}>
                     <Controller
@@ -1018,7 +1008,7 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
                 </Col>
                 <Col span={6}>
                   <Form.Item
-                    label={t('Password', { ns: 'monitoring' })}
+                    label={t('Password')}
                     {...getValidationStatus(errors, 'password')}
                     required={false}>
                     <Controller
@@ -1039,7 +1029,7 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
               <Row gutter={[20, 20]}>
                 <Col span={12}>
                   <Form.Item
-                    label={t('Formula', { ns: 'monitoring' })}
+                    label={t('Formula')}
                     {...getValidationStatus(errors, 'params')}
                     required={true}>
                     <Controller
@@ -1060,7 +1050,7 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
               <Row gutter={[20, 20]}>
                 <Col span={12}>
                   <Card>
-                    <Form.Item label={t('Parameters', { ns: 'monitoring' })} required={false}>
+                    <Form.Item label={t('Parameters')} required={false}>
                       <Flex vertical gap={'large'} style={{ marginTop: '15px' }}>
                         <Row gutter={[20, 20]}>
                           <Col span={10}>{t('Name')}</Col>
@@ -1142,7 +1132,7 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
               <Row gutter={[20, 20]}>
                 <Col span={12}>
                   <Form.Item
-                    label={t('Script', { ns: 'monitoring' })}
+                    label={t('Script')}
                     {...getValidationStatus(errors, 'params')}
                     required={true}>
                     <Controller
@@ -1158,7 +1148,7 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
               <Row gutter={[20, 20]}>
                 <Col span={6}>
                   <Form.Item
-                    label={t('Timeout', { ns: 'monitoring' })}
+                    label={t('Timeout')}
                     {...getValidationStatus(errors, 'timeout')}
                     required={true}>
                     <Controller
@@ -1179,7 +1169,7 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
               <Row gutter={[20, 20]}>
                 <Col span={12}>
                   <Form.Item
-                    label={t('Master item', { ns: 'monitoring' })}
+                    label={t('Master item')}
                     {...getValidationStatus(errors, 'master_itemid')}
                     required={true}>
                     <Controller
@@ -1200,7 +1190,7 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
           <Row gutter={[20, 20]}>
             <Col span={6}>
               <Form.Item
-                label={t('Units', { ns: 'monitoring' })}
+                label={t('Units')}
                 {...getValidationStatus(errors, 'units')}
                 required={false}>
                 <Controller
@@ -1213,7 +1203,7 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
             {watch('type') !== '18' && watch('type') !== '17' && watch('type') !== '2' && (
               <Col span={6}>
                 <Form.Item
-                  label={t('Update interal', { ns: 'monitoring' })}
+                  label={t('Update interal')}
                   {...getValidationStatus(errors, 'delay')}
                   required={true}>
                   <Controller
@@ -1231,7 +1221,7 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
           <Row gutter={[20, 20]}>
             <Col span={12}>
               <Form.Item
-                label={t('History storage period', { ns: 'monitoring' })}
+                label={t('History storage period')}
                 {...getValidationStatus(errors, 'history')}
                 required={true}>
                 <Flex align="center" justify="center" gap={'middle'}>
@@ -1276,7 +1266,7 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
           <Row gutter={[20, 20]}>
             <Col span={12}>
               <Form.Item
-                label={t('Trend storage period', { ns: 'monitoring' })}
+                label={t('Trend storage period')}
                 {...getValidationStatus(errors, 'trends')}
                 required={true}>
                 <Flex align="center" justify="center" gap={'middle'}>
@@ -1323,7 +1313,7 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
               <Row gutter={[20, 20]}>
                 <Col span={12}>
                   <Form.Item
-                    label={t('Allow hosts', { ns: 'monitoring' })}
+                    label={t('Allow hosts')}
                     {...getValidationStatus(errors, 'trapper_hosts')}
                     required={false}>
                     <Controller
@@ -1361,7 +1351,7 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
                 <Row gutter={[20, 20]}>
                   <Col span={12}>
                     <Form.Item
-                      label={t('Allow hosts', { ns: 'monitoring' })}
+                      label={t('Allow hosts')}
                       {...getValidationStatus(errors, 'trapper_hosts')}
                       required={false}>
                       <Controller
@@ -1381,7 +1371,7 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
           <Row gutter={[20, 20]}>
             <Col span={6}>
               <Form.Item
-                label={t('Populates host inventory field', { ns: 'monitoring' })}
+                label={t('Populates host inventory field')}
                 {...getValidationStatus(errors, 'inventory_link')}
                 required={false}>
                 <Controller
@@ -1477,7 +1467,7 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
               <Row gutter={[20, 20]}>
                 <Col span={12}>
                   <Form.Item
-                    label={t('Description', { ns: 'monitoring' })}
+                    label={t('Description')}
                     {...getValidationStatus(errors, 'description')}
                     required={false}>
                     <Controller

@@ -196,9 +196,7 @@ const DashboardDetailPage = () => {
                   <Tabs.TabPane
                     tab={
                       <div>
-                        {get(page, 'name') === ''
-                          ? `${t('Page', { ns: 'monitoring' })} ${index + 1}`
-                          : get(page, 'name')}
+                        {get(page, 'name') === '' ? `${t('Page')} ${index + 1}` : get(page, 'name')}
                       </div>
                     }
                     key={index}>

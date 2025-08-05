@@ -64,19 +64,12 @@ const ActionForm: React.FC<Props> = ({ readOnly }) => {
         <Col span={24}>
           <Row gutter={[20, 20]}>
             <Col span={12}>
-              <Form.Item
-                label={t('Name', { ns: 'configuration' })}
-                {...getValidationStatus(errors, 'name')}
-                required={true}>
+              <Form.Item label={t('Name')} {...getValidationStatus(errors, 'name')} required={true}>
                 <Controller
                   name="name"
                   control={control}
                   render={({ field }) => (
-                    <CustomInput
-                      {...field}
-                      disabled={readOnly}
-                      placeholder={t('Name', { ns: 'configuration' })}
-                    />
+                    <CustomInput {...field} disabled={readOnly} placeholder={t('Name')} />
                   )}
                 />
               </Form.Item>
@@ -90,7 +83,7 @@ const ActionForm: React.FC<Props> = ({ readOnly }) => {
               <Row gutter={[20, 20]}>
                 <Col span={6}>
                   <Form.Item
-                    label={t('Type of calculation', { ns: 'configuration' })}
+                    label={t('Type of calculation')}
                     {...getValidationStatus(errors, 'evaltype')}
                     required={false}>
                     <Controller
@@ -126,7 +119,7 @@ const ActionForm: React.FC<Props> = ({ readOnly }) => {
                 {watch('evaltype') == '3' ? (
                   <Col span={6}>
                     <Form.Item
-                      label={t('Custom expression', { ns: 'configuration' })}
+                      label={t('Custom expression')}
                       {...getValidationStatus(errors, 'formula')}
                       required={false}>
                       <Controller
@@ -136,7 +129,7 @@ const ActionForm: React.FC<Props> = ({ readOnly }) => {
                           <CustomInput
                             {...field}
                             disabled={readOnly}
-                            placeholder={t('A or (B and C) ...', { ns: 'configuration' })}
+                            placeholder={t('A or (B and C) ...')}
                           />
                         )}
                       />
@@ -145,7 +138,7 @@ const ActionForm: React.FC<Props> = ({ readOnly }) => {
                 ) : (
                   <Col span={6}>
                     <Form.Item
-                      label={t('Formula', { ns: 'configuration' })}
+                      label={t('Formula')}
                       {...getValidationStatus(errors, 'formula')}
                       required={false}>
                       {formula}
@@ -160,7 +153,7 @@ const ActionForm: React.FC<Props> = ({ readOnly }) => {
         <Col span={24}>
           <Row gutter={[20, 20]}>
             <Col span={12}>
-              <Form.Item label={t('Conditions', { ns: 'reports' })} required={false}>
+              <Form.Item label={t('Conditions')} required={false}>
                 <Flex vertical gap={'large'}>
                   <Conditions
                     setValue={setValue}
@@ -176,7 +169,7 @@ const ActionForm: React.FC<Props> = ({ readOnly }) => {
           <Row gutter={[20, 20]}>
             <Col span={6}>
               <Form.Item
-                label={t('Enabled', { ns: 'reports' })}
+                label={t('Enabled')}
                 {...getValidationStatus(errors, 'status')}
                 required={false}>
                 <Controller

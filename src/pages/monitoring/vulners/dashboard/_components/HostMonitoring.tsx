@@ -23,38 +23,38 @@ const HostMonitoring: React.FC<PropsInterface> = ({ rangeFields }) => {
   const columns = useMemo(
     () => [
       {
-        title: t('Host', { ns: 'monitoring' }),
+        title: t('Host'),
         dataIndex: 'host',
         render: (host) => {
           return <>{get(host, 'host')}</>;
         }
       },
       {
-        title: t('IP', { ns: 'monitoring' }),
+        title: t('IP'),
         dataIndex: 'ip'
       },
       {
-        title: t('Status', { ns: 'monitoring' }),
+        title: t('Status'),
         dataIndex: 'is_online',
         render: (is_online) => {
           switch (is_online) {
             case true:
-              return <Tag color="success">{t('Online', { ns: 'monitoring' })}</Tag>;
+              return <Tag color="success">{t('Online')}</Tag>;
             case false:
-              return <Tag color="error">{t('Offline', { ns: 'monitoring' })}</Tag>;
+              return <Tag color="error">{t('Offline')}</Tag>;
           }
         }
       },
       {
-        title: t('Open ports', { ns: 'monitoring' }),
+        title: t('Open ports'),
         dataIndex: 'open_ports'
       },
       {
-        title: t('Vulnerabilities', { ns: 'monitoring' }),
+        title: t('Vulnerabilities'),
         dataIndex: 'vulnerabilities'
       },
       {
-        title: t('Last scan', { ns: 'monitoring' }),
+        title: t('Last scan'),
         dataIndex: 'last_scan',
         render: (last_scan) => {
           return <>{durationCounter(last_scan)}</>;
@@ -66,8 +66,8 @@ const HostMonitoring: React.FC<PropsInterface> = ({ rangeFields }) => {
 
   return (
     <CardWrapper
-      title={t('Host monitoring', { ns: 'monitoring' })}
-      description={t('Live status of monitored hosts', { ns: 'monitoring' })}
+      title={t('Host monitoring')}
+      description={t('Live status of monitored hosts')}
       icon={<RiPieChartLine className="icon" />}
       loading={isLoading}>
       <CustomDataTable

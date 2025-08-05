@@ -14,7 +14,7 @@ export const useHostGroupsColumns = ({ defaultFilters }: Record<string, any>): C
   return useMemo(
     () => [
       {
-        title: t('Name', { ns: 'configuration' }),
+        title: t('Name'),
         dataIndex: 'name',
         sorter: {
           multiple: 1
@@ -38,7 +38,7 @@ export const useHostGroupsColumns = ({ defaultFilters }: Record<string, any>): C
         }
       },
       {
-        title: t('Hosts', { ns: 'configuration' }),
+        title: t('Hosts'),
         dataIndex: 'hosts',
         width: '10%',
         render: (hosts, item) => {
@@ -50,17 +50,17 @@ export const useHostGroupsColumns = ({ defaultFilters }: Record<string, any>): C
                     pathname: '/monitoring/hosts',
                     search: `?groupids=${JSON.stringify([item.groupid])}`
                   }}>
-                  {t('Hosts', { ns: 'configuration' })} {hosts?.length}
+                  {t('Hosts')} {hosts?.length}
                 </Link>
               ) : (
-                <span>{t('Hosts', { ns: 'configuration' })}</span>
+                <span>{t('Hosts')}</span>
               )}
             </>
           );
         }
       },
       {
-        title: t('Templates', { ns: 'configuration' }),
+        title: t('Templates'),
         dataIndex: 'templates',
         width: '10%',
         render: (templates, item) => {
@@ -72,17 +72,17 @@ export const useHostGroupsColumns = ({ defaultFilters }: Record<string, any>): C
                     pathname: '/configuration/templates',
                     search: `?groupids=${JSON.stringify([item.groupid])}`
                   }}>
-                  {t('Templates', { ns: 'configuration' })} {templates?.length}
+                  {t('Templates')} {templates?.length}
                 </Link>
               ) : (
-                <span>{t('Templates', { ns: 'configuration' })}</span>
+                <span>{t('Templates')}</span>
               )}
             </>
           );
         }
       },
       {
-        title: t('Members', { ns: 'configuration' }),
+        title: t('Members'),
         dataIndex: 'members',
         width: 400,
         render: (_, item) => (

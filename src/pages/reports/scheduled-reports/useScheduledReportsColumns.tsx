@@ -26,7 +26,7 @@ export const useScheduledReportsColumns = ({
   return useMemo(
     () => [
       {
-        title: t('Name', { ns: 'reports' }),
+        title: t('Name'),
         dataIndex: 'name',
         sorter: {
           multiple: 1
@@ -50,7 +50,7 @@ export const useScheduledReportsColumns = ({
         }
       },
       {
-        title: t('Owner', { ns: 'reports' }),
+        title: t('Owner'),
         dataIndex: 'userid',
         render: (userid) => {
           const user = userData.find((user) => user.userid === userid);
@@ -62,7 +62,7 @@ export const useScheduledReportsColumns = ({
         }
       },
       {
-        title: t('Repeats', { ns: 'reports' }),
+        title: t('Repeats'),
         dataIndex: 'cycle',
         render: (value) => {
           const item = CYCLE_OPTIONS.find((option) => option.value === value);
@@ -70,7 +70,7 @@ export const useScheduledReportsColumns = ({
         }
       },
       {
-        title: t('Period', { ns: 'reports' }),
+        title: t('Period'),
         dataIndex: 'period',
         render: (value) => {
           const item = PERIOD_OPTONS.find((option) => option.value === value);
@@ -78,24 +78,24 @@ export const useScheduledReportsColumns = ({
         }
       },
       {
-        title: t('Last sent', { ns: 'reports' }),
+        title: t('Last sent'),
         dataIndex: 'lastsent',
         render: (value) => <>{formatDateTime(value)}</>
       },
       {
-        title: t('Status', { ns: 'reports' }),
+        title: t('Status'),
         dataIndex: 'status',
         render: (status) => {
           switch (status) {
             case '1':
-              return <Tag color={'green'}>{t('Enabled', { ns: 'reports' })}</Tag>;
+              return <Tag color={'green'}>{t('Enabled')}</Tag>;
             case '0':
-              return <Tag color={'red'}>{t('Disabled', { ns: 'reports' })}</Tag>;
+              return <Tag color={'red'}>{t('Disabled')}</Tag>;
           }
         }
       },
       {
-        title: t('Info', { ns: 'reports' }),
+        title: t('Info'),
         dataIndex: 'info'
       }
     ],

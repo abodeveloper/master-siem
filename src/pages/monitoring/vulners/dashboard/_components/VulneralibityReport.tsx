@@ -22,25 +22,25 @@ const VulnerabilityReport: React.FC<PropsInterface> = ({ rangeFields }) => {
 
   const columns = [
     {
-      title: t('Name', { ns: 'monitoring' }),
+      title: t('Name'),
       dataIndex: 'cve',
       render: (cve) => {
         return (
           <>
-            <CveInfoModal cve_id={get(cve, 'name')} source={get(cve, 'source')}/>
+            <CveInfoModal cve_id={get(cve, 'name')} source={get(cve, 'source')} />
           </>
         );
       }
     },
     {
-      title: t('Host name', { ns: 'monitoring' }),
+      title: t('Host name'),
       dataIndex: 'interface',
       render: (a) => {
         return <>{get(a, 'ip')}</>;
       }
     },
     {
-      title: t('Severity', { ns: 'monitoring' }),
+      title: t('Severity'),
       dataIndex: 'cve',
       render: (cve) => {
         const severity = get(cve, 'severity_level');
@@ -66,7 +66,7 @@ const VulnerabilityReport: React.FC<PropsInterface> = ({ rangeFields }) => {
       }
     },
     {
-      title: t('Description', { ns: 'monitoring' }),
+      title: t('Description'),
       dataIndex: 'cve',
       render: (cve) => {
         const description = String(get(cve, 'source.description', ''));
@@ -90,7 +90,7 @@ const VulnerabilityReport: React.FC<PropsInterface> = ({ rangeFields }) => {
       }
     },
     {
-      title: t('Status', { ns: 'monitoring' }),
+      title: t('Status'),
       dataIndex: 'status',
       render: (status) => {
         switch (status) {
@@ -105,8 +105,8 @@ const VulnerabilityReport: React.FC<PropsInterface> = ({ rangeFields }) => {
 
   return (
     <CardWrapper
-      title={t('Vulnerability Report', { ns: 'monitoring' })}
-      description={t('Overview of detected vulnerabilities', { ns: 'monitoring' })}
+      title={t('Vulnerability Report')}
+      description={t('Overview of detected vulnerabilities')}
       icon={<RiPieChartLine className="icon" />}
       loading={isLoading}>
       <CustomDataTable

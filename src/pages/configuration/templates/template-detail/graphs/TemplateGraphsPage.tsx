@@ -143,15 +143,15 @@ const TemplateGraphsPage = () => {
       <Row gutter={[14, 14]}>
         <Col span={24}>
           <Flex align="center" justify="space-between" style={{ height: '100%' }}>
-            <CustomTitle>{t('Graphs', { ns: 'monitoring' })}</CustomTitle>
+            <CustomTitle>{t('Graphs' )}</CustomTitle>
             <Flex gap="middle">
               <FilterButton onClick={() => setFilterOpen(true)} />
               {/* <CreateButton
                 disabled={!hostid}
                 label={
                   hostid
-                    ? t('Create graph', { ns: 'monitoring' })
-                    : t('Create graph (select template first)', { ns: 'monitoring' })
+                    ? t('Create graph' )
+                    : t('Create graph (select template first)' )
                 }
               /> */}
             </Flex>

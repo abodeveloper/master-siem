@@ -35,7 +35,7 @@ const PermissionsForm: React.FC<Props> = ({ readOnly }) => {
           <Row gutter={[20, 20]}>
             <Col span={6}>
               <Form.Item
-                label={t('Role', { ns: 'administration' })}
+                label={t('Role')}
                 {...getValidationStatus(errors, 'roleid')}
                 required={true}>
                 <Controller

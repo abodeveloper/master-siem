@@ -26,7 +26,7 @@ const WebMonitoring: React.FC<PropsInterface> = ({ widgetData }) => {
   const DATA_COLUMNS = useMemo(
     () => [
       {
-        title: t('Host group', { ns: 'monitoring' }),
+        title: t('Host group'),
         dataIndex: 'name',
         render: (value: string, row: object) => (
           <NavLink
@@ -39,17 +39,17 @@ const WebMonitoring: React.FC<PropsInterface> = ({ widgetData }) => {
         )
       },
       {
-        title: t('Ok', { ns: 'monitoring' }),
+        title: t('Ok'),
         dataIndex: 'ok',
         render: (value: number) => <Tag color="success">{value}</Tag>
       },
       {
-        title: t('Failed', { ns: 'monitoring' }),
+        title: t('Failed'),
         dataIndex: 'failed',
         render: (value: number) => <Tag color="error">{value}</Tag>
       },
       {
-        title: t('Unknown', { ns: 'monitoring' }),
+        title: t('Unknown'),
         dataIndex: 'unknown',
         render: (value: number) => <Tag>{value}</Tag>
       }

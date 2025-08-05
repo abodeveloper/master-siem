@@ -100,25 +100,21 @@ const MainForm: React.FC<MainFormInterface<ScheduledReportFormInterface>> = ({
               <Row gutter={[20, 20]}>
                 <Col span={6}>
                   <Form.Item
-                    label={t('Name', { ns: 'reports' })}
+                    label={t('Name')}
                     {...getValidationStatus(errors, 'name')}
                     required={true}>
                     <Controller
                       name="name"
                       control={control}
                       render={({ field }) => (
-                        <CustomInput
-                          {...field}
-                          disabled={readOnly}
-                          placeholder={t('Name', { ns: 'reports' })}
-                        />
+                        <CustomInput {...field} disabled={readOnly} placeholder={t('Name')} />
                       )}
                     />
                   </Form.Item>
                 </Col>
                 <Col span={6}>
                   <Form.Item
-                    label={t('Owner', { ns: 'reports' })}
+                    label={t('Owner')}
                     {...getValidationStatus(errors, 'userid')}
                     required={true}>
                     <Controller
@@ -134,7 +130,7 @@ const MainForm: React.FC<MainFormInterface<ScheduledReportFormInterface>> = ({
               <Row gutter={[20, 20]}>
                 <Col span={6}>
                   <Form.Item
-                    label={t('Dashboard', { ns: 'reports' })}
+                    label={t('Dashboard')}
                     {...getValidationStatus(errors, 'dashboardid')}
                     required={true}>
                     <Controller
@@ -146,7 +142,7 @@ const MainForm: React.FC<MainFormInterface<ScheduledReportFormInterface>> = ({
                 </Col>
                 <Col span={18}>
                   <Form.Item
-                    label={t('Period', { ns: 'reports' })}
+                    label={t('Period')}
                     {...getValidationStatus(errors, 'period')}
                     required={false}>
                     <Controller
@@ -168,7 +164,7 @@ const MainForm: React.FC<MainFormInterface<ScheduledReportFormInterface>> = ({
               <Row gutter={[20, 20]}>
                 <Col span={6}>
                   <Form.Item
-                    label={t('Cycle', { ns: 'reports' })}
+                    label={t('Cycle')}
                     {...getValidationStatus(errors, 'cycle')}
                     required={false}>
                     <Controller
@@ -187,7 +183,7 @@ const MainForm: React.FC<MainFormInterface<ScheduledReportFormInterface>> = ({
 
                 <Col span={6}>
                   <Form.Item
-                    label={t('Start time', { ns: 'reports' })}
+                    label={t('Start time')}
                     {...getValidationStatus(errors, 'start_time')}
                     required={true}>
                     <Controller
@@ -205,7 +201,7 @@ const MainForm: React.FC<MainFormInterface<ScheduledReportFormInterface>> = ({
                 <Row gutter={[20, 20]}>
                   <Col span={12}>
                     <Form.Item
-                      label={t('Repeat on', { ns: 'reports' })}
+                      label={t('Repeat on')}
                       {...getValidationStatus(errors, 'weekdays')}
                       required={true}>
                       <Controller
@@ -225,7 +221,7 @@ const MainForm: React.FC<MainFormInterface<ScheduledReportFormInterface>> = ({
               <Row gutter={[20, 20]}>
                 <Col span={6}>
                   <Form.Item
-                    label={t('Start date', { ns: 'reports' })}
+                    label={t('Start date')}
                     {...getValidationStatus(errors, 'active_since')}
                     required={false}>
                     <Controller
@@ -237,7 +233,7 @@ const MainForm: React.FC<MainFormInterface<ScheduledReportFormInterface>> = ({
                 </Col>
                 <Col span={6}>
                   <Form.Item
-                    label={t('End date', { ns: 'reports' })}
+                    label={t('End date')}
                     {...getValidationStatus(errors, 'active_till')}
                     required={false}>
                     <Controller
@@ -253,7 +249,7 @@ const MainForm: React.FC<MainFormInterface<ScheduledReportFormInterface>> = ({
               <Row gutter={[20, 20]}>
                 <Col span={6}>
                   <Form.Item
-                    label={t('Subject', { ns: 'reports' })}
+                    label={t('Subject')}
                     {...getValidationStatus(errors, 'subject')}
                     required={false}>
                     <Controller
@@ -265,7 +261,7 @@ const MainForm: React.FC<MainFormInterface<ScheduledReportFormInterface>> = ({
                 </Col>
                 <Col span={6}>
                   <Form.Item
-                    label={t('Message', { ns: 'reports' })}
+                    label={t('Message')}
                     {...getValidationStatus(errors, 'message')}
                     required={false}>
                     <Controller
@@ -280,7 +276,7 @@ const MainForm: React.FC<MainFormInterface<ScheduledReportFormInterface>> = ({
             <Col span={24}>
               <Row gutter={[20, 20]}>
                 <Col span={12}>
-                  <Form.Item label={t('Subscriptions', { ns: 'reports' })} required={true}>
+                  <Form.Item label={t('Subscriptions')} required={true}>
                     <Flex vertical gap={'large'}>
                       <Users setValue={setValue} defaultData={get(defaultValues, 'users', [])} />
                       <UserGroups
@@ -296,7 +292,7 @@ const MainForm: React.FC<MainFormInterface<ScheduledReportFormInterface>> = ({
               <Row gutter={[20, 20]}>
                 <Col span={6}>
                   <Form.Item
-                    label={t('Description', { ns: 'monitoring' })}
+                    label={t('Description')}
                     {...getValidationStatus(errors, 'description')}
                     required={false}>
                     <Controller
@@ -312,7 +308,7 @@ const MainForm: React.FC<MainFormInterface<ScheduledReportFormInterface>> = ({
               <Row gutter={[20, 20]}>
                 <Col span={6}>
                   <Form.Item
-                    label={t('Enabled', { ns: 'reports' })}
+                    label={t('Enabled')}
                     {...getValidationStatus(errors, 'status')}
                     required={false}>
                     <Controller

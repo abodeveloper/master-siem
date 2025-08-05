@@ -13,13 +13,11 @@ const FilterForm = () => {
   return (
     <Row gutter={[16, 16]}>
       <Col span={24}>
-        <Form.Item label={t('Name', { ns: 'monitoring' })} required={false}>
+        <Form.Item label={t('Name')} required={false}>
           <Controller
             name="name"
             control={control}
-            render={({ field }) => (
-              <CustomInput {...field} placeholder={t('Name', { ns: 'monitoring' })} />
-            )}
+            render={({ field }) => <CustomInput {...field} placeholder={t('Name')} />}
           />
         </Form.Item>
       </Col>

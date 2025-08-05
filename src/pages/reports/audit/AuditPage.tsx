@@ -178,7 +178,7 @@ const AuditPage = () => {
       <Row gutter={[14, 14]}>
         <Col span={24}>
           <Flex align="center" justify="space-between" style={{ height: '100%' }}>
-            <CustomTitle>{t('Audit log', { ns: 'reports' })}</CustomTitle>
+            <CustomTitle>{t('Audit log')}</CustomTitle>
             <Flex gap="middle">
               <CustomDateRangePicker
                 value={[

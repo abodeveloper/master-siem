@@ -12,7 +12,7 @@ export const useMapsColumns = ({ defaultFilters }: Record<string, any>): Columns
   return useMemo(
     () => [
       {
-        title: t('Name', { ns: 'monitoring' }),
+        title: t('Name'),
         dataIndex: 'name',
         sorter: {
           multiple: 1
@@ -27,26 +27,24 @@ export const useMapsColumns = ({ defaultFilters }: Record<string, any>): Columns
         }
       },
       {
-        title: t('Height', { ns: 'monitoring' }),
+        title: t('Height'),
         dataIndex: 'height',
         key: 'height'
       },
       {
-        title: t('Width', { ns: 'monitoring' }),
+        title: t('Width'),
         dataIndex: 'width',
         key: 'width'
       },
       {
-        title: t('Actions', { ns: 'monitoring' }),
+        title: t('Actions'),
         dataIndex: 'sysmapid',
         render: (value, item, index) => {
           return (
             <Flex gap={'middle'}>
-              <NavLink to={`/monitoring/maps/update/${item.sysmapid}`}>
-                {t('Properties', { ns: 'monitoring' })}
-              </NavLink>
+              <NavLink to={`/monitoring/maps/update/${item.sysmapid}`}>{t('Properties')}</NavLink>
               <NavLink to={`/monitoring/maps/constructor/${item.sysmapid}`}>
-                {t('Constructor', { ns: 'monitoring' })}
+                {t('Constructor')}
               </NavLink>
             </Flex>
           );

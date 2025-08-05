@@ -114,8 +114,8 @@ const UpdateMediaTypePage = () => {
         <Col span={24}>
           <CustomTitle>
             {!isClone
-              ? t('Update media type', { ns: 'monitoring' })
-              : t('New media type', { ns: 'monitoring' })}
+              ? t('Update media type' )
+              : t('New media type' )}
           </CustomTitle>
         </Col>
         <Col span={24}>

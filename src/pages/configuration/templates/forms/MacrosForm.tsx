@@ -115,7 +115,7 @@ const MacrosForm: React.FC<Props> = ({ readOnly }) => {
                         render={({ field }) => (
                           <CustomInput
                             {...field}
-                            placeholder={t('{$MACRO}', { ns: 'monitoring' })}
+                            placeholder={t('{$MACRO}')}
                             disabled={isGlobalMacro}
                           />
                         )}
@@ -139,7 +139,7 @@ const MacrosForm: React.FC<Props> = ({ readOnly }) => {
                                     prefix={null}
                                     //@ts-ignore
                                     visibilityToggle={false}
-                                    placeholder={t('value', { ns: 'administration' })}
+                                    placeholder={t('value')}
                                     disabled={readOnly}
                                   />
                                 </>
@@ -155,7 +155,7 @@ const MacrosForm: React.FC<Props> = ({ readOnly }) => {
                                 <>
                                   <CustomInput
                                     {...field}
-                                    placeholder={t('value', { ns: 'administration' })}
+                                    placeholder={t('value')}
                                     disabled={readOnly}
                                   />
                                 </>
@@ -189,7 +189,7 @@ const MacrosForm: React.FC<Props> = ({ readOnly }) => {
                         render={({ field }) => (
                           <CustomInput
                             {...field}
-                            placeholder={t('description', { ns: 'monitoring' })}
+                            placeholder={t('description')}
                             disabled={readOnly}
                           />
                         )}
@@ -230,7 +230,10 @@ const MacrosForm: React.FC<Props> = ({ readOnly }) => {
             <Col span={6}>{t('Effective value')}</Col>
             <Col span={6}>{t('Description')}</Col>
             <Col span={2}>{t('Action')}</Col>
-            <Col span={4}>{t('Global value')} (<NavLink to={'/administration/general/macros'}>{t("configure")}</NavLink>)</Col>
+            <Col span={4}>
+              {t('Global value')} (
+              <NavLink to={'/administration/general/macros'}>{t('configure')}</NavLink>)
+            </Col>
           </Row>
           <Row gutter={[20, 20]}>
             {userMacrosData.map((item, index) => {
@@ -250,7 +253,7 @@ const MacrosForm: React.FC<Props> = ({ readOnly }) => {
                         render={({ field }) => (
                           <CustomInput
                             {...field}
-                            placeholder={t('{$MACRO}', { ns: 'monitoring' })}
+                            placeholder={t('{$MACRO}')}
                             disabled={true}
                             defaultValue={item.macro}
                           />
@@ -275,7 +278,7 @@ const MacrosForm: React.FC<Props> = ({ readOnly }) => {
                                     prefix={null}
                                     //@ts-ignore
                                     visibilityToggle={false}
-                                    placeholder={t('value', { ns: 'administration' })}
+                                    placeholder={t('value')}
                                     disabled={disabledInput}
                                     defaultValue={item.value}
                                   />
@@ -292,7 +295,7 @@ const MacrosForm: React.FC<Props> = ({ readOnly }) => {
                                 <>
                                   <CustomInput
                                     {...field}
-                                    placeholder={t('value', { ns: 'administration' })}
+                                    placeholder={t('value')}
                                     disabled={disabledInput}
                                     defaultValue={item.value}
                                   />
@@ -328,7 +331,7 @@ const MacrosForm: React.FC<Props> = ({ readOnly }) => {
                         render={({ field }) => (
                           <CustomInput
                             {...field}
-                            placeholder={t('description', { ns: 'monitoring' })}
+                            placeholder={t('description')}
                             disabled={disabledInput}
                             defaultValue={item.description}
                           />
@@ -390,7 +393,7 @@ const MacrosForm: React.FC<Props> = ({ readOnly }) => {
                         render={({ field }) => (
                           <CustomInput
                             {...field}
-                            placeholder={t('{$MACRO}', { ns: 'monitoring' })}
+                            placeholder={t('{$MACRO}')}
                             disabled={isGlobalMacro}
                           />
                         )}
@@ -414,7 +417,7 @@ const MacrosForm: React.FC<Props> = ({ readOnly }) => {
                                     prefix={null}
                                     //@ts-ignore
                                     visibilityToggle={false}
-                                    placeholder={t('value', { ns: 'administration' })}
+                                    placeholder={t('value')}
                                     disabled={readOnly}
                                   />
                                 </>
@@ -430,7 +433,7 @@ const MacrosForm: React.FC<Props> = ({ readOnly }) => {
                                 <>
                                   <CustomInput
                                     {...field}
-                                    placeholder={t('value', { ns: 'administration' })}
+                                    placeholder={t('value')}
                                     disabled={readOnly}
                                   />
                                 </>
@@ -464,7 +467,7 @@ const MacrosForm: React.FC<Props> = ({ readOnly }) => {
                         render={({ field }) => (
                           <CustomInput
                             {...field}
-                            placeholder={t('description', { ns: 'monitoring' })}
+                            placeholder={t('description')}
                             disabled={readOnly}
                           />
                         )}

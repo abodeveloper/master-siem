@@ -54,21 +54,21 @@ const MessageTemplates = ({ setValue, defaultData }: { setValue: any; defaultDat
 
   const columns = [
     {
-      title: t('Type', { ns: 'reports' }),
+      title: t('Type'),
       dataIndex: 'type',
       render: (value: string) => {
         return <>{getLabelFromValue(MESSAGE_TYPE_OPTIONS, value)}</>;
       }
     },
     {
-      title: t('Template', { ns: 'reports' }),
+      title: t('Template'),
       dataIndex: 'message',
       render: (value: string) => {
         return <>{value}</>;
       }
     },
     {
-      title: t('Actions', { ns: 'reports' }),
+      title: t('Actions'),
       width: '100px',
       render: (_: any, record: any, index: number) => (
         <Flex gap={'middle'}>
@@ -86,7 +86,7 @@ const MessageTemplates = ({ setValue, defaultData }: { setValue: any; defaultDat
   const MESSAGE_TYPE_OPTIONS = useMemo(
     () => [
       {
-        label: t('Problem', { ns: 'administration' }),
+        label: t('Problem'),
         value: '1',
         subject: 'Problem: {EVENT.NAME}',
         message: `Problem started at {EVENT.TIME} on {EVENT.DATE}
@@ -98,7 +98,7 @@ Original problem ID: {EVENT.ID}
 {TRIGGER.URL}`
       },
       {
-        label: t('Problem recovery', { ns: 'administration' }),
+        label: t('Problem recovery'),
         value: '2',
         subject: 'Resolved in {EVENT.DURATION}: {EVENT.NAME}',
         message: `Problem has been resolved at {EVENT.RECOVERY.TIME} on {EVENT.RECOVERY.DATE}
@@ -110,7 +110,7 @@ Original problem ID: {EVENT.ID}
 {TRIGGER.URL}`
       },
       {
-        label: t('Problem update', { ns: 'administration' }),
+        label: t('Problem update'),
         value: '3',
         subject: 'Updated problem in {EVENT.AGE}: {EVENT.NAME}',
         message: `{USER.FULLNAME} {EVENT.UPDATE.ACTION} problem at {EVENT.UPDATE.DATE} {EVENT.UPDATE.TIME}.
@@ -119,7 +119,7 @@ Original problem ID: {EVENT.ID}
 Current problem status is {EVENT.STATUS}, age is {EVENT.AGE}, acknowledged: {EVENT.ACK.STATUS}.`
       },
       {
-        label: t('Service', { ns: 'administration' }),
+        label: t('Service'),
         value: '4',
         subject: 'Service "{SERVICE.NAME}" problem: {EVENT.NAME}',
         message: `Service problem started at {EVENT.TIME} on {EVENT.DATE}
@@ -132,7 +132,7 @@ Service description: {SERVICE.DESCRIPTION}
 {SERVICE.ROOTCAUSE}`
       },
       {
-        label: t('Service recovery', { ns: 'administration' }),
+        label: t('Service recovery'),
         value: '5',
         subject: 'Service "{SERVICE.NAME}" resolved in {EVENT.DURATION}: {EVENT.NAME}',
         message: `Service "{SERVICE.NAME}" has been resolved at {EVENT.RECOVERY.TIME} on {EVENT.RECOVERY.DATE}
@@ -143,7 +143,7 @@ Original problem ID: {EVENT.ID}
 Service description: {SERVICE.DESCRIPTION}`
       },
       {
-        label: t('Service update', { ns: 'administration' }),
+        label: t('Service update'),
         value: '6',
         subject:
           'Changed "{SERVICE.NAME}" service status to {EVENT.UPDATE.SEVERITY} in {EVENT.AGE}',
@@ -154,7 +154,7 @@ Service description: {SERVICE.DESCRIPTION}
 {SERVICE.ROOTCAUSE}`
       },
       {
-        label: t('Discovery', { ns: 'administration' }),
+        label: t('Discovery'),
         value: '7',
         subject: 'Discovery: {DISCOVERY.DEVICE.STATUS} {DISCOVERY.DEVICE.IPADDRESS}',
         message: `Discovery rule: {DISCOVERY.RULE.NAME}
@@ -170,19 +170,19 @@ Device service status: {DISCOVERY.SERVICE.STATUS}
 Device service uptime: {DISCOVERY.SERVICE.UPTIME}`
       },
       {
-        label: t('Autoregistration', { ns: 'administration' }),
+        label: t('Autoregistration'),
         value: '8',
         subject: '',
         message: ''
       },
       {
-        label: t('Internal problem', { ns: 'administration' }),
+        label: t('Internal problem'),
         value: '9',
         subject: '',
         message: ''
       },
       {
-        label: t('Internal problem recovery', { ns: 'administration' }),
+        label: t('Internal problem recovery'),
         value: '10',
         subject: '',
         message: ''
@@ -224,7 +224,7 @@ Device service uptime: {DISCOVERY.SERVICE.UPTIME}`
         )}
       />
       <Modal
-        title={editingIndex !== null ? t('Edit', { ns: 'reports' }) : t('Add', { ns: 'reports' })}
+        title={editingIndex !== null ? t('Edit') : t('Add')}
         width={450}
         open={isModalVisible}
         footer={null}

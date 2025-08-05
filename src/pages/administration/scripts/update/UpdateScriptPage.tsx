@@ -115,8 +115,8 @@ const UpdateScriptPage = () => {
         <Col span={24}>
           <CustomTitle>
             {!isClone
-              ? t('Update script', { ns: 'monitoring' })
-              : t('New script', { ns: 'monitoring' })}
+              ? t('Update script' )
+              : t('New script' )}
           </CustomTitle>
         </Col>
         <Col span={24}>

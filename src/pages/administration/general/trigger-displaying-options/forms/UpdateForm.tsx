@@ -119,7 +119,7 @@ const UpdateForm: React.FC<MainFormInterface<SettingsFormInterface>> = ({
             <Row gutter={[20, 20]}>
               <Col span={6}>
                 <Form.Item
-                  label={t('Display OK triggers for ', { ns: 'administration' })}
+                  label={t('Display OK triggers for ')}
                   {...getValidationStatus(errors, 'ok_period')}
                   required={true}>
                   <Controller
@@ -131,7 +131,7 @@ const UpdateForm: React.FC<MainFormInterface<SettingsFormInterface>> = ({
               </Col>
               <Col span={6}>
                 <Form.Item
-                  label={t('On status change triggers blink for', { ns: 'administration' })}
+                  label={t('On status change triggers blink for')}
                   {...getValidationStatus(errors, 'blink_period')}
                   required={true}>
                   <Controller
@@ -145,7 +145,7 @@ const UpdateForm: React.FC<MainFormInterface<SettingsFormInterface>> = ({
             <Row gutter={[20, 20]}>
               <Col span={6}>
                 <Form.Item
-                  label={t('Not classified', { ns: 'administration' })}
+                  label={t('Not classified')}
                   {...getValidationStatus(errors, 'severity_color_0')}
                   required={true}>
                   <Controller
@@ -157,7 +157,7 @@ const UpdateForm: React.FC<MainFormInterface<SettingsFormInterface>> = ({
               </Col>
               <Col span={6}>
                 <Form.Item
-                  label={t('Information', { ns: 'administration' })}
+                  label={t('Information')}
                   {...getValidationStatus(errors, 'severity_color_1')}
                   required={true}>
                   <Controller
@@ -171,7 +171,7 @@ const UpdateForm: React.FC<MainFormInterface<SettingsFormInterface>> = ({
             <Row gutter={[20, 20]}>
               <Col span={6}>
                 <Form.Item
-                  label={t('Warning', { ns: 'administration' })}
+                  label={t('Warning')}
                   {...getValidationStatus(errors, 'severity_color_2')}
                   required={true}>
                   <Controller
@@ -183,7 +183,7 @@ const UpdateForm: React.FC<MainFormInterface<SettingsFormInterface>> = ({
               </Col>
               <Col span={6}>
                 <Form.Item
-                  label={t('Average', { ns: 'administration' })}
+                  label={t('Average')}
                   {...getValidationStatus(errors, 'severity_color_3')}
                   required={true}>
                   <Controller
@@ -197,7 +197,7 @@ const UpdateForm: React.FC<MainFormInterface<SettingsFormInterface>> = ({
             <Row gutter={[20, 20]}>
               <Col span={6}>
                 <Form.Item
-                  label={t('High', { ns: 'administration' })}
+                  label={t('High')}
                   {...getValidationStatus(errors, 'severity_color_4')}
                   required={true}>
                   <Controller
@@ -209,7 +209,7 @@ const UpdateForm: React.FC<MainFormInterface<SettingsFormInterface>> = ({
               </Col>
               <Col span={6}>
                 <Form.Item
-                  label={t('Disaster', { ns: 'administration' })}
+                  label={t('Disaster')}
                   {...getValidationStatus(errors, 'severity_color_5')}
                   required={true}>
                   <Controller

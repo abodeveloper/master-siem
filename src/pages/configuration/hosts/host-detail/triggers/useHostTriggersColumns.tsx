@@ -14,30 +14,24 @@ export const useHostTriggersColumns = ({ defaultFilters }: Record<string, any>):
   return useMemo(
     () => [
       {
-        title: t('Severity', { ns: 'monitoring' }),
+        title: t('Severity'),
         dataIndex: 'priority',
         render: (severity) => <SeverityTag severity={severity} />
       },
       {
-        title: t('Value', { ns: 'configuration' }),
+        title: t('Value'),
         dataIndex: 'value',
         render: (value) => {
           switch (value) {
             case '0':
-              return (
-                <Typography.Text type="success">{t('OK', { ns: 'configuration' })}</Typography.Text>
-              );
+              return <Typography.Text type="success">{t('OK')}</Typography.Text>;
             case '1':
-              return (
-                <Typography.Text type="danger">
-                  {t('PROBLEM', { ns: 'configuration' })}
-                </Typography.Text>
-              );
+              return <Typography.Text type="danger">{t('PROBLEM')}</Typography.Text>;
           }
         }
       },
       {
-        title: t('Name', { ns: 'configuration' }),
+        title: t('Name'),
         dataIndex: 'description',
         sorter: {
           multiple: 1
@@ -59,41 +53,33 @@ export const useHostTriggersColumns = ({ defaultFilters }: Record<string, any>):
         }
       },
       {
-        title: t('Operational data', { ns: 'configuration' }),
+        title: t('Operational data'),
         dataIndex: 'opdata',
         render: (value) => {
           return <Typography.Text>{value}</Typography.Text>;
         }
       },
       {
-        title: t('Expression', { ns: 'configuration' }),
+        title: t('Expression'),
         dataIndex: 'expression',
         render: (value) => {
           return <Typography.Text>{value}</Typography.Text>;
         }
       },
       {
-        title: t('Status', { ns: 'configuration' }),
+        title: t('Status'),
         dataIndex: 'status',
         render: (value) => {
           switch (value) {
             case '0':
-              return (
-                <Typography.Text type="success">
-                  {t('Enabled', { ns: 'configuration' })}
-                </Typography.Text>
-              );
+              return <Typography.Text type="success">{t('Enabled')}</Typography.Text>;
             case '1':
-              return (
-                <Typography.Text type="danger">
-                  {t('Disabled', { ns: 'configuration' })}
-                </Typography.Text>
-              );
+              return <Typography.Text type="danger">{t('Disabled')}</Typography.Text>;
           }
         }
       },
       {
-        title: t('Tags', { ns: 'configuration' }),
+        title: t('Tags'),
         dataIndex: 'tags',
         width: 200,
         render: (tags) => (

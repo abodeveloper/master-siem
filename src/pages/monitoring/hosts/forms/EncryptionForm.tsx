@@ -59,7 +59,7 @@ const EncyriptionForm: React.FC<Props> = ({ readOnly }) => {
           <Row gutter={[20, 20]}>
             <Col span={24}>
               <Form.Item
-                label={t('Connections to host', { ns: 'monitoring' })}
+                label={t('Connections to host')}
                 {...getValidationStatus(errors, 'tls_connect')}
                 required={false}>
                 <Controller
@@ -77,7 +77,7 @@ const EncyriptionForm: React.FC<Props> = ({ readOnly }) => {
             </Col>
             <Col span={24}>
               <Form.Item
-                label={t('Connections from host', { ns: 'monitoring' })}
+                label={t('Connections from host')}
                 {...getValidationStatus(errors, 'tls_accept')}
                 required={false}>
                 <Controller
@@ -101,7 +101,7 @@ const EncyriptionForm: React.FC<Props> = ({ readOnly }) => {
             <Row gutter={[20, 20]}>
               <Col span={6}>
                 <Form.Item
-                  label={t('PSK identity', { ns: 'monitoring' })}
+                  label={t('PSK identity')}
                   {...getValidationStatus(errors, 'tls_psk_identity')}
                   required={true}>
                   <Controller
@@ -113,7 +113,7 @@ const EncyriptionForm: React.FC<Props> = ({ readOnly }) => {
               </Col>
               <Col span={6}>
                 <Form.Item
-                  label={t('PSK', { ns: 'monitoring' })}
+                  label={t('PSK')}
                   {...getValidationStatus(errors, 'tls_psk')}
                   required={true}>
                   <Controller
@@ -132,7 +132,7 @@ const EncyriptionForm: React.FC<Props> = ({ readOnly }) => {
             <Row gutter={[20, 20]}>
               <Col span={6}>
                 <Form.Item
-                  label={t('Issuer', { ns: 'monitoring' })}
+                  label={t('Issuer')}
                   {...getValidationStatus(errors, 'tls_issuer')}
                   required={false}>
                   <Controller
@@ -144,7 +144,7 @@ const EncyriptionForm: React.FC<Props> = ({ readOnly }) => {
               </Col>
               <Col span={6}>
                 <Form.Item
-                  label={t('Subject', { ns: 'monitoring' })}
+                  label={t('Subject')}
                   {...getValidationStatus(errors, 'tls_subject')}
                   required={false}>
                   <Controller

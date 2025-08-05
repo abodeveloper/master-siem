@@ -29,7 +29,7 @@ const SystemInformationPage = () => {
 
   const DATA = [
     {
-      parameter: t('SIEM server is running', { ns: 'reports' }),
+      parameter: t('SIEM server is running'),
       value: (
         <>
           {get(data, 'status.is_running', false) ? (
@@ -43,9 +43,7 @@ const SystemInformationPage = () => {
     },
     {
       parameter: (
-        <NavLink to={'/configuration/hosts'}>
-          {t('Number of hosts (enabled/disabled)', { ns: 'reports' })}
-        </NavLink>
+        <NavLink to={'/configuration/hosts'}>{t('Number of hosts (enabled/disabled)')}</NavLink>
       ),
       value: <Typography.Text>{get(data, 'status.hosts_count', 0)}</Typography.Text>,
       details: (
@@ -61,16 +59,12 @@ const SystemInformationPage = () => {
       )
     },
     {
-      parameter: (
-        <NavLink to={'/configuration/templates'}>
-          {t('Number of templates', { ns: 'reports' })}
-        </NavLink>
-      ),
+      parameter: <NavLink to={'/configuration/templates'}>{t('Number of templates')}</NavLink>,
       value: <Typography.Text>{get(data, 'status.hosts_count_template', 0)}</Typography.Text>,
       details: <></>
     },
     {
-      parameter: t('Number of items (enabled/disabled/not supported)', { ns: 'reports' }),
+      parameter: t('Number of items (enabled/disabled/not supported)'),
       value: <Typography.Text>{get(data, 'status.items_count', 0)}</Typography.Text>,
       details: (
         <>
@@ -89,7 +83,7 @@ const SystemInformationPage = () => {
       )
     },
     {
-      parameter: t('Number of triggers (enabled/disabled [problem/ok])', { ns: 'reports' }),
+      parameter: t('Number of triggers (enabled/disabled [problem/ok])'),
       value: <Typography.Text>{get(data, 'status.triggers_count', 0)}</Typography.Text>,
       details: (
         <>
@@ -109,21 +103,17 @@ const SystemInformationPage = () => {
       )
     },
     {
-      parameter: (
-        <NavLink to={'/administration/users'}>
-          {t('Number of users (online)', { ns: 'reports' })}
-        </NavLink>
-      ),
+      parameter: <NavLink to={'/administration/users'}>{t('Number of users (online)')}</NavLink>,
       value: <Typography.Text>{get(data, 'status.users_count', 0)}</Typography.Text>,
       details: <Typography.Text> {get(data, 'status.users_online', 0)}</Typography.Text>
     },
     {
-      parameter: t('Required server performance, new values per second', { ns: 'reports' }),
+      parameter: t('Required server performance, new values per second'),
       value: <Typography.Text>{get(data, 'status.vps_total', 0).toFixed(2)}</Typography.Text>,
       details: <></>
     },
     {
-      parameter: t('High availability cluster', { ns: 'reports' }),
+      parameter: t('High availability cluster'),
       value: (
         <>
           {get(data, 'ha_cluster_enabled', false) ? (
@@ -139,15 +129,15 @@ const SystemInformationPage = () => {
 
   const DATA_COLUMNS = [
     {
-      title: t('Parameter', { ns: 'reports' }),
+      title: t('Parameter'),
       dataIndex: 'parameter'
     },
     {
-      title: t('Value', { ns: 'reports' }),
+      title: t('Value'),
       dataIndex: 'value'
     },
     {
-      title: t('Details', { ns: 'reports' }),
+      title: t('Details'),
       dataIndex: 'details'
     }
   ];
@@ -159,7 +149,7 @@ const SystemInformationPage = () => {
       <Row gutter={[14, 14]}>
         <Col span={24}>
           <Flex align="center" justify="space-between" style={{ height: '100%' }}>
-            <CustomTitle>{t('System Information', { ns: 'reports' })}</CustomTitle>
+            <CustomTitle>{t('System Information')}</CustomTitle>
           </Flex>
         </Col>
         <Col span={24}>

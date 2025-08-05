@@ -164,7 +164,7 @@ const HostWebScenariosPage = () => {
       <Row gutter={[14, 14]}>
         <Col span={24}>
           <Flex align="center" justify="space-between" style={{ height: '100%' }}>
-            <CustomTitle>{t('Web monitoring', { ns: 'monitoring' })}</CustomTitle>
+            <CustomTitle>{t('Web monitoring')}</CustomTitle>
             <Flex gap="middle">
               <FilterButton onClick={() => setFilterOpen(true)} />
             </Flex>

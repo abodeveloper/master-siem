@@ -158,7 +158,7 @@ const UpdateForm: React.FC<MainFormInterface<SettingsFormInterface>> = ({
             <Row gutter={[20, 20]}>
               <Col span={6}>
                 <Form.Item
-                  label={t('Default language', { ns: 'administration' })}
+                  label={t('Default language')}
                   {...getValidationStatus(errors, 'default_lang')}
                   required={false}>
                   <Controller
@@ -177,7 +177,7 @@ const UpdateForm: React.FC<MainFormInterface<SettingsFormInterface>> = ({
               </Col>
               <Col span={6}>
                 <Form.Item
-                  label={t('Default theme', { ns: 'administration' })}
+                  label={t('Default theme')}
                   {...getValidationStatus(errors, 'default_theme')}
                   required={false}>
                   <Controller
@@ -198,7 +198,7 @@ const UpdateForm: React.FC<MainFormInterface<SettingsFormInterface>> = ({
             <Row gutter={[20, 20]}>
               <Col span={6}>
                 <Form.Item
-                  label={t('Working time', { ns: 'administration' })}
+                  label={t('Working time')}
                   {...getValidationStatus(errors, 'work_period')}
                   required={true}>
                   <Controller
@@ -210,7 +210,7 @@ const UpdateForm: React.FC<MainFormInterface<SettingsFormInterface>> = ({
               </Col>
               <Col span={6}>
                 <Form.Item
-                  label={t('Max history display period', { ns: 'administration' })}
+                  label={t('Max history display period')}
                   {...getValidationStatus(errors, 'history_period')}
                   required={true}>
                   <Controller
@@ -224,7 +224,7 @@ const UpdateForm: React.FC<MainFormInterface<SettingsFormInterface>> = ({
             <Row gutter={[20, 20]}>
               <Col span={6}>
                 <Form.Item
-                  label={t('Time filter default period', { ns: 'administration' })}
+                  label={t('Time filter default period')}
                   {...getValidationStatus(errors, 'period_default')}
                   required={true}>
                   <Controller
@@ -243,7 +243,7 @@ const UpdateForm: React.FC<MainFormInterface<SettingsFormInterface>> = ({
               </Col>
               <Col span={6}>
                 <Form.Item
-                  label={t('Max period for time selector', { ns: 'administration' })}
+                  label={t('Max period for time selector')}
                   {...getValidationStatus(errors, 'max_period')}
                   required={true}>
                   <Controller
@@ -257,7 +257,7 @@ const UpdateForm: React.FC<MainFormInterface<SettingsFormInterface>> = ({
             <Row gutter={[20, 20]}>
               <Col span={6}>
                 <Form.Item
-                  label={t('Show warning if Zabbix server is down', { ns: 'administration' })}
+                  label={t('Show warning if Zabbix server is down')}
                   {...getValidationStatus(errors, 'server_check_interval')}
                   required={false}>
                   <Controller
@@ -269,7 +269,7 @@ const UpdateForm: React.FC<MainFormInterface<SettingsFormInterface>> = ({
               </Col>
               <Col span={6}>
                 <Form.Item
-                  label={t('Show technical errors', { ns: 'administration' })}
+                  label={t('Show technical errors')}
                   {...getValidationStatus(errors, 'show_technical_errors')}
                   required={false}>
                   <Controller

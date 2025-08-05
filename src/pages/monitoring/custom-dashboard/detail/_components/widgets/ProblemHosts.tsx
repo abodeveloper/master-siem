@@ -26,7 +26,7 @@ const ProblemHosts: React.FC<PropsInterface> = ({ widgetData }) => {
   const DATA_COLUMNS = useMemo(
     () => [
       {
-        title: t('Host group', { ns: 'monitoring' }),
+        title: t('Host group'),
         dataIndex: 'name',
         render: (value: string, row: object) => (
           <NavLink
@@ -39,17 +39,17 @@ const ProblemHosts: React.FC<PropsInterface> = ({ widgetData }) => {
         )
       },
       {
-        title: t('Without problems', { ns: 'monitoring' }),
+        title: t('Without problems'),
         dataIndex: ['without_problems', 'count'],
         render: (value: number) => <>{value !== 0 && value}</>
       },
       {
-        title: t('With problems', { ns: 'monitoring' }),
+        title: t('With problems'),
         dataIndex: 'with_problems',
         render: (value: object) => <CountTag data={value} widgetData={widgetData} />
       },
       {
-        title: t('Total', { ns: 'monitoring' }),
+        title: t('Total'),
         dataIndex: 'groupid',
         render: (value: string, row: object) => (
           <>{get(row, 'without_problems.count', 0) + get(row, 'with_problems.count', 0)}</>
@@ -95,7 +95,7 @@ const CountTag = ({
   const HOST_COLUMNS = useMemo(
     () => [
       {
-        title: t('Host', { ns: 'monitoring' }),
+        title: t('Host'),
         dataIndex: 'name',
         width: '10%',
         render: (value: string, row: object) => (
@@ -109,43 +109,43 @@ const CountTag = ({
         )
       },
       {
-        title: t('Disaster', { ns: 'monitoring' }),
+        title: t('Disaster'),
         dataIndex: ['severity', 'disaster'],
         render: (value: number) => <SeverityTag severity={'5'} count={value} />,
         hidden: !severities.includes('5') && !isEmpty(severities)
       },
       {
-        title: t('High', { ns: 'monitoring' }),
+        title: t('High'),
         dataIndex: ['severity', 'high'],
         render: (value: number) => <SeverityTag severity={'4'} count={value} />,
         hidden: !severities.includes('4') && !isEmpty(severities)
       },
       {
-        title: t('Average', { ns: 'monitoring' }),
+        title: t('Average'),
         dataIndex: ['severity', 'average'],
         render: (value: number) => <SeverityTag severity={'3'} count={value} />,
         hidden: !severities.includes('3') && !isEmpty(severities)
       },
       {
-        title: t('Warning', { ns: 'monitoring' }),
+        title: t('Warning'),
         dataIndex: ['severity', 'warning'],
         render: (value: number) => <SeverityTag severity={'2'} count={value} />,
         hidden: !severities.includes('2') && !isEmpty(severities)
       },
       {
-        title: t('Information', { ns: 'monitoring' }),
+        title: t('Information'),
         dataIndex: ['severity', 'information'],
         render: (value: number) => <SeverityTag severity={'1'} count={value} />,
         hidden: !severities.includes('1') && !isEmpty(severities)
       },
       {
-        title: t('Average', { ns: 'monitoring' }),
+        title: t('Average'),
         dataIndex: ['severity', 'not_classified'],
         render: (value: number) => <SeverityTag severity={'0'} count={value} />,
         hidden: !severities.includes('0') && !isEmpty(severities)
       },
       {
-        title: t('Total', { ns: 'monitoring' }),
+        title: t('Total'),
         dataIndex: ['total'],
         render: (value: number) => <>{value}</>
       }

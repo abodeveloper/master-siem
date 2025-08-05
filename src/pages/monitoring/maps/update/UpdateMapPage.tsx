@@ -118,9 +118,7 @@ const UpdateMapPage = () => {
     <StyledPage>
       <Row gutter={[24, 24]}>
         <Col span={24}>
-          <CustomTitle>
-            {!isClone ? t('Update map', { ns: 'monitoring' }) : t('New map', { ns: 'monitoring' })}
-          </CustomTitle>
+          <CustomTitle>{!isClone ? t('Update map') : t('New map')}</CustomTitle>
         </Col>
         <Col span={24}>
           <CustomBreadCrumb items={BREADCRUMB_ITEMS} />

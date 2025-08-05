@@ -45,7 +45,7 @@ const CreateScriptPage = () => {
     <StyledPage>
       <Row gutter={[24, 24]}>
         <Col span={24}>
-          <CustomTitle>{t('Create script', { ns: 'administration' })}</CustomTitle>
+          <CustomTitle>{t('Create script')}</CustomTitle>
         </Col>
         <Col span={24}>
           <FormWrapper>

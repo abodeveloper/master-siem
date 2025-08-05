@@ -43,7 +43,7 @@ const TemplateForm: React.FC<Props> = ({ readOnly }) => {
           <Row gutter={[20, 20]}>
             <Col span={12}>
               <Form.Item
-                label={t('Template name', { ns: 'configuration' })}
+                label={t('Template name')}
                 {...getValidationStatus(errors, 'host')}
                 required={true}>
                 <Controller
@@ -59,7 +59,7 @@ const TemplateForm: React.FC<Props> = ({ readOnly }) => {
           <Row gutter={[20, 20]}>
             <Col span={6}>
               <Form.Item
-                label={t('Templates', { ns: 'configuration' })}
+                label={t('Templates')}
                 {...getValidationStatus(errors, 'templates')}
                 required={false}>
                 <Controller
@@ -73,7 +73,7 @@ const TemplateForm: React.FC<Props> = ({ readOnly }) => {
             </Col>
             <Col span={6}>
               <Form.Item
-                label={t('Groups', { ns: 'configuration' })}
+                label={t('Groups')}
                 {...getValidationStatus(errors, 'groups')}
                 required={true}>
                 <Controller
@@ -91,7 +91,7 @@ const TemplateForm: React.FC<Props> = ({ readOnly }) => {
           <Row gutter={[20, 20]}>
             <Col span={12}>
               <Form.Item
-                label={t('Description', { ns: 'configuration' })}
+                label={t('Description')}
                 {...getValidationStatus(errors, 'description')}
                 required={false}>
                 <Controller

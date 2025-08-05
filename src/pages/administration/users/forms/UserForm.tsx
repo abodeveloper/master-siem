@@ -37,7 +37,7 @@ const UserForm: React.FC<Props> = ({ readOnly }) => {
           <Row gutter={[20, 20]}>
             <Col span={6}>
               <Form.Item
-                label={t('Username', { ns: 'monitoring' })}
+                label={t('Username')}
                 {...getValidationStatus(errors, 'username')}
                 required={true}>
                 <Controller
@@ -49,7 +49,7 @@ const UserForm: React.FC<Props> = ({ readOnly }) => {
             </Col>
             <Col span={6}>
               <Form.Item
-                label={t('Groups', { ns: 'monitoring' })}
+                label={t('Groups')}
                 {...getValidationStatus(errors, 'usrgrps')}
                 required={true}>
                 <Controller
@@ -72,7 +72,7 @@ const UserForm: React.FC<Props> = ({ readOnly }) => {
           <Row gutter={[20, 20]}>
             <Col span={6}>
               <Form.Item
-                label={t('Name', { ns: 'monitoring' })}
+                label={t('Name')}
                 {...getValidationStatus(errors, 'name')}
                 required={false}>
                 <Controller
@@ -84,7 +84,7 @@ const UserForm: React.FC<Props> = ({ readOnly }) => {
             </Col>
             <Col span={6}>
               <Form.Item
-                label={t('Last name', { ns: 'monitoring' })}
+                label={t('Last name')}
                 {...getValidationStatus(errors, 'surname')}
                 required={false}>
                 <Controller
@@ -100,7 +100,7 @@ const UserForm: React.FC<Props> = ({ readOnly }) => {
           <Row gutter={[20, 20]}>
             <Col span={6}>
               <Form.Item
-                label={t('Password', { ns: 'administration' })}
+                label={t('Password')}
                 {...getValidationStatus(errors, 'passwd')}
                 required={true}>
                 <Controller
@@ -112,7 +112,7 @@ const UserForm: React.FC<Props> = ({ readOnly }) => {
             </Col>
             <Col span={6}>
               <Form.Item
-                label={t('Password (once again)', { ns: 'administration' })}
+                label={t('Password (once again)')}
                 {...getValidationStatus(errors, 'passwd2')}
                 required={true}>
                 <Controller
@@ -128,7 +128,7 @@ const UserForm: React.FC<Props> = ({ readOnly }) => {
           <Row gutter={[20, 20]}>
             <Col span={6}>
               <Form.Item
-                label={t('Auto login', { ns: 'monitoring' })}
+                label={t('Auto login')}
                 {...getValidationStatus(errors, 'autologin')}
                 required={false}>
                 <Controller
@@ -140,7 +140,7 @@ const UserForm: React.FC<Props> = ({ readOnly }) => {
             </Col>
             <Col span={6}>
               <Form.Item
-                label={t('Auto logout', { ns: 'administration' })}
+                label={t('Auto logout')}
                 {...getValidationStatus(errors, 'autologout')}
                 required={true}>
                 <Controller
@@ -176,7 +176,7 @@ const UserForm: React.FC<Props> = ({ readOnly }) => {
           <Row gutter={[20, 20]}>
             <Col span={6}>
               <Form.Item
-                label={t('Refresh', { ns: 'monitoring' })}
+                label={t('Refresh')}
                 {...getValidationStatus(errors, 'refresh')}
                 required={true}>
                 <Controller

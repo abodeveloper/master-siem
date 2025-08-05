@@ -68,10 +68,10 @@ const MainForm: React.FC<MainFormInterface<ActionFormInterface>> = ({
       <FormProvider {...methods}>
         <Flex vertical gap={'32px'}>
           <CustomTabs>
-            <Tabs.TabPane tab={t('Action', { ns: 'monitoring' })} key="1">
+            <Tabs.TabPane tab={t('Action')} key="1">
               <ActionForm readOnly={readOnly} />
             </Tabs.TabPane>
-            <Tabs.TabPane tab={t('Operations', { ns: 'monitoring' })} key="2">
+            <Tabs.TabPane tab={t('Operations')} key="2">
               <OperationsForm readOnly={readOnly} />
             </Tabs.TabPane>
           </CustomTabs>

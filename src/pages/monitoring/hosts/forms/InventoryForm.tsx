@@ -44,7 +44,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
       <Row gutter={[20, 20]}>
         <Col span={24}>
           <Form.Item
-            label={t('Inventory mode', { ns: 'monitoring' })}
+            label={t('Inventory mode')}
             {...getValidationStatus(errors, 'inventory_mode')}
             required={false}>
             <Controller
@@ -57,10 +57,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
           </Form.Item>
         </Col>
         <Col span={6}>
-          <Form.Item
-            label={t('Type', { ns: 'monitoring' })}
-            {...getValidationStatus(errors, 'type')}
-            required={false}>
+          <Form.Item label={t('Type')} {...getValidationStatus(errors, 'type')} required={false}>
             <Controller
               name="type"
               control={control}
@@ -72,7 +69,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={6}>
           <Form.Item
-            label={t('Type (Full details)', { ns: 'monitoring' })}
+            label={t('Type (Full details)')}
             {...getValidationStatus(errors, 'type_full')}
             required={false}>
             <Controller
@@ -85,10 +82,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
           </Form.Item>
         </Col>
         <Col span={6}>
-          <Form.Item
-            label={t('Name', { ns: 'monitoring' })}
-            {...getValidationStatus(errors, 'name')}
-            required={false}>
+          <Form.Item label={t('Name')} {...getValidationStatus(errors, 'name')} required={false}>
             <Controller
               name="name"
               control={control}
@@ -99,10 +93,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
           </Form.Item>
         </Col>
         <Col span={6}>
-          <Form.Item
-            label={t('Alias', { ns: 'monitoring' })}
-            {...getValidationStatus(errors, 'alias')}
-            required={false}>
+          <Form.Item label={t('Alias')} {...getValidationStatus(errors, 'alias')} required={false}>
             <Controller
               name="alias"
               control={control}
@@ -113,10 +104,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
           </Form.Item>
         </Col>
         <Col span={6}>
-          <Form.Item
-            label={t('OS', { ns: 'monitoring' })}
-            {...getValidationStatus(errors, 'os')}
-            required={false}>
+          <Form.Item label={t('OS')} {...getValidationStatus(errors, 'os')} required={false}>
             <Controller
               name="os"
               control={control}
@@ -128,7 +116,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={6}>
           <Form.Item
-            label={t('OS (Full details)', { ns: 'monitoring' })}
+            label={t('OS (Full details)')}
             {...getValidationStatus(errors, 'os_full')}
             required={false}>
             <Controller
@@ -142,7 +130,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={6}>
           <Form.Item
-            label={t('OS (Short)', { ns: 'monitoring' })}
+            label={t('OS (Short)')}
             {...getValidationStatus(errors, 'os_short')}
             required={false}>
             <Controller
@@ -156,7 +144,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={6}>
           <Form.Item
-            label={t('Serial number A', { ns: 'monitoring' })}
+            label={t('Serial number A')}
             {...getValidationStatus(errors, 'serialno_a')}
             required={false}>
             <Controller
@@ -170,7 +158,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={6}>
           <Form.Item
-            label={t('Serial number B', { ns: 'monitoring' })}
+            label={t('Serial number B')}
             {...getValidationStatus(errors, 'serialno_b')}
             required={false}>
             <Controller
@@ -183,10 +171,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
           </Form.Item>
         </Col>
         <Col span={6}>
-          <Form.Item
-            label={t('Tag', { ns: 'monitoring' })}
-            {...getValidationStatus(errors, 'tag')}
-            required={false}>
+          <Form.Item label={t('Tag')} {...getValidationStatus(errors, 'tag')} required={false}>
             <Controller
               name="tag"
               control={control}
@@ -198,7 +183,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={6}>
           <Form.Item
-            label={t('Asset tag', { ns: 'monitoring' })}
+            label={t('Asset tag')}
             {...getValidationStatus(errors, 'asset_tag')}
             required={false}>
             <Controller
@@ -212,7 +197,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={6}>
           <Form.Item
-            label={t('MAC address A', { ns: 'monitoring' })}
+            label={t('MAC address A')}
             {...getValidationStatus(errors, 'macaddress_a')}
             required={false}>
             <Controller
@@ -226,7 +211,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={6}>
           <Form.Item
-            label={t('MAC address B', { ns: 'monitoring' })}
+            label={t('MAC address B')}
             {...getValidationStatus(errors, 'macaddress_b')}
             required={false}>
             <Controller
@@ -240,7 +225,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={6}>
           <Form.Item
-            label={t('Hardware', { ns: 'monitoring' })}
+            label={t('Hardware')}
             {...getValidationStatus(errors, 'hardware')}
             required={false}>
             <Controller
@@ -254,7 +239,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={6}>
           <Form.Item
-            label={t('Hardware (Full details)', { ns: 'monitoring' })}
+            label={t('Hardware (Full details)')}
             {...getValidationStatus(errors, 'hardware_full')}
             required={false}>
             <Controller
@@ -268,7 +253,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={6}>
           <Form.Item
-            label={t('Software', { ns: 'monitoring' })}
+            label={t('Software')}
             {...getValidationStatus(errors, 'software')}
             required={false}>
             <Controller
@@ -282,7 +267,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={6}>
           <Form.Item
-            label={t('Software (Full details)', { ns: 'monitoring' })}
+            label={t('Software (Full details)')}
             {...getValidationStatus(errors, 'software_full')}
             required={false}>
             <Controller
@@ -296,7 +281,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={6}>
           <Form.Item
-            label={t('Software application A', { ns: 'monitoring' })}
+            label={t('Software application A')}
             {...getValidationStatus(errors, 'software_app_a')}
             required={false}>
             <Controller
@@ -310,7 +295,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={6}>
           <Form.Item
-            label={t('Software application B', { ns: 'monitoring' })}
+            label={t('Software application B')}
             {...getValidationStatus(errors, 'software_app_b')}
             required={false}>
             <Controller
@@ -324,7 +309,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={6}>
           <Form.Item
-            label={t('Software application C', { ns: 'monitoring' })}
+            label={t('Software application C')}
             {...getValidationStatus(errors, 'software_app_c')}
             required={false}>
             <Controller
@@ -338,7 +323,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={6}>
           <Form.Item
-            label={t('Software application D', { ns: 'monitoring' })}
+            label={t('Software application D')}
             {...getValidationStatus(errors, 'software_app_d')}
             required={false}>
             <Controller
@@ -352,7 +337,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={6}>
           <Form.Item
-            label={t('Software application E', { ns: 'monitoring' })}
+            label={t('Software application E')}
             {...getValidationStatus(errors, 'software_app_e')}
             required={false}>
             <Controller
@@ -366,7 +351,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={6}>
           <Form.Item
-            label={t('Contact', { ns: 'monitoring' })}
+            label={t('Contact')}
             {...getValidationStatus(errors, 'contact')}
             required={false}>
             <Controller
@@ -380,7 +365,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={6}>
           <Form.Item
-            label={t('Location', { ns: 'monitoring' })}
+            label={t('Location')}
             {...getValidationStatus(errors, 'location')}
             required={false}>
             <Controller
@@ -394,7 +379,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={6}>
           <Form.Item
-            label={t('Location latitude', { ns: 'monitoring' })}
+            label={t('Location latitude')}
             {...getValidationStatus(errors, 'location_lat')}
             required={false}>
             <Controller
@@ -408,7 +393,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={6}>
           <Form.Item
-            label={t('Location longitude', { ns: 'monitoring' })}
+            label={t('Location longitude')}
             {...getValidationStatus(errors, 'location_lon')}
             required={false}>
             <Controller
@@ -421,10 +406,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
           </Form.Item>
         </Col>
         <Col span={6}>
-          <Form.Item
-            label={t('Notes', { ns: 'monitoring' })}
-            {...getValidationStatus(errors, 'notes')}
-            required={false}>
+          <Form.Item label={t('Notes')} {...getValidationStatus(errors, 'notes')} required={false}>
             <Controller
               name="notes"
               control={control}
@@ -436,7 +418,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={6}>
           <Form.Item
-            label={t('Chassis', { ns: 'monitoring' })}
+            label={t('Chassis')}
             {...getValidationStatus(errors, 'shassis')}
             required={false}>
             <Controller
@@ -449,10 +431,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
           </Form.Item>
         </Col>
         <Col span={6}>
-          <Form.Item
-            label={t('Model', { ns: 'monitoring' })}
-            {...getValidationStatus(errors, 'model')}
-            required={false}>
+          <Form.Item label={t('Model')} {...getValidationStatus(errors, 'model')} required={false}>
             <Controller
               name="model"
               control={control}
@@ -464,7 +443,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={6}>
           <Form.Item
-            label={t('HW architecture', { ns: 'monitoring' })}
+            label={t('HW architecture')}
             {...getValidationStatus(errors, 'hw_arch')}
             required={false}>
             <Controller
@@ -478,7 +457,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={6}>
           <Form.Item
-            label={t('Vendor', { ns: 'monitoring' })}
+            label={t('Vendor')}
             {...getValidationStatus(errors, 'vendor')}
             required={false}>
             <Controller
@@ -492,7 +471,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={6}>
           <Form.Item
-            label={t('Contract number', { ns: 'monitoring' })}
+            label={t('Contract number')}
             {...getValidationStatus(errors, 'contract_number')}
             required={false}>
             <Controller
@@ -506,7 +485,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={6}>
           <Form.Item
-            label={t('Installer name', { ns: 'monitoring' })}
+            label={t('Installer name')}
             {...getValidationStatus(errors, 'installer_name')}
             required={false}>
             <Controller
@@ -520,7 +499,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={6}>
           <Form.Item
-            label={t('Installer name', { ns: 'monitoring' })}
+            label={t('Installer name')}
             {...getValidationStatus(errors, 'installer_name')}
             required={false}>
             <Controller
@@ -534,7 +513,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={6}>
           <Form.Item
-            label={t('Deployment status', { ns: 'monitoring' })}
+            label={t('Deployment status')}
             {...getValidationStatus(errors, 'deployment_status')}
             required={false}>
             <Controller
@@ -547,10 +526,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
           </Form.Item>
         </Col>
         <Col span={6}>
-          <Form.Item
-            label={t('URL A', { ns: 'monitoring' })}
-            {...getValidationStatus(errors, 'url_a')}
-            required={false}>
+          <Form.Item label={t('URL A')} {...getValidationStatus(errors, 'url_a')} required={false}>
             <Controller
               name="url_a"
               control={control}
@@ -561,10 +537,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
           </Form.Item>
         </Col>
         <Col span={6}>
-          <Form.Item
-            label={t('URL B', { ns: 'monitoring' })}
-            {...getValidationStatus(errors, 'url_b')}
-            required={false}>
+          <Form.Item label={t('URL B')} {...getValidationStatus(errors, 'url_b')} required={false}>
             <Controller
               name="url_b"
               control={control}
@@ -575,10 +548,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
           </Form.Item>
         </Col>
         <Col span={6}>
-          <Form.Item
-            label={t('URL C', { ns: 'monitoring' })}
-            {...getValidationStatus(errors, 'url_c')}
-            required={false}>
+          <Form.Item label={t('URL C')} {...getValidationStatus(errors, 'url_c')} required={false}>
             <Controller
               name="url_c"
               control={control}
@@ -590,7 +560,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={6}>
           <Form.Item
-            label={t('Host networks', { ns: 'monitoring' })}
+            label={t('Host networks')}
             {...getValidationStatus(errors, 'host_networks')}
             required={false}>
             <Controller
@@ -604,7 +574,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={6}>
           <Form.Item
-            label={t('Host subnet mask', { ns: 'monitoring' })}
+            label={t('Host subnet mask')}
             {...getValidationStatus(errors, 'host_netmask')}
             required={false}>
             <Controller
@@ -618,7 +588,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={6}>
           <Form.Item
-            label={t('Host router', { ns: 'monitoring' })}
+            label={t('Host router')}
             {...getValidationStatus(errors, 'host_router')}
             required={false}>
             <Controller
@@ -632,7 +602,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={6}>
           <Form.Item
-            label={t('OOB IP address', { ns: 'monitoring' })}
+            label={t('OOB IP address')}
             {...getValidationStatus(errors, 'oob_ip')}
             required={false}>
             <Controller
@@ -646,7 +616,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={6}>
           <Form.Item
-            label={t('OOB subnet mask', { ns: 'monitoring' })}
+            label={t('OOB subnet mask')}
             {...getValidationStatus(errors, 'oob_netmask')}
             required={false}>
             <Controller
@@ -660,7 +630,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={6}>
           <Form.Item
-            label={t('OOB router', { ns: 'monitoring' })}
+            label={t('OOB router')}
             {...getValidationStatus(errors, 'oob_router')}
             required={false}>
             <Controller
@@ -674,7 +644,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={6}>
           <Form.Item
-            label={t('Date HW purchased', { ns: 'monitoring' })}
+            label={t('Date HW purchased')}
             {...getValidationStatus(errors, 'date_hw_purchase')}
             required={false}>
             <Controller
@@ -688,7 +658,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={6}>
           <Form.Item
-            label={t('Date HW installed', { ns: 'monitoring' })}
+            label={t('Date HW installed')}
             {...getValidationStatus(errors, 'date_hw_install')}
             required={false}>
             <Controller
@@ -702,7 +672,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={6}>
           <Form.Item
-            label={t('Date HW  maintenance expires', { ns: 'monitoring' })}
+            label={t('Date HW  maintenance expires')}
             {...getValidationStatus(errors, 'date_hw_expiry')}
             required={false}>
             <Controller
@@ -716,7 +686,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={6}>
           <Form.Item
-            label={t('Date HW  decommissioned', { ns: 'monitoring' })}
+            label={t('Date HW  decommissioned')}
             {...getValidationStatus(errors, 'date_hw_decomm')}
             required={false}>
             <Controller
@@ -730,7 +700,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={6}>
           <Form.Item
-            label={t('Site address A', { ns: 'monitoring' })}
+            label={t('Site address A')}
             {...getValidationStatus(errors, 'site_address_a')}
             required={false}>
             <Controller
@@ -744,7 +714,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={6}>
           <Form.Item
-            label={t('Site address B', { ns: 'monitoring' })}
+            label={t('Site address B')}
             {...getValidationStatus(errors, 'site_address_b')}
             required={false}>
             <Controller
@@ -758,7 +728,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={6}>
           <Form.Item
-            label={t('Site address C', { ns: 'monitoring' })}
+            label={t('Site address C')}
             {...getValidationStatus(errors, 'site_address_c')}
             required={false}>
             <Controller
@@ -772,7 +742,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={6}>
           <Form.Item
-            label={t('Site city', { ns: 'monitoring' })}
+            label={t('Site city')}
             {...getValidationStatus(errors, 'site_city')}
             required={false}>
             <Controller
@@ -786,7 +756,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={6}>
           <Form.Item
-            label={t('Site state / province', { ns: 'monitoring' })}
+            label={t('Site state / province')}
             {...getValidationStatus(errors, 'site_state')}
             required={false}>
             <Controller
@@ -800,7 +770,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={6}>
           <Form.Item
-            label={t('Site country', { ns: 'monitoring' })}
+            label={t('Site country')}
             {...getValidationStatus(errors, 'site_country')}
             required={false}>
             <Controller
@@ -814,7 +784,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={6}>
           <Form.Item
-            label={t('Site ZIP / postal', { ns: 'monitoring' })}
+            label={t('Site ZIP / postal')}
             {...getValidationStatus(errors, 'site_zip')}
             required={false}>
             <Controller
@@ -828,7 +798,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={6}>
           <Form.Item
-            label={t('Site rack location', { ns: 'monitoring' })}
+            label={t('Site rack location')}
             {...getValidationStatus(errors, 'site_rack')}
             required={false}>
             <Controller
@@ -842,7 +812,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={6}>
           <Form.Item
-            label={t('Site notes', { ns: 'monitoring' })}
+            label={t('Site notes')}
             {...getValidationStatus(errors, 'site_notes')}
             required={false}>
             <Controller
@@ -856,7 +826,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={6}>
           <Form.Item
-            label={t('Primary POC name', { ns: 'monitoring' })}
+            label={t('Primary POC name')}
             {...getValidationStatus(errors, 'poc_1_name')}
             required={false}>
             <Controller
@@ -870,7 +840,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={6}>
           <Form.Item
-            label={t('Primary POC email', { ns: 'monitoring' })}
+            label={t('Primary POC email')}
             {...getValidationStatus(errors, 'poc_1_email')}
             required={false}>
             <Controller
@@ -884,7 +854,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={6}>
           <Form.Item
-            label={t('Primary POC phone A', { ns: 'monitoring' })}
+            label={t('Primary POC phone A')}
             {...getValidationStatus(errors, 'poc_1_phone_a')}
             required={false}>
             <Controller
@@ -898,7 +868,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={6}>
           <Form.Item
-            label={t('Primary POC phone B', { ns: 'monitoring' })}
+            label={t('Primary POC phone B')}
             {...getValidationStatus(errors, 'poc_1_phone_b')}
             required={false}>
             <Controller
@@ -912,7 +882,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={6}>
           <Form.Item
-            label={t('Primary POC cell', { ns: 'monitoring' })}
+            label={t('Primary POC cell')}
             {...getValidationStatus(errors, 'poc_1_cell')}
             required={false}>
             <Controller
@@ -926,7 +896,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={6}>
           <Form.Item
-            label={t('Primary POC screen name', { ns: 'monitoring' })}
+            label={t('Primary POC screen name')}
             {...getValidationStatus(errors, 'poc_1_screen')}
             required={false}>
             <Controller
@@ -940,7 +910,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={6}>
           <Form.Item
-            label={t('Primary POC notes', { ns: 'monitoring' })}
+            label={t('Primary POC notes')}
             {...getValidationStatus(errors, 'poc_1_notes')}
             required={false}>
             <Controller
@@ -954,7 +924,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={6}>
           <Form.Item
-            label={t('Secondary POC name', { ns: 'monitoring' })}
+            label={t('Secondary POC name')}
             {...getValidationStatus(errors, 'poc_2_name')}
             required={false}>
             <Controller
@@ -968,7 +938,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={6}>
           <Form.Item
-            label={t('Secondary POC email', { ns: 'monitoring' })}
+            label={t('Secondary POC email')}
             {...getValidationStatus(errors, 'poc_2_email')}
             required={false}>
             <Controller
@@ -982,7 +952,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={6}>
           <Form.Item
-            label={t('Secondary POC phone A', { ns: 'monitoring' })}
+            label={t('Secondary POC phone A')}
             {...getValidationStatus(errors, 'poc_2_phone_a')}
             required={false}>
             <Controller
@@ -996,7 +966,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={6}>
           <Form.Item
-            label={t('Secondary POC phone B', { ns: 'monitoring' })}
+            label={t('Secondary POC phone B')}
             {...getValidationStatus(errors, 'poc_2_phone_b')}
             required={false}>
             <Controller
@@ -1010,7 +980,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={6}>
           <Form.Item
-            label={t('Secondary POC cell', { ns: 'monitoring' })}
+            label={t('Secondary POC cell')}
             {...getValidationStatus(errors, 'poc_2_cell')}
             required={false}>
             <Controller
@@ -1024,7 +994,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={6}>
           <Form.Item
-            label={t('Secondary POC screen name', { ns: 'monitoring' })}
+            label={t('Secondary POC screen name')}
             {...getValidationStatus(errors, 'poc_2_screen')}
             required={false}>
             <Controller
@@ -1038,7 +1008,7 @@ const InventoryForm: React.FC<Props> = ({ readOnly }) => {
         </Col>
         <Col span={6}>
           <Form.Item
-            label={t('Secondary POC notes', { ns: 'monitoring' })}
+            label={t('Secondary POC notes')}
             {...getValidationStatus(errors, 'poc_2_notes')}
             required={false}>
             <Controller

@@ -24,12 +24,12 @@ export function prepareHostDto(item: HostFormInterface) {
     ...(!isEmpty(filterMacros) && {
       macros: filterMacros
     }),
-
     host: get(item, 'host', ''),
-    name: get(item, 'host', ''),
+    name: get(item, 'name', ''),
     groups: get(item, 'groups', []).map((item: string) => ({ groupid: item })),
     templates: get(item, 'templates', []).map((item: string) => ({ templateid: item })),
     description: get(item, 'description', ''),
+    proxy_hostid: get(item, 'proxy_hostid', '0'),
     status: get(item, 'status', false) ? 0 : 1,
     interfaces: get(item, 'interfaces', []).map((item: any) => {
       if (Number(item.type) !== 2) {
@@ -78,6 +78,7 @@ export function prepareHostForEditDto(item: HostInterface) {
     groups: get(item, 'groups', []).map((item) => item.groupid),
     templates: get(item, 'parentTemplates', []).map((item) => item.templateid),
     description: get(item, 'description', ''),
+    proxy_hostid: get(item, 'proxy_hostid', '0'),
     status: Number(get(item, 'status', 0)) === 1 ? false : true,
     interfaces: get(item, 'interfaces', []).map((item: any) => ({
       ...item,

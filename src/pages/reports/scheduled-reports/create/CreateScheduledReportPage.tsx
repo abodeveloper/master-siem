@@ -45,7 +45,7 @@ const CreateScheduledReportPage = () => {
     <StyledPage>
       <Row gutter={[24, 24]}>
         <Col span={24}>
-          <CustomTitle>{t('Create scheduled report', { ns: 'reports' })}</CustomTitle>
+          <CustomTitle>{t('Create scheduled report')}</CustomTitle>
         </Col>
         <Col span={24}>
           <FormWrapper>

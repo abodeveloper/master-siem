@@ -16,7 +16,7 @@ const TopHostsByProblems = () => {
 
   const columns = [
     {
-      title: t('Name', { ns: 'configuration' }),
+      title: t('Name'),
       dataIndex: 'name',
       render: (name: string, item: any) => {
         return (
@@ -33,11 +33,11 @@ const TopHostsByProblems = () => {
       }
     },
     {
-      title: t('Count of problems', { ns: 'monitoring' }),
+      title: t('Count of problems'),
       dataIndex: 'cnt'
     },
     {
-      title: t('Availability', { ns: 'configuration' }),
+      title: t('Availability'),
       dataIndex: 'interfaces',
       render: (interfaces: any[]) => {
         // Group interfaces by type
@@ -75,7 +75,7 @@ const TopHostsByProblems = () => {
 
                 const columns = [
                   {
-                    title: t('Interface', { ns: 'configuration' }),
+                    title: t('Interface'),
                     dataIndex: 'ip',
                     render: (status: any, row: any) => {
                       return (
@@ -86,21 +86,21 @@ const TopHostsByProblems = () => {
                     }
                   },
                   {
-                    title: t('Status', { ns: 'configuration' }),
+                    title: t('Status'),
                     dataIndex: 'available',
                     render: (status: any) => {
                       switch (status) {
                         case '0':
-                          return <Tag>{t('Unknown', { ns: 'configuration' })}</Tag>;
+                          return <Tag>{t('Unknown')}</Tag>;
                         case '1':
-                          return <Tag>{t('Available', { ns: 'configuration' })}</Tag>;
+                          return <Tag>{t('Available')}</Tag>;
                         case '2':
-                          return <Tag>{t('Unavailable', { ns: 'configuration' })}</Tag>;
+                          return <Tag>{t('Unavailable')}</Tag>;
                       }
                     }
                   },
                   {
-                    title: t('Error', { ns: 'configuration' }),
+                    title: t('Error'),
                     dataIndex: 'error'
                   }
                 ];
@@ -126,14 +126,14 @@ const TopHostsByProblems = () => {
       }
     },
     {
-      title: t('Status', { ns: 'monitoring' }),
+      title: t('Status'),
       dataIndex: 'status',
       render: (status: string) => {
         switch (status) {
           case '0':
-            return <Tag color="green">{t('Enabled', { ns: 'monitoring' })}</Tag>;
+            return <Tag color="green">{t('Enabled')}</Tag>;
           case '1':
-            return <Tag color="red">{t('Disabled', { ns: 'monitoring' })}</Tag>;
+            return <Tag color="red">{t('Disabled')}</Tag>;
         }
       }
     }
@@ -141,7 +141,7 @@ const TopHostsByProblems = () => {
 
   return (
     <CardWrapper
-      title={t('Top hosts by count of problems', { ns: 'monitoring' })}
+      title={t('Top hosts by count of problems')}
       icon={<RiTableAltLine className="icon" />}
       loading={isLoading}>
       <CustomDataTable

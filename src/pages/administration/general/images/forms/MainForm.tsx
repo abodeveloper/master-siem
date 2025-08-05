@@ -89,7 +89,7 @@ const MainForm: React.FC<MainFormInterface<ImageFormInterface>> = ({
             <Row gutter={[20, 20]}>
               <Col span={6}>
                 <Form.Item
-                  label={t('Name', { ns: 'administration' })}
+                  label={t('Name')}
                   {...getValidationStatus(errors, 'name')}
                   required={true}>
                   <Controller
@@ -101,7 +101,7 @@ const MainForm: React.FC<MainFormInterface<ImageFormInterface>> = ({
               </Col>
               <Col span={6}>
                 <Form.Item
-                  label={t('Image type', { ns: 'administration' })}
+                  label={t('Image type')}
                   {...getValidationStatus(errors, 'imagetype')}
                   required={true}>
                   <Controller
@@ -110,8 +110,8 @@ const MainForm: React.FC<MainFormInterface<ImageFormInterface>> = ({
                     render={({ field }) => (
                       <CustomSelect
                         options={[
-                          { label: t('Icon', { ns: 'administration' }), value: '1' },
-                          { label: t('Backgorund image', { ns: 'administration' }), value: '2' }
+                          { label: t('Icon'), value: '1' },
+                          { label: t('Backgorund image'), value: '2' }
                         ]}
                         {...field}
                         disabled={readOnly}
@@ -124,7 +124,7 @@ const MainForm: React.FC<MainFormInterface<ImageFormInterface>> = ({
             <Row gutter={[20, 20]}>
               <Col span={6}>
                 <Form.Item
-                  label={t('Upload', { ns: 'administration' })}
+                  label={t('Upload')}
                   {...getValidationStatus(errors, 'image')}
                   required={true}>
                   <Controller
@@ -153,7 +153,7 @@ const MainForm: React.FC<MainFormInterface<ImageFormInterface>> = ({
             {updateButtons && (
               <Row gutter={[20, 20]}>
                 <Col span={6}>
-                  <Form.Item label={t('Image', { ns: 'administration' })} required={false}>
+                  <Form.Item label={t('Image')} required={false}>
                     <Image src={`data:image/png;base64,${defaultValues.preview_image}`} />
                   </Form.Item>
                 </Col>

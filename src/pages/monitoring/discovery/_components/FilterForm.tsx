@@ -20,14 +20,14 @@ const FilterForm = () => {
   return (
     <Row gutter={[16, 16]}>
       <Col span={24}>
-        <Form.Item label={t('Discovery rule', { ns: 'monitoring' })} required={false}>
+        <Form.Item label={t('Discovery rule')} required={false}>
           <Controller
             name="druleids"
             control={control}
             render={({ field }) => (
               <CustomSelectWithCheckModal
                 {...field}
-                label={t('Discovery rule', { ns: 'monitoring' })}
+                label={t('Discovery rule')}
                 options={dRulesOptions}
                 mode="multiple"
               />

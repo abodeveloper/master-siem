@@ -59,7 +59,7 @@ const ProblemDetailsPage = () => {
       <Row gutter={[14, 14]}>
         <Col span={24}>
           <Flex align="center" justify="space-between" style={{ height: '100%' }}>
-            <CustomTitle>{t('Event details', { ns: 'monitoring' })}</CustomTitle>
+            <CustomTitle>{t('Event details')}</CustomTitle>
           </Flex>
         </Col>
         <Col span={24}>
@@ -116,27 +116,27 @@ const TriggerDetails = ({ triggerid }: { triggerid: string }) => {
 
   const DATA = [
     {
-      parameter: t('Host', { ns: 'monitoring' }),
+      parameter: t('Host'),
       details: <Typography.Text>{get(data, 'hosts[0].name', '')}</Typography.Text>
     },
     {
-      parameter: t('Trigger', { ns: 'monitoring' }),
+      parameter: t('Trigger'),
       details: <Typography.Text>{get(data, 'description', '')}</Typography.Text>
     },
     {
-      parameter: t('Severity', { ns: 'monitoring' }),
+      parameter: t('Severity'),
       details: <SeverityTag severity={get(data, 'priority')} />
     },
     {
-      parameter: t('Problem expression', { ns: 'monitoring' }),
+      parameter: t('Problem expression'),
       details: <Typography.Text>{get(data, 'expression', '')}</Typography.Text>
     },
     {
-      parameter: t('Recovery expression', { ns: 'monitoring' }),
+      parameter: t('Recovery expression'),
       details: <Typography.Text>{get(data, 'recovery_expression', '')}</Typography.Text>
     },
     {
-      parameter: t('Allow manual close', { ns: 'monitoring' }),
+      parameter: t('Allow manual close'),
       details: (
         <>
           {get(data, 'manual_close', '1') == '0' ? (
@@ -148,7 +148,7 @@ const TriggerDetails = ({ triggerid }: { triggerid: string }) => {
       )
     },
     {
-      parameter: t('Enabled', { ns: 'monitoring' }),
+      parameter: t('Enabled'),
       details: (
         <>
           {get(data, 'status', '1') == '0' ? (
@@ -163,11 +163,11 @@ const TriggerDetails = ({ triggerid }: { triggerid: string }) => {
 
   const DATA_COLUMNS = [
     {
-      title: t('', { ns: 'monitoring' }),
+      title: t(''),
       dataIndex: 'parameter'
     },
     {
-      title: t('', { ns: 'monitoring' }),
+      title: t(''),
       dataIndex: 'details'
     }
   ];
@@ -177,9 +177,7 @@ const TriggerDetails = ({ triggerid }: { triggerid: string }) => {
       <Row gutter={[10, 5]}>
         <Col span={24}>
           <Flex align="center" justify="space-between" style={{ height: '100%' }}>
-            <Typography.Title level={5}>
-              {t('Trigger details', { ns: 'monitoring' })}
-            </Typography.Title>
+            <Typography.Title level={5}>{t('Trigger details')}</Typography.Title>
           </Flex>
         </Col>
         <Col span={24}>
@@ -202,23 +200,23 @@ const EventDetails = ({ data, isLoading }: { data: any; isLoading?: boolean }) =
 
   const DATA = [
     {
-      parameter: t('Event', { ns: 'monitoring' }),
+      parameter: t('Event'),
       details: <Typography.Text>{get(data, 'name', '')}</Typography.Text>
     },
     {
-      parameter: t('Operational data', { ns: 'monitoring' }),
+      parameter: t('Operational data'),
       details: <Typography.Text>{get(data, 'opdata', '')}</Typography.Text>
     },
     {
-      parameter: t('Severity', { ns: 'monitoring' }),
+      parameter: t('Severity'),
       details: <SeverityTag severity={get(data, 'severity')} />
     },
     {
-      parameter: t('Time', { ns: 'monitoring' }),
+      parameter: t('Time'),
       details: <Typography.Text>{formatDateTime(get(data, 'clock', ''))}</Typography.Text>
     },
     {
-      parameter: t('Tags', { ns: 'monitoring' }),
+      parameter: t('Tags'),
       details: (
         <Typography.Text>
           {get(data, 'tags', [])?.map((item: any, index: number) => (
@@ -230,18 +228,18 @@ const EventDetails = ({ data, isLoading }: { data: any; isLoading?: boolean }) =
       )
     },
     {
-      parameter: t('Description', { ns: 'monitoring' }),
+      parameter: t('Description'),
       details: <Typography.Text>{get(data, 'description', '')}</Typography.Text>
     }
   ];
 
   const DATA_COLUMNS = [
     {
-      title: t('', { ns: 'monitoring' }),
+      title: t(''),
       dataIndex: 'parameter'
     },
     {
-      title: t('', { ns: 'monitoring' }),
+      title: t(''),
       dataIndex: 'details'
     }
   ];
@@ -251,9 +249,7 @@ const EventDetails = ({ data, isLoading }: { data: any; isLoading?: boolean }) =
       <Row gutter={[10, 5]}>
         <Col span={24}>
           <Flex align="center" justify="space-between" style={{ height: '100%' }}>
-            <Typography.Title level={5}>
-              {t('Event details', { ns: 'monitoring' })}
-            </Typography.Title>
+            <Typography.Title level={5}>{t('Event details')}</Typography.Title>
           </Flex>
         </Col>
         <Col span={24}>
@@ -299,54 +295,48 @@ const Actions = ({
   const DATA_COLUMNS = useMemo(
     () => [
       {
-        title: t('Time', { ns: 'monitoring' }),
+        title: t('Time'),
         dataIndex: 'clock',
         render: (clock: string) => <>{formatDateTime(clock)}</>
       },
 
       {
-        title: t('User / Recipient', { ns: 'monitoring' }),
+        title: t('User / Recipient'),
         dataIndex: 'users',
         render: (users: any[]) => <>{get(users[0], 'username')}</>
       },
       {
-        title: t('Media type', { ns: 'monitoring' }),
+        title: t('Media type'),
         dataIndex: ['mediatypes'],
         render: (value: any[]) => <>{get(value[0], 'name')}</>
       },
       {
-        title: t('Message / Command', { ns: 'reports' }),
+        title: t('Message / Command'),
         dataIndex: 'message',
         render: (message: string, row: object) => {
           return <Typography.Text>{formatString(message)}</Typography.Text>;
         }
       },
       {
-        title: t('Status', { ns: 'monitoring' }),
+        title: t('Status'),
         dataIndex: 'status',
         render: (status: string) => {
           switch (status) {
             case '0':
-              return <Tag color="success">{t('Message not sent', { ns: 'monitoring' })}</Tag>;
+              return <Tag color="success">{t('Message not sent')}</Tag>;
             case '1':
-              return <Tag color="success">{t('Message sent', { ns: 'monitoring' })}</Tag>;
+              return <Tag color="success">{t('Message sent')}</Tag>;
             case '2':
-              return (
-                <Tag color="error">
-                  {t('Failed after a number of retries', { ns: 'monitoring' })}
-                </Tag>
-              );
+              return <Tag color="error">{t('Failed after a number of retries')}</Tag>;
             case '3':
               return (
-                <Tag color="success">
-                  {t('New alert is not yet processed by alert manager', { ns: 'monitoring' })}
-                </Tag>
+                <Tag color="success">{t('New alert is not yet processed by alert manager')}</Tag>
               );
           }
         }
       },
       {
-        title: t('Info', { ns: 'monitoring' }),
+        title: t('Info'),
         dataIndex: 'error',
         render: (error: string) => (
           <>
@@ -367,7 +357,7 @@ const Actions = ({
       <Row gutter={[10, 5]}>
         <Col span={24}>
           <Flex align="center" justify="space-between" style={{ height: '100%' }}>
-            <Typography.Title level={5}>{t('Actions', { ns: 'monitoring' })}</Typography.Title>
+            <Typography.Title level={5}>{t('Actions')}</Typography.Title>
           </Flex>
         </Col>
         <Col span={24}>
@@ -404,7 +394,7 @@ const EventList = ({ triggerid, hostid }: { triggerid: string; hostid: string })
   const DATA_COLUMNS = useMemo(
     () => [
       {
-        title: t('Time', { ns: 'monitoring' }),
+        title: t('Time'),
         dataIndex: 'clock',
         render: (clock: string, row: object) => (
           <NavLink to={`/monitoring/problems/${get(row, 'eventid')}`}>
@@ -413,12 +403,12 @@ const EventList = ({ triggerid, hostid }: { triggerid: string; hostid: string })
         )
       },
       {
-        title: t('Duration', { ns: 'monitoring' }),
+        title: t('Duration'),
         dataIndex: 'clock',
         render: (clock) => <>{durationCounter(clock)}</>
       },
       {
-        title: t('Status', { ns: 'monitoring' }),
+        title: t('Status'),
         dataIndex: 'value',
         render: (value: string) => {
           switch (value) {
@@ -438,9 +428,7 @@ const EventList = ({ triggerid, hostid }: { triggerid: string; hostid: string })
       <Row gutter={[10, 5]}>
         <Col span={24}>
           <Flex align="center" justify="space-between" style={{ height: '100%' }}>
-            <Typography.Title level={5}>
-              {t('Event list [previous 20]', { ns: 'monitoring' })}
-            </Typography.Title>
+            <Typography.Title level={5}>{t('Event list [previous 20]')}</Typography.Title>
           </Flex>
         </Col>
         <Col span={24}>

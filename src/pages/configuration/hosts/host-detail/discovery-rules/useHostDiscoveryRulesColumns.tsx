@@ -14,14 +14,14 @@ export const useHostDiscoveryRulesColumns = ({
   return useMemo(
     () => [
       {
-        title: t('Host', { ns: 'configuration' }),
+        title: t('Host'),
         dataIndex: 'hosts',
         render: (items, item) => {
           return <>{!isEmpty(items) && <>{get(items[0], 'name')}</>}</>;
         }
       },
       {
-        title: t('Name', { ns: 'configuration' }),
+        title: t('Name'),
         dataIndex: 'name',
         sorter: {
           multiple: 1
@@ -45,7 +45,7 @@ export const useHostDiscoveryRulesColumns = ({
         }
       },
       {
-        title: t('Items', { ns: 'configuration' }),
+        title: t('Items'),
         dataIndex: 'items',
         render: (items, item) => {
           return (
@@ -56,17 +56,17 @@ export const useHostDiscoveryRulesColumns = ({
                     pathname: '/configuration/hosts/items',
                     search: `?hostids=${JSON.stringify([item.hostid])}`
                   }}>
-                  {t('Item prototypes ', { ns: 'configuration' })} {items?.length}
+                  {t('Item prototypes ')} {items?.length}
                 </Link>
               ) : (
-                <span>{t('Item prototypes ', { ns: 'configuration' })}</span>
+                <span>{t('Item prototypes ')}</span>
               )}
             </>
           );
         }
       },
       {
-        title: t('Triggers', { ns: 'configuration' }),
+        title: t('Triggers'),
         dataIndex: 'triggers',
         render: (items, item) => {
           return (
@@ -77,17 +77,17 @@ export const useHostDiscoveryRulesColumns = ({
                     pathname: '/configuration/hosts/triggers',
                     search: `?hostids=${JSON.stringify([item.hostid])}`
                   }}>
-                  {t('Trigger prototypes ', { ns: 'configuration' })} {items?.length}
+                  {t('Trigger prototypes ')} {items?.length}
                 </Link>
               ) : (
-                <span>{t('Trigger prototypes ', { ns: 'configuration' })}</span>
+                <span>{t('Trigger prototypes ')}</span>
               )}
             </>
           );
         }
       },
       {
-        title: t('Graphs', { ns: 'configuration' }),
+        title: t('Graphs'),
         dataIndex: 'graphs',
         render: (items, item) => {
           return (
@@ -98,77 +98,65 @@ export const useHostDiscoveryRulesColumns = ({
                     pathname: '/configuration/hosts/graphs',
                     search: `?hostids=${JSON.stringify([item.hostid])}`
                   }}>
-                  {t('Graph prototypes ', { ns: 'configuration' })} {items?.length}
+                  {t('Graph prototypes ')} {items?.length}
                 </Link>
               ) : (
-                <span>{t('Graph prototypes ', { ns: 'configuration' })}</span>
+                <span>{t('Graph prototypes ')}</span>
               )}
             </>
           );
         }
       },
       {
-        title: t('Key', { ns: 'configuration' }),
+        title: t('Key'),
         dataIndex: 'key_',
         render: (value) => {
           return <Typography.Text>{value}</Typography.Text>;
         }
       },
       {
-        title: t('Interval', { ns: 'configuration' }),
+        title: t('Interval'),
         dataIndex: 'delay',
         render: (value) => {
           return <Typography.Text>{value}</Typography.Text>;
         }
       },
       {
-        title: t('Type', { ns: 'configuration' }),
+        title: t('Type'),
         dataIndex: 'type',
         render: (value) => {
           const typeMap: Record<string, any> = {
-            '0': t('SIEM agent', { ns: 'configuration' }),
-            '2': t('SIEM trapper', { ns: 'configuration' }),
-            '3': t('Simple check', { ns: 'configuration' }),
-            '5': t('SIEM internal', { ns: 'configuration' }),
-            '7': t('SIEM agent (active)', { ns: 'configuration' }),
-            '9': t('Web item', { ns: 'configuration' }),
-            '10': t('External check', { ns: 'configuration' }),
-            '11': t('Database monitor', { ns: 'configuration' }),
-            '12': t('IPMI agent', { ns: 'configuration' }),
-            '13': t('SSH agent', { ns: 'configuration' }),
-            '14': t('Telnet agent', { ns: 'configuration' }),
-            '15': t('Calculated', { ns: 'configuration' }),
-            '16': t('JMX agent', { ns: 'configuration' }),
-            '17': t('SNMP trap', { ns: 'configuration' }),
-            '18': t('Dependent item', { ns: 'configuration' }),
-            '19': t('HTTP agent', { ns: 'configuration' }),
-            '20': t('SNMP agent', { ns: 'configuration' }),
-            '21': t('Script', { ns: 'configuration' })
+            '0': t('SIEM agent'),
+            '2': t('SIEM trapper'),
+            '3': t('Simple check'),
+            '5': t('SIEM internal'),
+            '7': t('SIEM agent (active)'),
+            '9': t('Web item'),
+            '10': t('External check'),
+            '11': t('Database monitor'),
+            '12': t('IPMI agent'),
+            '13': t('SSH agent'),
+            '14': t('Telnet agent'),
+            '15': t('Calculated'),
+            '16': t('JMX agent'),
+            '17': t('SNMP trap'),
+            '18': t('Dependent item'),
+            '19': t('HTTP agent'),
+            '20': t('SNMP agent'),
+            '21': t('Script')
           };
-          return (
-            <Typography.Text>
-              {typeMap[value] || t('Unknown', { ns: 'configuration' })}
-            </Typography.Text>
-          );
+          return <Typography.Text>{typeMap[value] || t('Unknown')}</Typography.Text>;
         }
       },
       {
-        title: t('Status', { ns: 'configuration' }),
+        title: t('Status'),
         dataIndex: 'status',
         render: (value) => {
           switch (value) {
             case '0':
-              return (
-                <Typography.Text type="success">
-                  {t('Enabled', { ns: 'configuration' })}
-                </Typography.Text>
-              );
+              return <Typography.Text type="success">{t('Enabled')}</Typography.Text>;
             case '1':
-              return (
-                <Typography.Text type="danger">
-                  {t('Disabled', { ns: 'configuration' })}
-                </Typography.Text>
-              );
+              return <Typography.Text type="danger">{t('Disabled')}</Typography.Text>;
           }
         }
       }

@@ -25,7 +25,7 @@ const MessageTemplatesForm: React.FC<Props> = ({ readOnly, defaultValues }) => {
     <>
       <Row gutter={[20, 20]}>
         <Col span={12}>
-          <Form.Item label={t('Message templates', { ns: 'administration' })} required={false}>
+          <Form.Item label={t('Message templates')} required={false}>
             <Flex vertical gap={'large'}>
               <MessageTemplates
                 setValue={setValue}

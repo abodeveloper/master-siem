@@ -21,7 +21,7 @@ export const useUsersColumns = ({ defaultFilters }: any): ColumnsType => {
   return useMemo(
     () => [
       {
-        title: t('Username', { ns: 'administration' }),
+        title: t('Username'),
         dataIndex: 'username',
         sorter: {
           multiple: 1
@@ -43,23 +43,23 @@ export const useUsersColumns = ({ defaultFilters }: any): ColumnsType => {
         }
       },
       {
-        title: t('Name', { ns: 'administration' }),
+        title: t('Name'),
         dataIndex: 'name'
       },
       {
-        title: t('Last name', { ns: 'administration' }),
+        title: t('Last name'),
         dataIndex: 'surname'
       },
 
       {
-        title: t('User role', { ns: 'administration' }),
+        title: t('User role'),
         dataIndex: 'role',
         render: (value) => {
           return <>{get(value, 'name')}</>;
         }
       },
       {
-        title: t('Groups', { ns: 'configuration' }),
+        title: t('Groups'),
         dataIndex: 'usrgrps',
         width: 250,
         render: (items, item) => {
@@ -78,106 +78,82 @@ export const useUsersColumns = ({ defaultFilters }: any): ColumnsType => {
         }
       },
       {
-        title: t('Login', { ns: 'administration' }),
+        title: t('Login'),
         dataIndex: 'can_login',
         render: (value) => {
           switch (value) {
             case true:
-              return (
-                <Typography.Text type="success">
-                  {t('Ok', { ns: 'administration' })}
-                </Typography.Text>
-              );
+              return <Typography.Text type="success">{t('Ok')}</Typography.Text>;
             case false:
-              return (
-                <Typography.Text type="danger">
-                  {t('Blocked', { ns: 'administration' })}
-                </Typography.Text>
-              );
+              return <Typography.Text type="danger">{t('Blocked')}</Typography.Text>;
           }
         }
       },
       {
-        title: t('Frontend access', { ns: 'administration' }),
+        title: t('Frontend access'),
         dataIndex: 'gui_access',
         render: (value, item) => {
           switch (value) {
             case '0':
               return (
                 <Typography.Text type={item.users_status === '1' ? 'danger' : 'success'}>
-                  {t('System default', { ns: 'administration' })}
+                  {t('System default')}
                 </Typography.Text>
               );
             case '1':
               return (
                 <Typography.Text type={item.users_status === '1' ? 'danger' : 'success'}>
-                  {t('Internal', { ns: 'administration' })}
+                  {t('Internal')}
                 </Typography.Text>
               );
             case '2':
               return (
                 <Typography.Text type={item.users_status === '1' ? 'danger' : 'success'}>
-                  {t('LDAP', { ns: 'administration' })}
+                  {t('LDAP')}
                 </Typography.Text>
               );
             case '3':
               return (
                 <Typography.Text type={item.users_status === '1' ? 'danger' : 'success'}>
-                  {t('Disabled', { ns: 'administration' })}
+                  {t('Disabled')}
                 </Typography.Text>
               );
           }
         }
       },
       {
-        title: t('API access', { ns: 'administration' }),
+        title: t('API access'),
         dataIndex: 'role',
         render: (value) => {
           switch (get(value, 'readonly')) {
             case '1':
-              return (
-                <Typography.Text type="success">
-                  {t('Enabled', { ns: 'administration' })}
-                </Typography.Text>
-              );
+              return <Typography.Text type="success">{t('Enabled')}</Typography.Text>;
             case '0':
-              return (
-                <Typography.Text type="danger">
-                  {t('Disabled', { ns: 'administration' })}
-                </Typography.Text>
-              );
+              return <Typography.Text type="danger">{t('Disabled')}</Typography.Text>;
           }
         }
       },
       {
-        title: t('Debug mode', { ns: 'administration' }),
+        title: t('Debug mode'),
         dataIndex: 'debug_mode',
         render: (value) => {
           switch (value) {
             case '0':
-              return (
-                <Typography.Text type={'success'}>
-                  {t('Disabled', { ns: 'administration' })}
-                </Typography.Text>
-              );
+              return <Typography.Text type={'success'}>{t('Disabled')}</Typography.Text>;
             case '1':
-              return (
-                <Typography.Text type={'danger'}>
-                  {t('Enabled', { ns: 'administration' })}
-                </Typography.Text>
-              );
+              return <Typography.Text type={'danger'}>{t('Enabled')}</Typography.Text>;
           }
         }
       },
       {
-        title: t('Status', { ns: 'administration' }),
+        title: t('Status'),
         dataIndex: 'users_status',
         render: (status) => {
           switch (status) {
             case '0':
-              return <Tag color={'green'}>{t('Enabled', { ns: 'administration' })}</Tag>;
+              return <Tag color={'green'}>{t('Enabled')}</Tag>;
             case '1':
-              return <Tag color={'red'}>{t('Disabled', { ns: 'administration' })}</Tag>;
+              return <Tag color={'red'}>{t('Disabled')}</Tag>;
           }
         }
       }

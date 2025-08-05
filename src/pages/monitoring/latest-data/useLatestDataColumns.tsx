@@ -16,12 +16,12 @@ export const useLatestDataColumns = ({ defaultFilters }: Record<string, any>): C
   return useMemo(
     () => [
       {
-        title: t('Host', { ns: 'monitoring' }),
+        title: t('Host'),
         dataIndex: 'hosts',
         render: (hosts) => <>{get(hosts[0], 'name', '')}</>
       },
       {
-        title: t('Name', { ns: 'monitoring' }),
+        title: t('Name'),
         dataIndex: 'name',
         key: 'name',
         sorter: {
@@ -42,12 +42,12 @@ export const useLatestDataColumns = ({ defaultFilters }: Record<string, any>): C
         )
       },
       {
-        title: t('Last check', { ns: 'monitoring' }),
+        title: t('Last check'),
         dataIndex: 'lastclock',
         render: (value) => <>{durationCounter(value)}</>
       },
       {
-        title: t('Last value', { ns: 'monitoring' }),
+        title: t('Last value'),
         dataIndex: 'lastvalue',
         render: (value, row) => {
           const value_type = get(row, 'value_type');
@@ -78,7 +78,7 @@ export const useLatestDataColumns = ({ defaultFilters }: Record<string, any>): C
         }
       },
       {
-        title: t('Change', { ns: 'monitoring' }),
+        title: t('Change'),
         dataIndex: 'prevvalue',
         render: (value, row) => {
           const value_type = get(row, 'value_type');
@@ -95,7 +95,7 @@ export const useLatestDataColumns = ({ defaultFilters }: Record<string, any>): C
         }
       },
       {
-        title: t('Tags', { ns: 'monitoring' }),
+        title: t('Tags'),
         dataIndex: 'tags',
         width: 400,
         render: (tags) => (
@@ -117,20 +117,20 @@ export const useLatestDataColumns = ({ defaultFilters }: Record<string, any>): C
           if (value_type == '0' || value_type == '3') {
             return (
               <Link to={`/monitoring/latest-data/${get(row, 'itemid')}?activeTab=1`}>
-                {t('Graph', { ns: 'monitoring' })}
+                {t('Graph')}
               </Link>
             );
           } else {
             return (
               <Link to={`/monitoring/latest-data/history/${get(row, 'itemid')}`}>
-                {t('History', { ns: 'monitoring' })}
+                {t('History')}
               </Link>
             );
           }
         }
       },
       {
-        title: t('Info', { ns: 'monitoring' }),
+        title: t('Info'),
         dataIndex: 'error',
         render: (error) => (
           <>

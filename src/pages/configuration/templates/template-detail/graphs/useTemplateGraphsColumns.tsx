@@ -12,7 +12,7 @@ export const useTemplateGraphsColumns = ({ defaultFilters }: Record<string, any>
   return useMemo(
     () => [
       {
-        title: t('Name', { ns: 'configuration' }),
+        title: t('Name'),
         dataIndex: 'name',
         sorter: {
           multiple: 1
@@ -35,38 +35,34 @@ export const useTemplateGraphsColumns = ({ defaultFilters }: Record<string, any>
         }
       },
       {
-        title: t('Width', { ns: 'configuration' }),
+        title: t('Width'),
         dataIndex: 'width',
         render: (value) => {
           return <Typography.Text>{value}</Typography.Text>;
         }
       },
       {
-        title: t('Height', { ns: 'configuration' }),
+        title: t('Height'),
         dataIndex: 'height',
         render: (value) => {
           return <Typography.Text>{value}</Typography.Text>;
         }
       },
       {
-        title: t('Type', { ns: 'configuration' }),
+        title: t('Type'),
         dataIndex: 'graphtype',
         render: (value) => {
           const typeMap: Record<string, any> = {
-            '0': t('Normal', { ns: 'configuration' }),
-            '1': t('Stacked', { ns: 'configuration' }),
-            '2': t('Pie', { ns: 'configuration' }),
-            '3': t('Exploded', { ns: 'configuration' })
+            '0': t('Normal'),
+            '1': t('Stacked'),
+            '2': t('Pie'),
+            '3': t('Exploded')
           };
-          return (
-            <Typography.Text>
-              {typeMap[value] || t('Unknown', { ns: 'configuration' })}
-            </Typography.Text>
-          );
+          return <Typography.Text>{typeMap[value] || t('Unknown')}</Typography.Text>;
         }
       },
       {
-        title: t('Info', { ns: 'configuration' }),
+        title: t('Info'),
         dataIndex: 'info',
         render: (value) => {
           return <Typography.Text>{value}</Typography.Text>;

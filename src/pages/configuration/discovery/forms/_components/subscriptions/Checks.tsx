@@ -54,14 +54,14 @@ const Checks = ({ setValue, defaultData }: { setValue: any; defaultData: any[] }
 
   const columns = [
     {
-      title: t('Type', { ns: 'reports' }),
+      title: t('Type'),
       dataIndex: 'type',
       render: (value: string) => {
         return <>{getLabelFromValue(CHECK_TYPE_OPTIONS, value)}</>;
       }
     },
     {
-      title: t('Actions', { ns: 'reports' }),
+      title: t('Actions'),
       width: '100px',
       render: (_, record: any, index: number) => (
         <Flex gap={'middle'}>
@@ -117,7 +117,7 @@ const Checks = ({ setValue, defaultData }: { setValue: any; defaultData: any[] }
         )}
       />
       <Modal
-        title={editingIndex !== null ? t('Edit', { ns: 'reports' }) : t('Add', { ns: 'reports' })}
+        title={editingIndex !== null ? t('Edit') : t('Add')}
         width={450}
         open={isModalVisible}
         footer={null}

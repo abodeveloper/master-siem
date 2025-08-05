@@ -3,7 +3,7 @@ import styled from 'styled-components';
 
 export const StyledCustomDataTable = styled(Table)`
   .ant-table {
-    border-radius: ${(props) => props.theme.radius.radiusmd};
+    border-radius: 8px;
     /* border: 1px solid ${(props) => props.theme.colors.borderActionNormal}; */
     .ant-table-thead {
       .ant-table-cell {

@@ -68,10 +68,10 @@ const MainForm: React.FC<MainFormInterface<ProxyFormInterface>> = ({
       <FormProvider {...methods}>
         <Flex vertical gap={'32px'}>
           <CustomTabs>
-            <Tabs.TabPane tab={t('Proxy', { ns: 'monitoring' })} key="1">
+            <Tabs.TabPane tab={t('Proxy' )} key="1">
               <ProxyForm readOnly={readOnly} />
             </Tabs.TabPane>
-            <Tabs.TabPane tab={t('Encryption', { ns: 'monitoring' })} key="2">
+            <Tabs.TabPane tab={t('Encryption' )} key="2">
               <EncyriptionForm readOnly={readOnly} />
             </Tabs.TabPane>
           </CustomTabs>

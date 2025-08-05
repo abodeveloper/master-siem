@@ -205,15 +205,15 @@ const HostItemsPage = () => {
       <Row gutter={[14, 14]}>
         <Col span={24}>
           <Flex align="center" justify="space-between" style={{ height: '100%' }}>
-            <CustomTitle>{t('Items', { ns: 'monitoring' })}</CustomTitle>
+            <CustomTitle>{t('Items' )}</CustomTitle>
             <Flex gap="middle">
               <FilterButton onClick={() => setFilterOpen(true)} />
               {/* <CreateButton
                 disabled={!hostid}
                 label={
                   hostid
-                    ? t('Create item', { ns: 'monitoring' })
-                    : t('Create item (select host first)', { ns: 'monitoring' })
+                    ? t('Create item' )
+                    : t('Create item (select host first)' )
                 }
               /> */}
             </Flex>

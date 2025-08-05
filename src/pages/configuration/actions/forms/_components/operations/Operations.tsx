@@ -183,7 +183,7 @@ const Operations = ({ setValue, defaultData }: { setValue: any; defaultData: any
       }
     },
     {
-      title: t('Actions', { ns: 'reports' }),
+      title: t('Actions'),
       width: '100px',
       render: (_, record: any, index: number) => (
         <Flex gap={'middle'}>
@@ -457,7 +457,7 @@ const Operations = ({ setValue, defaultData }: { setValue: any; defaultData: any
         )}
       />
       <Modal
-        title={editingIndex !== null ? t('Edit', { ns: 'reports' }) : t('Add', { ns: 'reports' })}
+        title={editingIndex !== null ? t('Edit') : t('Add')}
         width={600}
         open={isModalVisible}
         footer={null}
@@ -467,7 +467,7 @@ const Operations = ({ setValue, defaultData }: { setValue: any; defaultData: any
             <Row gutter={[20, 20]} style={{ marginTop: '25px' }}>
               <Col span={24}>
                 <Form.Item
-                  label={t('Operation', { ns: 'reports' })}
+                  label={t('Operation')}
                   {...getValidationStatus(errors, 'operationtype')}
                   required={true}>
                   <Controller
@@ -486,7 +486,7 @@ const Operations = ({ setValue, defaultData }: { setValue: any; defaultData: any
                     <>
                       <Col span={24}>
                         <Form.Item
-                          label={t('Steps', { ns: 'reports' })}
+                          label={t('Steps')}
                           {...getValidationStatus(errors, 'esc_step_from')}
                           required={false}>
                           <Row gutter={[20, 20]}>
@@ -521,7 +521,7 @@ const Operations = ({ setValue, defaultData }: { setValue: any; defaultData: any
                       </Col>
                       <Col span={24}>
                         <Form.Item
-                          label={t('Step duration', { ns: 'reports' })}
+                          label={t('Step duration')}
                           {...getValidationStatus(errors, 'esc_period')}
                           required={false}>
                           <Row gutter={[20, 20]}>
@@ -543,7 +543,7 @@ const Operations = ({ setValue, defaultData }: { setValue: any; defaultData: any
 
                   <Col span={24}>
                     <Form.Item
-                      label={t('Send to user groups', { ns: 'reports' })}
+                      label={t('Send to user groups')}
                       {...getValidationStatus(errors, 'opmessage_grp')}
                       required={false}>
                       <Controller
@@ -562,7 +562,7 @@ const Operations = ({ setValue, defaultData }: { setValue: any; defaultData: any
 
                   <Col span={24}>
                     <Form.Item
-                      label={t('Send to users', { ns: 'reports' })}
+                      label={t('Send to users')}
                       {...getValidationStatus(errors, 'opmessage_usr')}
                       required={false}>
                       <Controller
@@ -595,7 +595,7 @@ const Operations = ({ setValue, defaultData }: { setValue: any; defaultData: any
 
                   <Col span={24}>
                     <Form.Item
-                      label={t('Send only to', { ns: 'monitoring' })}
+                      label={t('Send only to')}
                       {...getValidationStatus(errors, 'mediatypeid')}
                       required={false}>
                       <Controller
@@ -616,7 +616,7 @@ const Operations = ({ setValue, defaultData }: { setValue: any; defaultData: any
 
                   <Col span={24}>
                     <Form.Item
-                      label={t('Custom message', { ns: 'reports' })}
+                      label={t('Custom message')}
                       {...getValidationStatus(errors, 'default_msg')}
                       required={false}>
                       <Controller
@@ -631,7 +631,7 @@ const Operations = ({ setValue, defaultData }: { setValue: any; defaultData: any
                     <>
                       <Col span={24}>
                         <Form.Item
-                          label={t('Subject', { ns: 'reports' })}
+                          label={t('Subject')}
                           {...getValidationStatus(errors, 'subject')}
                           required={false}>
                           <Controller
@@ -643,7 +643,7 @@ const Operations = ({ setValue, defaultData }: { setValue: any; defaultData: any
                       </Col>
                       <Col span={24}>
                         <Form.Item
-                          label={t('Message', { ns: 'reports' })}
+                          label={t('Message')}
                           {...getValidationStatus(errors, 'message')}
                           required={false}>
                           <Controller
@@ -662,7 +662,7 @@ const Operations = ({ setValue, defaultData }: { setValue: any; defaultData: any
                 <>
                   <Col span={24}>
                     <Form.Item
-                      label={t('Host groups', { ns: 'reports' })}
+                      label={t('Host groups')}
                       {...getValidationStatus(errors, 'opgroup')}
                       required={true}>
                       <Controller
@@ -685,7 +685,7 @@ const Operations = ({ setValue, defaultData }: { setValue: any; defaultData: any
                 <>
                   <Col span={24}>
                     <Form.Item
-                      label={t('Templates', { ns: 'monitoring' })}
+                      label={t('Templates')}
                       {...getValidationStatus(errors, 'optemplate')}
                       required={true}>
                       <Controller
@@ -695,7 +695,7 @@ const Operations = ({ setValue, defaultData }: { setValue: any; defaultData: any
                           <CustomSelectWithFilter
                             {...field}
                             options={TEMPLATE_OPTIONS}
-                            label={t('Templates', { ns: 'monitoring' }) as string}
+                            label={t('Templates') as string}
                             mode="multiple"
                             filter={{
                               filterName: t('Host groups'),
@@ -716,7 +716,7 @@ const Operations = ({ setValue, defaultData }: { setValue: any; defaultData: any
                 <>
                   <Col span={24}>
                     <Form.Item
-                      label={t('Inventory mode', { ns: 'monitoring' })}
+                      label={t('Inventory mode')}
                       {...getValidationStatus(errors, 'opinventory')}
                       required={true}>
                       <Controller

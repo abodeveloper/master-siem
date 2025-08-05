@@ -325,7 +325,7 @@ const Conditions = ({ setValue, defaultData }: { setValue: any; defaultData: any
       }
     },
     {
-      title: t('Actions', { ns: 'reports' }),
+      title: t('Actions'),
       width: '100px',
       render: (_, record: any, index: number) => (
         <Flex gap={'middle'}>
@@ -886,7 +886,7 @@ const Conditions = ({ setValue, defaultData }: { setValue: any; defaultData: any
     { label: t('Low-level discovery rule in "not supported" state'), value: '2' },
     { label: t('Trigger in "unknown" state'), value: '4' }
   ];
-  
+
   useEffect(() => {
     reset(defaultValues);
   }, [JSON.stringify(defaultValues)]);
@@ -932,7 +932,7 @@ const Conditions = ({ setValue, defaultData }: { setValue: any; defaultData: any
         )}
       />
       <Modal
-        title={editingIndex !== null ? t('Edit', { ns: 'reports' }) : t('Add', { ns: 'reports' })}
+        title={editingIndex !== null ? t('Edit') : t('Add')}
         width={600}
         open={isModalVisible}
         footer={null}
@@ -942,7 +942,7 @@ const Conditions = ({ setValue, defaultData }: { setValue: any; defaultData: any
             <Row gutter={[20, 20]} style={{ marginTop: '25px' }}>
               <Col span={24}>
                 <Form.Item
-                  label={t('Type', { ns: 'reports' })}
+                  label={t('Type')}
                   {...getValidationStatus(errors, 'conditiontype')}
                   required={false}>
                   <Controller
@@ -957,7 +957,7 @@ const Conditions = ({ setValue, defaultData }: { setValue: any; defaultData: any
 
               <Col span={24}>
                 <Form.Item
-                  label={t('Operator', { ns: 'monitoring' })}
+                  label={t('Operator')}
                   {...getValidationStatus(errors, 'operator')}
                   required={false}>
                   <Controller
@@ -980,7 +980,7 @@ const Conditions = ({ setValue, defaultData }: { setValue: any; defaultData: any
                 <>
                   <Col span={24}>
                     <Form.Item
-                      label={t('Host groups', { ns: 'reports' })}
+                      label={t('Host groups')}
                       {...getValidationStatus(errors, 'groupids')}
                       required={true}>
                       <Controller
@@ -1003,7 +1003,7 @@ const Conditions = ({ setValue, defaultData }: { setValue: any; defaultData: any
                 <>
                   <Col span={24}>
                     <Form.Item
-                      label={t('Hosts', { ns: 'monitoring' })}
+                      label={t('Hosts')}
                       {...getValidationStatus(errors, 'hostids')}
                       required={true}>
                       <Controller
@@ -1014,7 +1014,7 @@ const Conditions = ({ setValue, defaultData }: { setValue: any; defaultData: any
                             {...field}
                             mode="multiple"
                             options={HOST_OPTIONS}
-                            label={t('Hosts', { ns: 'monitoring' }) as string}
+                            label={t('Hosts') as string}
                             filter={{
                               filterName: t('Host groups'),
                               filterDataName: 'groups',
@@ -1034,7 +1034,7 @@ const Conditions = ({ setValue, defaultData }: { setValue: any; defaultData: any
                 <>
                   <Col span={24}>
                     <Form.Item
-                      label={t('Triggers', { ns: 'monitoring' })}
+                      label={t('Triggers')}
                       {...getValidationStatus(errors, 'triggerids')}
                       required={true}>
                       <Controller
@@ -1045,7 +1045,7 @@ const Conditions = ({ setValue, defaultData }: { setValue: any; defaultData: any
                             {...field}
                             mode="multiple"
                             options={TRIGGER_OPTIONS}
-                            label={t('Triggers', { ns: 'monitoring' }) as string}
+                            label={t('Triggers') as string}
                             columns={[
                               {
                                 title: t('Name'),
@@ -1068,13 +1068,13 @@ const Conditions = ({ setValue, defaultData }: { setValue: any; defaultData: any
                                     case '0':
                                       return (
                                         <Typography.Text type="success">
-                                          {t('Enabled', { ns: 'monitoring' })}
+                                          {t('Enabled')}
                                         </Typography.Text>
                                       );
                                     case '1':
                                       return (
                                         <Typography.Text type="danger">
-                                          {t('Disabled', { ns: 'monitoring' })}
+                                          {t('Disabled')}
                                         </Typography.Text>
                                       );
                                   }
@@ -1101,7 +1101,7 @@ const Conditions = ({ setValue, defaultData }: { setValue: any; defaultData: any
                 <>
                   <Col span={24}>
                     <Form.Item
-                      label={t('Value', { ns: 'reports' })}
+                      label={t('Value')}
                       {...getValidationStatus(errors, 'value')}
                       required={true}>
                       <Controller
@@ -1118,7 +1118,7 @@ const Conditions = ({ setValue, defaultData }: { setValue: any; defaultData: any
                 <>
                   <Col span={24}>
                     <Form.Item
-                      label={t('Severity', { ns: 'monitoring' })}
+                      label={t('Severity')}
                       {...getValidationStatus(errors, 'severity')}
                       required={true}>
                       <Controller
@@ -1137,7 +1137,7 @@ const Conditions = ({ setValue, defaultData }: { setValue: any; defaultData: any
                 <>
                   <Col span={24}>
                     <Form.Item
-                      label={t('Value', { ns: 'reports' })}
+                      label={t('Value')}
                       {...getValidationStatus(errors, 'value')}
                       required={true}>
                       <Controller
@@ -1154,7 +1154,7 @@ const Conditions = ({ setValue, defaultData }: { setValue: any; defaultData: any
                 <>
                   <Col span={24}>
                     <Form.Item
-                      label={t('Templates', { ns: 'monitoring' })}
+                      label={t('Templates')}
                       {...getValidationStatus(errors, 'templateids')}
                       required={true}>
                       <Controller
@@ -1164,7 +1164,7 @@ const Conditions = ({ setValue, defaultData }: { setValue: any; defaultData: any
                           <CustomSelectWithFilter
                             {...field}
                             options={TEMPLATE_OPTIONS}
-                            label={t('Templates', { ns: 'monitoring' }) as string}
+                            label={t('Templates') as string}
                             mode="multiple"
                             filter={{
                               filterName: t('Host groups'),
@@ -1185,7 +1185,7 @@ const Conditions = ({ setValue, defaultData }: { setValue: any; defaultData: any
                 <>
                   <Col span={24}>
                     <Form.Item
-                      label={t('Tag', { ns: 'reports' })}
+                      label={t('Tag')}
                       {...getValidationStatus(errors, 'tag')}
                       required={true}>
                       <Controller
@@ -1202,7 +1202,7 @@ const Conditions = ({ setValue, defaultData }: { setValue: any; defaultData: any
                 <>
                   <Col span={24}>
                     <Form.Item
-                      label={t('Tag', { ns: 'reports' })}
+                      label={t('Tag')}
                       {...getValidationStatus(errors, 'tag')}
                       required={true}>
                       <Controller
@@ -1214,7 +1214,7 @@ const Conditions = ({ setValue, defaultData }: { setValue: any; defaultData: any
                   </Col>
                   <Col span={24}>
                     <Form.Item
-                      label={t('Value', { ns: 'reports' })}
+                      label={t('Value')}
                       {...getValidationStatus(errors, 'value')}
                       required={true}>
                       <Controller
@@ -1231,7 +1231,7 @@ const Conditions = ({ setValue, defaultData }: { setValue: any; defaultData: any
                 <>
                   <Col span={24}>
                     <Form.Item
-                      label={t('Value', { ns: 'reports' })}
+                      label={t('Value')}
                       {...getValidationStatus(errors, 'value')}
                       required={true}>
                       <Controller
@@ -1248,7 +1248,7 @@ const Conditions = ({ setValue, defaultData }: { setValue: any; defaultData: any
                 <>
                   <Col span={24}>
                     <Form.Item
-                      label={t('Discovery object', { ns: 'monitoring' })}
+                      label={t('Discovery object')}
                       {...getValidationStatus(errors, 'discovery_object')}
                       required={true}>
                       <Controller
@@ -1269,7 +1269,7 @@ const Conditions = ({ setValue, defaultData }: { setValue: any; defaultData: any
                 <>
                   <Col span={24}>
                     <Form.Item
-                      label={t('Discovery check', { ns: 'monitoring' })}
+                      label={t('Discovery check')}
                       {...getValidationStatus(errors, 'dcheckids')}
                       required={true}>
                       <Controller
@@ -1280,7 +1280,7 @@ const Conditions = ({ setValue, defaultData }: { setValue: any; defaultData: any
                             {...field}
                             mode="multiple"
                             options={DISCOVERY_CHECK_OPTIONS}
-                            label={t('Discovery check', { ns: 'monitoring' }) as string}
+                            label={t('Discovery check') as string}
                           />
                         )}
                       />
@@ -1293,7 +1293,7 @@ const Conditions = ({ setValue, defaultData }: { setValue: any; defaultData: any
                 <>
                   <Col span={24}>
                     <Form.Item
-                      label={t('Discovery rules', { ns: 'monitoring' })}
+                      label={t('Discovery rules')}
                       {...getValidationStatus(errors, 'druleids')}
                       required={true}>
                       <Controller
@@ -1304,7 +1304,7 @@ const Conditions = ({ setValue, defaultData }: { setValue: any; defaultData: any
                             {...field}
                             mode="multiple"
                             options={DISCOVERY_RULE_OPTIONS}
-                            label={t('Discovery rules', { ns: 'monitoring' }) as string}
+                            label={t('Discovery rules') as string}
                           />
                         )}
                       />
@@ -1317,7 +1317,7 @@ const Conditions = ({ setValue, defaultData }: { setValue: any; defaultData: any
                 <>
                   <Col span={24}>
                     <Form.Item
-                      label={t('Discovery status', { ns: 'monitoring' })}
+                      label={t('Discovery status')}
                       {...getValidationStatus(errors, 'discovery_status')}
                       required={true}>
                       <Controller
@@ -1338,7 +1338,7 @@ const Conditions = ({ setValue, defaultData }: { setValue: any; defaultData: any
                 <>
                   <Col span={24}>
                     <Form.Item
-                      label={t('Proxy', { ns: 'monitoring' })}
+                      label={t('Proxy')}
                       {...getValidationStatus(errors, 'proxyid')}
                       required={true}>
                       <Controller
@@ -1348,7 +1348,7 @@ const Conditions = ({ setValue, defaultData }: { setValue: any; defaultData: any
                           <CustomSelectWithCheckModal
                             {...field}
                             options={PROXY_OPTIONS}
-                            label={t('Proxy', { ns: 'monitoring' }) as string}
+                            label={t('Proxy') as string}
                           />
                         )}
                       />
@@ -1361,7 +1361,7 @@ const Conditions = ({ setValue, defaultData }: { setValue: any; defaultData: any
                 <>
                   <Col span={24}>
                     <Form.Item
-                      label={t('Value', { ns: 'reports' })}
+                      label={t('Value')}
                       {...getValidationStatus(errors, 'value')}
                       required={false}>
                       <Controller
@@ -1378,7 +1378,7 @@ const Conditions = ({ setValue, defaultData }: { setValue: any; defaultData: any
                 <>
                   <Col span={24}>
                     <Form.Item
-                      label={t('Value', { ns: 'reports' })}
+                      label={t('Value')}
                       {...getValidationStatus(errors, 'value')}
                       required={true}>
                       <Controller
@@ -1395,7 +1395,7 @@ const Conditions = ({ setValue, defaultData }: { setValue: any; defaultData: any
                 <>
                   <Col span={24}>
                     <Form.Item
-                      label={t('Service type', { ns: 'reports' })}
+                      label={t('Service type')}
                       {...getValidationStatus(errors, 'service_type')}
                       required={true}>
                       <Controller
@@ -1414,7 +1414,7 @@ const Conditions = ({ setValue, defaultData }: { setValue: any; defaultData: any
                 <>
                   <Col span={24}>
                     <Form.Item
-                      label={t('Value', { ns: 'reports' })}
+                      label={t('Value')}
                       {...getValidationStatus(errors, 'value')}
                       required={true}>
                       <Controller
@@ -1431,7 +1431,7 @@ const Conditions = ({ setValue, defaultData }: { setValue: any; defaultData: any
                 <>
                   <Col span={24}>
                     <Form.Item
-                      label={t('Value', { ns: 'reports' })}
+                      label={t('Value')}
                       {...getValidationStatus(errors, 'value')}
                       required={true}>
                       <Controller
@@ -1448,7 +1448,7 @@ const Conditions = ({ setValue, defaultData }: { setValue: any; defaultData: any
                 <>
                   <Col span={24}>
                     <Form.Item
-                      label={t('Event type', { ns: 'reports' })}
+                      label={t('Event type')}
                       {...getValidationStatus(errors, 'event_type')}
                       required={true}>
                       <Controller

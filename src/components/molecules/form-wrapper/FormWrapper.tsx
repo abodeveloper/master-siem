@@ -6,13 +6,13 @@ import { useNavigate } from 'react-router-dom';
 import styled from 'styled-components';
 
 const Styled = styled(Card)`
-  border-radius: ${(props) => props.theme.radius.radiusmd};
+  border-radius: 8px;
   border: 1px solid ${(props) => props.theme.colors.borderActionNormal};
   &.outer-card .ant-card-body {
     padding: 32px;
   }
   .ant-card {
-    border-radius: ${(props) => props.theme.radius.radiusmd};
+    border-radius: 8px;
     border: 1px solid ${(props) => props.theme.colors.borderActionNormal};
     .ant-card-body {
       padding: 16px; /* Masalan, ichki Card uchun boshqa padding */

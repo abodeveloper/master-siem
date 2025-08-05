@@ -62,7 +62,7 @@ const SharingForm: React.FC<Props> = ({ readOnly }) => {
           <Row gutter={[20, 20]}>
             <Col span={12}>
               <Form.Item
-                label={t('Type', { ns: 'monitoring' })}
+                label={t('Type')}
                 {...getValidationStatus(errors, 'private')}
                 required={false}>
                 <Controller
@@ -73,11 +73,11 @@ const SharingForm: React.FC<Props> = ({ readOnly }) => {
                       {...field}
                       options={[
                         {
-                          label: t('Private', { ns: 'monitoring' }),
+                          label: t('Private'),
                           value: '1'
                         },
                         {
-                          label: t('Public', { ns: 'monitoring' }),
+                          label: t('Public'),
                           value: '0'
                         }
                       ]}
@@ -94,9 +94,7 @@ const SharingForm: React.FC<Props> = ({ readOnly }) => {
           <Row gutter={[20, 20]}>
             <Col span={12}>
               <Card>
-                <Form.Item
-                  label={t('List of user group shares', { ns: 'monitoring' })}
-                  required={false}>
+                <Form.Item label={t('List of user group shares')} required={false}>
                   <Flex vertical gap={'large'} style={{ marginTop: '15px' }}>
                     <Row gutter={[20, 20]}>
                       <Col span={10}>{t('User groups')}</Col>
@@ -161,11 +159,11 @@ const SharingForm: React.FC<Props> = ({ readOnly }) => {
                                       {...field}
                                       options={[
                                         {
-                                          label: t('Read-only', { ns: 'monitoring' }),
+                                          label: t('Read-only'),
                                           value: '2'
                                         },
                                         {
-                                          label: t('Read-write', { ns: 'monitoring' }),
+                                          label: t('Read-write'),
                                           value: '3'
                                         }
                                       ]}
@@ -210,7 +208,7 @@ const SharingForm: React.FC<Props> = ({ readOnly }) => {
           <Row gutter={[20, 20]}>
             <Col span={12}>
               <Card>
-                <Form.Item label={t('List of user shares', { ns: 'monitoring' })} required={false}>
+                <Form.Item label={t('List of user shares')} required={false}>
                   <Flex vertical gap={'large'} style={{ marginTop: '15px' }}>
                     <Row gutter={[20, 20]}>
                       <Col span={10}>{t('Users')}</Col>
@@ -270,11 +268,11 @@ const SharingForm: React.FC<Props> = ({ readOnly }) => {
                                       {...field}
                                       options={[
                                         {
-                                          label: t('Read-only', { ns: 'monitoring' }),
+                                          label: t('Read-only'),
                                           value: '2'
                                         },
                                         {
-                                          label: t('Read-write', { ns: 'monitoring' }),
+                                          label: t('Read-write'),
                                           value: '3'
                                         }
                                       ]}

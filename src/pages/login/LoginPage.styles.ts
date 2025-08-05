@@ -8,7 +8,7 @@ export const LoginPage = styled.div`
   justify-content: center;
   align-items: center;
   height: 100vh;
-  background-color: ${(props) => props.theme.colors.backgroundSurfaceNeutral};
+  background-color: ${(props) => props.theme.globalColors.colorBgBase};
 `;
 
 export const TitleBox = styled.div`
@@ -41,10 +41,9 @@ export const TitleBox = styled.div`
 export const Card = styled(AntdCard)`
   display: flex;
   width: 416px;
-  padding: ${(props) => props.theme.spacing.spacing32};
-  border-radius: ${(props) => props.theme.radius.radius2xl};
+  padding: 32px;
+  border-radius: 16px;
   border: 1px solid ${(props) => props.theme.colors.borderActionNormal};
-  background-color: ${(props) => props.theme.colors.backgroundSurfaceDefault};
   box-shadow: 0px 1px 2px 0px rgba(20, 21, 26, 0.05);
 `;
 

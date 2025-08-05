@@ -46,7 +46,7 @@ const CreateDiscoveryPage = () => {
     <StyledPage>
       <Row gutter={[24, 24]}>
         <Col span={24}>
-          <CustomTitle>{t('Create discovery rule', { ns: 'reports' })}</CustomTitle>
+          <CustomTitle>{t('Create discovery rule')}</CustomTitle>
         </Col>
         <Col span={24}>
           <FormWrapper>

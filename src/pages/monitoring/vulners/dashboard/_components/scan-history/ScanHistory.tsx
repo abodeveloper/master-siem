@@ -29,10 +29,7 @@ const ScanHistory: React.FC<PropsInterface> = ({ rangeFields }) => {
       trigger: 'axis'
     },
     legend: {
-      data: [
-        t('Detected Vulnerabilities', { ns: 'monitoring' }),
-        t('Risk Score', { ns: 'monitoring' })
-      ]
+      data: [t('Detected Vulnerabilities'), t('Risk Score')]
     },
     grid: {
       left: '5%', // Chap chetdan masofa (kichikroq qilish uchun)
@@ -47,7 +44,7 @@ const ScanHistory: React.FC<PropsInterface> = ({ rangeFields }) => {
       boundaryGap: false,
       axisLabel: {
         margin: 20, // Belgilarning pastki chegaradan uzoqlashishi uchun masofa
-        align: 'center', // Belgilarni markazlash,
+        align: 'center' // Belgilarni markazlash,
       }
     },
     yAxis: [
@@ -56,7 +53,9 @@ const ScanHistory: React.FC<PropsInterface> = ({ rangeFields }) => {
         min: vulnerabilities.length
           ? Math.floor(formatNumber(Math.min(...vulnerabilities) * 0.9))
           : 0,
-        max: vulnerabilities.length ? Math.floor(formatNumber(Math.max(...vulnerabilities) * 1.1)) : 450, // Adjusted max
+        max: vulnerabilities.length
+          ? Math.floor(formatNumber(Math.max(...vulnerabilities) * 1.1))
+          : 450, // Adjusted max
         position: 'left',
         axisLabel: {
           formatter: (value: number) => formatNumber(value) // Format y-axis labels
@@ -76,14 +75,14 @@ const ScanHistory: React.FC<PropsInterface> = ({ rangeFields }) => {
     ],
     series: [
       {
-        name: t('Detected Vulnerabilities', { ns: 'monitoring' }),
+        name: t('Detected Vulnerabilities'),
         type: 'line',
         data: vulnerabilities,
         yAxisIndex: 0,
         color: '#1890ff'
       },
       {
-        name: t('Risk Score', { ns: 'monitoring' }),
+        name: t('Risk Score'),
         type: 'line',
         data: risk_scores,
         yAxisIndex: 1,
@@ -94,8 +93,8 @@ const ScanHistory: React.FC<PropsInterface> = ({ rangeFields }) => {
 
   return (
     <CardWrapper
-      title={t('Scan History & Trends', { ns: 'monitoring' })}
-      description={t('Vulnerability trends over time', { ns: 'monitoring' })}
+      title={t('Scan History & Trends')}
+      description={t('Vulnerability trends over time')}
       loading={isLoading}>
       {isLoading ? (
         <Skeleton.Input active size="small" block style={{ height: '400px' }} />

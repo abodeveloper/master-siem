@@ -23,7 +23,7 @@ const Counts = () => {
       <Row gutter={[16, 16]}>
         <Col span={4}>
           <CountCard
-            title={t('Active hosts', { ns: 'monitoring' })}
+            title={t('Active hosts')}
             count={get(data, 'active_host', 0)}
             icon={ActiveHostIcon}
             onClick={() =>
@@ -39,7 +39,7 @@ const Counts = () => {
         </Col>
         <Col span={4}>
           <CountCard
-            title={t('Hosts', { ns: 'monitoring' })}
+            title={t('Hosts')}
             count={get(data, 'host', 0)}
             icon={HostIcon}
             onClick={() => navigate('/monitoring/hosts')}
@@ -48,7 +48,7 @@ const Counts = () => {
         </Col>
         <Col span={4}>
           <CountCard
-            title={t('Agent', { ns: 'monitoring' })}
+            title={t('Agent')}
             count={get(data, 'agent', 0)}
             icon={AgentIcon}
             loading={isLoading}
@@ -64,7 +64,7 @@ const Counts = () => {
         </Col>
         <Col span={4}>
           <CountCard
-            title={t('SNMP', { ns: 'monitoring' })}
+            title={t('SNMP')}
             count={get(data, 'snmp', 0)}
             icon={SNMPIcon}
             loading={isLoading}
@@ -80,7 +80,7 @@ const Counts = () => {
         </Col>
         <Col span={4}>
           <CountCard
-            title={t('IPMI', { ns: 'monitoring' })}
+            title={t('IPMI')}
             count={get(data, 'ipmi', 0)}
             icon={IPMIIcon}
             loading={isLoading}
@@ -96,7 +96,7 @@ const Counts = () => {
         </Col>
         <Col span={4}>
           <CountCard
-            title={t('JMX', { ns: 'monitoring' })}
+            title={t('JMX')}
             count={get(data, 'jmx', 0)}
             icon={JMXIcon}
             loading={isLoading}

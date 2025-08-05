@@ -19,6 +19,7 @@ import { getValidationStatus } from 'utils/helper';
 import { object, string } from 'yup';
 import Logo from '../../assets/images/Logo.svg';
 import * as S from './LoginPage.styles';
+import useUserSettingsStore from 'store/useUserSettingsStore';
 
 const { Title, Text } = Typography;
 
@@ -34,6 +35,7 @@ const LoginPage: React.FC = () => {
   const { setAccessToken } = useAuthStore();
   const { setMe } = useUserStore();
   const { setSettings } = useSettingsStore();
+  const { setUserSettings } = useUserSettingsStore();
 
   const schema = object().shape({
     user: string().required(String(t('Username is required !!!', { ns: 'auth' }))),
@@ -50,7 +52,9 @@ const LoginPage: React.FC = () => {
         setMe(responseMe);
         navigate('/');
         const responseSettings = await ApiService.GetSettings();
+        const responseUserSettings = await ApiService.GetUserSettings();
         setSettings(responseSettings);
+        setUserSettings(responseUserSettings);
       } catch (error) {
         toast
           .setMessage(get(error, 'message', ''))

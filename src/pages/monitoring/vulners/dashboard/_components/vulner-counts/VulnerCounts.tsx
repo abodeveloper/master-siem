@@ -22,7 +22,7 @@ const VulnerCounts: React.FC<PropsInterface> = ({ rangeFields }) => {
       <CountsBox
         item={get(data, 'critical', {})}
         color={'#F16363'}
-        name={t('Critical', { ns: 'monitoring' })}
+        name={t('Critical')}
         loading={isLoading}
         onClick={() =>
           navigate(
@@ -33,7 +33,7 @@ const VulnerCounts: React.FC<PropsInterface> = ({ rangeFields }) => {
       <CountsBox
         item={get(data, 'high', {})}
         color={'#F19F63'}
-        name={t('High', { ns: 'monitoring' })}
+        name={t('High')}
         loading={isLoading}
         onClick={() =>
           navigate(
@@ -44,7 +44,7 @@ const VulnerCounts: React.FC<PropsInterface> = ({ rangeFields }) => {
       <CountsBox
         item={get(data, 'medium', {})}
         color={'#F1DA63'}
-        name={t('Medium', { ns: 'monitoring' })}
+        name={t('Medium')}
         loading={isLoading}
         onClick={() =>
           navigate(
@@ -55,7 +55,7 @@ const VulnerCounts: React.FC<PropsInterface> = ({ rangeFields }) => {
       <CountsBox
         item={get(data, 'low', {})}
         color={'#4FCD5B'}
-        name={t('Low', { ns: 'monitoring' })}
+        name={t('Low')}
         loading={isLoading}
         onClick={() =>
           navigate(
@@ -66,7 +66,7 @@ const VulnerCounts: React.FC<PropsInterface> = ({ rangeFields }) => {
       <CountsBox
         item={get(data, 'none', {})}
         color={'#C8C8C8'}
-        name={t('None', { ns: 'monitoring' })}
+        name={t('None')}
         loading={isLoading}
         onClick={() =>
           navigate(

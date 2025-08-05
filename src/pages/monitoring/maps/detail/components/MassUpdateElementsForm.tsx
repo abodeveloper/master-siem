@@ -227,9 +227,7 @@ const MassUpdateElementsForm: React.FC<PropsInterface> = ({
               <Row gutter={[20, 20]}>
                 <Col span={24}>
                   <Card>
-                    <Form.Item
-                      label={t('Selected elements', { ns: 'monitoring' })}
-                      required={false}>
+                    <Form.Item label={t('Selected elements')} required={false}>
                       <Row gutter={[20, 20]} style={{ marginTop: '15px' }}>
                         <Col span={24}>
                           <Flex vertical gap={'large'}>
@@ -275,7 +273,7 @@ const MassUpdateElementsForm: React.FC<PropsInterface> = ({
                       <Row gutter={[0, 0]}>
                         <Col span={24}>
                           <Form.Item
-                            label={t('Label', { ns: 'configuration' })}
+                            label={t('Label')}
                             {...getValidationStatus(errors, 'label')}
                             required={false}>
                             <Controller
@@ -306,7 +304,7 @@ const MassUpdateElementsForm: React.FC<PropsInterface> = ({
                       <Row gutter={[0, 0]}>
                         <Col span={24}>
                           <Form.Item
-                            label={t('Label location', { ns: 'monitoring' })}
+                            label={t('Label location')}
                             {...getValidationStatus(errors, 'label_location')}
                             required={false}>
                             <Controller
@@ -364,13 +362,13 @@ const MassUpdateElementsForm: React.FC<PropsInterface> = ({
                   <Row gutter={[20, 20]}>
                     <Col span={24}>
                       <Card>
-                        <Form.Item label={t('Icons', { ns: 'monitoring' })} required={false}>
+                        <Form.Item label={t('Icons')} required={false}>
                           <Row gutter={[20, 20]} style={{ marginTop: '15px' }}>
                             <Col span={12}>
                               <Row gutter={[0, 0]}>
                                 <Col span={24}>
                                   <Form.Item
-                                    label={t('Default', { ns: 'monitoring' })}
+                                    label={t('Default')}
                                     {...getValidationStatus(errors, 'iconid_off')}
                                     required={false}>
                                     <Controller
@@ -408,7 +406,7 @@ const MassUpdateElementsForm: React.FC<PropsInterface> = ({
                               <Row gutter={[0, 0]}>
                                 <Col span={24}>
                                   <Form.Item
-                                    label={t('Problem', { ns: 'monitoring' })}
+                                    label={t('Problem')}
                                     {...getValidationStatus(errors, 'iconid_on')}
                                     required={false}>
                                     <Controller
@@ -446,7 +444,7 @@ const MassUpdateElementsForm: React.FC<PropsInterface> = ({
                               <Row gutter={[0, 0]}>
                                 <Col span={24}>
                                   <Form.Item
-                                    label={t('Maintenance', { ns: 'monitoring' })}
+                                    label={t('Maintenance')}
                                     {...getValidationStatus(errors, 'iconid_maintenance')}
                                     required={false}>
                                     <Controller
@@ -484,7 +482,7 @@ const MassUpdateElementsForm: React.FC<PropsInterface> = ({
                               <Row gutter={[0, 0]}>
                                 <Col span={24}>
                                   <Form.Item
-                                    label={t('Disabled', { ns: 'monitoring' })}
+                                    label={t('Disabled')}
                                     {...getValidationStatus(errors, 'iconid_disabled')}
                                     required={false}>
                                     <Controller

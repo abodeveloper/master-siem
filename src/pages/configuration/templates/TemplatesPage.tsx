@@ -161,11 +161,11 @@ const TemplatesPage = () => {
       <Row gutter={[14, 14]}>
         <Col span={24}>
           <Flex align="center" justify="space-between" style={{ height: '100%' }}>
-            <CustomTitle>{t('Templates', { ns: 'configuration' })}</CustomTitle>
+            <CustomTitle>{t('Templates')}</CustomTitle>
             <Flex gap="middle">
               <FilterButton onClick={() => setFilterOpen(true)} />
               <ImportTemplates refetch={refetch} />
-              <CreateButton label={t('Create template', { ns: 'configuration' })} />
+              <CreateButton label={t('Create template')} />
             </Flex>
           </Flex>
         </Col>

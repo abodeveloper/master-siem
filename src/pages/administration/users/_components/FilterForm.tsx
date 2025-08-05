@@ -28,7 +28,7 @@ const FilterForm = () => {
   return (
     <Row gutter={[16, 16]}>
       <Col span={24}>
-        <Form.Item label={t('Username', { ns: 'administration' })} required={false}>
+        <Form.Item label={t('Username')} required={false}>
           <Controller
             name="username"
             control={control}
@@ -37,7 +37,7 @@ const FilterForm = () => {
         </Form.Item>
       </Col>
       <Col span={24}>
-        <Form.Item label={t('Name', { ns: 'administration' })} required={false}>
+        <Form.Item label={t('Name')} required={false}>
           <Controller
             name="name"
             control={control}
@@ -46,7 +46,7 @@ const FilterForm = () => {
         </Form.Item>
       </Col>
       <Col span={24}>
-        <Form.Item label={t('Last name', { ns: 'administration' })} required={false}>
+        <Form.Item label={t('Last name')} required={false}>
           <Controller
             name="surname"
             control={control}
@@ -55,7 +55,7 @@ const FilterForm = () => {
         </Form.Item>
       </Col>
       <Col span={24}>
-        <Form.Item label={t('User roles', { ns: 'administration' })} required={false}>
+        <Form.Item label={t('User roles')} required={false}>
           <Controller
             name="roleid"
             control={control}
@@ -66,7 +66,7 @@ const FilterForm = () => {
         </Form.Item>
       </Col>
       <Col span={24}>
-        <Form.Item label={t('User group', { ns: 'administration' })} required={false}>
+        <Form.Item label={t('User group')} required={false}>
           <Controller
             name="usrgrpids"
             control={control}

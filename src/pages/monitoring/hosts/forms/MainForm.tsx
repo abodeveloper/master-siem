@@ -75,16 +75,16 @@ const MainForm: React.FC<MainFormInterface<HostFormInterface>> = ({
       <FormProvider {...methods}>
         <Flex vertical gap={'32px'}>
           <CustomTabs>
-            <Tabs.TabPane tab={t('Host', { ns: 'monitoring' })} key="1">
+            <Tabs.TabPane tab={t('Host')} key="1">
               <HostForm readOnly={readOnly} />
             </Tabs.TabPane>
-            <Tabs.TabPane tab={t('IPMI', { ns: 'monitoring' })} key="2">
+            <Tabs.TabPane tab={t('IPMI')} key="2">
               <IpmiForm readOnly={readOnly} />
             </Tabs.TabPane>
             <Tabs.TabPane
               tab={
                 <>
-                  {t('Tags', { ns: 'monitoring' })}
+                  {t('Tags')}
                   {!isEmpty(get(defaultValues, 'tags', [])) &&
                     ` ${size(get(defaultValues, 'tags', []))}`}
                 </>
@@ -95,7 +95,7 @@ const MainForm: React.FC<MainFormInterface<HostFormInterface>> = ({
             <Tabs.TabPane
               tab={
                 <>
-                  {t('Macros', { ns: 'monitoring' })}
+                  {t('Macros')}
                   {!isEmpty(get(defaultValues, 'macros', [])) &&
                     ` ${size(get(defaultValues, 'macros', []))}`}
                 </>
@@ -103,13 +103,13 @@ const MainForm: React.FC<MainFormInterface<HostFormInterface>> = ({
               key="4">
               <MacrosForm readOnly={readOnly} />
             </Tabs.TabPane>
-            <Tabs.TabPane tab={t('Inventory', { ns: 'monitoring' })} key="5">
+            <Tabs.TabPane tab={t('Inventory')} key="5">
               <InventoryForm readOnly={readOnly} />
             </Tabs.TabPane>
-            <Tabs.TabPane tab={t('Encryption', { ns: 'monitoring' })} key="6">
+            <Tabs.TabPane tab={t('Encryption')} key="6">
               <EncyriptionForm readOnly={readOnly} />
             </Tabs.TabPane>
-            {/* <Tabs.TabPane tab={t('Value mapping', { ns: 'monitoring' })} key="7">
+            {/* <Tabs.TabPane tab={t('Value mapping' )} key="7">
               Value mapping
             </Tabs.TabPane> */}
           </CustomTabs>

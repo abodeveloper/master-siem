@@ -144,7 +144,7 @@ const UpdateMapTopologyPage = () => {
   });
 
   if (!icons) {
-    return <div>{t('Loading icons...', { ns: 'monitoring' })}</div>;
+    return <div>{t('Loading icons...')}</div>;
   }
 
   const handleUpdateElementPosition = (elementId, newX, newY) => {
@@ -164,7 +164,7 @@ const UpdateMapTopologyPage = () => {
     <StyledPage>
       <Row gutter={[24, 24]}>
         <Col span={24}>
-          <CustomTitle>{t('Network maps', { ns: 'monitoring' })}</CustomTitle>
+          <CustomTitle>{t('Network maps')}</CustomTitle>
         </Col>
         <Col span={24}>
           <Stage width={window.innerWidth} height={window.innerHeight}>

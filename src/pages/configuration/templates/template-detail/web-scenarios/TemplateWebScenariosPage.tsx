@@ -178,15 +178,15 @@ const TemplateWebScenariosPage = () => {
       <Row gutter={[14, 14]}>
         <Col span={24}>
           <Flex align="center" justify="space-between" style={{ height: '100%' }}>
-            <CustomTitle>{t('Web monitoring', { ns: 'monitoring' })}</CustomTitle>
+            <CustomTitle>{t('Web monitoring')}</CustomTitle>
             <Flex gap="middle">
               <FilterButton onClick={() => setFilterOpen(true)} />
               {/* <CreateButton
                 disabled={!hostid}
                 label={
                   hostid
-                    ? t('Create web scenario', { ns: 'monitoring' })
-                    : t('Create web scenario (select template first)', { ns: 'monitoring' })
+                    ? t('Create web scenario' )
+                    : t('Create web scenario (select template first)' )
                 }
               /> */}
             </Flex>

@@ -78,7 +78,7 @@ const HouseKeepingPage = () => {
     <StyledPage>
       <Row gutter={[24, 24]}>
         <Col span={24}>
-          <CustomTitle>{t('Housekeeping and Audit log', { ns: 'administration' })}</CustomTitle>
+          <CustomTitle>{t('Housekeeping and Audit log')}</CustomTitle>
         </Col>
         <Col span={24}>
           <FormWrapper

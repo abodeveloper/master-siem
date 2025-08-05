@@ -53,11 +53,7 @@ const TagsForm: React.FC<Props> = ({ readOnly }) => {
                           name={`tags.${index}.tag`}
                           control={control}
                           render={({ field }) => (
-                            <CustomInput
-                              {...field}
-                              placeholder={t('tag', { ns: 'monitoring' })}
-                              disabled={readOnly}
-                            />
+                            <CustomInput {...field} placeholder={t('tag')} disabled={readOnly} />
                           )}
                         />
                       </Form.Item>
@@ -70,11 +66,7 @@ const TagsForm: React.FC<Props> = ({ readOnly }) => {
                           name={`tags.${index}.value`}
                           control={control}
                           render={({ field }) => (
-                            <CustomInput
-                              {...field}
-                              placeholder={t('value', { ns: 'monitoring' })}
-                              disabled={readOnly}
-                            />
+                            <CustomInput {...field} placeholder={t('value')} disabled={readOnly} />
                           )}
                         />
                       </Form.Item>

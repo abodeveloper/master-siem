@@ -27,7 +27,7 @@ const URL: React.FC<PropsInterface> = ({ widgetData }) => {
 
   const DATA = [
     {
-      parameter: t('URL', { ns: 'monitoring' }),
+      parameter: t('URL'),
       value: (
         <Typography.Text strong>
           <a href={url} target="_blank">
@@ -37,15 +37,15 @@ const URL: React.FC<PropsInterface> = ({ widgetData }) => {
       )
     },
     {
-      parameter: t('Is available', { ns: 'monitoring' }),
+      parameter: t('Is available'),
       value: (
         <Typography.Text>
           {is_available ? (
             <Typography.Text type="success" strong>
-              {t('True', { ns: 'monitoring' })}
+              {t('True')}
             </Typography.Text>
           ) : (
-            <Typography.Text type="danger"> {t('False', { ns: 'monitoring' })}</Typography.Text>
+            <Typography.Text type="danger"> {t('False')}</Typography.Text>
           )}
         </Typography.Text>
       )
@@ -54,11 +54,11 @@ const URL: React.FC<PropsInterface> = ({ widgetData }) => {
 
   const DATA_COLUMNS = [
     {
-      title: t('Parameter', { ns: 'monitoring' }),
+      title: t('Parameter'),
       dataIndex: 'parameter'
     },
     {
-      title: t('Value', { ns: 'monitoring' }),
+      title: t('Value'),
       dataIndex: 'value'
     }
   ];

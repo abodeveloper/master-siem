@@ -24,27 +24,27 @@ const PlainText: React.FC<PropsInterface> = ({ widgetData }) => {
 
   const DATA_COLUMNS = [
     {
-      title: t('Timestamp', { ns: 'monitoring' }),
+      title: t('Timestamp'),
       dataIndex: 'clock',
       render: (value: string) => <>{formatDateTime(value)}</>
     },
     {
-      title: t('Host', { ns: 'monitoring' }),
+      title: t('Host'),
       dataIndex: 'item',
       render: (value: string) => <>{get(value, 'hosts[0].name')}</>
     },
     {
-      title: t('Item', { ns: 'monitoring' }),
+      title: t('Item'),
       dataIndex: 'item',
       render: (value: string) => <>{get(value, 'name')}</>
     },
     {
-      title: t('Item', { ns: 'monitoring' }),
+      title: t('Item'),
       dataIndex: 'item',
       render: (value: string) => <>{get(value, 'description')}</>
     },
     {
-      title: t('Value', { ns: 'monitoring' }),
+      title: t('Value'),
       dataIndex: 'value',
       render: (value: string, row: any) => (
         <>

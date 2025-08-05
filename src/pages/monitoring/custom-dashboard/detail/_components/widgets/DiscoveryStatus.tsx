@@ -24,17 +24,17 @@ const DiscoveryStatus: React.FC<PropsInterface> = ({ widgetData }) => {
   const DATA_COLUMNS = useMemo(
     () => [
       {
-        title: t('Discovery rule', { ns: 'monitoring' }),
+        title: t('Discovery rule'),
         dataIndex: 'name',
         render: (value: string) => <>{value}</>
       },
       {
-        title: t('Up', { ns: 'monitoring' }),
+        title: t('Up'),
         dataIndex: 'up',
         render: (value: number) => <Tag color="success">{value}</Tag>
       },
       {
-        title: t('Down', { ns: 'monitoring' }),
+        title: t('Down'),
         dataIndex: 'down',
         render: (value: number) => <Tag color="error">{value}</Tag>
       }

@@ -13,39 +13,35 @@ export const useAvailabilityReportColumns = ({
   return useMemo(
     () => [
       {
-        title: t('Hosts', { ns: 'reports' }),
+        title: t('Hosts'),
         dataIndex: 'host_name'
       },
       {
-        title: t('Name', { ns: 'reports' }),
+        title: t('Name'),
         dataIndex: 'description',
         render: (value) => {
           return <>{value}</>;
         }
       },
       {
-        title: t('Problems', { ns: 'reports' }),
+        title: t('Problems'),
         dataIndex: 'problems',
         render: (value) => {
           return <Typography.Text type="danger">{value}</Typography.Text>;
         }
       },
       {
-        title: t('Ok', { ns: 'reports' }),
+        title: t('Ok'),
         dataIndex: 'ok',
         render: (value) => {
           return <Typography.Text type="success">{value}</Typography.Text>;
         }
       },
       {
-        title: t('Graph', { ns: 'reports' }),
+        title: t('Graph'),
         dataIndex: 'triggerid',
         render: (triggerid) => {
-          return (
-            <Link to={`/reports/availability-report/${triggerid}`}>
-              {t('Show', { ns: 'reports' })}
-            </Link>
-          );
+          return <Link to={`/reports/availability-report/${triggerid}`}>{t('Show')}</Link>;
         }
       }
     ],

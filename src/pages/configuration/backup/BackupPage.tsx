@@ -33,7 +33,7 @@ const BackupPage = () => {
     <StyledPage>
       <Row gutter={[24, 24]}>
         <Col span={24}>
-          <CustomTitle>{t('Backup', { ns: 'monitoring' })}</CustomTitle>
+          <CustomTitle>{t('Backup')}</CustomTitle>
         </Col>
         <Col span={24}>
           <Flex align="center" justify="space-between" style={{ height: '100%' }}>
@@ -50,10 +50,10 @@ const BackupPage = () => {
         </Col>
         <Col span={24}>
           <CustomTabs>
-            <Tabs.TabPane tab={t('Scheduled database backup', { ns: 'configuration' })} key="1">
+            <Tabs.TabPane tab={t('Scheduled database backup')} key="1">
               <ScheduledDatabaseBackup />
             </Tabs.TabPane>
-            <Tabs.TabPane tab={t('Database backup list', { ns: 'configuration' })} key="2">
+            <Tabs.TabPane tab={t('Database backup list')} key="2">
               <DatabaseBackupList />
             </Tabs.TabPane>
           </CustomTabs>

@@ -131,46 +131,46 @@ const WebScenarioDetailPage = () => {
   const DATA_COLUMNS = useMemo(
     () => [
       {
-        title: t('Step', { ns: 'configuration' }),
+        title: t('Step'),
         dataIndex: 'name',
         render: (value: string) => {
           return <Typography.Text>{value}</Typography.Text>;
         }
       },
       {
-        title: t('Speed', { ns: 'configuration' }),
+        title: t('Speed'),
         dataIndex: 'timeout',
         render: (value: string) => {
           return <Typography.Text>{value}</Typography.Text>;
         }
       },
       {
-        title: t('Response time', { ns: 'configuration' }),
+        title: t('Response time'),
         dataIndex: 'timeout',
         render: (value: string) => {
           return <Typography.Text>{value}</Typography.Text>;
         }
       },
       {
-        title: t('Response code', { ns: 'configuration' }),
+        title: t('Response code'),
         dataIndex: 'status_codes',
         render: (value: string) => {
           return <Typography.Text>{value}</Typography.Text>;
         }
       }
       // {
-      //   title: t('Status', { ns: 'configuration' }),
+      //   title: t('Status'),
       //   dataIndex: 'check_status',
       //   render: (value) => {
       //     switch (value) {
       //       case 'ok':
       //         return (
-      //           <Typography.Text type="success">{t('OK', { ns: 'configuration' })}</Typography.Text>
+      //           <Typography.Text type="success">{t('OK')}</Typography.Text>
       //         );
       //       case '1':
       //         return (
       //           <Typography.Text type="danger">
-      //             {t('Disabled', { ns: 'configuration' })}
+      //             {t('Disabled')}
       //           </Typography.Text>
       //         );
       //     }

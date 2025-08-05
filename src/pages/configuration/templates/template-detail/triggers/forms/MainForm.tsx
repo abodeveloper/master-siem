@@ -73,13 +73,13 @@ const MainForm: React.FC<MainFormInterface<TriggerFormInterface>> = ({
       <FormProvider {...methods}>
         <Flex vertical gap={'32px'}>
           <CustomTabs>
-            <Tabs.TabPane tab={t('Trigger', { ns: 'monitoring' })} key="1">
+            <Tabs.TabPane tab={t('Trigger')} key="1">
               <TriggerForm readOnly={readOnly} />
             </Tabs.TabPane>
-            <Tabs.TabPane tab={t('Tags', { ns: 'monitoring' })} key="2">
+            <Tabs.TabPane tab={t('Tags')} key="2">
               <TagsForm readOnly={readOnly} />
             </Tabs.TabPane>
-            {/* <Tabs.TabPane tab={t('Preprocessing', { ns: 'monitoring' })} key="3">
+            {/* <Tabs.TabPane tab={t('Preprocessing' )} key="3">
               <PreprocessingForm readOnly={readOnly} />
             </Tabs.TabPane> */}
           </CustomTabs>

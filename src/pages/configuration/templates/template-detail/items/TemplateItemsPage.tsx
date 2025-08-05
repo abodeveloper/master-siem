@@ -207,7 +207,7 @@ const TemplateItemsPage = () => {
       <Row gutter={[14, 14]}>
         <Col span={24}>
           <Flex align="center" justify="space-between" style={{ height: '100%' }}>
-            <CustomTitle>{t('Items', { ns: 'monitoring' })}</CustomTitle>
+            <CustomTitle>{t('Items' )}</CustomTitle>
             <Flex gap="middle">
               <FilterButton onClick={() => setFilterOpen(true)} />
               <CreateButton
@@ -215,8 +215,8 @@ const TemplateItemsPage = () => {
                 path={`/configuration/templates/items/${templateid}/create`}
                 label={
                   templateid
-                    ? t('Create item', { ns: 'monitoring' })
-                    : t('Create item (select template first)', { ns: 'monitoring' })
+                    ? t('Create item' )
+                    : t('Create item (select template first)' )
                 }
               />
             </Flex>

@@ -26,7 +26,7 @@ const FilterForm = () => {
   return (
     <Row gutter={[16, 16]}>
       <Col span={24}>
-        <Form.Item label={t('Users', { ns: 'reports' })} required={false}>
+        <Form.Item label={t('Users')} required={false}>
           <Controller
             name="userids"
             control={control}
@@ -37,7 +37,7 @@ const FilterForm = () => {
         </Form.Item>
       </Col>
       <Col span={24}>
-        <Form.Item label={t('Resource', { ns: 'reports' })} required={false}>
+        <Form.Item label={t('Resource')} required={false}>
           <Controller
             name="resourcetype"
             control={control}
@@ -46,7 +46,7 @@ const FilterForm = () => {
         </Form.Item>
       </Col>
       <Col span={24}>
-        <Form.Item label={t('Resource ID', { ns: 'reports' })} required={false}>
+        <Form.Item label={t('Resource ID')} required={false}>
           <Controller
             name="resourceid"
             control={control}
@@ -55,7 +55,7 @@ const FilterForm = () => {
         </Form.Item>
       </Col>
       <Col span={24}>
-        <Form.Item label={t('Recordset ID', { ns: 'reports' })} required={false}>
+        <Form.Item label={t('Recordset ID')} required={false}>
           <Controller
             name="recordsetid"
             control={control}
@@ -64,7 +64,7 @@ const FilterForm = () => {
         </Form.Item>
       </Col>
       <Col span={24}>
-        <Form.Item label={t('Actions', { ns: 'reports' })} required={false}>
+        <Form.Item label={t('Actions')} required={false}>
           <Controller
             name="action"
             control={control}

@@ -139,7 +139,7 @@ const LinksForm: React.FC<PropsInterface> = ({
     <>
       {!isEmpty(linkedFields) && (
         <Card>
-          <Form.Item label={t('Links', { ns: 'monitoring' })} required={false}>
+          <Form.Item label={t('Links')} required={false}>
             <Row gutter={[20, 20]}>
               <Col span={24}>
                 <Flex vertical gap={'large'} style={{ marginTop: '15px' }}>
@@ -196,7 +196,7 @@ const LinksForm: React.FC<PropsInterface> = ({
                       <Row gutter={[20, 20]} style={{ marginTop: '20px' }}>
                         <Col span={24}>
                           <Form.Item
-                            label={t('Label', { ns: 'monitoring' })}
+                            label={t('Label')}
                             {...getValidationStatus(errors, 'link')}
                             required={false}>
                             <Controller
@@ -209,7 +209,7 @@ const LinksForm: React.FC<PropsInterface> = ({
 
                         <Col span={12}>
                           <Form.Item
-                            label={t('Type (OK)', { ns: 'monitoring' })}
+                            label={t('Type (OK)')}
                             {...getValidationStatus(errors, 'drawtype')}
                             required={false}>
                             <Controller
@@ -244,7 +244,7 @@ const LinksForm: React.FC<PropsInterface> = ({
 
                         <Col span={12}>
                           <Form.Item
-                            label={t('Color', { ns: 'monitoring' })}
+                            label={t('Color')}
                             {...getValidationStatus(errors, 'color')}
                             required={true}>
                             <Controller
@@ -259,9 +259,7 @@ const LinksForm: React.FC<PropsInterface> = ({
                           <Row gutter={[20, 20]}>
                             <Col span={24}>
                               <Card>
-                                <Form.Item
-                                  label={t('Link indicators', { ns: 'monitoring' })}
-                                  required={false}>
+                                <Form.Item label={t('Link indicators')} required={false}>
                                   <Flex vertical gap={'large'} style={{ marginTop: '15px' }}>
                                     <Row gutter={[20, 20]}>
                                       <Col span={11}>{t('Trigger')}</Col>

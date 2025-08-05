@@ -21,7 +21,6 @@ import ProtocolAnalysis from './_components/ProtocolAnalysis';
 import RecentReports from './_components/recent-reports/RecentReports';
 import RiskScore from './_components/risk-score/RiskScore';
 import VulnerabilityReport from './_components/VulneralibityReport';
-import ScanHistory from './_components/scan-history/ScanHistory';
 
 const PAGE_KEY = 'MONITORING_VULNERS_DASHBOARD';
 
@@ -83,13 +82,13 @@ const VulnersPage = () => {
       title: <>{t('Dashboard')}</>
     }
   ];
-  
+
   return (
     <StyledPage>
       <Row gutter={[14, 14]}>
         <Col span={24}>
           <Flex align="center" justify="space-between" style={{ height: '100%' }}>
-            <CustomTitle>{t('Vulners', { ns: 'monitoring' })}</CustomTitle>
+            <CustomTitle>{t('Vulners')}</CustomTitle>
             <CustomDateRangePicker
               value={[
                 Number(get(storedFilters, 'time_from', null)),
@@ -116,7 +115,7 @@ const VulnersPage = () => {
             <Col span={24}>
               <HostMonitoring rangeFields={RANGE_DATE} />
             </Col>
-            <Col span={24}>
+            <Col span={12}>
               <ProtocolAnalysis rangeFields={RANGE_DATE} />
             </Col>
             {/* <Col span={9}>

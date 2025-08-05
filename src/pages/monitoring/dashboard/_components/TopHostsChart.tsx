@@ -1,6 +1,4 @@
-import {
-    RiBarChartBoxLine
-} from '@remixicon/react';
+import { RiBarChartBoxLine } from '@remixicon/react';
 import BarChart from 'components/charts/bar/BarChart';
 import { t } from 'i18next';
 import useTopHostsByProblems from '../hooks/useTopHostsByProblems';
@@ -18,13 +16,10 @@ const TopHostsChart = () => {
 
   return (
     <CardWrapper
-      title={t('Top hosts by count of problems', { ns: 'monitoring' })}
+      title={t('Top hosts by count of problems')}
       icon={<RiBarChartBoxLine className="icon" />}
       loading={isLoading}>
-      <BarChart
-        data={chartData}
-        seriesName={t('Count of problems', { ns: 'monitoring' }) as string}
-      />
+      <BarChart data={chartData} seriesName={t('Count of problems') as string} />
     </CardWrapper>
   );
 };

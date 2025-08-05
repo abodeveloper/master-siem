@@ -26,67 +26,67 @@ export const rangePresets: { label: JSX.Element; value: [Dayjs, Dayjs]; key: str
   //   key: '2s'
   // },
   {
-    label: <Trans>Last 1 Hour</Trans>,
+    label: <Trans ns="calendar">Last 1 Hour</Trans>,
     value: [dayjs().subtract(1, 'hour'), dayjs()] as [Dayjs, Dayjs],
     key: '1h'
   },
   {
-    label: <Trans>Last 3 Hours</Trans>,
+    label: <Trans ns="calendar">Last 3 Hours</Trans>,
     value: [dayjs().subtract(3, 'hour'), dayjs()] as [Dayjs, Dayjs],
     key: '3h'
   },
   {
-    label: <Trans>Last 6 Hours</Trans>,
+    label: <Trans ns="calendar">Last 6 Hours</Trans>,
     value: [dayjs().subtract(6, 'hour'), dayjs()] as [Dayjs, Dayjs],
     key: '6h'
   },
   {
-    label: <Trans>Last 12 Hours</Trans>,
+    label: <Trans ns="calendar">Last 12 Hours</Trans>,
     value: [dayjs().subtract(12, 'hour'), dayjs()] as [Dayjs, Dayjs],
     key: '12h'
   },
   {
-    label: <Trans>Last 1 Day</Trans>,
+    label: <Trans ns="calendar">Last 1 Day</Trans>,
     value: [dayjs().subtract(1, 'day'), dayjs()] as [Dayjs, Dayjs],
     key: '1d'
   },
   {
-    label: <Trans>Last 2 Days</Trans>,
+    label: <Trans ns="calendar">Last 2 Days</Trans>,
     value: [dayjs().subtract(2, 'day'), dayjs()] as [Dayjs, Dayjs],
     key: '2d'
   },
   {
-    label: <Trans>Last 7 Days</Trans>,
+    label: <Trans ns="calendar">Last 7 Days</Trans>,
     value: [dayjs().subtract(7, 'day'), dayjs()] as [Dayjs, Dayjs],
     key: '7d'
   },
   {
-    label: <Trans>Last 30 Days</Trans>,
+    label: <Trans ns="calendar">Last 30 Days</Trans>,
     value: [dayjs().subtract(30, 'day'), dayjs()] as [Dayjs, Dayjs],
     key: '30d'
   },
   {
-    label: <Trans>Last 3 Months</Trans>,
+    label: <Trans ns="calendar">Last 3 Months</Trans>,
     value: [dayjs().subtract(3, 'month'), dayjs()] as [Dayjs, Dayjs],
     key: '3m'
   },
   {
-    label: <Trans>Last 6 Months</Trans>,
+    label: <Trans ns="calendar">Last 6 Months</Trans>,
     value: [dayjs().subtract(6, 'month'), dayjs()] as [Dayjs, Dayjs],
     key: '6m'
   },
   {
-    label: <Trans>Last 1 Year</Trans>,
+    label: <Trans ns="calendar">Last 1 Year</Trans>,
     value: [dayjs().subtract(1, 'year'), dayjs()] as [Dayjs, Dayjs],
     key: '1y'
   },
   {
-    label: <Trans>Last 2 Years</Trans>,
+    label: <Trans ns="calendar">Last 2 Years</Trans>,
     value: [dayjs().subtract(2, 'year'), dayjs()] as [Dayjs, Dayjs],
     key: '2y'
   },
   {
-    label: <Trans>Yesterday</Trans>,
+    label: <Trans ns="calendar">Yesterday</Trans>,
     value: [dayjs().subtract(1, 'day').startOf('day'), dayjs().subtract(1, 'day').endOf('day')] as [
       Dayjs,
       Dayjs
@@ -94,7 +94,7 @@ export const rangePresets: { label: JSX.Element; value: [Dayjs, Dayjs]; key: str
     key: 'yesterday'
   },
   {
-    label: <Trans>Day Before Yesterday</Trans>,
+    label: <Trans ns="calendar">Day Before Yesterday</Trans>,
     value: [dayjs().subtract(2, 'day').startOf('day'), dayjs().subtract(2, 'day').endOf('day')] as [
       Dayjs,
       Dayjs
@@ -102,7 +102,7 @@ export const rangePresets: { label: JSX.Element; value: [Dayjs, Dayjs]; key: str
     key: 'day_before_yesterday'
   },
   {
-    label: <Trans>This Day Last Week</Trans>,
+    label: <Trans ns="calendar">This Day Last Week</Trans>,
     value: [
       dayjs().subtract(1, 'week').startOf('day'),
       dayjs().subtract(1, 'week').endOf('day')
@@ -110,7 +110,7 @@ export const rangePresets: { label: JSX.Element; value: [Dayjs, Dayjs]; key: str
     key: 'this_day_last_week'
   },
   {
-    label: <Trans>Previous Week</Trans>,
+    label: <Trans ns="calendar">Previous Week</Trans>,
     value: [
       dayjs().subtract(1, 'week').startOf('week'),
       dayjs().subtract(1, 'week').endOf('week')
@@ -118,7 +118,7 @@ export const rangePresets: { label: JSX.Element; value: [Dayjs, Dayjs]; key: str
     key: 'previous_week'
   },
   {
-    label: <Trans>Previous Month</Trans>,
+    label: <Trans ns="calendar">Previous Month</Trans>,
     value: [
       dayjs().subtract(1, 'month').startOf('month'),
       dayjs().subtract(1, 'month').endOf('month')
@@ -126,7 +126,7 @@ export const rangePresets: { label: JSX.Element; value: [Dayjs, Dayjs]; key: str
     key: 'previous_month'
   },
   {
-    label: <Trans>Previous Year</Trans>,
+    label: <Trans ns="calendar">Previous Year</Trans>,
     value: [
       dayjs().subtract(1, 'year').startOf('year'),
       dayjs().subtract(1, 'year').endOf('year')
@@ -134,57 +134,57 @@ export const rangePresets: { label: JSX.Element; value: [Dayjs, Dayjs]; key: str
     key: 'previous_year'
   },
   {
-    label: <Trans>Today</Trans>,
+    label: <Trans ns="calendar">Today</Trans>,
     value: [dayjs().startOf('day'), dayjs().endOf('day')] as [Dayjs, Dayjs],
     key: 'today'
   },
   {
-    label: <Trans>Today So Far</Trans>,
+    label: <Trans ns="calendar">Today So Far</Trans>,
     value: [dayjs().startOf('day'), dayjs()] as [Dayjs, Dayjs],
     key: 'today_so_far'
   },
   {
-    label: <Trans>This Week</Trans>,
+    label: <Trans ns="calendar">This Week</Trans>,
     value: [dayjs().startOf('week'), dayjs().endOf('week')] as [Dayjs, Dayjs],
     key: 'this_week'
   },
   {
-    label: <Trans>This Week So Far</Trans>,
+    label: <Trans ns="calendar">This Week So Far</Trans>,
     value: [dayjs().startOf('week'), dayjs()] as [Dayjs, Dayjs],
     key: 'this_week_so_far'
   },
   {
-    label: <Trans>This Month</Trans>,
+    label: <Trans ns="calendar">This Month</Trans>,
     value: [dayjs().startOf('month'), dayjs().endOf('month')] as [Dayjs, Dayjs],
     key: 'this_month'
   },
   {
-    label: <Trans>This Month So Far</Trans>,
+    label: <Trans ns="calendar">This Month So Far</Trans>,
     value: [dayjs().startOf('month'), dayjs()] as [Dayjs, Dayjs],
     key: 'this_month_so_far'
   },
   {
-    label: <Trans>This Year</Trans>,
+    label: <Trans ns="calendar">This Year</Trans>,
     value: [dayjs().startOf('year'), dayjs().endOf('year')] as [Dayjs, Dayjs],
     key: 'this_year'
   },
   {
-    label: <Trans>This Year So Far</Trans>,
+    label: <Trans ns="calendar">This Year So Far</Trans>,
     value: [dayjs().startOf('year'), dayjs()] as [Dayjs, Dayjs],
     key: 'this_year_so_far'
   },
   {
-    label: <Trans>Last 5 Minutes</Trans>,
+    label: <Trans ns="calendar">Last 5 Minutes</Trans>,
     value: [dayjs().subtract(5, 'minute'), dayjs()] as [Dayjs, Dayjs],
     key: '5m'
   },
   {
-    label: <Trans>Last 15 Minutes</Trans>,
+    label: <Trans ns="calendar">Last 15 Minutes</Trans>,
     value: [dayjs().subtract(15, 'minute'), dayjs()] as [Dayjs, Dayjs],
     key: '15m'
   },
   {
-    label: <Trans>Last 30 Minutes</Trans>,
+    label: <Trans ns="calendar">Last 30 Minutes</Trans>,
     value: [dayjs().subtract(30, 'minute'), dayjs()] as [Dayjs, Dayjs],
     key: '30m'
   }

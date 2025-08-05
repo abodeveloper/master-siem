@@ -56,10 +56,9 @@ const Conditions = ({ setValue, defaultData }: { setValue: any; defaultData: any
 
   const columns = [
     {
-      title: t('Type', { ns: 'reports' }),
+      title: t('Type'),
       dataIndex: 'type',
       render: (name: string, item: Record<string, any>) => {
-
         const type = get(item, 'type');
         const operator = get(item, 'operator');
         const groupid = get(item, 'groupid');
@@ -115,7 +114,7 @@ const Conditions = ({ setValue, defaultData }: { setValue: any; defaultData: any
       }
     },
     {
-      title: t('Actions', { ns: 'reports' }),
+      title: t('Actions'),
       width: '100px',
       render: (_, record: any, index: number) => (
         <Flex gap={'middle'}>
@@ -174,7 +173,7 @@ const Conditions = ({ setValue, defaultData }: { setValue: any; defaultData: any
         )}
       />
       <Modal
-        title={editingIndex !== null ? t('Edit', { ns: 'reports' }) : t('Add', { ns: 'reports' })}
+        title={editingIndex !== null ? t('Edit') : t('Add')}
         width={450}
         open={isModalVisible}
         footer={null}

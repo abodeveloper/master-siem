@@ -87,9 +87,9 @@ const UpdateForm: React.FC<MainFormInterface<HouseKeepingFormInterface>> = ({
     handleSubmit(mainDefaultValues);
   };
 
-   useEffect(() => {
-     reset(defaultValues);
-   }, [JSON.stringify(defaultValues)]);
+  useEffect(() => {
+    reset(defaultValues);
+  }, [JSON.stringify(defaultValues)]);
 
   return (
     <Form
@@ -107,7 +107,7 @@ const UpdateForm: React.FC<MainFormInterface<HouseKeepingFormInterface>> = ({
                 <Row gutter={[20, 20]}>
                   <Col span={6}>
                     <Form.Item
-                      label={t('Enable internal housekeeping', { ns: 'administration' })}
+                      label={t('Enable internal housekeeping')}
                       {...getValidationStatus(errors, 'hk_events_mode')}
                       required={false}>
                       <Controller
@@ -119,7 +119,7 @@ const UpdateForm: React.FC<MainFormInterface<HouseKeepingFormInterface>> = ({
                   </Col>
                   <Col span={6}>
                     <Form.Item
-                      label={t('Autoregistration data storage period', { ns: 'administration' })}
+                      label={t('Autoregistration data storage period')}
                       {...getValidationStatus(errors, 'hk_events_autoreg')}
                       required={true}>
                       <Controller
@@ -138,7 +138,7 @@ const UpdateForm: React.FC<MainFormInterface<HouseKeepingFormInterface>> = ({
                 <Row gutter={[20, 20]}>
                   <Col span={6}>
                     <Form.Item
-                      label={t('Trigger data storage period', { ns: 'administration' })}
+                      label={t('Trigger data storage period')}
                       {...getValidationStatus(errors, 'hk_events_trigger')}
                       required={true}>
                       <Controller
@@ -155,7 +155,7 @@ const UpdateForm: React.FC<MainFormInterface<HouseKeepingFormInterface>> = ({
                   </Col>
                   <Col span={6}>
                     <Form.Item
-                      label={t('Service data storage period', { ns: 'administration' })}
+                      label={t('Service data storage period')}
                       {...getValidationStatus(errors, 'hk_events_service')}
                       required={true}>
                       <Controller
@@ -174,7 +174,7 @@ const UpdateForm: React.FC<MainFormInterface<HouseKeepingFormInterface>> = ({
                 <Row gutter={[20, 20]}>
                   <Col span={6}>
                     <Form.Item
-                      label={t('Internal data storage period', { ns: 'administration' })}
+                      label={t('Internal data storage period')}
                       {...getValidationStatus(errors, 'hk_events_internal')}
                       required={true}>
                       <Controller
@@ -191,7 +191,7 @@ const UpdateForm: React.FC<MainFormInterface<HouseKeepingFormInterface>> = ({
                   </Col>
                   <Col span={6}>
                     <Form.Item
-                      label={t('Network discovery data storage period', { ns: 'administration' })}
+                      label={t('Network discovery data storage period')}
                       {...getValidationStatus(errors, 'hk_events_discovery')}
                       required={true}>
                       <Controller
@@ -215,7 +215,7 @@ const UpdateForm: React.FC<MainFormInterface<HouseKeepingFormInterface>> = ({
                 <Row gutter={[20, 20]}>
                   <Col span={6}>
                     <Form.Item
-                      label={t('Enable internal housekeeping', { ns: 'administration' })}
+                      label={t('Enable internal housekeeping')}
                       {...getValidationStatus(errors, 'hk_services_mode')}
                       required={false}>
                       <Controller
@@ -227,7 +227,7 @@ const UpdateForm: React.FC<MainFormInterface<HouseKeepingFormInterface>> = ({
                   </Col>
                   <Col span={6}>
                     <Form.Item
-                      label={t('Data storage period', { ns: 'administration' })}
+                      label={t('Data storage period')}
                       {...getValidationStatus(errors, 'hk_services')}
                       required={true}>
                       <Controller
@@ -251,7 +251,7 @@ const UpdateForm: React.FC<MainFormInterface<HouseKeepingFormInterface>> = ({
                 <Row gutter={[20, 20]}>
                   <Col span={6}>
                     <Form.Item
-                      label={t('Enable internal housekeeping', { ns: 'administration' })}
+                      label={t('Enable internal housekeeping')}
                       {...getValidationStatus(errors, 'hk_sessions_mode')}
                       required={false}>
                       <Controller
@@ -263,7 +263,7 @@ const UpdateForm: React.FC<MainFormInterface<HouseKeepingFormInterface>> = ({
                   </Col>
                   <Col span={6}>
                     <Form.Item
-                      label={t('Data storage period', { ns: 'administration' })}
+                      label={t('Data storage period')}
                       {...getValidationStatus(errors, 'hk_sessions')}
                       required={true}>
                       <Controller
@@ -287,7 +287,7 @@ const UpdateForm: React.FC<MainFormInterface<HouseKeepingFormInterface>> = ({
                 <Row gutter={[20, 20]}>
                   <Col span={6}>
                     <Form.Item
-                      label={t('Enable internal housekeeping', { ns: 'administration' })}
+                      label={t('Enable internal housekeeping')}
                       {...getValidationStatus(errors, 'hk_history_mode')}
                       required={false}>
                       <Controller
@@ -299,7 +299,7 @@ const UpdateForm: React.FC<MainFormInterface<HouseKeepingFormInterface>> = ({
                   </Col>
                   <Col span={6}>
                     <Form.Item
-                      label={t('Override item history period', { ns: 'administration' })}
+                      label={t('Override item history period')}
                       {...getValidationStatus(errors, 'hk_history_global')}
                       required={false}>
                       <Controller
@@ -313,7 +313,7 @@ const UpdateForm: React.FC<MainFormInterface<HouseKeepingFormInterface>> = ({
                 <Row gutter={[20, 20]}>
                   <Col span={6}>
                     <Form.Item
-                      label={t('Data storage period', { ns: 'administration' })}
+                      label={t('Data storage period')}
                       {...getValidationStatus(errors, 'hk_history')}
                       required={true}>
                       <Controller
@@ -337,7 +337,7 @@ const UpdateForm: React.FC<MainFormInterface<HouseKeepingFormInterface>> = ({
                 <Row gutter={[20, 20]}>
                   <Col span={6}>
                     <Form.Item
-                      label={t('Enable internal housekeeping', { ns: 'administration' })}
+                      label={t('Enable internal housekeeping')}
                       {...getValidationStatus(errors, 'hk_trends_mode')}
                       required={false}>
                       <Controller
@@ -349,7 +349,7 @@ const UpdateForm: React.FC<MainFormInterface<HouseKeepingFormInterface>> = ({
                   </Col>
                   <Col span={6}>
                     <Form.Item
-                      label={t('Override item trend period', { ns: 'administration' })}
+                      label={t('Override item trend period')}
                       {...getValidationStatus(errors, 'hk_trends_global')}
                       required={false}>
                       <Controller
@@ -363,7 +363,7 @@ const UpdateForm: React.FC<MainFormInterface<HouseKeepingFormInterface>> = ({
                 <Row gutter={[20, 20]}>
                   <Col span={6}>
                     <Form.Item
-                      label={t('Data storage period', { ns: 'administration' })}
+                      label={t('Data storage period')}
                       {...getValidationStatus(errors, 'hk_trends')}
                       required={true}>
                       <Controller
@@ -387,7 +387,7 @@ const UpdateForm: React.FC<MainFormInterface<HouseKeepingFormInterface>> = ({
                 <Row gutter={[20, 20]}>
                   <Col span={6}>
                     <Form.Item
-                      label={t('Enable internal housekeeping', { ns: 'administration' })}
+                      label={t('Enable internal housekeeping')}
                       {...getValidationStatus(errors, 'hk_audit_mode')}
                       required={false}>
                       <Controller
@@ -399,7 +399,7 @@ const UpdateForm: React.FC<MainFormInterface<HouseKeepingFormInterface>> = ({
                   </Col>
                   <Col span={6}>
                     <Form.Item
-                      label={t('Data storage period', { ns: 'administration' })}
+                      label={t('Data storage period')}
                       {...getValidationStatus(errors, 'hk_trends')}
                       required={true}>
                       <Controller

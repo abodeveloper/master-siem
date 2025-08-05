@@ -107,11 +107,7 @@ const UpdateTemplateItemPage = () => {
     <StyledPage>
       <Row gutter={[24, 24]}>
         <Col span={24}>
-          <CustomTitle>
-            {!isClone
-              ? t('Update item', { ns: 'configuration' })
-              : t('New item', { ns: 'configuration' })}
-          </CustomTitle>
+          <CustomTitle>{!isClone ? t('Update item') : t('New item')}</CustomTitle>
         </Col>
         <Col span={24}>
           <CustomBreadCrumb items={BREADCRUMB_ITEMS} />

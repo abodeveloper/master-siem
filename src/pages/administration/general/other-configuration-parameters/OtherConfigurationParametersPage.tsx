@@ -78,7 +78,7 @@ const OtherConfiguratonParametersPage = () => {
     <StyledPage>
       <Row gutter={[24, 24]}>
         <Col span={24}>
-          <CustomTitle>{t('Other configuration parameters', { ns: 'administration' })}</CustomTitle>
+          <CustomTitle>{t('Other configuration parameters')}</CustomTitle>
         </Col>
         <Col span={24}>
           <FormWrapper

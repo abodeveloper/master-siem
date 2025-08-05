@@ -13,17 +13,17 @@ export const useDiscoveoryColumns = ({ defaultFilters }: Record<string, any>): C
   return useMemo(
     () => [
       {
-        title: t('Discovery rule', { ns: 'monitoring' }),
+        title: t('Discovery rule'),
         dataIndex: 'drules',
         render: (value) => <>{get(value[0], 'name')}</>
       },
       {
-        title: t('Monitored host', { ns: 'monitoring' }),
+        title: t('Monitored host'),
         dataIndex: 'hosts',
         render: (value) => <>{get(value[0], 'host')}</>
       },
       {
-        title: t('IP', { ns: 'monitoring' }),
+        title: t('IP'),
         dataIndex: 'ip',
         key: 'ip',
         sorter: {
@@ -36,7 +36,7 @@ export const useDiscoveoryColumns = ({ defaultFilters }: Record<string, any>): C
         render: (value) => <>{value}</>
       },
       {
-        title: t('ICMP ping', { ns: 'monitoring' }),
+        title: t('ICMP ping'),
         dataIndex: 'status',
         render: (status, item) => (
           <>
@@ -49,16 +49,16 @@ export const useDiscoveoryColumns = ({ defaultFilters }: Record<string, any>): C
         )
       },
       {
-        title: t('Status', { ns: 'monitoring' }),
+        title: t('Status'),
         dataIndex: 'status',
         render: (status) => {
           switch (status) {
             case '0':
-              return <Tag color="success">{t('Service up', { ns: 'monitoring' })}</Tag>;
+              return <Tag color="success">{t('Service up')}</Tag>;
             case '1':
-              return <Tag color="error">{t('Service down', { ns: 'monitoring' })}</Tag>;
+              return <Tag color="error">{t('Service down')}</Tag>;
             case 'unknown':
-              return <Tag>{t('Unknown', { ns: 'monitoring' })}</Tag>;
+              return <Tag>{t('Unknown')}</Tag>;
           }
         }
       }

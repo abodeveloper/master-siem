@@ -88,7 +88,7 @@ export const useMediaTypeColumns = ({
   return useMemo(
     () => [
       {
-        title: t('Name', { ns: 'administration' }),
+        title: t('Name'),
         dataIndex: 'name',
         // sorter: {
         //   multiple: 1
@@ -108,7 +108,7 @@ export const useMediaTypeColumns = ({
         )
       },
       {
-        title: t('Type', { ns: 'administration' }),
+        title: t('Type'),
         dataIndex: 'type',
         // sorter: {
         //   multiple: 2
@@ -120,20 +120,20 @@ export const useMediaTypeColumns = ({
         render: (value) => {
           switch (value) {
             case '0':
-              return <Typography.Text>{t('Email', { ns: 'administration' })}</Typography.Text>;
+              return <Typography.Text>{t('Email')}</Typography.Text>;
             case '1':
-              return <Typography.Text>{t('Script', { ns: 'administration' })}</Typography.Text>;
+              return <Typography.Text>{t('Script')}</Typography.Text>;
             case '2':
-              return <Typography.Text>{t('SMS', { ns: 'administration' })}</Typography.Text>;
+              return <Typography.Text>{t('SMS')}</Typography.Text>;
             case '4':
-              return <Typography.Text>{t('Webhook', { ns: 'administration' })}</Typography.Text>;
+              return <Typography.Text>{t('Webhook')}</Typography.Text>;
             default:
               return null;
           }
         }
       },
       {
-        title: t('Status', { ns: 'administration' }),
+        title: t('Status'),
         dataIndex: 'status',
         render: (status, row) => {
           switch (status) {
@@ -143,7 +143,7 @@ export const useMediaTypeColumns = ({
                   type="success"
                   style={{ cursor: 'pointer' }}
                   onClick={() => handleToggleProxyStatus(row.mediatypeid, status)}>
-                  {t('Enabled', { ns: 'administration' })}
+                  {t('Enabled')}
                 </Typography.Text>
               );
             case '1':
@@ -152,7 +152,7 @@ export const useMediaTypeColumns = ({
                   type="danger"
                   style={{ cursor: 'pointer' }}
                   onClick={() => handleToggleProxyStatus(row.mediatypeid, status)}>
-                  {t('Disabled', { ns: 'administration' })}
+                  {t('Disabled')}
                 </Typography.Text>
               );
             default:
@@ -161,17 +161,17 @@ export const useMediaTypeColumns = ({
         }
       },
       {
-        title: t('Used in actions', { ns: 'administration' }),
+        title: t('Used in actions'),
         dataIndex: 'actions',
         render: (actions, item) => <div>{getActionsHtml(actions, item.mediatypeid)}</div>
       },
       {
-        title: t('Details', { ns: 'administration' }),
+        title: t('Details'),
         dataIndex: 'details',
         render: (_, item) => getDetailsHtml(item)
       },
       {
-        title: t('Action', { ns: 'administration' }),
+        title: t('Action'),
         dataIndex: 'status',
         render: (status) => {
           return <>{status === '0' ? 'Test active' : 'Test'}</>;

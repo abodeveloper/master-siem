@@ -87,7 +87,8 @@ const HeaderSide: React.FC<HeaderSideProps> = () => {
     {
       label: <>{t('Settings')}</>,
       key: '1',
-      icon: <RiSettings5Fill />
+      icon: <RiSettings5Fill />,
+      onClick: () => navigate('/profile')
     },
     {
       type: 'divider'
@@ -108,9 +109,9 @@ const HeaderSide: React.FC<HeaderSideProps> = () => {
       </S.LogoBox>
       <NavMenu />
       <S.RightBox>
-        <S.SearchBtn onClick={() => changeLanguage('uz')}>
+        {/* <S.SearchBtn onClick={() => changeLanguage('uz')}>
           <RiSearch2Fill />
-        </S.SearchBtn>
+        </S.SearchBtn> */}
         {/* <S.LanguageBox>
           <Dropdown placement="bottomRight" menu={{ items: LANGUAGE_ITEMS }} trigger={['hover']}>
             <RiGlobalFill onClick={(e) => e.preventDefault()} />
@@ -121,7 +122,7 @@ const HeaderSide: React.FC<HeaderSideProps> = () => {
         </S.MoonSoonBtn> */}
         <S.ProfileBox>
           <Dropdown menu={{ items: PROFILE_ITEMS }} trigger={['click']}>
-            <img src={Avatar} alt="" onClick={(e) => e.preventDefault()} />
+            <img src={Avatar} width={40} alt="" onClick={(e) => e.preventDefault()} />
           </Dropdown>
         </S.ProfileBox>
       </S.RightBox>

@@ -332,7 +332,7 @@ const ElementForm: React.FC<PropsInterface> = ({
                   <Row gutter={[20, 20]}>
                     <Col span={12}>
                       <Form.Item
-                        label={t('Type', { ns: 'monitoring' })}
+                        label={t('Type')}
                         {...getValidationStatus(errors, 'elementtype')}
                         required={false}>
                         <Controller
@@ -370,7 +370,7 @@ const ElementForm: React.FC<PropsInterface> = ({
                     </Col>
                     <Col span={12}>
                       <Form.Item
-                        label={t('Label', { ns: 'configuration' })}
+                        label={t('Label')}
                         {...getValidationStatus(errors, 'label')}
                         required={false}>
                         <Controller
@@ -387,7 +387,7 @@ const ElementForm: React.FC<PropsInterface> = ({
                   <Row gutter={[20, 20]}>
                     <Col span={12}>
                       <Form.Item
-                        label={t('Label location', { ns: 'monitoring' })}
+                        label={t('Label location')}
                         {...getValidationStatus(errors, 'label_location')}
                         required={false}>
                         <Controller
@@ -424,11 +424,11 @@ const ElementForm: React.FC<PropsInterface> = ({
                       </Form.Item>
                     </Col>
                     <Col span={24}>
-                      <Form.Item label={t('Coordinates', { ns: 'monitoring' })} required={false}>
+                      <Form.Item label={t('Coordinates')} required={false}>
                         <Row gutter={[20, 20]}>
                           <Col span={12}>
                             <Form.Item
-                              label={t('X', { ns: 'monitoring' })}
+                              label={t('X')}
                               {...getValidationStatus(errors, 'x')}
                               required={false}>
                               <Controller
@@ -440,7 +440,7 @@ const ElementForm: React.FC<PropsInterface> = ({
                           </Col>
                           <Col span={12}>
                             <Form.Item
-                              label={t('Y', { ns: 'monitoring' })}
+                              label={t('Y')}
                               {...getValidationStatus(errors, 'y')}
                               required={false}>
                               <Controller
@@ -462,7 +462,7 @@ const ElementForm: React.FC<PropsInterface> = ({
                       <Row gutter={[20, 20]}>
                         <Col span={24}>
                           <Form.Item
-                            label={t('Host', { ns: 'monitoring' })}
+                            label={t('Host')}
                             {...getValidationStatus(errors, 'hostid')}
                             required={true}>
                             <Controller
@@ -477,7 +477,7 @@ const ElementForm: React.FC<PropsInterface> = ({
                         <Col span={24}>
                           <Card>
                             <Form.Item
-                              label={t('Tags', { ns: 'monitoring' })}
+                              label={t('Tags')}
                               {...getValidationStatus(errors, 'evaltype')}
                               required={false}>
                               <Row gutter={[10, 20]} style={{ marginTop: '15px' }}>
@@ -514,10 +514,7 @@ const ElementForm: React.FC<PropsInterface> = ({
                                             name={`tags.${index}.tag`}
                                             control={control}
                                             render={({ field }) => (
-                                              <CustomInput
-                                                {...field}
-                                                placeholder={t('Tag', { ns: 'monitoring' })}
-                                              />
+                                              <CustomInput {...field} placeholder={t('Tag')} />
                                             )}
                                           />
                                         </Form.Item>
@@ -556,10 +553,7 @@ const ElementForm: React.FC<PropsInterface> = ({
                                             name={`tags.${index}.value`}
                                             control={control}
                                             render={({ field }) => (
-                                              <CustomInput
-                                                {...field}
-                                                placeholder={t('value', { ns: 'monitoring' })}
-                                              />
+                                              <CustomInput {...field} placeholder={t('value')} />
                                             )}
                                           />
                                         </Form.Item>
@@ -602,7 +596,7 @@ const ElementForm: React.FC<PropsInterface> = ({
                       <Row gutter={[20, 20]}>
                         <Col span={24}>
                           <Form.Item
-                            label={t('Map', { ns: 'monitoring' })}
+                            label={t('Map')}
                             {...getValidationStatus(errors, 'elements_sysmapid')}
                             required={true}>
                             <Controller
@@ -625,7 +619,7 @@ const ElementForm: React.FC<PropsInterface> = ({
                       <Row gutter={[20, 20]}>
                         <Col span={24}>
                           <Form.Item
-                            label={t('Trigger', { ns: 'monitoring' })}
+                            label={t('Trigger')}
                             {...getValidationStatus(errors, 'triggerids')}
                             required={true}>
                             <Controller
@@ -648,7 +642,7 @@ const ElementForm: React.FC<PropsInterface> = ({
                       <Row gutter={[20, 20]}>
                         <Col span={24}>
                           <Form.Item
-                            label={t('Host group', { ns: 'monitoring' })}
+                            label={t('Host group')}
                             {...getValidationStatus(errors, 'groupid')}
                             required={true}>
                             <Controller
@@ -669,11 +663,11 @@ const ElementForm: React.FC<PropsInterface> = ({
                   <Row gutter={[20, 20]}>
                     <Col span={24}>
                       <Card>
-                        <Form.Item label={t('Icons', { ns: 'monitoring' })} required={false}>
+                        <Form.Item label={t('Icons')} required={false}>
                           <Row gutter={[20, 20]} style={{ marginTop: '15px' }}>
                             <Col span={12}>
                               <Form.Item
-                                label={t('Default', { ns: 'monitoring' })}
+                                label={t('Default')}
                                 {...getValidationStatus(errors, 'iconid_off')}
                                 required={false}>
                                 <Controller
@@ -695,7 +689,7 @@ const ElementForm: React.FC<PropsInterface> = ({
                               <>
                                 <Col span={12}>
                                   <Form.Item
-                                    label={t('Problem', { ns: 'monitoring' })}
+                                    label={t('Problem')}
                                     {...getValidationStatus(errors, 'iconid_on')}
                                     required={false}>
                                     <Controller
@@ -715,7 +709,7 @@ const ElementForm: React.FC<PropsInterface> = ({
                                 </Col>
                                 <Col span={12}>
                                   <Form.Item
-                                    label={t('Maintenance', { ns: 'monitoring' })}
+                                    label={t('Maintenance')}
                                     {...getValidationStatus(errors, 'iconid_maintenance')}
                                     required={false}>
                                     <Controller
@@ -735,7 +729,7 @@ const ElementForm: React.FC<PropsInterface> = ({
                                 </Col>
                                 <Col span={12}>
                                   <Form.Item
-                                    label={t('Disabled', { ns: 'monitoring' })}
+                                    label={t('Disabled')}
                                     {...getValidationStatus(errors, 'iconid_disabled')}
                                     required={false}>
                                     <Controller
@@ -766,7 +760,7 @@ const ElementForm: React.FC<PropsInterface> = ({
                   <Row gutter={[20, 20]}>
                     <Col span={24}>
                       <Card>
-                        <Form.Item label={t('URLs', { ns: 'monitoring' })} required={false}>
+                        <Form.Item label={t('URLs')} required={false}>
                           <Flex vertical gap={'large'} style={{ marginTop: '15px' }}>
                             <Row gutter={[20, 20]}>
                               <Col span={9}>{t('Name')}</Col>

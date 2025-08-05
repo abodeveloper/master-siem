@@ -121,7 +121,7 @@ const HostGraphsPage = () => {
         <Col span={24}>
           <Flex align="center" justify="space-between" style={{ height: '100%' }}>
             <CustomTitle>
-              {t('Graphs', { ns: 'monitoring' })} ({get(data, 'name')})
+              {t('Graphs')} ({get(data, 'name')})
             </CustomTitle>
             <Flex gap="middle">
               <CustomDateRangePicker

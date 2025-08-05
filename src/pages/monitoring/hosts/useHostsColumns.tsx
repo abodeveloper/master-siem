@@ -40,7 +40,7 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
   return useMemo(
     () => [
       {
-        title: t('Name', { ns: 'monitoring' }),
+        title: t('Name'),
         dataIndex: 'host',
         sorter: {
           multiple: 1
@@ -59,7 +59,7 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
                 {
                   label: (
                     <NavLink to={`/inventory/hosts/${get(item, 'hostid')}`}>
-                      {t('Inventory', { ns: 'monitoring' })}
+                      {t('Inventory')}
                     </NavLink>
                   ),
                   key: '1-1'
@@ -71,7 +71,7 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
                         pathname: '/monitoring/latest-data',
                         search: `?hostids=${JSON.stringify([item.hostid])}`
                       }}>
-                      {t('Latest Data', { ns: 'monitoring' })}
+                      {t('Latest Data')}
                     </NavLink>
                   ),
                   disabled: item?.items == 0,
@@ -84,7 +84,7 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
                         pathname: '/monitoring/problems',
                         search: `?hostids=${JSON.stringify([item.hostid])}`
                       }}>
-                      {t('Problems', { ns: 'monitoring' })}
+                      {t('Problems')}
                     </NavLink>
                   ),
                   key: '1-3'
@@ -95,7 +95,7 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
                       to={{
                         pathname: `/monitoring/hosts/graphs/${item.hostid}`
                       }}>
-                      {t('Graphs', { ns: 'monitoring' })}
+                      {t('Graphs')}
                     </NavLink>
                   ),
                   disabled: item?.graphs == 0,
@@ -107,7 +107,7 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
                       to={{
                         pathname: `/monitoring/hosts/dashboards/${item.hostid}`
                       }}>
-                      {t('Dashboards', { ns: 'monitoring' })}
+                      {t('Dashboards')}
                     </NavLink>
                   ),
                   disabled: item?.dashboards == 0,
@@ -120,18 +120,14 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
                         pathname: `/monitoring/hosts/web-scenarios`,
                         search: `?hostids=${JSON.stringify([item.hostid])}`
                       }}>
-                      {t('Web', { ns: 'monitoring' })}
+                      {t('Web')}
                     </NavLink>
                   ),
                   disabled: item?.httpTests == 0,
                   key: '1-6'
                 },
                 {
-                  label: (
-                    <NavLink to={`update/${item.hostid}`}>
-                      {t('Configuration', { ns: 'monitoring' })}
-                    </NavLink>
-                  ),
+                  label: <NavLink to={`update/${item.hostid}`}>{t('Configuration')}</NavLink>,
                   key: '1-7'
                 }
               ]
@@ -148,27 +144,17 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
                   label: (
                     <ScriptComponent
                       hostid={get(item, 'hostid')}
-                      name={t('Detect operating system', { ns: 'monitoring' })}
+                      name={t('Detect operating system')}
                     />
                   ),
                   key: '2-0'
                 },
                 {
-                  label: (
-                    <ScriptComponent
-                      hostid={get(item, 'hostid')}
-                      name={t('Ping', { ns: 'monitoring' })}
-                    />
-                  ),
+                  label: <ScriptComponent hostid={get(item, 'hostid')} name={t('Ping')} />,
                   key: '2-1'
                 },
                 {
-                  label: (
-                    <ScriptComponent
-                      hostid={get(item, 'hostid')}
-                      name={t('Traceroute', { ns: 'monitoring' })}
-                    />
-                  ),
+                  label: <ScriptComponent hostid={get(item, 'hostid')} name={t('Traceroute')} />,
                   key: '2-2'
                 }
               ]
@@ -182,7 +168,7 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
         }
       },
       {
-        title: t('Interfaces', { ns: 'monitoring' }),
+        title: t('Interfaces'),
         dataIndex: 'interfaces',
         render: (interfaces) => {
           return (
@@ -195,7 +181,7 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
         }
       },
       {
-        title: t('Availability', { ns: 'configuration' }),
+        title: t('Availability'),
         dataIndex: 'interfaces',
         render: (interfaces) => {
           // Group interfaces by type
@@ -233,7 +219,7 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
 
                   const columns = [
                     {
-                      title: t('Interface', { ns: 'configuration' }),
+                      title: t('Interface'),
                       dataIndex: 'ip',
                       render: (status: any, row: any) => {
                         return (
@@ -244,21 +230,21 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
                       }
                     },
                     {
-                      title: t('Status', { ns: 'configuration' }),
+                      title: t('Status'),
                       dataIndex: 'available',
                       render: (status: any) => {
                         switch (status) {
                           case '0':
-                            return <Tag>{t('Unknown', { ns: 'configuration' })}</Tag>;
+                            return <Tag>{t('Unknown')}</Tag>;
                           case '1':
-                            return <Tag>{t('Available', { ns: 'configuration' })}</Tag>;
+                            return <Tag>{t('Available')}</Tag>;
                           case '2':
-                            return <Tag>{t('Unavailable', { ns: 'configuration' })}</Tag>;
+                            return <Tag>{t('Unavailable')}</Tag>;
                         }
                       }
                     },
                     {
-                      title: t('Error', { ns: 'configuration' }),
+                      title: t('Error'),
                       dataIndex: 'error'
                     }
                   ];
@@ -284,19 +270,19 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
         }
       },
       {
-        title: t('Status', { ns: 'monitoring' }),
+        title: t('Status'),
         dataIndex: 'status',
         render: (status) => {
           switch (status) {
             case '0':
-              return <span style={{ color: 'green' }}>{t('Enabled', { ns: 'monitoring' })}</span>;
+              return <span style={{ color: 'green' }}>{t('Enabled')}</span>;
             case '1':
-              return <span style={{ color: 'red' }}>{t('Disabled', { ns: 'monitoring' })}</span>;
+              return <span style={{ color: 'red' }}>{t('Disabled')}</span>;
           }
         }
       },
       {
-        title: t('Tags', { ns: 'monitoring' }),
+        title: t('Tags'),
         dataIndex: 'inheritedTags',
         width: 400,
         render: (inheritedTags) => (
@@ -310,7 +296,7 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
         )
       },
       {
-        title: t('Latest Data', { ns: 'monitoring' }),
+        title: t('Latest Data'),
         dataIndex: 'items',
         render: (items, item) => {
           return (
@@ -321,7 +307,7 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
                     pathname: '/monitoring/latest-data',
                     search: `?hostids=${JSON.stringify([item.hostid])}`
                   }}>
-                  {t('Latest Data', { ns: 'monitoring' })} {items}
+                  {t('Latest Data')} {items}
                 </Link>
               )}
             </>
@@ -329,7 +315,7 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
         }
       },
       {
-        title: t('Problems', { ns: 'monitoring' }),
+        title: t('Problems'),
         dataIndex: 'triggers',
         render: (triggers, item) => {
           let Not_classfield = 0;
@@ -373,7 +359,7 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
                       pathname: '/monitoring/problems',
                       search: `?hostids=${JSON.stringify([item.hostid])}`
                     }}>
-                    {t('Problems', { ns: 'monitoring' })} {problems?.length}
+                    {t('Problems')} {problems?.length}
                   </Link>
                 )}
                 <Button.Group>
@@ -422,7 +408,7 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
         }
       },
       {
-        title: t('Dashboards', { ns: 'monitoring' }),
+        title: t('Dashboards'),
         dataIndex: 'dashboards',
         render: (dashboards, item) => {
           return (
@@ -432,7 +418,7 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
                   to={{
                     pathname: `/monitoring/hosts/dashboards/${item.hostid}`
                   }}>
-                  {t('Dashboards', { ns: 'monitoring' })} {dashboards}
+                  {t('Dashboards')} {dashboards}
                 </Link>
               )}
             </>
@@ -440,7 +426,7 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
         }
       },
       {
-        title: t('Graphs', { ns: 'monitoring' }),
+        title: t('Graphs'),
         dataIndex: 'graphs',
         render: (graphs, item) => {
           return (
@@ -450,7 +436,7 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
                   to={{
                     pathname: `/monitoring/hosts/graphs/${item.hostid}`
                   }}>
-                  {t('Graphs', { ns: 'monitoring' })} {graphs}
+                  {t('Graphs')} {graphs}
                 </Link>
               )}
             </>
@@ -458,7 +444,7 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
         }
       },
       {
-        title: t('Web', { ns: 'monitoring' }),
+        title: t('Web'),
         dataIndex: 'httpTests',
         width: 100,
         render: (httpTests, item) => {
@@ -470,7 +456,7 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
                     pathname: `/monitoring/hosts/web-scenarios`,
                     search: `?hostids=${JSON.stringify([item.hostid])}`
                   }}>
-                  {t('Web', { ns: 'monitoring' })} {httpTests}
+                  {t('Web')} {httpTests}
                 </Link>
               )}
             </>
@@ -478,7 +464,7 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
         }
       },
       {
-        title: t('Created', { ns: 'monitoring' }),
+        title: t('Created'),
         dataIndex: 'hostid',
         render: (hostid) => {
           const log = auditLogData.find((item) => item.resourceid == hostid && item.action == 0);
@@ -502,7 +488,7 @@ export const useHostsColumns = ({ defaultFilters }: Record<string, any>): Column
         }
       },
       {
-        title: t('Updated', { ns: 'monitoring' }),
+        title: t('Updated'),
         dataIndex: 'hostid',
         render: (hostid) => {
           const log = auditLogData.find((item) => item.resourceid == hostid && item.action == 1);
@@ -634,7 +620,9 @@ export const ScriptComponent = ({ hostid, name }: { hostid: string; name: string
               <Spin size="large" />
             </Flex>
           ) : (
-            <Typography.Text style={{fontSize: '11px'}} type={scriptExecuteMutate.isError ? 'danger' : 'success'}>
+            <Typography.Text
+              style={{ fontSize: '11px' }}
+              type={scriptExecuteMutate.isError ? 'danger' : 'success'}>
               {formatString(modalContent)}
             </Typography.Text>
           )}

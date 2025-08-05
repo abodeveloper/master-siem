@@ -34,14 +34,14 @@ const MediaTypeForm: React.FC<Props> = ({ readOnly }) => {
     name: 'exec_params'
   });
 
-   const {
-     fields: parameterFields,
-     append: appendParametres,
-     remove: removeParameter
-   } = useFieldArray({
-     control,
-     name: 'parameters'
-   });
+  const {
+    fields: parameterFields,
+    append: appendParametres,
+    remove: removeParameter
+  } = useFieldArray({
+    control,
+    name: 'parameters'
+  });
 
   return (
     <>
@@ -49,10 +49,7 @@ const MediaTypeForm: React.FC<Props> = ({ readOnly }) => {
         <Col span={24}>
           <Row gutter={[20, 20]}>
             <Col span={6}>
-              <Form.Item
-                label={t('Name', { ns: 'monitoring' })}
-                {...getValidationStatus(errors, 'name')}
-                required={true}>
+              <Form.Item label={t('Name')} {...getValidationStatus(errors, 'name')} required={true}>
                 <Controller
                   name="name"
                   control={control}
@@ -62,7 +59,7 @@ const MediaTypeForm: React.FC<Props> = ({ readOnly }) => {
             </Col>
             <Col span={6}>
               <Form.Item
-                label={t('Type', { ns: 'monitoring' })}
+                label={t('Type')}
                 {...getValidationStatus(errors, 'type')}
                 required={false}>
                 <Controller
@@ -73,19 +70,19 @@ const MediaTypeForm: React.FC<Props> = ({ readOnly }) => {
                       {...field}
                       options={[
                         {
-                          label: t('Email', { ns: 'administration' }),
+                          label: t('Email'),
                           value: '0'
                         },
                         {
-                          label: t('Script', { ns: 'administration' }),
+                          label: t('Script'),
                           value: '1'
                         },
                         {
-                          label: t('SMS', { ns: 'administration' }),
+                          label: t('SMS'),
                           value: '2'
                         },
                         {
-                          label: t('Webhook', { ns: 'administration' }),
+                          label: t('Webhook'),
                           value: '4'
                         }
                       ]}
@@ -103,7 +100,7 @@ const MediaTypeForm: React.FC<Props> = ({ readOnly }) => {
               <Row gutter={[20, 20]}>
                 <Col span={6}>
                   <Form.Item
-                    label={t('SMTP server', { ns: 'monitoring' })}
+                    label={t('SMTP server')}
                     {...getValidationStatus(errors, 'smtp_server')}
                     required={true}>
                     <Controller
@@ -115,7 +112,7 @@ const MediaTypeForm: React.FC<Props> = ({ readOnly }) => {
                 </Col>
                 <Col span={6}>
                   <Form.Item
-                    label={t('SMTP server port', { ns: 'monitoring' })}
+                    label={t('SMTP server port')}
                     {...getValidationStatus(errors, 'smtp_port')}
                     required={false}>
                     <Controller
@@ -129,7 +126,7 @@ const MediaTypeForm: React.FC<Props> = ({ readOnly }) => {
               <Row gutter={[20, 20]}>
                 <Col span={6}>
                   <Form.Item
-                    label={t('SMTP helo', { ns: 'monitoring' })}
+                    label={t('SMTP helo')}
                     {...getValidationStatus(errors, 'smtp_helo')}
                     required={true}>
                     <Controller
@@ -141,7 +138,7 @@ const MediaTypeForm: React.FC<Props> = ({ readOnly }) => {
                 </Col>
                 <Col span={6}>
                   <Form.Item
-                    label={t('SMTP email', { ns: 'monitoring' })}
+                    label={t('SMTP email')}
                     {...getValidationStatus(errors, 'smtp_email')}
                     required={true}>
                     <Controller
@@ -155,7 +152,7 @@ const MediaTypeForm: React.FC<Props> = ({ readOnly }) => {
               <Row gutter={[20, 20]}>
                 <Col span={6}>
                   <Form.Item
-                    label={t('Connection security', { ns: 'monitoring' })}
+                    label={t('Connection security')}
                     {...getValidationStatus(errors, 'smtp_security')}
                     required={false}>
                     <Controller
@@ -166,15 +163,15 @@ const MediaTypeForm: React.FC<Props> = ({ readOnly }) => {
                           {...field}
                           options={[
                             {
-                              label: t('None', { ns: 'administration' }),
+                              label: t('None'),
                               value: '0'
                             },
                             {
-                              label: t('STARTTLS', { ns: 'administration' }),
+                              label: t('STARTTLS'),
                               value: '1'
                             },
                             {
-                              label: t('SSL/TLS', { ns: 'administration' }),
+                              label: t('SSL/TLS'),
                               value: '2'
                             }
                           ]}
@@ -188,7 +185,7 @@ const MediaTypeForm: React.FC<Props> = ({ readOnly }) => {
                 <Row gutter={[20, 20]}>
                   <Col span={6}>
                     <Form.Item
-                      label={t('SSL verify peer', { ns: 'reports' })}
+                      label={t('SSL verify peer')}
                       {...getValidationStatus(errors, 'smtp_verify_peer')}
                       required={false}>
                       <Controller
@@ -200,7 +197,7 @@ const MediaTypeForm: React.FC<Props> = ({ readOnly }) => {
                   </Col>
                   <Col span={6}>
                     <Form.Item
-                      label={t('SSL verify host', { ns: 'reports' })}
+                      label={t('SSL verify host')}
                       {...getValidationStatus(errors, 'smtp_verify_host')}
                       required={false}>
                       <Controller
@@ -215,7 +212,7 @@ const MediaTypeForm: React.FC<Props> = ({ readOnly }) => {
               <Row gutter={[20, 20]}>
                 <Col span={6}>
                   <Form.Item
-                    label={t('Authentication', { ns: 'monitoring' })}
+                    label={t('Authentication')}
                     {...getValidationStatus(errors, 'smtp_authentication')}
                     required={false}>
                     <Controller
@@ -226,11 +223,11 @@ const MediaTypeForm: React.FC<Props> = ({ readOnly }) => {
                           {...field}
                           options={[
                             {
-                              label: t('None', { ns: 'administration' }),
+                              label: t('None'),
                               value: '0'
                             },
                             {
-                              label: t('Normal password', { ns: 'administration' }),
+                              label: t('Normal password'),
                               value: '1'
                             }
                           ]}
@@ -244,7 +241,7 @@ const MediaTypeForm: React.FC<Props> = ({ readOnly }) => {
                 <Row gutter={[20, 20]}>
                   <Col span={6}>
                     <Form.Item
-                      label={t('Username', { ns: 'monitoring' })}
+                      label={t('Username')}
                       {...getValidationStatus(errors, 'username')}
                       required={false}>
                       <Controller
@@ -256,7 +253,7 @@ const MediaTypeForm: React.FC<Props> = ({ readOnly }) => {
                   </Col>
                   <Col span={6}>
                     <Form.Item
-                      label={t('Password', { ns: 'monitoring' })}
+                      label={t('Password')}
                       {...getValidationStatus(errors, 'passwd')}
                       required={false}>
                       <Controller
@@ -271,7 +268,7 @@ const MediaTypeForm: React.FC<Props> = ({ readOnly }) => {
               <Row gutter={[20, 20]}>
                 <Col span={6}>
                   <Form.Item
-                    label={t('Message format', { ns: 'monitoring' })}
+                    label={t('Message format')}
                     {...getValidationStatus(errors, 'content_type')}
                     required={false}>
                     <Controller
@@ -282,11 +279,11 @@ const MediaTypeForm: React.FC<Props> = ({ readOnly }) => {
                           {...field}
                           options={[
                             {
-                              label: t('Plain text', { ns: 'administration' }),
+                              label: t('Plain text'),
                               value: '0'
                             },
                             {
-                              label: t('HTML', { ns: 'administration' }),
+                              label: t('HTML'),
                               value: '1'
                             }
                           ]}
@@ -306,7 +303,7 @@ const MediaTypeForm: React.FC<Props> = ({ readOnly }) => {
               <Row gutter={[20, 20]}>
                 <Col span={6}>
                   <Form.Item
-                    label={t('GSM modem', { ns: 'monitoring' })}
+                    label={t('GSM modem')}
                     {...getValidationStatus(errors, 'gsm_modem')}
                     required={true}>
                     <Controller
@@ -327,7 +324,7 @@ const MediaTypeForm: React.FC<Props> = ({ readOnly }) => {
               <Row gutter={[20, 20]}>
                 <Col span={6}>
                   <Form.Item
-                    label={t('Script name', { ns: 'monitoring' })}
+                    label={t('Script name')}
                     {...getValidationStatus(errors, 'script')}
                     required={true}>
                     <Controller
@@ -342,7 +339,7 @@ const MediaTypeForm: React.FC<Props> = ({ readOnly }) => {
                 <Col span={12}>
                   <Card>
                     <Form.Item
-                      label={t('Script parameters', { ns: 'monitoring' })}
+                      label={t('Script parameters')}
                       {...getValidationStatus(errors, 'exec_params')}
                       required={false}>
                       <Row gutter={[20, 20]}>
@@ -364,7 +361,7 @@ const MediaTypeForm: React.FC<Props> = ({ readOnly }) => {
                                     render={({ field }) => (
                                       <CustomInput
                                         {...field}
-                                        placeholder={t('Parameter', { ns: 'monitoring' })}
+                                        placeholder={t('Parameter')}
                                         disabled={readOnly}
                                       />
                                     )}
@@ -410,7 +407,7 @@ const MediaTypeForm: React.FC<Props> = ({ readOnly }) => {
                 <Col span={12}>
                   <Card>
                     <Form.Item
-                      label={t('Parameters', { ns: 'monitoring' })}
+                      label={t('Parameters')}
                       {...getValidationStatus(errors, 'parameters')}
                       required={false}>
                       <Row gutter={[20, 20]}>
@@ -432,7 +429,7 @@ const MediaTypeForm: React.FC<Props> = ({ readOnly }) => {
                                     render={({ field }) => (
                                       <CustomInput
                                         {...field}
-                                        placeholder={t('Name', { ns: 'monitoring' })}
+                                        placeholder={t('Name')}
                                         disabled={readOnly}
                                       />
                                     )}
@@ -454,7 +451,7 @@ const MediaTypeForm: React.FC<Props> = ({ readOnly }) => {
                                     render={({ field }) => (
                                       <CustomInput
                                         {...field}
-                                        placeholder={t('value', { ns: 'monitoring' })}
+                                        placeholder={t('value')}
                                         disabled={readOnly}
                                       />
                                     )}
@@ -492,7 +489,7 @@ const MediaTypeForm: React.FC<Props> = ({ readOnly }) => {
               <Row gutter={[20, 20]}>
                 <Col span={12}>
                   <Form.Item
-                    label={t('Script', { ns: 'monitoring' })}
+                    label={t('Script')}
                     {...getValidationStatus(errors, 'script')}
                     required={true}>
                     <Controller
@@ -506,7 +503,7 @@ const MediaTypeForm: React.FC<Props> = ({ readOnly }) => {
               <Row gutter={[20, 20]}>
                 <Col span={6}>
                   <Form.Item
-                    label={t('Timeout', { ns: 'monitoring' })}
+                    label={t('Timeout')}
                     {...getValidationStatus(errors, 'timeout')}
                     required={true}>
                     <Controller
@@ -520,7 +517,7 @@ const MediaTypeForm: React.FC<Props> = ({ readOnly }) => {
               <Row gutter={[20, 20]}>
                 <Col span={6}>
                   <Form.Item
-                    label={t('Process tags', { ns: 'administration' })}
+                    label={t('Process tags')}
                     {...getValidationStatus(errors, 'process_tags')}
                     required={false}>
                     <Controller
@@ -532,7 +529,7 @@ const MediaTypeForm: React.FC<Props> = ({ readOnly }) => {
                 </Col>
                 <Col span={6}>
                   <Form.Item
-                    label={t('Include event menu entry', { ns: 'administration' })}
+                    label={t('Include event menu entry')}
                     {...getValidationStatus(errors, 'show_event_menu')}
                     required={false}>
                     <Controller
@@ -546,7 +543,7 @@ const MediaTypeForm: React.FC<Props> = ({ readOnly }) => {
               <Row gutter={[20, 20]}>
                 <Col span={6}>
                   <Form.Item
-                    label={t('Menu entry name', { ns: 'monitoring' })}
+                    label={t('Menu entry name')}
                     {...getValidationStatus(errors, 'event_menu_name')}
                     required={true}>
                     <Controller
@@ -563,7 +560,7 @@ const MediaTypeForm: React.FC<Props> = ({ readOnly }) => {
                 </Col>
                 <Col span={6}>
                   <Form.Item
-                    label={t('Menu entry URL', { ns: 'monitoring' })}
+                    label={t('Menu entry URL')}
                     {...getValidationStatus(errors, 'event_menu_url')}
                     required={true}>
                     <Controller
@@ -589,7 +586,7 @@ const MediaTypeForm: React.FC<Props> = ({ readOnly }) => {
               <Row gutter={[20, 20]}>
                 <Col span={12}>
                   <Form.Item
-                    label={t('Description', { ns: 'monitoring' })}
+                    label={t('Description')}
                     {...getValidationStatus(errors, 'description')}
                     required={false}>
                     <Controller
@@ -608,7 +605,7 @@ const MediaTypeForm: React.FC<Props> = ({ readOnly }) => {
           <Row gutter={[20, 20]}>
             <Col span={6}>
               <Form.Item
-                label={t('Enabled', { ns: 'reports' })}
+                label={t('Enabled')}
                 {...getValidationStatus(errors, 'status')}
                 required={false}>
                 <Controller

@@ -24,7 +24,7 @@ const CreateTopologyPage = () => {
     onSuccess: () => {
       scrollToTop();
       handleSuccessNotification(t('Topology created!') as string);
-      navigate('/administration/topology');
+      navigate('/reports/topology');
       if (formReset) {
         formReset();
       }
@@ -44,7 +44,7 @@ const CreateTopologyPage = () => {
     <StyledPage>
       <Row gutter={[24, 24]}>
         <Col span={24}>
-          <CustomTitle>{t('Create user group', { ns: 'administration' })}</CustomTitle>
+          <CustomTitle>{t('Create topology')}</CustomTitle>
         </Col>
         <Col span={24}>
           <FormWrapper>

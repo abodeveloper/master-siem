@@ -14,12 +14,14 @@ const HostProblemsBySeverity = () => {
       }))
     : [];
 
+  const chartColor = Array.isArray(data) ? data.map((item: any) => item.color) : [];
+
   return (
     <CardWrapper
-      title={t('Problems by severity', { ns: 'monitoring' })}
+      title={t('Problems by severity')}
       icon={<RiPieChartLine className="icon" />}
       loading={isLoading}>
-      <PieChart data={chartData} type="doughnut" sizeType="full" />
+      <PieChart data={chartData} type="doughnut" sizeType="full" option={{ color: chartColor }} />
     </CardWrapper>
   );
 };

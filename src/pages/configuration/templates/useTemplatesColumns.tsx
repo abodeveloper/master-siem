@@ -13,7 +13,7 @@ export const useTemplatesColumns = ({ defaultFilters }: Record<string, any>): Co
   return useMemo(
     () => [
       {
-        title: t('Name', { ns: 'configuration' }),
+        title: t('Name'),
         dataIndex: 'name',
         sorter: {
           multiple: 1
@@ -37,7 +37,7 @@ export const useTemplatesColumns = ({ defaultFilters }: Record<string, any>): Co
         }
       },
       {
-        title: t('Hosts', { ns: 'configuration' }),
+        title: t('Hosts'),
         dataIndex: 'hosts',
         render: (items, item) => {
           return (
@@ -48,17 +48,17 @@ export const useTemplatesColumns = ({ defaultFilters }: Record<string, any>): Co
                     pathname: '/configuration/hosts',
                     search: `?templateids=${JSON.stringify([item.templateid])}`
                   }}>
-                  {t('Hosts', { ns: 'configuration' })} {items}
+                  {t('Hosts')} {items}
                 </Link>
               ) : (
-                <span>{t('Hosts', { ns: 'configuration' })}</span>
+                <span>{t('Hosts')}</span>
               )}
             </>
           );
         }
       },
       {
-        title: t('Items', { ns: 'configuration' }),
+        title: t('Items'),
         dataIndex: 'items',
         render: (items, item) => {
           return (
@@ -69,17 +69,17 @@ export const useTemplatesColumns = ({ defaultFilters }: Record<string, any>): Co
                     pathname: '/configuration/templates/items',
                     search: `?templateids=${JSON.stringify([item.templateid])}`
                   }}>
-                  {t('Items', { ns: 'configuration' })} {items}
+                  {t('Items')} {items}
                 </Link>
               ) : (
-                <span>{t('Items', { ns: 'configuration' })}</span>
+                <span>{t('Items')}</span>
               )}
             </>
           );
         }
       },
       {
-        title: t('Triggers', { ns: 'configuration' }),
+        title: t('Triggers'),
         dataIndex: 'triggers',
         render: (items, item) => {
           return (
@@ -90,17 +90,17 @@ export const useTemplatesColumns = ({ defaultFilters }: Record<string, any>): Co
                     pathname: '/configuration/templates/triggers',
                     search: `?templateids=${JSON.stringify([item.templateid])}`
                   }}>
-                  {t('Triggers', { ns: 'configuration' })} {items}
+                  {t('Triggers')} {items}
                 </Link>
               ) : (
-                <span>{t('Triggers', { ns: 'configuration' })}</span>
+                <span>{t('Triggers')}</span>
               )}
             </>
           );
         }
       },
       {
-        title: t('Graphs', { ns: 'configuration' }),
+        title: t('Graphs'),
         dataIndex: 'graphs',
         render: (items, item) => {
           return (
@@ -111,17 +111,17 @@ export const useTemplatesColumns = ({ defaultFilters }: Record<string, any>): Co
                     pathname: '/configuration/templates/graphs',
                     search: `?templateids=${JSON.stringify([item.templateid])}`
                   }}>
-                  {t('Graphs', { ns: 'configuration' })} {items}
+                  {t('Graphs')} {items}
                 </Link>
               ) : (
-                <span>{t('Graphs', { ns: 'configuration' })}</span>
+                <span>{t('Graphs')}</span>
               )}
             </>
           );
         }
       },
       {
-        title: t('Discovery', { ns: 'configuration' }),
+        title: t('Discovery'),
         dataIndex: 'discoveries',
         render: (items, item) => {
           return (
@@ -132,17 +132,17 @@ export const useTemplatesColumns = ({ defaultFilters }: Record<string, any>): Co
                     pathname: '/configuration/templates/discovery-rules',
                     search: `?templateids=${JSON.stringify([item.templateid])}`
                   }}>
-                  {t('Discovery', { ns: 'configuration' })} {items}
+                  {t('Discovery')} {items}
                 </Link>
               ) : (
-                <span>{t('Discovery', { ns: 'configuration' })}</span>
+                <span>{t('Discovery')}</span>
               )}
             </>
           );
         }
       },
       {
-        title: t('Web', { ns: 'configuration' }),
+        title: t('Web'),
         dataIndex: 'httpTests',
         render: (items, item) => {
           return (
@@ -153,17 +153,17 @@ export const useTemplatesColumns = ({ defaultFilters }: Record<string, any>): Co
                     pathname: '/configuration/templates/web-scenarios',
                     search: `?templateids=${JSON.stringify([item.templateid])}`
                   }}>
-                  {t('Web', { ns: 'configuration' })} {items}
+                  {t('Web')} {items}
                 </Link>
               ) : (
-                <span>{t('Web', { ns: 'configuration' })}</span>
+                <span>{t('Web')}</span>
               )}
             </>
           );
         }
       },
       {
-        title: t('Tags', { ns: 'configuration' }),
+        title: t('Tags'),
         dataIndex: 'tags',
         width: 400,
         render: (inheritedTags) => (

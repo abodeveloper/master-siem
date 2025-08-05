@@ -125,10 +125,10 @@ const CustomDashboardPage = () => {
       <Row gutter={[14, 14]}>
         <Col span={24}>
           <Flex align="center" justify="space-between" style={{ height: '100%' }}>
-            <CustomTitle>{t('Custom dashboards', { ns: 'monitoring' })}</CustomTitle>
+            <CustomTitle>{t('Custom dashboards')}</CustomTitle>
             <Flex gap="middle">
               <FilterButton onClick={() => setFilterOpen(true)} />
-              <CreateButton label={t('Create dashboard', { ns: 'monitoring' })} />
+              <CreateButton label={t('Create dashboard')} />
             </Flex>
           </Flex>
         </Col>

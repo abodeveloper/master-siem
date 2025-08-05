@@ -76,10 +76,10 @@ const MainForm: React.FC<MainFormInterface<MapFormInterface>> = ({
       <FormProvider {...methods}>
         <Flex vertical gap={'32px'}>
           <CustomTabs>
-            <Tabs.TabPane tab={t('Map', { ns: 'monitoring' })} key="1">
+            <Tabs.TabPane tab={t('Map')} key="1">
               <MapForm readOnly={readOnly} />
             </Tabs.TabPane>
-            <Tabs.TabPane tab={t('Sharing', { ns: 'monitoring' })} key="2">
+            <Tabs.TabPane tab={t('Sharing')} key="2">
               <SharingForm readOnly={readOnly} />
             </Tabs.TabPane>
           </CustomTabs>
