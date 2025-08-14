@@ -198,7 +198,7 @@ const MassUpdateElementsForm: React.FC<PropsInterface> = ({
             style={{ width: '100%', cursor: 'move', margin: 0 }}
             onMouseOver={() => setDisabled(false)}
             onMouseOut={() => setDisabled(true)}>
-            {t('Mass update elements', { ns: 'common' })}
+            {t('Mass update elements')}
           </Typography.Title>
         }
         width={1000}
@@ -531,15 +531,13 @@ const MassUpdateElementsForm: React.FC<PropsInterface> = ({
                         </CustomButton>
 
                         <CustomModalConfirm
-                          trigger={
-                            <CustomButton danger>{t('Remove', { ns: 'common' })}</CustomButton>
-                          }
+                          trigger={<CustomButton danger>{t('Remove')}</CustomButton>}
                           quicklyClose={true}
                           onOk={() => {
                             removeElement();
                             onClose();
                           }}
-                          content={String(t('Delete selected element ?', { ns: 'common' }))}
+                          content={String(t('Delete selected element ?'))}
                         />
 
                         <CustomButton type="primary" htmlType="submit">

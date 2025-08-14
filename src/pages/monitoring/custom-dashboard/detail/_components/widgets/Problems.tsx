@@ -29,35 +29,35 @@ const Problems: React.FC<PropsInterface> = ({ widgetData }) => {
   const DATA_COLUMNS = useMemo(
     () => [
       {
-        title: <Trans ns="monitoring">Time</Trans>,
+        title: <Trans>Time</Trans>,
         dataIndex: 'clock',
         key: 'clock',
         width: '10%',
         render: (clock) => <>{formatDateTime(clock)}</>
       },
       {
-        title: <Trans ns="monitoring">Severity</Trans>,
+        title: <Trans>Severity</Trans>,
         dataIndex: 'severity',
         render: (severity) => <SeverityTag severity={severity} />
       },
       {
-        title: <Trans ns="monitoring">Host</Trans>,
+        title: <Trans>Host</Trans>,
         dataIndex: 'hosts',
         render: (hosts) => <>{get(hosts[0], 'name', '')}</>
       },
       {
-        title: <Trans ns="monitoring">Problem</Trans>,
+        title: <Trans>Problem</Trans>,
         dataIndex: 'name',
         key: 'name',
         render: (name) => <>{name}</>
       },
       {
-        title: <Trans ns="monitoring">Duration</Trans>,
+        title: <Trans>Duration</Trans>,
         dataIndex: 'status',
         render: (value, row) => <>{durationCounter(row.clock)}</>
       },
       {
-        title: <Trans ns="monitoring">Tags</Trans>,
+        title: <Trans>Tags</Trans>,
         dataIndex: 'tags',
         width: 400,
         render: (tags) => (

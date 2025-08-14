@@ -19,13 +19,13 @@ export const useDetailBreadcrumbItems = ({ data, loading = false }: PropsInterfa
         title: (
           <>
             <RiAdminFill />
-            <span>{renderItemWithLoading(t('Administration', { ns: 'common' }), loading)}</span>
+            <span>{renderItemWithLoading(t('Administration'), loading)}</span>
           </>
         )
       },
       {
         title: renderItemWithLoading(
-          <NavLink to={'/administration/scripts'}>{t('Scripts', { ns: 'common' })}</NavLink>,
+          <NavLink to={'/administration/scripts'}>{t('Scripts')}</NavLink>,
           loading
         )
       },

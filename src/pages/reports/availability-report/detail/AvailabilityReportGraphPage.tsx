@@ -106,15 +106,13 @@ const AvailabilityReportGraphPage = () => {
         title: (
           <>
             <RiDashboard3Fill />
-            <span>{renderItemWithLoading(t('Reports', { ns: 'common' }), isLoading)}</span>
+            <span>{renderItemWithLoading(t('Reports'), isLoading)}</span>
           </>
         )
       },
       {
         title: renderItemWithLoading(
-          <NavLink to={'/reports/availability-report'}>
-            {t('Availability report', { ns: 'common' })}
-          </NavLink>,
+          <NavLink to={'/reports/availability-report'}>{t('Availability report')}</NavLink>,
           isLoading
         )
       },

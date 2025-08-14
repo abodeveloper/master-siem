@@ -20,12 +20,12 @@ const DashboardPage = () => {
       title: (
         <>
           <RiDashboard3Fill />
-          <span>{t('Monitoring', { ns: 'common' })}</span>
+          <span>{t('Monitoring')}</span>
         </>
       )
     },
     {
-      title: <>{t('Dashboard', { ns: 'common' })}</>
+      title: <>{t('Dashboard')}</>
     }
   ];
 

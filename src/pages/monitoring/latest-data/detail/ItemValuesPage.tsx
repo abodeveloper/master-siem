@@ -207,15 +207,13 @@ const ItemValuesPage = () => {
         title: (
           <>
             <RiDashboard3Fill />
-            <span>
-              {renderItemWithLoading(t('Monitoring', { ns: 'common' }), isLoadingItemData)}
-            </span>
+            <span>{renderItemWithLoading(t('Monitoring'), isLoadingItemData)}</span>
           </>
         )
       },
       {
         title: renderItemWithLoading(
-          <NavLink to={'/monitoring/latest-data'}>{t('Latest data', { ns: 'common' })}</NavLink>,
+          <NavLink to={'/monitoring/latest-data'}>{t('Latest data')}</NavLink>,
           isLoadingItemData
         )
       },

@@ -1,6 +1,6 @@
 import { Col, Form, Row } from 'antd';
 import { HostGroupMethods } from 'api/Methods';
-import CustomSelectWithCheckModal from 'components/form-elements/custom-select-wtih-check-modal/CustomSelectWithCheckModal';
+import CustomSelectWithCheckModal from 'components/form-elements/custom-select-with-check-modal/CustomSelectWithCheckModal';
 import CustomSelect from 'components/form-elements/custom-select/CustomSelect';
 import useOptions from 'hooks/api/useOptions';
 import { Controller, useFormContext } from 'react-hook-form';

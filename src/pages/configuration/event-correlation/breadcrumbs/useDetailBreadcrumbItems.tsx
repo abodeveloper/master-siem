@@ -19,13 +19,13 @@ export const useDetailBreadcrumbItems = ({ data, loading = false }: PropsInterfa
         title: (
           <>
             <RiSettings6Fill />
-            <span>{renderItemWithLoading(t('Configuration', { ns: 'common' }), loading)}</span>
+            <span>{renderItemWithLoading(t('Configuration'), loading)}</span>
           </>
         )
       },
       {
         title: renderItemWithLoading(
-          <NavLink to={'/configuration/event-correlation'}>{t('Event correlation', { ns: 'common' })}</NavLink>,
+          <NavLink to={'/configuration/event-correlation'}>{t('Event correlation')}</NavLink>,
           loading
         )
       },

@@ -1,7 +1,7 @@
 import { Col, Form, Input, Row } from 'antd';
 import { UserGroupMethods } from 'api/Methods';
 import CustomInput from 'components/form-elements/custom-input/CustomInput';
-import CustomSelectWithCheckModal from 'components/form-elements/custom-select-wtih-check-modal/CustomSelectWithCheckModal';
+import CustomSelectWithCheckModal from 'components/form-elements/custom-select-with-check-modal/CustomSelectWithCheckModal';
 import CustomSwitch from 'components/form-elements/custom-switch/CustomSwitch';
 import useOptions from 'hooks/api/useOptions';
 import { Controller, useFormContext } from 'react-hook-form';

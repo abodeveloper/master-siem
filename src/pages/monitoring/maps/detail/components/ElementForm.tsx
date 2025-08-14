@@ -301,7 +301,7 @@ const ElementForm: React.FC<PropsInterface> = ({
             style={{ width: '100%', cursor: 'move', margin: 0 }}
             onMouseOver={() => setDisabled(false)}
             onMouseOut={() => setDisabled(true)}>
-            {t('Map element', { ns: 'common' })}
+            {t('Map element')}
           </Typography.Title>
         }
         width={1000}
@@ -844,15 +844,13 @@ const ElementForm: React.FC<PropsInterface> = ({
                         </CustomButton>
 
                         <CustomModalConfirm
-                          trigger={
-                            <CustomButton danger>{t('Remove', { ns: 'common' })}</CustomButton>
-                          }
+                          trigger={<CustomButton danger>{t('Remove')}</CustomButton>}
                           quicklyClose={true}
                           onOk={() => {
                             removeElement();
                             onClose();
                           }}
-                          content={String(t('Delete selected element ?', { ns: 'common' }))}
+                          content={String(t('Delete selected element ?'))}
                         />
 
                         <CustomButton type="primary" htmlType="submit">

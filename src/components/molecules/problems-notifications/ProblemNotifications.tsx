@@ -1,110 +1,206 @@
-import React, { useEffect, useRef } from 'react';
-import { notification } from 'antd';
+import React, { useEffect, useState, useRef } from 'react';
 import useUserSettingsStore from 'store/useUserSettingsStore';
+import { Card, Button } from 'antd';
+import { CloseOutlined, SoundOutlined, AudioMutedOutlined } from '@ant-design/icons';
+import useSeverityInfo from 'hooks/helpers/useSeverityInfo';
+import { NavLink } from 'react-router-dom';
+import { useQuery } from 'react-query';
+import ApiService from 'api/ApiService';
 
-const ProblemNotifications = () => {
-  const lastEventIdRef = useRef(null);
-  const audioRef = useRef(new Audio());
+interface Notification {
+  eventid: string;
+  resolved: number;
+  severity: number;
+  title: string;
+  body: string;
+}
 
-  // Foydalanuvchi sozlamalarini olish
-  const userSettings = useUserSettingsStore((state) => state.userSettings);
+interface MessagesSettings {
+  enabled: string;
+  timeout: string;
+  [key: string]: any;
+}
 
-  // Test ma'lumotlari (keyinchalik API bilan almashtirish mumkin)
-  const notifications = [
-    {
-      eventid: '13130234',
-      resolved: 0,
-      severity: 4,
-      title: 'SW-100.101',
-      body: 'D-Link DES_DGS Switch: Unavailable by ICMP ping'
-    }
-  ];
-
-  // Severity ga mos audio fayllar
-  const severitySounds = {
-    0: 'no_sound.mp3',
-    1: 'alarm_information.mp3',
-    2: 'alarm_warning.mp3',
-    3: 'alarm_average.mp3',
-    4: 'alarm_high.mp3',
-    5: 'alarm_disaster.mp3'
-  };
-
-  // Audio faylini tanlash
-  const getAudioFile = (severity) => {
-    const sounds = userSettings?.messages?.sounds || {};
-    return `/audio/${sounds[severity] || severitySounds[severity] || 'no_sound.mp3'}`;
-  };
-
-  // Ovoz holatini boshqarish
-  const [isMuted, setIsMuted] = React.useState(false);
-
-  const toggleMute = () => {
-    setIsMuted(!isMuted);
-    if (isMuted) {
-      audioRef.current.play(); // Ovoz yoqilganda qayta ijro etish
-    } else {
-      audioRef.current.pause();
-    }
-  };
-
-  // Audio ijro etish
-  const playAudio = (audioFile) => {
-    // if (isMuted) return;
-    audioRef.current.src = audioFile;
-    audioRef.current.oncanplaythrough = () => {
-      audioRef.current.play().catch((err) => {
-        console.error('Audio ijro xatosi:', audioFile, err);
-        notification.error({
-          message: 'Audio Xatosi',
-          description: `Audio faylni ijro etishda xato: ${audioFile}.`,
-          duration: 5
-        });
-      });
-    };
-    audioRef.current.onerror = (e) => {
-      console.error('Audio yuklash xatosi:', audioFile, e);
-      notification.error({
-        message: 'Audio Yuklash Xatosi',
-        description: `Audio fayl yuklanmadi: ${audioFile}.`,
-        duration: 5
-      });
-    };
-  };
-
-  useEffect(() => {
-    if (!userSettings?.messages?.enabled) return;
-
-    notifications.forEach((alert) => {
-      const { eventid, severity, resolved, title, body } = alert;
-
-      // Takrorlanishni oldini olish
-      if (lastEventIdRef.current === eventid) return;
-      lastEventIdRef.current = eventid;
-
-      // Severity tekshiruvi
-      const severities = userSettings?.messages?.triggers?.severities || Array(6).fill('1');
-      if (severities[severity] !== '1' && resolved !== 1) return;
-
-      // Bildirishnoma ko‘rsatish
-      notification.error({
-        message: 'Yangi Muammo',
-        description: `<strong>${title}</strong><br/>${body}`,
-        duration: 0, // Doimiy ko‘rinadi, qo‘lda yopish kerak
-        onClose: () => {
-          if (!isMuted) audioRef.current.pause();
-        }
-      });
-
-      // Audio ijro etish
-      const audioFile = getAudioFile(severity);
-      playAudio(audioFile);
-    });
-  }, [userSettings, notifications, isMuted]);
+const NotificationCard: React.FC<{
+  notification: Notification;
+  isMuted: boolean;
+  onClose: (eventid: string) => void;
+  onToggleMute: () => void;
+}> = ({ notification, isMuted, onClose, onToggleMute }) => {
+  const { severityName, severityColor } = useSeverityInfo({ severity: notification.severity });
 
   return (
-    <div className="notification-controls">
-      <button onClick={toggleMute}>Ovoz: {isMuted ? 'O‘chirilgan' : 'Yoqilgan'}</button>
+    <Card
+      key={notification.eventid}
+      title={
+        <div style={{ display: 'flex', alignItems: 'center' }}>
+          <Button
+            type="text"
+            icon={isMuted ? <AudioMutedOutlined /> : <SoundOutlined />}
+            onClick={onToggleMute}
+            style={{ marginRight: '10px' }}
+          />
+        </div>
+      }
+      style={{ width: 300, marginBottom: 10 }}
+      extra={
+        <Button
+          type="text"
+          icon={<CloseOutlined />}
+          onClick={() => onClose(notification.eventid)}
+        />
+      }>
+      <div style={{ padding: '10px', borderLeft: `4px solid ${severityColor}` }}>
+        <div
+          style={{
+            fontWeight: 'bold',
+            marginBottom: '5px',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '5px'
+          }}>
+          Problem on
+          <NavLink to={`/problems/${notification.eventid}`} style={{ textDecoration: 'none' }}>
+            {notification.title}
+          </NavLink>
+        </div>
+        <div>{notification.body}</div>
+      </div>
+    </Card>
+  );
+};
+
+const ProblemNotifications: React.FC = () => {
+  const userSettings = useUserSettingsStore((state) => state.userSettings);
+  const [visibleNotifications, setVisibleNotifications] = useState<Notification[]>([]);
+  const [isMuted, setIsMuted] = useState(false);
+  const audioRefs = useRef<Map<string, HTMLAudioElement>>(new Map());
+
+  const { data, isLoading, isError } = useQuery({
+    queryKey: ['notifications'],
+    queryFn: () => ApiService.AnyRequest('notification.get', {}),
+    refetchInterval: 300000
+  });
+
+  const notifications: Notification[] = data?.notifications || [];
+
+  const soundsConfig = userSettings?.messages
+    ? Object.fromEntries(
+        Object.entries(userSettings.messages)
+          .filter(([key]) => key.startsWith('sounds.'))
+          .map(([key, value]) => [key.replace('sounds.', ''), value])
+      )
+    : {};
+
+  useEffect(() => {
+    if (notifications?.length > 0 && userSettings?.messages?.enabled === '1') {
+      const newVisible = [
+        ...visibleNotifications,
+        ...notifications.filter(
+          (n: Notification) => !visibleNotifications.some((v) => v.eventid === n.eventid)
+        )
+      ];
+      setVisibleNotifications(newVisible);
+
+      notifications.forEach((notification: Notification) => {
+        handleAudio(notification);
+      });
+
+      const timeoutSeconds = parseInt(userSettings.messages?.timeout || '60', 10) * 1000;
+      const timer = setTimeout(() => {
+        setVisibleNotifications((prev) =>
+          prev.filter(
+            (n) => !notifications.some((newN: Notification) => newN.eventid === n.eventid)
+          )
+        );
+      }, timeoutSeconds);
+
+      return () => clearTimeout(timer);
+    }
+  }, [notifications, userSettings?.messages?.enabled]);
+
+  const handleAudio = (notification: Notification) => {
+    if (!soundsConfig || Object.keys(soundsConfig).length === 0) return;
+    if (isMuted) return;
+
+    const severity = notification.severity;
+    let soundFile: string | undefined;
+
+    const triggersRecovery = userSettings?.messages?.['triggers.recovery'];
+    const triggersSeverities = userSettings?.messages?.['triggers.severities'];
+
+    if (notification.resolved === 1 && triggersRecovery === '1') {
+      soundFile = soundsConfig.recovery;
+    } else if (notification.resolved === 0 && triggersSeverities?.[severity] === '1') {
+      soundFile = soundsConfig[severity.toString()];
+    } else {
+      return;
+    }
+
+    if (!soundFile || soundFile === 'no_sound.mp3') return;
+
+    const audioPath = `/audio/${soundFile}`;
+    const audio = new Audio(audioPath);
+    audioRefs.current.set(notification.eventid, audio);
+
+    audio.onended = () => {
+      audioRefs.current.delete(notification.eventid);
+    };
+
+    const repeatValue = soundsConfig.repeat || '1';
+    const timeoutSeconds = parseInt(userSettings?.messages?.timeout || '60', 10) * 1000;
+
+    audio.play().catch(() => {});
+
+    if (repeatValue === '10') {
+      const interval = setInterval(() => {
+        audio.play().catch(() => {});
+      }, 10000);
+      setTimeout(() => clearInterval(interval), timeoutSeconds);
+    } else if (repeatValue === '-1') {
+      audio.loop = true;
+      setTimeout(() => {
+        audio.pause();
+        audio.currentTime = 0;
+      }, timeoutSeconds);
+    }
+  };
+
+  const handleClose = (eventid: string) => {
+    const audio = audioRefs.current.get(eventid);
+    if (audio) {
+      audio.pause();
+      audio.currentTime = 0;
+      audioRefs.current.delete(eventid);
+    }
+    setVisibleNotifications((prev) => prev.filter((n) => n.eventid !== eventid));
+  };
+
+  const toggleMute = () => {
+    setIsMuted((prev) => {
+      const newMuted = !prev;
+      if (newMuted) {
+        audioRefs.current.forEach((audio) => audio.pause());
+      } else {
+        visibleNotifications.forEach((notification) => handleAudio(notification));
+      }
+      return newMuted;
+    });
+  };
+
+  if (visibleNotifications.length === 0) return null;
+
+  return (
+    <div style={{ position: 'fixed', top: '10px', right: '10px', zIndex: 1000 }}>
+      {visibleNotifications.map((notification) => (
+        <NotificationCard
+          key={notification.eventid}
+          notification={notification}
+          isMuted={isMuted}
+          onClose={handleClose}
+          onToggleMute={toggleMute}
+        />
+      ))}
     </div>
   );
 };

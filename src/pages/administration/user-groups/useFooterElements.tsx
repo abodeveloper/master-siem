@@ -21,10 +21,7 @@ export const useFooterElements = (
   const handleSuccess = () => {
     refetch();
     setSelectedRowKeys([]);
-    toast
-      .setMessage(t('Done successfully', { ns: 'common' }))
-      .setDesc('')
-      .success();
+    toast.setMessage(t('Done successfully')).setDesc('').success();
   };
 
   const enabledMutate = useMutation({
@@ -123,57 +120,47 @@ export const useFooterElements = (
       <CustomModalConfirm
         isLoading={enabledMutate.isLoading}
         isSuccess={enabledMutate.isSuccess}
-        trigger={
-          <CustomButton disabled={isEmpty(selectedRowKeys)}>
-            {t('Enabled', { ns: 'common' })}
-          </CustomButton>
-        }
+        trigger={<CustomButton disabled={isEmpty(selectedRowKeys)}>{t('Enabled')}</CustomButton>}
         onOk={() => handleEnabled()}
-        content={String(t('Enable selected user groups ?', { ns: 'common' }))}
+        content={String(t('Enable selected user groups ?'))}
       />
       <CustomModalConfirm
         isLoading={disabeldMutate.isLoading}
         isSuccess={disabeldMutate.isSuccess}
-        trigger={
-          <CustomButton disabled={isEmpty(selectedRowKeys)}>
-            {t('Disabled', { ns: 'common' })}
-          </CustomButton>
-        }
+        trigger={<CustomButton disabled={isEmpty(selectedRowKeys)}>{t('Disabled')}</CustomButton>}
         onOk={() => handleDisabled()}
-        content={String(t('Disable selected user groups ?', { ns: 'common' }))}
+        content={String(t('Disable selected user groups ?'))}
       />
       <CustomModalConfirm
         isLoading={enableDebugModedMutate.isLoading}
         isSuccess={enableDebugModedMutate.isSuccess}
         trigger={
-          <CustomButton disabled={isEmpty(selectedRowKeys)}>
-            {t('Enabled debug mode', { ns: 'common' })}
-          </CustomButton>
+          <CustomButton disabled={isEmpty(selectedRowKeys)}>{t('Enabled debug mode')}</CustomButton>
         }
         onOk={() => handleEnabledDebugMode()}
-        content={String(t('Enable debug mode selected user groups ?', { ns: 'common' }))}
+        content={String(t('Enable debug mode selected user groups ?'))}
       />
       <CustomModalConfirm
         isLoading={disableDebugModedMutate.isLoading}
         isSuccess={disableDebugModedMutate.isSuccess}
         trigger={
           <CustomButton disabled={isEmpty(selectedRowKeys)}>
-            {t('Disabled debug mode', { ns: 'common' })}
+            {t('Disabled debug mode')}
           </CustomButton>
         }
         onOk={() => handleDisabledDebugMode()}
-        content={String(t('Disable debug mode selected user groups ?', { ns: 'common' }))}
+        content={String(t('Disable debug mode selected user groups ?'))}
       />
       <CustomModalConfirm
         isLoading={deleteMutate.isLoading}
         isSuccess={deleteMutate.isSuccess}
         trigger={
           <CustomButton danger disabled={isEmpty(selectedRowKeys)}>
-            {t('Delete', { ns: 'common' })}
+            {t('Delete')}
           </CustomButton>
         }
         onOk={() => handleDelete()}
-        content={String(t('Delete selected user groups ?', { ns: 'common' }))}
+        content={String(t('Delete selected user groups ?'))}
       />
     </Flex>
   );

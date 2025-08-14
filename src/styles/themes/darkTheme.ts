@@ -1,7 +1,7 @@
 const darkTheme = {
   globalColors: {
-    colorBgBase: '#1a1a1a', // eng to‘q, asosiy fon
-    colorBgContainer: '#2a2a2a', // ochroq, konteynerlar
+    colorBgBase: '#3B4452', // eng to‘q, asosiy fon
+    colorBgContainer: '#38404C', // ochroq, konteynerlar
     textBaseColor: 'rgba(255, 255, 255, 0.60)'
   },
   colors: {

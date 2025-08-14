@@ -1,5 +1,5 @@
 import { Col, Form, Row } from 'antd';
-import CustomSelectWithCheckModal from 'components/form-elements/custom-select-wtih-check-modal/CustomSelectWithCheckModal';
+import CustomSelectWithCheckModal from 'components/form-elements/custom-select-with-check-modal/CustomSelectWithCheckModal';
 import useOptions from 'hooks/api/useOptions';
 import { Controller, useFormContext } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';

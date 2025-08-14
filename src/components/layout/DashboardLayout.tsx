@@ -27,7 +27,7 @@ const DashboardLayout: React.FC = () => {
         Master SIEM - Developed by LLC "Master", Uzbekistan V 1.5.3 ©{new Date().getFullYear()}
       </S.Footer>
       <ChatBot />
-      {/* <ProblemNotifications notifications={notifications} /> */}
+      <ProblemNotifications notifications={notifications} />
     </S.Layout>
   );
 };

@@ -9,12 +9,12 @@ export const useListBreadcrumbItems = () => {
       title: (
         <>
           <RiFileChartFill />
-          <span>{t('Reports', { ns: 'common' })}</span>
+          <span>{t('Reports')}</span>
         </>
       )
     },
     {
-      title: <>{t('Risk Heat Map', { ns: 'common' })}</>
+      title: <>{t('Risk Heat Map')}</>
     }
   ];
 };

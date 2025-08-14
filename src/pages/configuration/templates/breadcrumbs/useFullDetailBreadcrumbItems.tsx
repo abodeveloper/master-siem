@@ -47,15 +47,13 @@ export const useFullDetailBreadcrumbItems = ({
           title: (
             <>
               <RiSettings6Fill />
-              <span>{renderItemWithLoading(t('Configuration', { ns: 'common' }), isLoading)}</span>
+              <span>{renderItemWithLoading(t('Configuration'), isLoading)}</span>
             </>
           )
         },
         {
           title: renderItemWithLoading(
-            <NavLink to={'/configuration/templates'}>
-              {t('All templates', { ns: 'common' })}
-            </NavLink>,
+            <NavLink to={'/configuration/templates'}>{t('All templates')}</NavLink>,
             isLoading
           )
         },
@@ -69,7 +67,7 @@ export const useFullDetailBreadcrumbItems = ({
                     pathname: '/configuration/templates/items',
                     search: `?templateids=${JSON.stringify([id])}`
                   }}>
-                  {t('Items', { ns: 'common' })}
+                  {t('Items')}
                   {get(apiData, 'items', 0) > 0 && ` ${get(apiData, 'items', 0)}`}
                 </NavLink>
                 <NavLink
@@ -77,7 +75,7 @@ export const useFullDetailBreadcrumbItems = ({
                     pathname: '/configuration/templates/triggers',
                     search: `?templateids=${JSON.stringify([id])}`
                   }}>
-                  {t('Triggers', { ns: 'common' })}
+                  {t('Triggers')}
                   {get(apiData, 'triggers', 0) > 0 && ` ${get(apiData, 'triggers', 0)}`}
                 </NavLink>
                 <NavLink
@@ -85,7 +83,7 @@ export const useFullDetailBreadcrumbItems = ({
                     pathname: '/configuration/templates/graphs',
                     search: `?templateids=${JSON.stringify([id])}`
                   }}>
-                  {t('Graphs', { ns: 'common' })}
+                  {t('Graphs')}
                   {get(apiData, 'graphs', 0) > 0 && ` ${get(apiData, 'graphs', 0)}`}
                 </NavLink>
                 <NavLink
@@ -93,7 +91,7 @@ export const useFullDetailBreadcrumbItems = ({
                     pathname: '/configuration/templates/discovery-rules',
                     search: `?templateids=${JSON.stringify([id])}`
                   }}>
-                  {t('Discovery rules', { ns: 'common' })}
+                  {t('Discovery rules')}
                   {get(apiData, 'discoveries', 0) > 0 && ` ${get(apiData, 'discoveries', 0)}`}
                 </NavLink>
               </Flex>
@@ -110,14 +108,12 @@ export const useFullDetailBreadcrumbItems = ({
         title: (
           <>
             <RiSettings6Fill />
-            <span>{t('Configuration', { ns: 'common' })}</span>
+            <span>{t('Configuration')}</span>
           </>
         )
       },
       {
-        title: (
-          <NavLink to={'/configuration/templates'}>{t('All templates', { ns: 'common' })}</NavLink>
-        )
+        title: <NavLink to={'/configuration/templates'}>{t('All templates')}</NavLink>
       },
       {
         title: <>{page}</>

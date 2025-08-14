@@ -21,10 +21,7 @@ export const useFooterElements = (
   const handleSuccess = () => {
     refetch();
     setSelectedRowKeys([]);
-    toast
-      .setMessage(t('Done successfully', { ns: 'common' }))
-      .setDesc('')
-      .success();
+    toast.setMessage(t('Done successfully')).setDesc('').success();
   };
 
   const unblockMutate = useMutation({
@@ -66,24 +63,20 @@ export const useFooterElements = (
       <CustomModalConfirm
         isLoading={unblockMutate.isLoading}
         isSuccess={unblockMutate.isSuccess}
-        trigger={
-          <CustomButton disabled={isEmpty(selectedRowKeys)}>
-            {t('Unblock', { ns: 'common' })}
-          </CustomButton>
-        }
+        trigger={<CustomButton disabled={isEmpty(selectedRowKeys)}>{t('Unblock')}</CustomButton>}
         onOk={() => handleDisabled()}
-        content={String(t('Unblock selected users ?', { ns: 'common' }))}
+        content={String(t('Unblock selected users ?'))}
       />
       <CustomModalConfirm
         isLoading={deleteMutate.isLoading}
         isSuccess={deleteMutate.isSuccess}
         trigger={
           <CustomButton danger disabled={isEmpty(selectedRowKeys)}>
-            {t('Delete', { ns: 'common' })}
+            {t('Delete')}
           </CustomButton>
         }
         onOk={() => handleDelete()}
-        content={String(t('Delete selected users ?', { ns: 'common' }))}
+        content={String(t('Delete selected users ?'))}
       />
     </Flex>
   );

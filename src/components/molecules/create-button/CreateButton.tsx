@@ -15,7 +15,7 @@ const CreateButton: React.FC<MyButtonProps> = ({ label, path = 'create', ...rest
   const { t } = useTranslation();
   const navigate = useNavigate();
 
-  const title = label || t('Create', { ns: 'common' });
+  const title = label || t('Create');
 
   return (
     <CustomButton

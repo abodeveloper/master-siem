@@ -111,20 +111,20 @@ const HostDashboardPage = () => {
         title: (
           <>
             <RiDashboard3Fill />
-            <span>{renderItemWithLoading(t('Monitoring', { ns: 'common' }), isLoading)}</span>
+            <span>{renderItemWithLoading(t('Monitoring'), isLoading)}</span>
           </>
         )
       },
       {
         title: renderItemWithLoading(
-          <NavLink to={'/monitoring/hosts'}>{t('Hosts', { ns: 'common' })}</NavLink>,
+          <NavLink to={'/monitoring/hosts'}>{t('Hosts')}</NavLink>,
           isLoading
         )
       },
       {
         title: (
           <>
-            <span>{renderItemWithLoading(t('Dashboards', { ns: 'common' }), isLoading)}</span>
+            <span>{renderItemWithLoading(t('Dashboards'), isLoading)}</span>
           </>
         )
       },

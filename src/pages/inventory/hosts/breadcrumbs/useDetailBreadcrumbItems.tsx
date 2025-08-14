@@ -19,13 +19,13 @@ export const useDetailBreadcrumbItems = ({ data, loading = false }: PropsInterfa
         title: (
           <>
             <RiDashboard3Fill />
-            <span>{renderItemWithLoading(t('Inventory', { ns: 'common' }), loading)}</span>
+            <span>{renderItemWithLoading(t('Inventory'), loading)}</span>
           </>
         )
       },
       {
         title: renderItemWithLoading(
-          <NavLink to={'/inventory/hosts'}>{t('Hosts', { ns: 'common' })}</NavLink>,
+          <NavLink to={'/inventory/hosts'}>{t('Hosts')}</NavLink>,
           loading
         )
       },

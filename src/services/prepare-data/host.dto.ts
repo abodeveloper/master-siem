@@ -34,6 +34,7 @@ export function prepareHostDto(item: HostFormInterface) {
     description: get(item, 'description', ''),
     proxy_hostid: get(item, 'proxy_hostid', '0'),
     status: get(item, 'status', false) ? 0 : 1,
+    enable_nmap_scan: get(item, 'enable_nmap_scan', false) ? 1 : 0,
     interfaces: get(item, 'interfaces', []).map((item: any) => {
       if (Number(item.type) !== 2) {
         return {
@@ -82,6 +83,7 @@ export function prepareHostForEditDto(item: HostInterface) {
     description: get(item, 'description', ''),
     proxy_hostid: get(item, 'proxy_hostid', '0'),
     status: Number(get(item, 'status', 0)) === 1 ? false : true,
+    enable_nmap_scan: Number(get(item, 'enable_nmap_scan', 0)) == 1 ? true : false,
     interfaces: get(item, 'interfaces', []).map((item: any) => ({
       ...item,
       details: {

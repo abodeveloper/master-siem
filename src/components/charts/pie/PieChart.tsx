@@ -8,6 +8,7 @@ interface ChartProps {
   sizeType?: 'full' | 'half';
   data: Array<{ value: number; name: string }>;
   style?: React.CSSProperties;
+  onClick?: (params: any) => void;
 }
 
 const PieChart: React.FC<ChartProps> = ({
@@ -15,10 +16,13 @@ const PieChart: React.FC<ChartProps> = ({
   type = 'basic',
   sizeType = 'full',
   data,
-  style
+  style,
+  onClick
 }) => {
   // Calculate total value for percentage calculation
   const totalValue = data.reduce((sum, item) => sum + item.value, 0);
+
+  const onEvents = onClick ? { click: onClick } : undefined;
 
   const defaultOptionBasic = {
     tooltip: {
@@ -225,6 +229,7 @@ const PieChart: React.FC<ChartProps> = ({
             : defaultOptionNightigale
       }
       style={{ height: '300px', ...style }}
+      onEvents={onEvents}
     />
   );
 };

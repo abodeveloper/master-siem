@@ -80,7 +80,7 @@ const CustomModalConfirm: React.FC<CustomModalConfirmProps> = ({
         title={
           <Flex align="center" gap="middle">
             <WarningOutlined />
-            {title || t('Confirmation', { ns: 'common' })}
+            {title || t('Confirmation')}
           </Flex>
         }
         open={isModalVisible}
@@ -88,7 +88,7 @@ const CustomModalConfirm: React.FC<CustomModalConfirmProps> = ({
         width={450}
         footer={[
           <CustomButton key="cancel" onClick={handleCancel}>
-            {t('Cancel', { ns: 'common' })}
+            {t('Cancel')}
           </CustomButton>,
           <CustomButton
             key="ok"
@@ -99,7 +99,7 @@ const CustomModalConfirm: React.FC<CustomModalConfirmProps> = ({
             {t('OK')}
           </CustomButton>
         ]}>
-        {content || t('Do you really want to do this?', { ns: 'common' })}
+        {content || t('Do you really want to do this?')}
       </StyledElement>
     </>
   );

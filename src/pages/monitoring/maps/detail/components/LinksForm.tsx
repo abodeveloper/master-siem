@@ -407,7 +407,7 @@ const LinksForm: React.FC<PropsInterface> = ({
                                 {t('Apply')}
                               </CustomButton>
                               <CustomButton size="middle" danger onClick={() => handleRemove()}>
-                                {t('Remove', { ns: 'common' })}
+                                {t('Remove')}
                               </CustomButton>
                               <CustomButton
                                 size="middle"

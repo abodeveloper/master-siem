@@ -12,7 +12,7 @@ import CustomButton from 'components/atoms/custom-button/CustomButton';
 import CustomInput from 'components/form-elements/custom-input/CustomInput';
 import CustomRadioButtons from 'components/form-elements/custom-radio-buttons/CustomRadioButtons';
 import CustomSelectWithFilter from 'components/form-elements/custom-select-with-filter/CustomSelectWithFilter';
-import CustomSelectWithCheckModal from 'components/form-elements/custom-select-wtih-check-modal/CustomSelectWithCheckModal';
+import CustomSelectWithCheckModal from 'components/form-elements/custom-select-with-check-modal/CustomSelectWithCheckModal';
 import CustomSelect from 'components/form-elements/custom-select/CustomSelect';
 import CustomSwitch from 'components/form-elements/custom-switch/CustomSwitch';
 import CustomTextarea from 'components/form-elements/custom-textarea/CustomTextarea';

@@ -47,13 +47,13 @@ export const useFullDetailBreadcrumbItems = ({
           title: (
             <>
               <RiSettings6Fill />
-              <span>{renderItemWithLoading(t('Configuration', { ns: 'common' }), isLoading)}</span>
+              <span>{renderItemWithLoading(t('Configuration'), isLoading)}</span>
             </>
           )
         },
         {
           title: renderItemWithLoading(
-            <NavLink to={'/configuration/hosts'}>{t('All Hosts', { ns: 'common' })}</NavLink>,
+            <NavLink to={'/configuration/hosts'}>{t('All Hosts')}</NavLink>,
             isLoading
           )
         },
@@ -67,7 +67,7 @@ export const useFullDetailBreadcrumbItems = ({
                     pathname: '/configuration/hosts/items',
                     search: `?hostids=${JSON.stringify([id])}`
                   }}>
-                  {t('Items', { ns: 'common' })}
+                  {t('Items')}
                   {get(apiData, 'items', 0) > 0 && ` ${get(apiData, 'items', 0)}`}
                 </NavLink>
                 <NavLink
@@ -75,7 +75,7 @@ export const useFullDetailBreadcrumbItems = ({
                     pathname: '/configuration/hosts/triggers',
                     search: `?hostids=${JSON.stringify([id])}`
                   }}>
-                  {t('Triggers', { ns: 'common' })}
+                  {t('Triggers')}
                   {get(apiData, 'triggers', 0) > 0 && ` ${get(apiData, 'triggers', 0)}`}
                 </NavLink>
                 <NavLink
@@ -83,7 +83,7 @@ export const useFullDetailBreadcrumbItems = ({
                     pathname: '/configuration/hosts/graphs',
                     search: `?hostids=${JSON.stringify([id])}`
                   }}>
-                  {t('Graphs', { ns: 'common' })}
+                  {t('Graphs')}
                   {get(apiData, 'graphs', 0) > 0 && ` ${get(apiData, 'graphs', 0)}`}
                 </NavLink>
                 <NavLink
@@ -91,7 +91,7 @@ export const useFullDetailBreadcrumbItems = ({
                     pathname: '/configuration/hosts/discovery-rules',
                     search: `?hostids=${JSON.stringify([id])}`
                   }}>
-                  {t('Discovery rules', { ns: 'common' })}
+                  {t('Discovery rules')}
                   {get(apiData, 'discoveries', []) > 0 && ` ${get(apiData, 'discoveries', 0)}`}
                 </NavLink>
               </Flex>
@@ -108,12 +108,12 @@ export const useFullDetailBreadcrumbItems = ({
         title: (
           <>
             <RiSettings6Fill />
-            <span>{t('Configuration', { ns: 'common' })}</span>
+            <span>{t('Configuration')}</span>
           </>
         )
       },
       {
-        title: <NavLink to={'/configuration/hosts'}>{t('All hosts', { ns: 'common' })}</NavLink>
+        title: <NavLink to={'/configuration/hosts'}>{t('All hosts')}</NavLink>
       },
       {
         title: <>{page}</>

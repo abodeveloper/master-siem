@@ -794,12 +794,14 @@ interface CustomEchartProps {
   style?: React.CSSProperties;
   showLoading?: boolean;
   loadingOption?: object;
+  onEvents?: { [key: string]: Function };
 }
 
 const CustomReactEchart: React.FC<CustomEchartProps> = ({
   option,
   showLoading,
   style,
+  onEvents,
   ...rest
 }) => {
   const { t } = useTranslation();
@@ -812,6 +814,7 @@ const CustomReactEchart: React.FC<CustomEchartProps> = ({
       theme={default_theme === 'dark-theme' ? 'custom-dark-theme' : 'custom-light-theme'}
       style={{ width: '100%', ...style }}
       showLoading={showLoading}
+      onEvents={onEvents}
       loadingOption={{
         text: t('Loading ...'),
         color: '#8400FF', // Asosiy rangga mos

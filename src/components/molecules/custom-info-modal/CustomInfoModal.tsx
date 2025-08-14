@@ -71,7 +71,7 @@ const CustomInfoModal: React.FC<CustomModalConfirmProps> = ({
         title={
           <Flex align="center" gap="middle">
             <FileDoneOutlined />
-            {title || t('Information', { ns: 'common' })}
+            {title || t('Information')}
           </Flex>
         }
         open={isModalVisible}

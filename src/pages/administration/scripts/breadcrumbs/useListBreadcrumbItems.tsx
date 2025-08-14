@@ -9,12 +9,12 @@ export const useListBreadcrumbItems = () => {
       title: (
         <>
           <RiAdminFill />
-          <span>{t('Administration', { ns: 'common' })}</span>
+          <span>{t('Administration')}</span>
         </>
       )
     },
     {
-      title: <>{t('Scripts', { ns: 'common' })}</>
+      title: <>{t('Scripts')}</>
     }
   ];
 };

@@ -21,10 +21,7 @@ export const useFooterElements = (
   const handleSuccess = () => {
     refetch();
     setSelectedRowKeys([]);
-    toast
-      .setMessage(t('Done successfully', { ns: 'common' }))
-      .setDesc('')
-      .success();
+    toast.setMessage(t('Done successfully')).setDesc('').success();
   };
 
   const deleteMutate = useMutation({
@@ -49,11 +46,11 @@ export const useFooterElements = (
         isSuccess={deleteMutate.isSuccess}
         trigger={
           <CustomButton danger disabled={isEmpty(selectedRowKeys)}>
-            {t('Delete', { ns: 'common' })}
+            {t('Delete')}
           </CustomButton>
         }
         onOk={() => handleDelete()}
-        content={String(t('Delete selected maps ?', { ns: 'common' }))}
+        content={String(t('Delete selected maps ?'))}
       />
     </Flex>
   );

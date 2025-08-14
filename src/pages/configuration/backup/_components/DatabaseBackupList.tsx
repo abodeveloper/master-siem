@@ -19,10 +19,7 @@ const DatabaseBackupList = () => {
 
   const handleSuccess = () => {
     refetch();
-    toast
-      .setMessage(t('Done successfully', { ns: 'common' }))
-      .setDesc('')
-      .success();
+    toast.setMessage(t('Done successfully')).setDesc('').success();
   };
 
   const deleteMutate = useMutation({
@@ -74,9 +71,9 @@ const DatabaseBackupList = () => {
           <CustomModalConfirm
             isLoading={deleteMutate.isLoading}
             isSuccess={deleteMutate.isSuccess}
-            trigger={<CustomButton danger>{t('Delete', { ns: 'common' })}</CustomButton>}
+            trigger={<CustomButton danger>{t('Delete')}</CustomButton>}
             onOk={() => handleDelete(file)}
-            content={String(t('Delete backup ?', { ns: 'common' }))}
+            content={String(t('Delete backup ?'))}
           />
         </>
       )

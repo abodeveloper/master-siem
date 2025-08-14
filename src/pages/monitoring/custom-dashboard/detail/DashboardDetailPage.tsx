@@ -212,7 +212,7 @@ const DashboardDetailPage = () => {
                                 </CustomButton>
                               }
                               onOk={() => deletePage(index)}
-                              content={String(t('Delete dashboard page ?', { ns: 'common' }))}
+                              content={String(t('Delete dashboard page ?'))}
                             />
                             <EditPage
                               pageIndex={index}

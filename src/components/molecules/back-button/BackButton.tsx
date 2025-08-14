@@ -14,7 +14,7 @@ interface MyButtonProps extends ButtonProps {
 const BackButton: React.FC<MyButtonProps> = ({ label, path, ...rest }) => {
   const { t } = useTranslation();
 
-  const title = label || t('Back', { ns: 'common' });
+  const title = label || t('Back');
 
   const navigate = useNavigate();
 

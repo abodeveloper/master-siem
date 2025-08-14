@@ -3,7 +3,7 @@ import { Col, Flex, Form, Row } from 'antd';
 import { UserMethods } from 'api/Methods';
 import CustomButton from 'components/atoms/custom-button/CustomButton';
 import CustomInput from 'components/form-elements/custom-input/CustomInput';
-import CustomSelectWithCheckModal from 'components/form-elements/custom-select-wtih-check-modal/CustomSelectWithCheckModal';
+import CustomSelectWithCheckModal from 'components/form-elements/custom-select-with-check-modal/CustomSelectWithCheckModal';
 import CustomSelect from 'components/form-elements/custom-select/CustomSelect';
 import CustomSwitch from 'components/form-elements/custom-switch/CustomSwitch';
 import useOptions from 'hooks/api/useOptions';

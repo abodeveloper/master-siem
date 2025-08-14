@@ -1,32 +1,31 @@
 import i18n from 'i18next';
-import { initReactI18next } from 'react-i18next';
 import Backend from 'i18next-http-backend';
-import LanguageDetector from 'i18next-browser-languagedetector';
-import { LANGUAGES } from 'constants/language.constants';
 import resourcesToBackend from 'i18next-resources-to-backend';
+import { initReactI18next } from 'react-i18next';
 
 i18n
   .use(Backend)
   .use(
-    resourcesToBackend((lng: string, ns: string) => import(`../public/locales/${lng}/${ns}.json`))
+    resourcesToBackend(
+      async (lng: string, ns: string) => await import(`../src/locales/${lng}/${ns}.json`)
+    )
   )
-  .use(LanguageDetector)
   .use(initReactI18next)
   .init({
     partialBundledLanguages: true,
     fallbackLng: 'en',
-    debug: false,
-    supportedLngs: LANGUAGES.map(({ code }) => code),
+    debug: true,
+    supportedLngs: ['en', 'uz', 'ru'],
     detection: {
-      order: ['cookie', 'querystring', 'htmlTag', 'localStorage', 'path', 'subdomain'],
-      caches: ['cookie']
+      order: ['cookie', 'querystring', 'htmlTag', 'localStorage', 'path', 'subdomain']
     },
     resources: {},
-    ns: ['common', 'monitoring', 'auth'],
-    defaultNS: ['common'],
+    ns: ['translation', 'common'], // 'common' nom maydonini qo'shish
+    defaultNS: 'translation',
     saveMissing: false,
     react: {
       useSuspense: false
     }
   });
+
 export default i18n;

@@ -21,10 +21,7 @@ export const useFooterElements = (
   const handleSuccess = () => {
     refetch();
     setSelectedRowKeys([]);
-    toast
-      .setMessage(t('Done successfully', { ns: 'common' }))
-      .setDesc('')
-      .success();
+    toast.setMessage(t('Done successfully')).setDesc('').success();
   };
 
   const enabledMutate = useMutation({
@@ -86,34 +83,30 @@ export const useFooterElements = (
         isLoading={enabledMutate.isLoading}
         isSuccess={enabledMutate.isSuccess}
         trigger={
-          <CustomButton disabled={isEmpty(selectedRowKeys)}>
-            {t('Active proxy', { ns: 'common' })}
-          </CustomButton>
+          <CustomButton disabled={isEmpty(selectedRowKeys)}>{t('Active proxy')}</CustomButton>
         }
         onOk={() => handleEnabled()}
-        content={String(t('Active selected proxy ?', { ns: 'common' }))}
+        content={String(t('Active selected proxy ?'))}
       />
       <CustomModalConfirm
         isLoading={disabeldMutate.isLoading}
         isSuccess={disabeldMutate.isSuccess}
         trigger={
-          <CustomButton disabled={isEmpty(selectedRowKeys)}>
-            {t('Passive proxy', { ns: 'common' })}
-          </CustomButton>
+          <CustomButton disabled={isEmpty(selectedRowKeys)}>{t('Passive proxy')}</CustomButton>
         }
         onOk={() => handleDisabled()}
-        content={String(t('Passive selected proxy ?', { ns: 'common' }))}
+        content={String(t('Passive selected proxy ?'))}
       />
       <CustomModalConfirm
         isLoading={deleteMutate.isLoading}
         isSuccess={deleteMutate.isSuccess}
         trigger={
           <CustomButton danger disabled={isEmpty(selectedRowKeys)}>
-            {t('Delete', { ns: 'common' })}
+            {t('Delete')}
           </CustomButton>
         }
         onOk={() => handleDelete()}
-        content={String(t('Delete selected proxy ?', { ns: 'common' }))}
+        content={String(t('Delete selected proxy ?'))}
       />
     </Flex>
   );

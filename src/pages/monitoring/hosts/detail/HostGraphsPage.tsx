@@ -91,20 +91,20 @@ const HostGraphsPage = () => {
         title: (
           <>
             <RiDashboard3Fill />
-            <span>{renderItemWithLoading(t('Monitoring', { ns: 'common' }), isLoading)}</span>
+            <span>{renderItemWithLoading(t('Monitoring'), isLoading)}</span>
           </>
         )
       },
       {
         title: renderItemWithLoading(
-          <NavLink to={'/monitoring/hosts'}>{t('Hosts', { ns: 'common' })}</NavLink>,
+          <NavLink to={'/monitoring/hosts'}>{t('Hosts')}</NavLink>,
           isLoading
         )
       },
       {
         title: (
           <>
-            <span>{renderItemWithLoading(t('Graphs', { ns: 'common' }), isLoading)}</span>
+            <span>{renderItemWithLoading(t('Graphs'), isLoading)}</span>
           </>
         )
       },

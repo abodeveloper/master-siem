@@ -309,31 +309,31 @@ const MapConstructorPage = () => {
     }
   };
 
-const removeElement = () => {
-  if (!selectedSelements?.length) return;
+  const removeElement = () => {
+    if (!selectedSelements?.length) return;
 
-  setMapTopology((prev) => {
-    const selectedIds = selectedSelements.map((el) => el.selementid);
+    setMapTopology((prev) => {
+      const selectedIds = selectedSelements.map((el) => el.selementid);
 
-    const updatedSelements = prev.selements.filter(
-      (item) => !selectedIds.includes(item.selementid)
-    );
+      const updatedSelements = prev.selements.filter(
+        (item) => !selectedIds.includes(item.selementid)
+      );
 
-    const updatedLinks = prev.links?.filter(
-      (link) => !(selectedIds.includes(link.selementid1) || selectedIds.includes(link.selementid2))
-    );
+      const updatedLinks = prev.links?.filter(
+        (link) =>
+          !(selectedIds.includes(link.selementid1) || selectedIds.includes(link.selementid2))
+      );
 
-    return {
-      ...prev,
-      selements: updatedSelements,
-      links: updatedLinks
-    };
-  });
+      return {
+        ...prev,
+        selements: updatedSelements,
+        links: updatedLinks
+      };
+    });
 
-  // Tanlangan elementlarni tozalash
-  setSelectedSelements(null);
-};
-
+    // Tanlangan elementlarni tozalash
+    setSelectedSelements(null);
+  };
 
   const removeLink = () => {
     if (!selectedSelements || selectedSelements.length !== 2) {
@@ -562,15 +562,13 @@ const removeElement = () => {
         title: (
           <>
             <RiDashboard3Fill />
-            <span>
-              {renderItemWithLoading(t('Monitoring', { ns: 'common' }), mapState.isLoading)}
-            </span>
+            <span>{renderItemWithLoading(t('Monitoring'), mapState.isLoading)}</span>
           </>
         )
       },
       {
         title: renderItemWithLoading(
-          <NavLink to={'/monitoring/maps'}>{t('Maps', { ns: 'common' })}</NavLink>,
+          <NavLink to={'/monitoring/maps'}>{t('Maps')}</NavLink>,
           mapState.isLoading
         )
       },
@@ -683,9 +681,9 @@ const removeElement = () => {
                 <div>/</div>
                 <CustomModalConfirm
                   quicklyClose={true}
-                  trigger={<CustomButton>{t('Remove', { ns: 'common' })}</CustomButton>}
+                  trigger={<CustomButton>{t('Remove')}</CustomButton>}
                   onOk={() => removeLink()}
-                  content={String(t('Delete links between selected elements ?', { ns: 'common' }))}
+                  content={String(t('Delete links between selected elements ?'))}
                 />
               </Flex>
             </Flex>

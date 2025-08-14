@@ -39,13 +39,13 @@ export const useDetailBreadcrumbItems = () => {
         title: (
           <>
             <RiSettings6Fill />
-            <span>{renderItemWithLoading(t('Configuration', { ns: 'common' }), isLoading)}</span>
+            <span>{renderItemWithLoading(t('Configuration'), isLoading)}</span>
           </>
         )
       },
       {
         title: renderItemWithLoading(
-          <NavLink to={'/configuration/templates'}>{t('All Templates', { ns: 'common' })}</NavLink>,
+          <NavLink to={'/configuration/templates'}>{t('All Templates')}</NavLink>,
           isLoading
         )
       },
@@ -59,7 +59,7 @@ export const useDetailBreadcrumbItems = () => {
                   pathname: '/configuration/templates/items',
                   search: `?templateids=${JSON.stringify([id])}`
                 }}>
-                {t('Items', { ns: 'common' })}
+                {t('Items')}
                 {get(apiData, 'items', 0) > 0 && ` ${get(apiData, 'items')}`}
               </NavLink>
               <NavLink
@@ -67,7 +67,7 @@ export const useDetailBreadcrumbItems = () => {
                   pathname: '/configuration/templates/triggers',
                   search: `?templateids=${JSON.stringify([id])}`
                 }}>
-                {t('Triggers', { ns: 'common' })}
+                {t('Triggers')}
                 {get(apiData, 'triggers', 0) > 0 && ` ${get(apiData, 'triggers')}`}
               </NavLink>
               <NavLink
@@ -75,7 +75,7 @@ export const useDetailBreadcrumbItems = () => {
                   pathname: '/configuration/templates/graphs',
                   search: `?templateids=${JSON.stringify([id])}`
                 }}>
-                {t('Graphs', { ns: 'common' })}
+                {t('Graphs')}
                 {get(apiData, 'graphs', 0) > 0 && ` ${get(apiData, 'graphs')}`}
               </NavLink>
               <NavLink
@@ -83,7 +83,7 @@ export const useDetailBreadcrumbItems = () => {
                   pathname: '/configuration/templates/dashboards',
                   search: `?templateids=${JSON.stringify([id])}`
                 }}>
-                {t('Dashboards', { ns: 'common' })}
+                {t('Dashboards')}
                 {get(apiData, 'dashboards', 0) > 0 && ` ${get(apiData, 'dashboards')}`}
               </NavLink>
               <NavLink
@@ -91,7 +91,7 @@ export const useDetailBreadcrumbItems = () => {
                   pathname: '/configuration/templates/discovery-rules',
                   search: `?templateids=${JSON.stringify([id])}`
                 }}>
-                {t('Discovery rules', { ns: 'common' })}
+                {t('Discovery rules')}
                 {get(apiData, 'discoveries', 0) > 0 && ` ${get(apiData, 'discoveries')}`}
               </NavLink>
             </Flex>

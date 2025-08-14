@@ -325,13 +325,13 @@ const MapProblemsPage = () => {
         title: (
           <>
             <RiDashboard3Fill />
-            <span>{renderItemWithLoading(t('Monitoring', { ns: 'common' }), mapIsLoading)}</span>
+            <span>{renderItemWithLoading(t('Monitoring'), mapIsLoading)}</span>
           </>
         )
       },
       {
         title: renderItemWithLoading(
-          <NavLink to={'/monitoring/maps'}>{t('Maps', { ns: 'common' })}</NavLink>,
+          <NavLink to={'/monitoring/maps'}>{t('Maps')}</NavLink>,
           mapIsLoading
         )
       },

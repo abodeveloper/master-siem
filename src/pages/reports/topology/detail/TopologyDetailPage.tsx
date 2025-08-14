@@ -1,9 +1,20 @@
-import { RiAdminFill, RiCpuLine, RiDeviceLine, RiFileChartFill, RiFireLine, RiPrinterLine, RiRouterLine, RiServerLine, RiWebcamLine, RiWifiLine } from '@remixicon/react';
+import {
+  RiAdminFill,
+  RiCpuLine,
+  RiDeviceLine,
+  RiFileChartFill,
+  RiFireLine,
+  RiPrinterLine,
+  RiRouterLine,
+  RiServerLine,
+  RiWebcamLine,
+  RiWifiLine
+} from '@remixicon/react';
 import { Col, Descriptions, Flex, Row, Table, Tabs, Tooltip, Typography } from 'antd';
 import ApiService from 'api/ApiService';
 import CustomBreadCrumb from 'components/atoms/custom-breadcrumb/CustomBreadCrumb';
 import CustomTitle from 'components/molecules/custom-title/CustomTitle';
-import DetailWrapper from 'components/molecules/detail-wrapper.tsx/DetailWrapper';
+import DetailWrapper from 'components/molecules/detail-wrapper/DetailWrapper';
 import { get } from 'lodash';
 import CardWrapper from 'pages/monitoring/vulners/dashboard/_components/CardWrapper';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
@@ -140,34 +151,34 @@ const TopologyDetailPage: React.FC = () => {
   const renderCustomNodeElement = ({ nodeDatum, toggleNode }: any) => {
     const DATA = [
       {
-        parameter: t('IP' ),
+        parameter: t('IP'),
         value: <Typography.Text>{get(nodeDatum, 'attributes.ip')}</Typography.Text>
       },
       {
-        parameter: t('State' ),
+        parameter: t('State'),
         value: <Typography.Text>{get(nodeDatum, 'attributes.state')}</Typography.Text>
       },
       {
-        parameter: t('Closed ports' ),
+        parameter: t('Closed ports'),
         value: <Typography.Text>{get(nodeDatum, 'attributes.closed_ports')}</Typography.Text>
       },
       {
-        parameter: t('Filtered ports' ),
+        parameter: t('Filtered ports'),
         value: <Typography.Text>{get(nodeDatum, 'attributes.filtered_ports')}</Typography.Text>
       },
       {
-        parameter: t('Open ports' ),
+        parameter: t('Open ports'),
         value: <Typography.Text>{get(nodeDatum, 'attributes.open_ports')}</Typography.Text>
       }
     ];
 
     const DATA_COLUMNS = [
       {
-        title: t('Parameter' ),
+        title: t('Parameter'),
         dataIndex: 'parameter'
       },
       {
-        title: t('Value' ),
+        title: t('Value'),
         dataIndex: 'value'
       }
     ];
@@ -232,7 +243,9 @@ const TopologyDetailPage: React.FC = () => {
     };
 
     // Foydalanish:
-    const {icon: IconComponent, name: displayName} = getIconAndNameByType(nodeDatum.attributes.type);
+    const { icon: IconComponent, name: displayName } = getIconAndNameByType(
+      nodeDatum.attributes.type
+    );
 
     return (
       <g>
@@ -335,13 +348,13 @@ const TopologyDetailPage: React.FC = () => {
         title: (
           <>
             <RiFileChartFill />
-            <span>{renderItemWithLoading(t('Reports', { ns: 'common' }), isLoading)}</span>
+            <span>{renderItemWithLoading(t('Reports'), isLoading)}</span>
           </>
         )
       },
       {
         title: renderItemWithLoading(
-          <NavLink to={'/reports/topology'}>{t('Topology', { ns: 'common' })}</NavLink>,
+          <NavLink to={'/reports/topology'}>{t('Topology')}</NavLink>,
           isLoading
         )
       },
@@ -367,8 +380,8 @@ const TopologyDetailPage: React.FC = () => {
               <Row gutter={[20, 20]}>
                 <Col span={24}>
                   <CardWrapper
-                    title={t('Host overview' )}
-                    description={t('Host information and connection summary' )}
+                    title={t('Host overview')}
+                    description={t('Host information and connection summary')}
                     loading={isLoading}>
                     <Tabs
                       tabPosition="left"
@@ -384,8 +397,8 @@ const TopologyDetailPage: React.FC = () => {
                 </Col>
                 <Col span={24}>
                   <CardWrapper
-                    title={t('Host topology' )}
-                    description={t('Network nodes and their relationships' )}
+                    title={t('Host topology')}
+                    description={t('Network nodes and their relationships')}
                     loading={isLoading}>
                     <div style={{ height: '600px' }}>
                       <TreeWrapper ref={treeContainer} style={{ width: '100%', height: '100%' }}>

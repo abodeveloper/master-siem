@@ -6,7 +6,7 @@ import CustomInput from 'components/form-elements/custom-input/CustomInput';
 import CustomRadioButtons from 'components/form-elements/custom-radio-buttons/CustomRadioButtons';
 import CustomRadio from 'components/form-elements/custom-radio/CustomRadio';
 import CustomSelectWithFilter from 'components/form-elements/custom-select-with-filter/CustomSelectWithFilter';
-import CustomSelectWithCheckModal from 'components/form-elements/custom-select-wtih-check-modal/CustomSelectWithCheckModal';
+import CustomSelectWithCheckModal from 'components/form-elements/custom-select-with-check-modal/CustomSelectWithCheckModal';
 import CustomSelect from 'components/form-elements/custom-select/CustomSelect';
 import CustomSwitch from 'components/form-elements/custom-switch/CustomSwitch';
 import CustomTextarea from 'components/form-elements/custom-textarea/CustomTextarea';
@@ -1207,6 +1207,22 @@ const HostForm: React.FC<Props> = ({ readOnly }) => {
                 />
               </Form.Item>
             </Col>
+            <Col span={6}>
+              <Form.Item
+                label={t('Enabled namp scan')}
+                {...getValidationStatus(errors, 'enable_nmap_scan')}
+                required={false}>
+                <Controller
+                  name="enable_nmap_scan"
+                  control={control}
+                  render={({ field }) => <CustomSwitch {...field} disabled={readOnly} />}
+                />
+              </Form.Item>
+            </Col>
+          </Row>
+        </Col>
+        <Col span={24}>
+          <Row gutter={[20, 20]}>
             <Col span={6}>
               <Form.Item
                 label={t('Enabled')}

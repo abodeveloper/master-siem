@@ -121,14 +121,49 @@ const CveReport: React.FC<PropsInterface> = ({ DATA_COLUMNS, defaultFilters }) =
         const cellAddress = XLSX.utils.encode_cell({ r: 0, c: col });
         if (worksheet[cellAddress]) {
           worksheet[cellAddress].s = {
-            font: { bold: true, color: { rgb: 'FFFFFF' } },
+            font: { bold: true, color: { rgb: 'FFFFFF' } }, // White text
             fill: { fgColor: { rgb: '4F81BD' } }, // Blue background
             alignment: { horizontal: 'center' }
           };
         }
       }
 
-      // Step 5: Create and download file
+      // Step 5: Style specific columns or cells
+      for (let row = 1; row <= range.e.r; row++) {
+        // Example: Set text color for the 'Severity' column (column B, index 1)
+        const severityCell = XLSX.utils.encode_cell({ r: row, c: 1 });
+        if (worksheet[severityCell]) {
+          const severityValue = worksheet[severityCell].v;
+          let textColor = '000000'; // Default black
+          if (severityValue.includes(t('Critical'))) {
+            textColor = 'FF0000'; // Red for Critical
+          } else if (severityValue.includes(t('High'))) {
+            textColor = 'FFA500'; // Orange for High
+          } else if (severityValue.includes(t('Medium'))) {
+            textColor = 'FFFF00'; // Yellow for Medium
+          } else if (severityValue.includes(t('Low'))) {
+            textColor = '008000'; // Green for Low
+          }
+          worksheet[severityCell].s = {
+            font: { color: { rgb: textColor } },
+            alignment: { horizontal: 'left' }
+          };
+        }
+
+        // Example: Set background color for the 'Solved' column (column H, index 7)
+        const solvedCell = XLSX.utils.encode_cell({ r: row, c: 7 });
+        if (worksheet[solvedCell]) {
+          const solvedValue = worksheet[solvedCell].v;
+          worksheet[solvedCell].s = {
+            fill: {
+              fgColor: { rgb: solvedValue === t('Resolved') ? 'D4EDDA' : 'F8D7DA' } // Green for Resolved, Red for Unresolved
+            },
+            alignment: { horizontal: 'center' }
+          };
+        }
+      }
+
+      // Step 6: Create and download file
       const workbook = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(workbook, worksheet, 'CVE Report');
       XLSX.writeFile(workbook, 'CVE_Report.xlsx');
@@ -140,7 +175,7 @@ const CveReport: React.FC<PropsInterface> = ({ DATA_COLUMNS, defaultFilters }) =
       setIsEnabled(false);
     }
   };
-
+  
   const handleExport = (type: 'pdf' | 'excel') => {
     setExportType(type);
     if (isEnabled) {

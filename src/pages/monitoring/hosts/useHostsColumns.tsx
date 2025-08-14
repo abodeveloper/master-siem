@@ -599,7 +599,7 @@ export const ScriptComponent = ({ hostid, name }: { hostid: string; name: string
         onCancel={handleCancel}
         footer={[
           <CustomButton key="cancel" onClick={handleCancel}>
-            {t('Cancel', { ns: 'common' })}
+            {t('Cancel')}
           </CustomButton>,
           <CustomButton
             key="ok"

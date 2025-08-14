@@ -107,17 +107,13 @@ const WebScenarioDetailPage = () => {
         title: (
           <>
             <RiDashboard3Fill />
-            <span>
-              {renderItemWithLoading(t('Monitoring', { ns: 'common' }), isLoadingItemData)}
-            </span>
+            <span>{renderItemWithLoading(t('Monitoring'), isLoadingItemData)}</span>
           </>
         )
       },
       {
         title: renderItemWithLoading(
-          <NavLink to={'/monitoring/hosts/web-scenarios'}>
-            {t('Web scenarios', { ns: 'common' })}
-          </NavLink>,
+          <NavLink to={'/monitoring/hosts/web-scenarios'}>{t('Web scenarios')}</NavLink>,
           isLoadingItemData
         )
       },

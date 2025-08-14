@@ -9,15 +9,15 @@ export const useListBreadcrumbItems = () => {
       title: (
         <>
           <RiDashboard3Fill />
-          <span>{t('Monitoring', { ns: 'common' })}</span>
+          <span>{t('Monitoring')}</span>
         </>
       )
     },
     {
-      title: <>{t('Vulners', { ns: 'common' })}</>
+      title: <>{t('Vulners')}</>
     },
     {
-      title: <>{t('CVEs', { ns: 'common' })}</>
+      title: <>{t('CVEs')}</>
     }
   ];
 };

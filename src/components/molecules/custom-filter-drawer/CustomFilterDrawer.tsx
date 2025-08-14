@@ -118,7 +118,7 @@ const CustomFilterDrawer: React.FC<Props> = ({
 
   return (
     <StyledCustomFilterDrawer
-      title={t('Filter', { ns: 'common' })}
+      title={t('Filter')}
       placement="right"
       onClose={onClose}
       open={open}
@@ -134,7 +134,7 @@ const CustomFilterDrawer: React.FC<Props> = ({
         <Row gutter={[16, 16]} className="buttons">
           <Col span={12}>
             <CustomButton onClick={() => onReset()} size="large" htmlType="button">
-              {t('Reset all', { ns: 'common' })}
+              {t('Reset all')}
             </CustomButton>
           </Col>
           <Col span={12}>
@@ -144,7 +144,7 @@ const CustomFilterDrawer: React.FC<Props> = ({
               htmlType="submit"
               disabled={disabled}
               loading={loading}>
-              {t('Apply', { ns: 'common' })}
+              {t('Apply')}
             </CustomButton>
           </Col>
         </Row>

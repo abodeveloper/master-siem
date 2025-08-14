@@ -11,7 +11,7 @@ export const useListBreadcrumbItems = () => {
       title: (
         <>
           <RiSettings6Fill />
-          <span>{t('Configuration', { ns: 'common' })}</span>
+          <span>{t('Configuration')}</span>
         </>
       )
     },
