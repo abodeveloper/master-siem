@@ -1,31 +1,26 @@
-import i18n from 'i18next';
-import Backend from 'i18next-http-backend';
-import resourcesToBackend from 'i18next-resources-to-backend';
+import i18next from 'i18next';
 import { initReactI18next } from 'react-i18next';
+import HttpBackend from 'i18next-http-backend';
 
-i18n
-  .use(Backend)
-  .use(
-    resourcesToBackend(
-      async (lng: string, ns: string) => await import(`../src/locales/${lng}/${ns}.json`)
-    )
-  )
+i18next
+  .use(HttpBackend)
   .use(initReactI18next)
   .init({
-    partialBundledLanguages: true,
-    fallbackLng: 'en',
-    debug: true,
-    supportedLngs: ['en', 'uz', 'ru'],
-    detection: {
-      order: ['cookie', 'querystring', 'htmlTag', 'localStorage', 'path', 'subdomain']
+    lng: 'en', // Default language
+    fallbackLng: 'en', // Fallback language
+    supportedLngs: ['en', 'ru', 'uz'], // Explicitly list supported languages
+    ns: ['common'], // Use only common namespace
+    defaultNS: 'common',
+    backend: {
+      loadPath: '/locales/{{lng}}/common.json' // Path to translation files
     },
-    resources: {},
-    ns: ['translation', 'common'], // 'common' nom maydonini qo'shish
-    defaultNS: 'translation',
-    saveMissing: false,
+    interpolation: {
+      escapeValue: false // React already escapes values
+    },
+    debug: true, // Enable debug logs
     react: {
-      useSuspense: false
+      useSuspense: false // Disable suspense to avoid rendering issues
     }
   });
 
-export default i18n;
+export default i18next;

@@ -15,13 +15,12 @@ import UpdateForm from './forms/UpdateForm';
 
 export function prepareSettingsForEditDto(item: SettingsFormInterface) {
   return {
-    default_lang: get(item, 'default_lang', ''),
+    default_lang: get(item, 'default_lang', 'en'),
     default_theme: get(item, 'default_theme', ''),
     work_period: get(item, 'work_period', ''),
     history_period: get(item, 'history_period', ''),
     period_default: get(item, 'period_default', ''),
     max_period: get(item, 'max_period', ''),
-
     server_check_interval: get(item, 'server_check_interval', '') === '10' ? true : false,
     show_technical_errors: get(item, 'show_technical_errors', '') === '1' ? true : false
   };
@@ -29,44 +28,59 @@ export function prepareSettingsForEditDto(item: SettingsFormInterface) {
 
 const StyledPage = styled.div``;
 
+const mapApiLangToI18n = (apiLang: string): string => {
+  console.log(`API language received: ${apiLang}`); // Debug API lang
+  switch (apiLang) {
+    case 'en_US':
+      return 'en';
+    case 'ru_RU':
+      return 'ru';
+    case 'bg_BG':
+      return 'uz';
+    default:
+      console.warn(`Unknown API language: ${apiLang}, falling back to 'en'`);
+      return 'en';
+  }
+};
+
 const GuiPage = () => {
   const { settings, setSettings } = useSettingsStore();
-
   const { t, i18n } = useTranslation();
-
   const { id } = useParams();
 
-  const changeLanguage = (lang: string) => {
-    switch (lang) {
-      case 'en_GB':
-        i18n.changeLanguage('uz');
-        break;
-      case 'en_US':
-        i18n.changeLanguage('en');
-        break;
-      case 'ru_RU':
-        i18n.changeLanguage('ru');
-        break;
+  const changeLanguage = async (lang: string) => {
+    try {
+      await i18n.changeLanguage(lang);
+      console.log(`Language changed to: ${lang}, Current language: ${i18n.language}`);
+    } catch (error) {
+      console.error(`Failed to change language to ${lang}:`, error);
     }
   };
 
   const updateElementState = useQuery({
     queryKey: ['settings', id],
     queryFn: () => ApiService.AnyRequest(SettingsMethods.settingsGet, { output: 'extend' }),
-    select: (response) => {
-      return response;
+    select: (response) => response,
+    onSuccess: (data) => {
+      const apiLang = get(data, 'default_lang', 'en');
+      const newLang = mapApiLangToI18n(apiLang);
+      changeLanguage(newLang); // Set initial language from API
     }
   });
 
   const mutationUpdate = useMutation({
     mutationFn: (values: SettingsFormInterface) =>
-      ApiService.AnyRequest(SettingsMethods.settingsUpdate, { ...values }),
+      ApiService.AnyRequest(SettingsMethods.settingsUpdate, {
+        ...values
+      }),
     onSuccess: async () => {
       scrollToTop();
       const { data } = await updateElementState.refetch();
       const updatedSettings = data;
       setSettings({ ...settings, ...updatedSettings });
-      changeLanguage(get(updatedSettings, 'default_lang', 'en_GB'));
+      const apiLang = get(updatedSettings, 'default_lang', 'en');
+      const newLang = mapApiLangToI18n(apiLang);
+      await changeLanguage(newLang);
       handleSuccessNotification(t('Updated !') as string);
     },
     onError: (error: unknown) => {
@@ -76,8 +90,7 @@ const GuiPage = () => {
   });
 
   const handleSubmit = async (values: SettingsFormInterface) => {
-    const { ...rest } = values;
-    await mutationUpdate.mutateAsync(rest);
+    await mutationUpdate.mutateAsync(values);
   };
 
   return (
