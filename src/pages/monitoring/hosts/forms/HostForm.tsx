@@ -1209,7 +1209,7 @@ const HostForm: React.FC<Props> = ({ readOnly }) => {
             </Col>
             <Col span={6}>
               <Form.Item
-                label={t('Enabled namp scan')}
+                label={t('Enabled scan')}
                 {...getValidationStatus(errors, 'enable_nmap_scan')}
                 required={false}>
                 <Controller
