@@ -25,17 +25,17 @@ const HostProblemsBySeverity = () => {
 
     let severity = null;
 
-    if (name == 'Not classified') {
+    if (name == t('Not classified')) {
       severity = 0;
-    } else if (name == 'Information') {
+    } else if (name == t('Information')) {
       severity = 1;
-    } else if (name == 'Warning') {
+    } else if (name == t('Warning')) {
       severity = 2;
-    } else if (name == 'Average') {
+    } else if (name == t('Average')) {
       severity = 3;
-    } else if (name == 'High') {
+    } else if (name == t('High')) {
       severity = 4;
-    } else if (name == 'Disaster') {
+    } else if (name == t('Disaster')) {
       severity = 5;
     }
 

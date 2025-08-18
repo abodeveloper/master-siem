@@ -42,7 +42,7 @@ function App() {
   const { i18n } = useTranslation();
   const isAuth = useAuth();
   const { settings } = useSettingsStore();
-  const [isLanguageSet, setIsLanguageSet] = useState(false);
+  const [isLanguageSet, setIsLanguageSet] = useState(isAuth ? false: true);
 
   // API dan default_lang olish
   const { data, isLoading, error } = useQuery({
