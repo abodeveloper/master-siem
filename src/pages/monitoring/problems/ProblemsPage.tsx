@@ -19,6 +19,7 @@ import { syncFiltersToSearchParams, syncSearchParamsToFilters } from 'utils/help
 import FilterForm from './_components/FilterForm';
 import { useListBreadcrumbItems } from './breadcrumbs/useListBreadcrumbItems';
 import { useProblemsColumns } from './useProblemsColumns';
+import useFooterElements from './useFooterElements';
 
 const StyledPage = styled.div``;
 
@@ -164,6 +165,9 @@ const ProblemsPage = () => {
   const BREADCRUMB_ITEMS = useListBreadcrumbItems();
   const TOTAL_COUNT = get(data, 'pagination.total_count', 1);
 
+  const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
+    const footerElements = useFooterElements(selectedRowKeys, setSelectedRowKeys, refetch);
+
   return (
     <StyledPage>
       <Row gutter={[14, 14]}>
@@ -189,6 +193,9 @@ const ProblemsPage = () => {
               pageSize: defaultFilters.limit,
               total: TOTAL_COUNT
             }}
+            // footerElements={footerElements}
+            // setSelectedRowKeys={setSelectedRowKeys}
+            // selectedRowKeys={selectedRowKeys}
           />
           <FormProvider {...methods}>
             <CustomFilterDrawer

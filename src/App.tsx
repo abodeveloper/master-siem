@@ -6,6 +6,7 @@ import uzUZ from 'antd/locale/uz_UZ';
 import ApiService from 'api/ApiService';
 import { SettingsMethods } from 'api/Methods';
 import PageSpinner from 'components/page-spinner/PageSpinner';
+import useAuth from 'hooks/helpers/useAuth';
 import i18next from 'i18next';
 import { get } from 'lodash';
 import { useEffect, useState } from 'react';
@@ -39,6 +40,7 @@ const mapApiLangToI18n = (apiLang: string): string => {
 
 function App() {
   const { i18n } = useTranslation();
+  const isAuth = useAuth();
   const { settings } = useSettingsStore();
   const [isLanguageSet, setIsLanguageSet] = useState(false);
 
@@ -46,7 +48,8 @@ function App() {
   const { data, isLoading, error } = useQuery({
     queryKey: ['settings'],
     queryFn: () => ApiService.AnyRequest(SettingsMethods.settingsGet, { output: 'extend' }),
-    select: (response) => response
+    select: (response) => response,
+    enabled: isAuth
   });
 
   // Tilni o'rnatish va holatni yangilash

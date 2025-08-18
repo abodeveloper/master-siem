@@ -2,6 +2,7 @@ import type { SelectProps } from 'antd';
 import { Button, Divider, Flex, Form, Modal, Select, Space } from 'antd';
 import React, { useState } from 'react';
 import { Controller } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
 
 export interface CustomAutoCompleteProps {
   size?: 'small' | 'middle' | 'large';
@@ -41,6 +42,9 @@ const CustomAutoCompleteWithFilter: React.FC<CustomAutoCompleteProps> = ({
 
   ...rest
 }) => {
+
+  const { t } = useTranslation();
+
   const [modalOpen, setModalOpen] = useState(false);
 
   const [my_options, setMyOptions] = useState<SelectProps['options']>(options);
@@ -96,7 +100,7 @@ const CustomAutoCompleteWithFilter: React.FC<CustomAutoCompleteProps> = ({
         />
       </Form.Item>
       <Modal
-        title="Filter"
+        title={t("Filter")}
         centered
         open={modalOpen}
         onOk={() => setModalOpen(false)}
