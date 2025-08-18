@@ -193,9 +193,9 @@ const ProblemsPage = () => {
               pageSize: defaultFilters.limit,
               total: TOTAL_COUNT
             }}
-            // footerElements={footerElements}
-            // setSelectedRowKeys={setSelectedRowKeys}
-            // selectedRowKeys={selectedRowKeys}
+            footerElements={footerElements}
+            setSelectedRowKeys={setSelectedRowKeys}
+            selectedRowKeys={selectedRowKeys}
           />
           <FormProvider {...methods}>
             <CustomFilterDrawer
