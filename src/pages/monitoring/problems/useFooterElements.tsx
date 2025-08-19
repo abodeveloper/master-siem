@@ -1,25 +1,43 @@
 import { yupResolver } from '@hookform/resolvers/yup';
-import { Col, Flex, Form, Modal, Row, Table, Tag } from 'antd';
+import { Col, Flex, Form, Modal, Popover, Row, Table, Tag } from 'antd';
 import ApiService from 'api/ApiService';
-import { HostMethods } from 'api/Methods';
 import CustomButton from 'components/atoms/custom-button/CustomButton';
-import CustomInput from 'components/form-elements/custom-input/CustomInput';
-import CustomSelect from 'components/form-elements/custom-select/CustomSelect';
+import CustomRadioButtons from 'components/form-elements/custom-radio-buttons/CustomRadioButtons';
 import CustomSwitch from 'components/form-elements/custom-switch/CustomSwitch';
+import CustomTextarea from 'components/form-elements/custom-textarea/CustomTextarea';
 import { get, isEmpty } from 'lodash';
 import React, { useState } from 'react';
 import { Controller, FormProvider, SubmitHandler, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import {
-    QueryObserverResult,
-    RefetchOptions,
-    RefetchQueryFilters,
-    useMutation,
-    useQuery
+  QueryObserverResult,
+  RefetchOptions,
+  RefetchQueryFilters,
+  useMutation,
+  useQuery
 } from 'react-query';
 import toast from 'services/notification/toast';
 import { getValidationStatus } from 'utils/helper';
 import * as yup from 'yup';
+
+export function prepareProblemUpdateDto(item: any) {
+  const message = get(item, 'message', '');
+  const severity = get(item, 'severity', null);
+
+  let action = 0;
+
+  if (item.close_problem) action += 1; // 1 - close problem
+  if (item.aknowledge_event) action += 2; // 2 - acknowledge event
+  if (message) action += 4; // 4 - add message (agar message bo‘lsa)
+  if (item.change_severity) action += 8; // 8 - change severity
+  if (item.unaknowledge_event) action += 16; // 16 - unacknowledge event
+
+  return {
+    ...(message && { message }),
+    ...(severity && { severity }),
+    ...(action > 0 && { action })
+  };
+}
 
 export const useFooterElements = (
   selectedRowKeys: React.Key[],
@@ -35,34 +53,40 @@ export const useFooterElements = (
   const handleSuccess = () => {
     refetch();
     setSelectedRowKeys([]);
+    setModalOpen(false);
     toast.setMessage(t('Done successfully')).setDesc('').success();
+    reset();
   };
 
-  const enabledMutate = useMutation({
-    mutationFn: () =>
-      ApiService.AnyRequest(
-        HostMethods.hostUpdate,
-        selectedRowKeys.map((item) => ({ hostid: item, status: 0 }))
-      ),
-    mutationKey: ['enabled-hosts'],
-    onSuccess: () => {
-      handleSuccess();
-    },
-    onError: (error: any) => {
-      console.log(error);
+  const { data: problemsData } = useQuery({
+    queryKey: ['problemData', selectedRowKeys, modalOpen], // keyga ham qo‘shib qo‘ysak yaxshi
+    queryFn: () =>
+      ApiService.AnyRequest('event.get', {
+        output: 'extend',
+        eventids: selectedRowKeys.map((item) => item)
+      }),
+    select: (response) => response,
+    enabled: modalOpen, // faqat 1 ta bo‘lsa so‘rov ishlaydi
+    keepPreviousData: false,
+    onSuccess: (data) => {
+      console.log('Success:', data);
     }
   });
 
+  const isClosable =
+    problemsData && problemsData?.every((event: any) => Number(event.source) === 3);
+
   // selectedRowKeys tashqarida bo‘lishi kerak (props yoki state orqali keladi)
   const updateElementState = useQuery({
-    queryKey: ['acknowledge_history', selectedRowKeys?.[0]], // keyga ham qo‘shib qo‘ysak yaxshi
+    queryKey: ['acknowledge_history', selectedRowKeys, modalOpen], // keyga ham qo‘shib qo‘ysak yaxshi
     queryFn: () =>
       ApiService.AnyRequest('event.acknowledge_history', {
         output: 'extend',
         eventid: selectedRowKeys[0] // faqat bitta bo‘lsa shuni jo‘natamiz
       }),
     select: (response) => response,
-    enabled: selectedRowKeys.length === 1, // faqat 1 ta bo‘lsa so‘rov ishlaydi
+    enabled: selectedRowKeys.length === 1 && modalOpen, // faqat 1 ta bo‘lsa so‘rov ishlaydi
+    keepPreviousData: false,
     onSuccess: (data) => {
       console.log('Success:', data);
     }
@@ -71,9 +95,12 @@ export const useFooterElements = (
   const mutationUpdate = useMutation({
     mutationFn: (values: any) =>
       ApiService.AnyRequest('event.acknowledge', {
+        eventids: selectedRowKeys.map((item) => item),
         ...values
       }),
-    onSuccess: async () => {},
+    onSuccess: async () => {
+      handleSuccess();
+    },
     onError: (error: unknown) => {
       console.error(error);
     }
@@ -83,34 +110,59 @@ export const useFooterElements = (
     await mutationUpdate.mutateAsync(values);
   };
 
-  const validationSchema = yup.object().shape({
-    work_period: yup.string().required('Field is required !'),
-    history_period: yup.string().required('Field is required !'),
-    period_default: yup.string().required('Field is required !'),
-    max_period: yup.string().required('Field is required !')
-  });
+  const validationSchema = yup
+    .object()
+    .shape({
+      message: yup.string().nullable(),
+      change_severity: yup.boolean(),
+      acknowledge_event: yup.boolean(),
+      close_problem: yup.boolean(),
+      unacknowledge_event: yup.boolean()
+    })
+    .test(
+      'at-least-one',
+      'At least one update operation or message must exist.',
+      function (values) {
+        const isValid =
+          (values?.message && values.message.trim() !== '') ||
+          values?.change_severity === true ||
+          values?.acknowledge_event === true ||
+          values?.close_problem === true ||
+          values?.unacknowledge_event === true;
+
+        if (isValid) return true;
+
+        // ❗️ Custom path beramiz
+        return this.createError({
+          path: 'formError', // endi errors.formError ichida chiqadi
+          message: 'At least one update operation or message must exist.'
+        });
+      }
+    );
 
   const resolver = yupResolver(validationSchema);
 
   const methods = useForm<any>({
-    defaultValues: {},
+    defaultValues: {
+      severity: '0',
+      change_severity: false,
+      acknowledge_event: false,
+      close_problem: false
+    },
     resolver
   });
 
   const {
     reset,
+    watch,
     control,
     formState: { errors },
     handleSubmit: handleFormSubmit
   } = methods;
 
   const onSubmit: SubmitHandler<any> = (values) => {
-    // handleSubmit(prepareSettingsDto(values));
+    handleSubmit(prepareProblemUpdateDto(values));
   };
-
-  //   useEffect(() => {
-  //     reset(defaultValues);
-  //   }, [JSON.stringify(defaultValues)]);
 
   const FOOTER_ELEMENTS = (
     <Flex align="center" gap="middle">
@@ -120,9 +172,11 @@ export const useFooterElements = (
       <Modal
         title={t('Update problem')}
         centered
-        width={800}
+        width={900}
         open={modalOpen}
-        onOk={() => setModalOpen(false)}
+        onOk={handleFormSubmit(onSubmit)}
+        okText={t('Update')}
+        cancelText={t('Cancel')}
         onCancel={() => setModalOpen(false)}>
         <Flex align="center" style={{ padding: '8px 0px 0px 0px' }}>
           <Form
@@ -138,8 +192,20 @@ export const useFooterElements = (
                     <Col span={24}>
                       <Form.Item label={t('Problem')} required={false}>
                         {selectedRowKeys.length === 1
-                          ? get(updateElementState, 'data[0].event_name')
+                          ? get(problemsData, '[0].name', '')
                           : selectedRowKeys.length + ' problems selected'}
+                      </Form.Item>
+                    </Col>
+                    <Col span={24}>
+                      <Form.Item
+                        label={t('Message')}
+                        {...getValidationStatus(errors, 'message')}
+                        required={false}>
+                        <Controller
+                          name="message"
+                          control={control}
+                          render={({ field }) => <CustomTextarea {...field} />}
+                        />
                       </Form.Item>
                     </Col>
                     <Col span={24}>
@@ -164,21 +230,74 @@ export const useFooterElements = (
                                 title: t('User action'),
                                 dataIndex: 'user_action',
                                 key: 'user_action',
-                                render: (user_action: string) => {
-                                  let label;
+                                render: (user_action: string | string[], item) => {
+                                  const actions = Array.isArray(user_action)
+                                    ? user_action
+                                    : user_action && typeof user_action === 'string'
+                                      ? user_action.split(',').map((action) => action.trim()) // Bo‘sh joylarni olib tashlash
+                                      : [];
+                                  const raw_data = get(item, 'raw_data', {});
+                                  const old_severity = get(raw_data, 'old_severity', null);
+                                  const new_severity = get(raw_data, 'new_severity', null);
 
-                                  switch (user_action) {
-                                    case 'message':
-                                      label = t('Message');
-                                      break;
-                                    case 'unacknowledge':
-                                      label = t('Unacknowledged');
-                                      break;
-                                    default:
-                                      label = t('Unknown action');
-                                  }
+                                  const getSeverityLabel = (severity: string) => {
+                                    switch (severity) {
+                                      case '0':
+                                        return t('Not classified');
+                                      case '1':
+                                        return t('Information');
+                                      case '2':
+                                        return t('Warning');
+                                      case '3':
+                                        return t('Average');
+                                      case '4':
+                                        return t('High');
+                                      case '5':
+                                        return t('Disaster');
+                                      default:
+                                        return t('Unknown');
+                                    }
+                                  };
 
-                                  return <Tag>{label}</Tag>;
+                                  return (
+                                    <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                                      {actions.map((action, index) => {
+                                        if (action === 'message') {
+                                          return (
+                                            <Tag key={index} color="blue">
+                                              {t('Message')}
+                                            </Tag>
+                                          );
+                                        }
+
+                                        if (action == 'severity_increased') {
+                                          return (
+                                            <Popover
+                                              key={index}
+                                              content={`${getSeverityLabel(old_severity)} => ${getSeverityLabel(
+                                                new_severity
+                                              )}`}>
+                                              <Tag color="error">{t('Severity increased')}</Tag>
+                                            </Popover>
+                                          );
+                                        }
+
+                                        if (action == 'severity_decreased') {
+                                          return (
+                                            <Popover
+                                              key={index}
+                                              content={`${getSeverityLabel(old_severity)} => ${getSeverityLabel(
+                                                new_severity
+                                              )}`}>
+                                              <Tag color="success">{t('Severity decreased')}</Tag>
+                                            </Popover>
+                                          );
+                                        }
+
+                                        return null; // MUHIM: boshqa holatlarda ham return qilish kerak
+                                      })}
+                                    </div>
+                                  );
                                 }
                               },
                               {
@@ -191,54 +310,93 @@ export const useFooterElements = (
                         </Form.Item>
                       </>
                     </Col>
-
                     <Col span={24}>
                       <Form.Item
-                        label={t('Default language')}
-                        {...getValidationStatus(errors, 'default_lang')}
+                        label={t('Change severity')}
+                        {...getValidationStatus(errors, 'change_severity')}
                         required={false}>
                         <Controller
-                          name="default_lang"
+                          name="change_severity"
+                          control={control}
+                          render={({ field }) => <CustomSwitch {...field} />}
+                        />
+                      </Form.Item>
+                    </Col>
+                    <Col span={24}>
+                      <Form.Item
+                        label={t('Severity')}
+                        {...getValidationStatus(errors, 'severity')}
+                        required={false}>
+                        <Controller
+                          name="severity"
                           control={control}
                           render={({ field }) => (
-                            <CustomSelect {...field} options={[]} showSearch={false} />
+                            <CustomRadioButtons
+                              {...field}
+                              disabled={watch('change_severity') !== true}
+                              options={[
+                                {
+                                  label: t('Not classified'),
+                                  value: '0'
+                                },
+                                {
+                                  label: t('Information'),
+                                  value: '1'
+                                },
+                                {
+                                  label: t('Warning'),
+                                  value: '2'
+                                },
+                                {
+                                  label: t('Average'),
+                                  value: '3'
+                                },
+                                {
+                                  label: t('High'),
+                                  value: '4'
+                                },
+                                {
+                                  label: t('Disaster'),
+                                  value: '5'
+                                }
+                              ]}
+                            />
                           )}
                         />
                       </Form.Item>
                     </Col>
                     <Col span={24}>
                       <Form.Item
-                        label={t('Working time')}
-                        {...getValidationStatus(errors, 'work_period')}
-                        required={true}>
-                        <Controller
-                          name="work_period"
-                          control={control}
-                          render={({ field }) => <CustomInput {...field} />}
-                        />
-                      </Form.Item>
-                    </Col>
-                    <Col span={24}>
-                      <Form.Item
-                        label={t('Show warning if Zabbix server is down')}
-                        {...getValidationStatus(errors, 'server_check_interval')}
+                        label={t('Acknowledge')}
+                        {...getValidationStatus(errors, 'acknowledge_event')}
                         required={false}>
                         <Controller
-                          name="server_check_interval"
+                          name="acknowledge_event"
                           control={control}
                           render={({ field }) => <CustomSwitch {...field} />}
                         />
                       </Form.Item>
                     </Col>
+                    <Col span={24}>
+                      <Form.Item
+                        label={t('Close problem')}
+                        {...getValidationStatus(errors, 'close_problem')}
+                        required={false}>
+                        <Controller
+                          name="close_problem"
+                          control={control}
+                          disabled={!isClosable}
+                          render={({ field }) => <CustomSwitch {...field} />}
+                        />
+                      </Form.Item>
+                    </Col>
+                    <Col span={24}>
+                      <Form.Item
+                        {...getValidationStatus(errors, 'formError')}
+                        required={true}></Form.Item>
+                    </Col>
                   </Row>
                 </Flex>
-                <Form.Item>
-                  <Flex align="center" justify="end" gap="16px">
-                    <CustomButton type="primary" htmlType="submit" loading={false} disabled={false}>
-                      {t('Update')}
-                    </CustomButton>
-                  </Flex>
-                </Form.Item>
               </Flex>
             </FormProvider>
           </Form>

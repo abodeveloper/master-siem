@@ -20,7 +20,7 @@ export const useListOfHostsColumns = ({ defaultFilters }: Record<string, any>): 
             <>
               <Link
                 to={{
-                  pathname: `/monitoring/vulners/vulner-hosts/${get(item, 'id')}/${get(item, 'port')}`
+                  pathname: `/monitoring/vulners/vulner-hosts/${get(item, 'scan_id')}/${get(item, 'port')}`
                 }}>
                 {ip}
               </Link>
@@ -30,10 +30,10 @@ export const useListOfHostsColumns = ({ defaultFilters }: Record<string, any>): 
       },
       {
         title: t('Host name'),
-        dataIndex: 'names',
+        dataIndex: 'hostname',
         width: '10%',
-        render: (names, item) => {
-          return <>{get(names[0], 'name')}</>;
+        render: (hostname, item) => {
+          return <>{hostname}</>;
         }
       },
       {

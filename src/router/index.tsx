@@ -314,7 +314,7 @@ const Router = () => {
 
                   <Route path="vulner-hosts">
                     <Route index element={<ListOfHostsPage />} />
-                    <Route path={`:host_id/:port/`} element={<VulnerHostsDetailPage />} />
+                    <Route path={`:scan_id/:port/`} element={<VulnerHostsDetailPage />} />
                   </Route>
                 </Route>
 

@@ -103,12 +103,12 @@ const ListOfHostPage = () => {
     output: 'extend',
 
     ...(get(storedFilters, 'time_from') && {
-      date_from: isEmpty(get(storedFilters, 'time_from'))
+      timestamp_from: isEmpty(get(storedFilters, 'time_from'))
         ? null
         : Number(get(storedFilters, 'time_from'))
     }),
     ...(get(storedFilters, 'time_till') && {
-      date_till: isEmpty(get(storedFilters, 'time_till'))
+      timestamp_to: isEmpty(get(storedFilters, 'time_till'))
         ? null
         : Number(get(storedFilters, 'time_till'))
     }),
@@ -141,7 +141,7 @@ const ListOfHostPage = () => {
 
   const { data, isLoading, isError, isFetching, refetch, isRefetching, ...rest } = useQuery({
     queryKey: ['nmap-host-list', defaultFilters],
-    queryFn: () => ApiService.AnyRequest('nmap.host_list_with_pagination', defaultFilters),
+    queryFn: () => ApiService.AnyRequest('nmap_v2.host_scans', defaultFilters),
     select: (response) => {
       return {
         data: get(response, 'data', {}),

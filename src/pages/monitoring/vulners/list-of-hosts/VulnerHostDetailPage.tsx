@@ -18,13 +18,13 @@ const StyledPage = styled.div``;
 const VulnerHostDetailPage = () => {
   const { t } = useTranslation();
 
-  const { host_id, port } = useParams();
+  const { scan_id, port } = useParams();
 
   const { data, isLoading } = useQuery({
-    queryKey: ['host-one', host_id],
+    queryKey: ['host-one', scan_id],
     queryFn: () =>
-      ApiService.AnyRequest('nmap.host_details', {
-        host_id: host_id,
+      ApiService.AnyRequest('nmap_v2.host_scans_info', {
+        scan_id: scan_id,
         port: port
       })
   });
@@ -37,35 +37,35 @@ const VulnerHostDetailPage = () => {
   const DATA = [
     {
       parameter: t('ID'),
-      value: <>{get(data, 'id')}</>
+      value: <>{get(data, 'scan_id')}</>
     },
     {
       parameter: t('Host name'),
-      value: <>{get(data, 'host_names[0].name')}</>
+      value: <>{get(data, 'hostname')}</>
     },
     {
       parameter: t('IP'),
-      value: <>{get(data, 'host_ip')}</>
+      value: <>{get(data, 'ip')}</>
     },
     {
       parameter: t('Protocol'),
-      value: <>{get(data, 'ports[0].protocol')}</>
+      value: <>{get(data, 'protocol')}</>
     },
     {
       parameter: t('Host state'),
-      value: <>{get(data, 'ports[0].state')}</>
+      value: <>{get(data, 'state')}</>
     },
     {
       parameter: t('Reason'),
-      value: <>{get(data, 'ports[0].state_reason')}</>
+      value: <>{get(data, 'reason')}</>
     },
     {
       parameter: t('Reason TTL'),
-      value: <>{get(data, 'ports[0].state_reason_ttl')}</>
+      value: <>{get(data, 'reason_ttl')}</>
     },
     {
       parameter: t('Cve count'),
-      value: <>{get(data, 'ports[0].cves', []).length}</>
+      value: <>{get(data, 'cves', []).length}</>
     }
   ];
 
@@ -85,7 +85,7 @@ const VulnerHostDetailPage = () => {
     () => [
       {
         title: t('Name'),
-        dataIndex: 'cve_id',
+        dataIndex: 'name',
         width: '10%',
         render: (cve_id: string) => {
           return (
@@ -97,7 +97,7 @@ const VulnerHostDetailPage = () => {
       },
       {
         title: t('Severity'),
-        dataIndex: 'cvss',
+        dataIndex: 'severity',
         render: (value: string | number) => {
           const CVES = Number(value);
 
@@ -180,7 +180,7 @@ const VulnerHostDetailPage = () => {
           <CustomDataTable
             rowKey={'id'}
             columns={DATA_COLUMNS_CVE}
-            dataSource={get(data, 'ports[0].cves', [])}
+            dataSource={get(data, 'cves', [])}
             loading={isLoading}
           />
         </Col>
