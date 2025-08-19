@@ -80,8 +80,10 @@ const ReportChart: React.FC<PropsInterface> = ({ rangeFields }) => {
         data: vulnerabilities,
         yAxisIndex: 0,
         color: '#1890ff',
-        showSymbol: false, // faqat chiziq chiziladi
-        smooth: true
+        showSymbol: false, // nuqtalarni yashirish
+        lineStyle: {
+          width: 2 // chiziqni majburan ko‘rsatadi
+        }
       },
       {
         name: t('Risk Score'),
@@ -89,8 +91,10 @@ const ReportChart: React.FC<PropsInterface> = ({ rangeFields }) => {
         data: risk_scores,
         yAxisIndex: 1,
         color: '#ff4d4f',
-        showSymbol: false, // faqat chiziq chiziladi
-        smooth: true
+        showSymbol: false, // nuqtalarni yashirish
+        lineStyle: {
+          width: 2 // chiziqni majburan ko‘rsatadi
+        }
       }
     ]
   };
