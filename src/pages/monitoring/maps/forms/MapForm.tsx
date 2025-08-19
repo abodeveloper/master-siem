@@ -187,9 +187,7 @@ const MapForm: React.FC<Props> = ({ readOnly }) => {
                           value: '0'
                         },
                         {
-                          label: t('Number of problems and expand most critical one', {
-                            ns: 'monitoring'
-                          }),
+                          label: t('Number of problems and expand most critical one', {}),
                           value: '2'
                         }
                       ]}

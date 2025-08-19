@@ -29,7 +29,7 @@ const mapApiLangToI18n = (apiLang: string): string => {
     case 'ru_RU':
     case 'ru':
       return 'ru';
-    case 'uz_UZ':
+    case 'bg_BG':
     case 'uz':
       return 'uz';
     default:
@@ -55,7 +55,7 @@ function App() {
   // Tilni o'rnatish va holatni yangilash
   useEffect(() => {
     if (data && !isLanguageSet) {
-      const apiLang = get(data, 'default_lang', 'en');
+      const apiLang = get(data, 'default_lang', 'en_US');
       const newLang = mapApiLangToI18n(apiLang);
       i18next
         .changeLanguage(newLang)

@@ -763,7 +763,7 @@ const PreprocessingForm: React.FC<Props> = ({ readOnly }) => {
                                 {...field}
                                 placeholder={t(
                                   '<metric name>{<label name>="<label value>", ...} == <value>',
-                                  { ns: 'monitoring' }
+                                  {}
                                 )}
                                 disabled={readOnly}
                               />

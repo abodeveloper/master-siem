@@ -630,9 +630,7 @@ const HostForm: React.FC<Props> = ({ readOnly }) => {
                                                 <>
                                                   <Col span={7}>
                                                     <Form.Item
-                                                      label={t('Authentication protocol', {
-                                                        ns: 'monitoring'
-                                                      })}
+                                                      label={t('Authentication protocol', {})}
                                                       {...getValidationStatusForArray(
                                                         errors,
                                                         'interfaces',
@@ -661,9 +659,7 @@ const HostForm: React.FC<Props> = ({ readOnly }) => {
                                                   </Col>
                                                   <Col span={7}>
                                                     <Form.Item
-                                                      label={t('Authentication passphrase', {
-                                                        ns: 'monitoring'
-                                                      })}
+                                                      label={t('Authentication passphrase', {})}
                                                       {...getValidationStatusForArray(
                                                         errors,
                                                         'interfaces',
@@ -687,9 +683,7 @@ const HostForm: React.FC<Props> = ({ readOnly }) => {
                                                 <>
                                                   <Col span={7}>
                                                     <Form.Item
-                                                      label={t('Authentication protocol', {
-                                                        ns: 'monitoring'
-                                                      })}
+                                                      label={t('Authentication protocol', {})}
                                                       {...getValidationStatusForArray(
                                                         errors,
                                                         'interfaces',
@@ -718,9 +712,7 @@ const HostForm: React.FC<Props> = ({ readOnly }) => {
                                                   </Col>
                                                   <Col span={7}>
                                                     <Form.Item
-                                                      label={t('Authentication passphrase', {
-                                                        ns: 'monitoring'
-                                                      })}
+                                                      label={t('Authentication passphrase', {})}
                                                       {...getValidationStatusForArray(
                                                         errors,
                                                         'interfaces',
@@ -739,9 +731,7 @@ const HostForm: React.FC<Props> = ({ readOnly }) => {
                                                   </Col>
                                                   <Col span={7}>
                                                     <Form.Item
-                                                      label={t('Privacy protocol', {
-                                                        ns: 'monitoring'
-                                                      })}
+                                                      label={t('Privacy protocol', {})}
                                                       {...getValidationStatusForArray(
                                                         errors,
                                                         'interfaces',
@@ -770,9 +760,7 @@ const HostForm: React.FC<Props> = ({ readOnly }) => {
                                                   </Col>
                                                   <Col span={7}>
                                                     <Form.Item
-                                                      label={t('Privacy passphrase', {
-                                                        ns: 'monitoring'
-                                                      })}
+                                                      label={t('Privacy passphrase', {})}
                                                       {...getValidationStatusForArray(
                                                         errors,
                                                         'interfaces',

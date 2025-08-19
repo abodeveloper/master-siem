@@ -121,10 +121,10 @@ const UpdateForm: React.FC<MainFormInterface<SettingsFormInterface>> = ({
       label: t('Russian'),
       value: 'ru_RU'
     },
-    // {
-    //   label: t('Uzbek'),
-    //   value: 'bg_BG'
-    // }
+    {
+      label: t('Uzbek'),
+      value: 'bg_BG'
+    }
   ];
 
   const rangePresets: { label: string; value: string }[] = [
