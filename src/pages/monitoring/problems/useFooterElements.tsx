@@ -214,6 +214,9 @@ export const useFooterElements = (
                           <Table
                             pagination={false}
                             bordered={false}
+                            loading={updateElementState.isLoading}
+                            rowKey={(record) => record.time}
+                            //@ts-ignore
                             dataSource={updateElementState?.data}
                             columns={[
                               {
