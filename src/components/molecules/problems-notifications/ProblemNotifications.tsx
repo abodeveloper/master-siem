@@ -7,12 +7,20 @@ import { NavLink } from 'react-router-dom';
 import { useQuery } from 'react-query';
 import ApiService from 'api/ApiService';
 
+// Utility function to strip HTML tags and extract plain text
+const stripHtml = (html: string): string => {
+  // Remove HTML tags using regex
+  const cleanText = html.replace(/<[^>]+>/g, '');
+  // Optionally, clean up extra spaces or special characters
+  return cleanText.trim();
+};
+
 interface Notification {
   eventid: string;
   resolved: number;
   severity: number;
   title: string;
-  body: string;
+  body: string | string[]; // Update to handle body as string or array of strings
 }
 
 interface MessagesSettings {
@@ -28,6 +36,14 @@ const NotificationCard: React.FC<{
   onToggleMute: () => void;
 }> = ({ notification, isMuted, onClose, onToggleMute }) => {
   const { severityName, severityColor } = useSeverityInfo({ severity: notification.severity });
+
+  // Process title
+  const cleanedTitle = stripHtml(notification.title);
+
+  // Process body (handle both string and array cases)
+  const cleanedBody = Array.isArray(notification.body)
+    ? notification.body.map((item) => stripHtml(item)).join(' ')
+    : stripHtml(notification.body);
 
   return (
     <Card
@@ -60,11 +76,11 @@ const NotificationCard: React.FC<{
             gap: '5px'
           }}>
           Problem on
-          <NavLink to={`/problems/${notification.eventid}`} style={{ textDecoration: 'none' }}>
-            {notification.title}
+          <NavLink to={`/monitoring/problems/${notification.eventid}`} style={{ textDecoration: 'none' }}>
+            {cleanedTitle}
           </NavLink>
         </div>
-        <div>{notification.body}</div>
+        <div>{cleanedBody}</div>
       </div>
     </Card>
   );
