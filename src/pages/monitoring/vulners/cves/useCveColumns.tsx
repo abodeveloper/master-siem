@@ -185,7 +185,7 @@ export const useCveColumns = ({ defaultFilters }: Record<string, any>): ColumnsT
             <CustomButton
               size="middle"
               type="primary"
-              style={{ width: '80px' }}
+              style={{ width: '100%' }}
               loading={loadingId === cveId}
               disabled={loadingId === cveId}
               onClick={() => handleRescan(ip, port, cveId)}>
