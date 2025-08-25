@@ -22,7 +22,7 @@ const StyledElement = styled(Modal)`
 `;
 
 interface CustomModalConfirmProps {
-  cve_id?: string;
+  name?: string;
   source?: string;
   title?: string;
   width?: number;
@@ -32,23 +32,26 @@ interface CustomModalConfirmProps {
 
 const CveInfoModal: React.FC<CustomModalConfirmProps> = ({
   title,
-  cve_id,
+  name,
   source,
   width = 1200,
   onOk,
   onCancel
 }) => {
   const { t } = useTranslation();
+
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [isQueryEnabled, setIsQueryEnabled] = useState(false);
 
+  const source_id = get(source, 'id', '');
+
   const { data, isLoading } = useQuery({
-    queryKey: ['cve-one', cve_id, isQueryEnabled, source],
+    queryKey: ['cve-one', isQueryEnabled, source],
     queryFn: () =>
-      ApiService.AnyRequest('nmap.search_cve', {
-        cve_name: cve_id
+      ApiService.AnyRequest('nmap_v2.cve_source_info', {
+        source_id: source_id
       }),
-    enabled: Boolean(source && isQueryEnabled && cve_id),
+    enabled: Boolean(source && isQueryEnabled),
     onSuccess: (data) => {
       if (!data) {
         toast.setMessage(t('Not found CVE !')).error();
@@ -59,7 +62,7 @@ const CveInfoModal: React.FC<CustomModalConfirmProps> = ({
   });
 
   const showModal = () => {
-    if (source && cve_id) {
+    if (source) {
       setIsQueryEnabled(true);
     }
   };
@@ -76,8 +79,8 @@ const CveInfoModal: React.FC<CustomModalConfirmProps> = ({
   };
 
   const handleInsertToChat = () => {
-    if (typeof window.insertToChat === 'function' && cve_id) {
-      window.insertToChat(cve_id);
+    if (typeof window.insertToChat === 'function' && source_id) {
+      window.insertToChat(source_id);
     } else {
       toast.setMessage('Chat ishlamayapti yoki aniqlanmagan.').warning();
     }
@@ -92,7 +95,7 @@ const CveInfoModal: React.FC<CustomModalConfirmProps> = ({
           {t('View CVE Info')}
         </>
       ),
-      disabled: !cve_id || !source,
+      disabled: !source_id || !source,
       onClick: showModal
     },
     {
@@ -112,29 +115,43 @@ const CveInfoModal: React.FC<CustomModalConfirmProps> = ({
       icon={<Spin size="small" />}
       color="processing"
       style={{ opacity: 0.5, cursor: 'not-allowed', pointerEvents: 'none' }}>
-      {cve_id}
+      {name}
     </Tag>
   ) : (
     <Dropdown menu={{ items: menuItems }} trigger={['click']}>
       <Tag
-        color={source && cve_id ? 'processing' : 'default'}
+        color={source && source_id ? 'processing' : 'default'}
         style={{
           display: 'inline-flex',
           alignItems: 'center',
           gap: 4
         }}>
-        {cve_id}
+        {name}
         <DownOutlined style={{ fontSize: 10, marginLeft: '5px' }} />
       </Tag>
     </Dropdown>
   );
 
   const DATA = useMemo(() => {
+    const URL = get(data, 'preferences.URL', []);
+
     return [
       { parameter: t('ID'), value: get(data, 'id') },
       { parameter: t('Name'), value: get(data, 'name') },
       { parameter: t('Description'), value: get(data, 'description') },
       { parameter: t('References'), value: get(data, 'references') },
+      {
+        parameter: t('Preferences'),
+        value: (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+            {URL.map((item, index) => (
+              <a target="_blank" href={item}>
+                {item}
+              </a>
+            ))}
+          </div>
+        )
+      },
       { parameter: t('Phase'), value: get(data, 'phase') },
       { parameter: t('Votes'), value: get(data, 'votes') },
       { parameter: t('Comments'), value: get(data, 'comments') },

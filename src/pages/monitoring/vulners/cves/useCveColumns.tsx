@@ -44,11 +44,13 @@ export const useCveColumns = ({ defaultFilters }: Record<string, any>): ColumnsT
         dataIndex: 'cve',
         width: '10%',
         render: (cve) => {
-          const cve_id = get(cve, 'name', '');
+          const cve_id = get(cve, 'id', '');
+          const name = get(cve, 'name', '');
           const source = get(cve, 'source', '');
+          const source_id = get(source, 'id', '');
           return (
             <>
-              <CveInfoModal cve_id={cve_id} source={source} />
+              <CveInfoModal cve_id={source_id} source={source} name={name} />
             </>
           );
         }

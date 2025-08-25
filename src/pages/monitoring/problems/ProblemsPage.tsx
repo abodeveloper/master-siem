@@ -88,12 +88,13 @@ const ProblemsPage = () => {
   }, [storedFilters]);
 
   const defaultFilters = {
-    output: ['clock', 'severity', 'name'],
+    output: ['clock', 'severity', 'name', 'acknowledged'],
     selectHosts: ['name', 'hostid'],
     selectTags: 'extend',
     selectTriggers: 'extend',
     selectItems: 'extend',
     selectInheritedTags: 'extend',
+    select_acknowledges: 'extend',
 
     ...(get(FILTER_FIELDS, 'show') && {
       show: Number(get(FILTER_FIELDS, 'show'))
