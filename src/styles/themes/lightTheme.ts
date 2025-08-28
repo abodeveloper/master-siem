@@ -5,14 +5,14 @@ const lightTheme = {
     textBaseColor: 'rgba(15, 19, 36, 0.60)'
   },
   colors: {
-    nodeRoot: '#8400FF',
+    nodeRoot: '#1e81b0',
     nodeBranch: '#3e3835',
     strokeColor: 'darkgray',
     nodeLeaf: 'darkgray',
     linkToLeaf: 'darkgray',
     linkToBranch: 'darkgray',
 
-    colorPrimary: '#8400FF',
+    colorPrimary: '#1e81b0',
     textBasePrimary: '#14151A',
     textBaseSecondary: 'rgba(15, 19, 36, 0.60)',
     textBaseTertiary: 'rgba(13, 17, 38, 0.40)',

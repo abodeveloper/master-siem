@@ -12,7 +12,8 @@ const darkTheme = {
     linkToLeaf: 'white',
     linkToBranch: 'white',
 
-    colorPrimary: '#8400FF',
+    // colorPrimary: '#8400FF',
+    colorPrimary: '#1e81b0',
     textBasePrimary: '#FFF',
     textBaseSecondary: 'rgba(255, 255, 255, 0.60)',
     textBaseTertiary: 'rgba(255, 255, 255, 0.46)',

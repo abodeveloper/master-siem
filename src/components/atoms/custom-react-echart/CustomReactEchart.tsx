@@ -6,182 +6,150 @@ import useSettingsStore from 'store/useSettingsStore';
 
 // Light theme JSON
 const lightThemeJson = {
-  color: [
-    '#c1232b',
-    '#27727b',
-    '#fcce10',
-    '#e87c25',
-    '#b5c334',
-    '#fe8463',
-    '#9bca63',
-    '#fad860',
-    '#f3a43b',
-    '#60c0dd',
-    '#d7504b',
-    '#c6e579',
-    '#f4e001',
-    '#f0805a',
-    '#26c0c0'
-  ],
-  backgroundColor: 'rgba(0,0,0,0)',
+  color: ['#3fb1e3', '#6be6c1', '#626c91', '#a0a7e6', '#c4ebad', '#96dee8'],
+  backgroundColor: 'rgba(252,252,252,0)',
   textStyle: {},
   title: {
     textStyle: {
-      color: '#27727b'
+      color: '#666666'
     },
     subtextStyle: {
-      color: '#aaaaaa'
+      color: '#999999'
     }
   },
   line: {
     itemStyle: {
-      borderWidth: 1
+      borderWidth: 2
     },
     lineStyle: {
       width: '3'
     },
-    symbolSize: '5',
+    symbolSize: '8',
     symbol: 'emptyCircle',
     smooth: false
   },
   radar: {
     itemStyle: {
-      borderWidth: 1
+      borderWidth: 2
     },
     lineStyle: {
       width: '3'
     },
-    symbolSize: '5',
+    symbolSize: '8',
     symbol: 'emptyCircle',
     smooth: false
   },
   bar: {
     itemStyle: {
       barBorderWidth: 0,
-      barBorderColor: '#cccccc'
+      barBorderColor: '#ccc'
     }
   },
   pie: {
     itemStyle: {
       borderWidth: 0,
-      borderColor: '#cccccc'
+      borderColor: '#ccc'
     }
   },
   scatter: {
     itemStyle: {
       borderWidth: 0,
-      borderColor: '#cccccc'
+      borderColor: '#ccc'
     }
   },
   boxplot: {
     itemStyle: {
       borderWidth: 0,
-      borderColor: '#cccccc'
+      borderColor: '#ccc'
     }
   },
   parallel: {
     itemStyle: {
       borderWidth: 0,
-      borderColor: '#cccccc'
+      borderColor: '#ccc'
     }
   },
   sankey: {
     itemStyle: {
       borderWidth: 0,
-      borderColor: '#cccccc'
+      borderColor: '#ccc'
     }
   },
   funnel: {
     itemStyle: {
       borderWidth: 0,
-      borderColor: '#cccccc'
+      borderColor: '#ccc'
     }
   },
   gauge: {
     itemStyle: {
       borderWidth: 0,
-      borderColor: '#cccccc'
+      borderColor: '#ccc'
     }
   },
   candlestick: {
     itemStyle: {
-      color: '#c1232b',
-      color0: '#b5c334',
-      borderColor: '#c1232b',
-      borderColor0: '#b5c334',
-      borderWidth: 1
+      color: '#e6a0d2',
+      color0: 'transparent',
+      borderColor: '#e6a0d2',
+      borderColor0: '#3fb1e3',
+      borderWidth: 2
     }
   },
   graph: {
     itemStyle: {
       borderWidth: 0,
-      borderColor: '#cccccc'
+      borderColor: '#ccc'
     },
     lineStyle: {
       width: 1,
-      color: '#aaaaaa'
+      color: '#cccccc'
     },
-    symbolSize: '5',
+    symbolSize: '8',
     symbol: 'emptyCircle',
     smooth: false,
-    color: [
-      '#c1232b',
-      '#27727b',
-      '#fcce10',
-      '#e87c25',
-      '#b5c334',
-      '#fe8463',
-      '#9bca63',
-      '#fad860',
-      '#f3a43b',
-      '#60c0dd',
-      '#d7504b',
-      '#c6e579',
-      '#f4e001',
-      '#f0805a',
-      '#26c0c0'
-    ],
+    color: ['#3fb1e3', '#6be6c1', '#626c91', '#a0a7e6', '#c4ebad', '#96dee8'],
     label: {
-      color: '#eeeeee'
+      color: '#ffffff'
     }
   },
   map: {
     itemStyle: {
-      areaColor: '#dddddd',
-      borderColor: '#eeeeee',
+      areaColor: '#eeeeee',
+      borderColor: '#aaaaaa',
       borderWidth: 0.5
     },
     label: {
-      color: '#c1232b'
+      color: '#ffffff'
     },
     emphasis: {
       itemStyle: {
-        areaColor: '#fe994e',
-        borderColor: '#444',
+        areaColor: 'rgba(63,177,227,0.25)',
+        borderColor: '#3fb1e3',
         borderWidth: 1
       },
       label: {
-        color: 'rgb(100,0,0)'
+        color: '#3fb1e3'
       }
     }
   },
   geo: {
     itemStyle: {
-      areaColor: '#dddddd',
-      borderColor: '#eeeeee',
+      areaColor: '#eeeeee',
+      borderColor: '#aaaaaa',
       borderWidth: 0.5
     },
     label: {
-      color: '#c1232b'
+      color: '#ffffff'
     },
     emphasis: {
       itemStyle: {
-        areaColor: '#fe994e',
-        borderColor: '#444',
+        areaColor: 'rgba(63,177,227,0.25)',
+        borderColor: '#3fb1e3',
         borderWidth: 1
       },
       label: {
-        color: 'rgb(100,0,0)'
+        color: '#3fb1e3'
       }
     }
   },
@@ -189,37 +157,37 @@ const lightThemeJson = {
     axisLine: {
       show: true,
       lineStyle: {
-        color: '#27727b'
+        color: '#cccccc'
       }
     },
     axisTick: {
-      show: true,
+      show: false,
       lineStyle: {
-        color: '#27727b'
+        color: '#333'
       }
     },
     axisLabel: {
       show: true,
-      color: '#333'
+      color: '#999999'
     },
     splitLine: {
-      show: false,
+      show: true,
       lineStyle: {
-        color: ['#ccc']
+        color: ['#eeeeee']
       }
     },
     splitArea: {
       show: false,
       areaStyle: {
-        color: ['rgba(250,250,250,0.3)', 'rgba(200,200,200,0.3)']
+        color: ['rgba(250,250,250,0.05)', 'rgba(200,200,200,0.02)']
       }
     }
   },
   valueAxis: {
     axisLine: {
-      show: false,
+      show: true,
       lineStyle: {
-        color: '#333'
+        color: '#cccccc'
       }
     },
     axisTick: {
@@ -230,18 +198,18 @@ const lightThemeJson = {
     },
     axisLabel: {
       show: true,
-      color: '#333'
+      color: '#999999'
     },
     splitLine: {
       show: true,
       lineStyle: {
-        color: ['#ccc']
+        color: ['#eeeeee']
       }
     },
     splitArea: {
       show: false,
       areaStyle: {
-        color: ['rgba(250,250,250,0.3)', 'rgba(200,200,200,0.3)']
+        color: ['rgba(250,250,250,0.05)', 'rgba(200,200,200,0.02)']
       }
     }
   },
@@ -249,29 +217,29 @@ const lightThemeJson = {
     axisLine: {
       show: true,
       lineStyle: {
-        color: '#27727b'
+        color: '#cccccc'
       }
     },
     axisTick: {
-      show: true,
+      show: false,
       lineStyle: {
         color: '#333'
       }
     },
     axisLabel: {
       show: true,
-      color: '#333'
+      color: '#999999'
     },
     splitLine: {
       show: true,
       lineStyle: {
-        color: ['#ccc']
+        color: ['#eeeeee']
       }
     },
     splitArea: {
       show: false,
       areaStyle: {
-        color: ['rgba(250,250,250,0.3)', 'rgba(200,200,200,0.3)']
+        color: ['rgba(250,250,250,0.05)', 'rgba(200,200,200,0.02)']
       }
     }
   },
@@ -279,102 +247,102 @@ const lightThemeJson = {
     axisLine: {
       show: true,
       lineStyle: {
-        color: '#27727b'
+        color: '#cccccc'
       }
     },
     axisTick: {
-      show: true,
+      show: false,
       lineStyle: {
         color: '#333'
       }
     },
     axisLabel: {
       show: true,
-      color: '#333'
+      color: '#999999'
     },
     splitLine: {
       show: true,
       lineStyle: {
-        color: ['#ccc']
+        color: ['#eeeeee']
       }
     },
     splitArea: {
       show: false,
       areaStyle: {
-        color: ['rgba(250,250,250,0.3)', 'rgba(200,200,200,0.3)']
+        color: ['rgba(250,250,250,0.05)', 'rgba(200,200,200,0.02)']
       }
     }
   },
   toolbox: {
     iconStyle: {
-      borderColor: '#c1232b'
+      borderColor: '#999999'
     },
     emphasis: {
       iconStyle: {
-        borderColor: '#e87c25'
+        borderColor: '#666666'
       }
     }
   },
   legend: {
     textStyle: {
-      color: 'rgba(51,51,51,1)'
+      color: '#999999'
     }
   },
   tooltip: {
     axisPointer: {
       lineStyle: {
-        color: '#27727b',
+        color: '#cccccc',
         width: 1
       },
       crossStyle: {
-        color: '#27727b',
+        color: '#cccccc',
         width: 1
       }
     }
   },
   timeline: {
     lineStyle: {
-      color: '#293c55',
+      color: '#626c91',
       width: 1
     },
     itemStyle: {
-      color: '#27727b',
+      color: '#626c91',
       borderWidth: 1
     },
     controlStyle: {
-      color: '#27727b',
-      borderColor: '#27727b',
+      color: '#626c91',
+      borderColor: '#626c91',
       borderWidth: 0.5
     },
     checkpointStyle: {
-      color: '#c1232b',
-      borderColor: '#c23531'
+      color: '#3fb1e3',
+      borderColor: '#3fb1e3'
     },
     label: {
-      color: '#293c55'
+      color: '#626c91'
     },
     emphasis: {
       itemStyle: {
-        color: '#72d4e0'
+        color: '#626c91'
       },
       controlStyle: {
-        color: '#27727b',
-        borderColor: '#27727b',
+        color: '#626c91',
+        borderColor: '#626c91',
         borderWidth: 0.5
       },
       label: {
-        color: '#293c55'
+        color: '#626c91'
       }
     }
   },
   visualMap: {
-    color: ['#c1232b', '#fcce10']
+    color: ['#2a99c9', '#afe8ff']
   },
   dataZoom: {
-    backgroundColor: 'rgba(0,0,0,0)',
-    dataBackgroundColor: 'rgba(181,195,52,0.3)',
-    fillerColor: 'rgba(181,195,52,0.2)',
-    handleColor: '#27727b',
+    backgroundColor: 'rgba(255,255,255,0)',
+    dataBackgroundColor: 'rgba(222,222,222,1)',
+    fillerColor: 'rgba(114,230,212,0.25)',
+    handleColor: '#cccccc',
     handleSize: '100%',
     textStyle: {
       color: '#999999'
@@ -382,41 +350,26 @@ const lightThemeJson = {
   },
   markPoint: {
     label: {
-      color: '#eeeeee'
+      color: '#ffffff'
     },
     emphasis: {
       label: {
-        color: '#eeeeee'
+        color: '#ffffff'
       }
     }
   }
 };
 
+// Dark theme JSON
 const darkThemeJson = {
-  color: [
-    '#ff6b6b', // Brightened red
-    '#4ecdc4', // Lighter teal
-    '#ffd166', // Slightly adjusted yellow
-    '#ff9f43', // Brighter orange
-    '#95d5b2', // Lighter green
-    '#ff8c94', // Softer coral
-    '#a8e6cf', // Light green
-    '#feca57', // Bright yellow
-    '#f4a261', // Adjusted orange
-    '#72d4e0', // Lighter cyan
-    '#ff7675', // Brightened red
-    '#b7e4c7', // Soft green
-    '#f4e001', // Kept vibrant yellow
-    '#f0805a', // Kept orange
-    '#26c0c0' // Kept teal
-  ],
-  backgroundColor: 'transparent', // Dark gray background for dark theme
+  color: ['#3fb1e3', '#6be6c1', '#626c91', '#a0a7e6', '#c4ebad', '#96dee8'],
+  backgroundColor: 'transparent', // Dark background for contrast
   textStyle: {
-    color: '#e0e0e0' // Light gray for general text readability
+    color: '#e0e0e0' // Light gray for readability
   },
   title: {
     textStyle: {
-      color: '#4ecdc4' // Lighter teal for title to stand out
+      color: '#e0e0e0' // Light gray for title
     },
     subtextStyle: {
       color: '#b0b0b0' // Slightly darker gray for subtitle
@@ -424,34 +377,34 @@ const darkThemeJson = {
   },
   line: {
     itemStyle: {
-      borderWidth: 1,
-      borderColor: '#e0e0e0' // Light border for visibility
-    },
-    lineStyle: {
-      width: '3',
-      color: '#e0e0e0' // Light line color
-    },
-    symbolSize: '5',
-    symbol: 'emptyCircle',
-    smooth: false
-  },
-  radar: {
-    itemStyle: {
-      borderWidth: 1,
+      borderWidth: 2,
       borderColor: '#e0e0e0'
     },
     lineStyle: {
       width: '3',
       color: '#e0e0e0'
     },
-    symbolSize: '5',
+    symbolSize: '8',
+    symbol: 'emptyCircle',
+    smooth: false
+  },
+  radar: {
+    itemStyle: {
+      borderWidth: 2,
+      borderColor: '#e0e0e0'
+    },
+    lineStyle: {
+      width: '3',
+      color: '#e0e0e0'
+    },
+    symbolSize: '8',
     symbol: 'emptyCircle',
     smooth: false
   },
   bar: {
     itemStyle: {
       barBorderWidth: 0,
-      barBorderColor: '#e0e0e0' // Light border for bars
+      barBorderColor: '#e0e0e0'
     }
   },
   pie: {
@@ -498,11 +451,11 @@ const darkThemeJson = {
   },
   candlestick: {
     itemStyle: {
-      color: '#ff6b6b', // Bright red for positive
-      color0: '#95d5b2', // Light green for negative
-      borderColor: '#ff6b6b',
-      borderColor0: '#95d5b2',
-      borderWidth: 1
+      color: '#e6a0d2',
+      color0: 'transparent',
+      borderColor: '#e6a0d2',
+      borderColor0: '#3fb1e3',
+      borderWidth: 2
     }
   },
   graph: {
@@ -512,49 +465,33 @@ const darkThemeJson = {
     },
     lineStyle: {
       width: 1,
-      color: '#b0b0b0' // Slightly darker gray for lines
+      color: '#b0b0b0'
     },
-    symbolSize: '5',
+    symbolSize: '8',
     symbol: 'emptyCircle',
     smooth: false,
-    color: [
-      '#ff6b6b',
-      '#4ecdc4',
-      '#ffd166',
-      '#ff9f43',
-      '#95d5b2',
-      '#ff8c94',
-      '#a8e6cf',
-      '#feca57',
-      '#f4a261',
-      '#72d4e0',
-      '#ff7675',
-      '#b7e4c7',
-      '#f4e001',
-      '#f0805a',
-      '#26c0c0'
-    ],
+    color: ['#3fb1e3', '#6be6c1', '#626c91', '#a0a7e6', '#c4ebad', '#96dee8'],
     label: {
-      color: '#e0e0e0' // Light label for visibility
+      color: '#e0e0e0'
     }
   },
   map: {
     itemStyle: {
-      areaColor: '#333333', // Darker area for maps
+      areaColor: '#333333',
       borderColor: '#b0b0b0',
       borderWidth: 0.5
     },
     label: {
-      color: '#ff6b6b' // Bright red for labels
+      color: '#e0e0e0'
     },
     emphasis: {
       itemStyle: {
-        areaColor: '#ff9f43', // Brighter orange for hover
-        borderColor: '#e0e0e0',
+        areaColor: 'rgba(63,177,227,0.5)',
+        borderColor: '#3fb1e3',
         borderWidth: 1
       },
       label: {
-        color: '#ffffff' // White for emphasis labels
+        color: '#ffffff'
       }
     }
   },
@@ -565,12 +502,12 @@ const darkThemeJson = {
       borderWidth: 0.5
     },
     label: {
-      color: '#ff6b6b'
+      color: '#e0e0e0'
     },
     emphasis: {
       itemStyle: {
-        areaColor: '#ff9f43',
-        borderColor: '#e0e0e0',
+        areaColor: 'rgba(63,177,227,0.5)',
+        borderColor: '#3fb1e3',
         borderWidth: 1
       },
       label: {
@@ -582,37 +519,37 @@ const darkThemeJson = {
     axisLine: {
       show: true,
       lineStyle: {
-        color: '#4ecdc4' // Lighter teal for axis lines
+        color: '#6be6c1' // Using a color from the palette for contrast
       }
     },
     axisTick: {
-      show: true,
+      show: false,
       lineStyle: {
-        color: '#4ecdc4'
+        color: '#e0e0e0'
       }
     },
     axisLabel: {
       show: true,
-      color: '#e0e0e0' // Light gray for labels
+      color: '#e0e0e0'
     },
     splitLine: {
-      show: false,
+      show: true,
       lineStyle: {
-        color: ['#555555'] // Darker split lines
+        color: ['#555555']
       }
     },
     splitArea: {
       show: false,
       areaStyle: {
-        color: ['rgba(255,255,255,0.1)', 'rgba(200,200,200,0.1)'] // Subtle split areas
+        color: ['rgba(255,255,255,0.1)', 'rgba(200,200,200,0.1)']
       }
     }
   },
   valueAxis: {
     axisLine: {
-      show: false,
+      show: true,
       lineStyle: {
-        color: '#e0e0e0'
+        color: '#6be6c1'
       }
     },
     axisTick: {
@@ -642,11 +579,11 @@ const darkThemeJson = {
     axisLine: {
       show: true,
       lineStyle: {
-        color: '#4ecdc4'
+        color: '#6be6c1'
       }
     },
     axisTick: {
-      show: true,
+      show: false,
       lineStyle: {
         color: '#e0e0e0'
       }
@@ -672,11 +609,11 @@ const darkThemeJson = {
     axisLine: {
       show: true,
       lineStyle: {
-        color: '#4ecdc4'
+        color: '#6be6c1'
       }
     },
     axisTick: {
-      show: true,
+      show: false,
       lineStyle: {
         color: '#e0e0e0'
       }
@@ -700,59 +637,59 @@ const darkThemeJson = {
   },
   toolbox: {
     iconStyle: {
-      borderColor: '#ff6b6b' // Bright red for toolbox icons
+      borderColor: '#3fb1e3'
     },
     emphasis: {
       iconStyle: {
-        borderColor: '#ff9f43' // Orange for hover
+        borderColor: '#6be6c1'
       }
     }
   },
   legend: {
     textStyle: {
-      color: '#e0e0e0' // Light gray for legend text
+      color: '#e0e0e0'
     }
   },
   tooltip: {
     axisPointer: {
       lineStyle: {
-        color: '#4ecdc4',
+        color: '#6be6c1',
         width: 1
       },
       crossStyle: {
-        color: '#4ecdc4',
+        color: '#6be6c1',
         width: 1
       }
     }
   },
   timeline: {
     lineStyle: {
-      color: '#4ecdc4',
+      color: '#626c91',
       width: 1
     },
     itemStyle: {
-      color: '#4ecdc4',
+      color: '#626c91',
       borderWidth: 1
     },
     controlStyle: {
-      color: '#4ecdc4',
-      borderColor: '#4ecdc4',
+      color: '#626c91',
+      borderColor: '#626c91',
       borderWidth: 0.5
     },
     checkpointStyle: {
-      color: '#ff6b6b',
-      borderColor: '#ff7675'
+      color: '#3fb1e3',
+      borderColor: '#3fb1e3'
     },
     label: {
       color: '#e0e0e0'
     },
     emphasis: {
       itemStyle: {
-        color: '#72d4e0' // Lighter cyan for emphasis
+        color: '#6be6c1'
       },
       controlStyle: {
-        color: '#4ecdc4',
-        borderColor: '#4ecdc4',
+        color: '#6be6c1',
+        borderColor: '#6be6c1',
         borderWidth: 0.5
       },
       label: {
@@ -761,16 +698,16 @@ const darkThemeJson = {
     }
   },
   visualMap: {
-    color: ['#ff6b6b', '#ffd166'] // Bright red to yellow gradient
+    color: ['#2a99c9', '#afe8ff']
   },
   dataZoom: {
-    backgroundColor: 'rgba(0,0,0,0.7)', // Darker transparent background
-    dataBackgroundColor: 'rgba(95,135,52,0.3)', // Adjusted green
-    fillerColor: 'rgba(95,135,52,0.2)',
-    handleColor: '#4ecdc4', // Teal for handles
+    backgroundColor: 'rgba(30,30,30,0.7)',
+    dataBackgroundColor: 'rgba(95,135,52,0.3)',
+    fillerColor: 'rgba(114,230,212,0.25)',
+    handleColor: '#6be6c1',
     handleSize: '100%',
     textStyle: {
-      color: '#e0e0e0' // Light gray for text
+      color: '#e0e0e0'
     }
   },
   markPoint: {
@@ -779,13 +716,13 @@ const darkThemeJson = {
     },
     emphasis: {
       label: {
-        color: '#ffffff' // White for emphasis
+        color: '#ffffff'
       }
     }
   }
 };
 
-// ECharts mavzularini ro'yxatdan o'tkazish
+// ECharts themes registration
 echarts.registerTheme('custom-light-theme', lightThemeJson);
 echarts.registerTheme('custom-dark-theme', darkThemeJson);
 
@@ -817,10 +754,9 @@ const CustomReactEchart: React.FC<CustomEchartProps> = ({
       onEvents={onEvents}
       loadingOption={{
         text: t('Loading ...'),
-        color: '#8400FF', // Asosiy rangga mos
-        textColor: default_theme === 'dark-theme' ? '#ffffff' : '#333333',
-        maskColor:
-          default_theme === 'dark-theme' ? 'rgba(0, 0, 0, 0.8)' : 'rgba(255, 255, 255, 0.8)',
+        color: '#3fb1e3', // Updated to match new theme's primary color
+        textColor: default_theme === 'dark-theme' ? '#e0e0e0' : '#666666',
+        maskColor: default_theme === 'dark-theme' ? 'rgba(30,30,30,0.8)' : 'rgba(252,252,252,0.8)',
         zlevel: 0
       }}
       {...rest}

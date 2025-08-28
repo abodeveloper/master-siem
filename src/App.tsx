@@ -91,7 +91,7 @@ function App() {
 
   const config: ThemeConfig = {
     token: {
-      colorPrimary: '#722ED1',
+      colorPrimary: THEME.colors.colorPrimary,
       colorBgContainer: THEME.globalColors.colorBgContainer,
       colorBgBase: THEME.globalColors.colorBgBase,
       colorTextBase: THEME.globalColors.textBaseColor,

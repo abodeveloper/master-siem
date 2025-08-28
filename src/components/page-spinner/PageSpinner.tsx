@@ -7,7 +7,7 @@ const PageSpinner = () => {
 
   return (
     <Flex align="center" justify="center" style={{ height: '100vh', width: '100vw' }}>
-      <ClockLoader size={60} color={'#8400FF'} />
+      <ClockLoader size={60} color={'#1e81b0'} />
     </Flex>
   );
 };
