@@ -87,10 +87,13 @@ const VulnerHostDetailPage = () => {
         title: t('Name'),
         dataIndex: 'name',
         width: '10%',
-        render: (cve_id: string) => {
+        render: (name: string, item) => {
+
+          const source_id = get(item, 'source_id');
+
           return (
             <>
-              <CveInfoModal cve_id={cve_id} />
+              <CveInfoModal cve_id={source_id} source={source_id} name={name} />
             </>
           );
         }

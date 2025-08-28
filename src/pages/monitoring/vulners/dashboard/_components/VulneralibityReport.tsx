@@ -20,14 +20,20 @@ const VulnerabilityReport: React.FC<PropsInterface> = ({ rangeFields }) => {
 
   const { data, isLoading } = useVulnerabilityReport(rangeFields);
 
+  console.log('a', data);
+
   const columns = [
     {
       title: t('Name'),
       dataIndex: 'cve',
       render: (cve) => {
+        const source_id = get(cve, 'id');
+        const source = get(cve, 'source');
+        const name = get(cve, 'name', '');
+
         return (
           <>
-            <CveInfoModal cve_id={get(cve, 'name')} source={get(cve, 'source')} />
+            <CveInfoModal cve_id={source_id} source={source} name={name} />
           </>
         );
       }
