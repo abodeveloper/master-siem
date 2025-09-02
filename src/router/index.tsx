@@ -97,6 +97,7 @@ const UpdateTopologyPage = lazy(() => import('pages/reports/topology/update/Upda
 const TopologyDetailPage = lazy(() => import('pages/reports/topology/detail/TopologyDetailPage'));
 
 const CriticalIncidentsPage = lazy(() => import('pages/reports/critical-incident/ProblemsPage'));
+const TopRiskHostsPage = lazy(() => import('pages/reports/top-risk-hosts/TopRiskHostsPage'));
 
 // CONFIGURATION pages
 
@@ -393,6 +394,7 @@ const Router = () => {
                 </Route>
 
                 <Route path={'critical-incident'} index element={<CriticalIncidentsPage />} />
+                <Route path={'top-risk-hosts'} index element={<TopRiskHostsPage />} />
               </Route>
 
               <Route path={'configuration'}>
