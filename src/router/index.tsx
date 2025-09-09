@@ -98,6 +98,8 @@ const TopologyDetailPage = lazy(() => import('pages/reports/topology/detail/Topo
 
 const CriticalIncidentsPage = lazy(() => import('pages/reports/critical-incident/ProblemsPage'));
 const TopRiskHostsPage = lazy(() => import('pages/reports/top-risk-hosts/TopRiskHostsPage'));
+const RiskHeatPage = lazy(() => import('pages/reports/risk-heat/RiskHeatPage'));
+const CapacityAndPerformanceForecast = lazy(() => import('pages/reports/capacity-and-performance-forecast/CapacityAndPerformanceForecastPage'));
 
 // CONFIGURATION pages
 
@@ -395,6 +397,8 @@ const Router = () => {
 
                 <Route path={'critical-incident'} index element={<CriticalIncidentsPage />} />
                 <Route path={'top-risk-hosts'} index element={<TopRiskHostsPage />} />
+                <Route path={'risk-heat'} index element={<RiskHeatPage />} />
+                <Route path={'capacity-and-performance-forecast'} index element={<CapacityAndPerformanceForecast />} />
               </Route>
 
               <Route path={'configuration'}>
@@ -546,7 +550,6 @@ const Router = () => {
 
               <Route path={'/'} element={<Navigate to={'/monitoring'} replace />} />
               <Route path={'/profile'} element={<ProfilePage />} />
-
 
               <Route path={'*'} element={<NotFoundPage />} />
             </Route>

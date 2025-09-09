@@ -68,6 +68,8 @@ const NavMenu: React.FC<SidebarProps> = () => {
         { key: '/reports/topology', label: t('Risk Heat Map') },
         { key: '/reports/critical-incident', label: t('Critical Incident Timeline & MTTR') },
         { key: '/reports/top-risk-hosts', label: t('Top Risk Hosts') },
+        { key: '/reports/risk-heat', label: t('Risk Heat') },
+        { key: '/reports/capacity-and-performance-forecast', label: t('Capacity & Performance Forecast') }
       ]
     },
     {

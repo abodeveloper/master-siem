@@ -205,7 +205,7 @@ const TopRiskHostsReport: React.FC<PropsInterface> = ({ DATA_COLUMNS, defaultFil
         <div ref={componentRef} style={{ background: 'white', height: '100vh' }}>
           <Flex gap={'25px'} vertical align="center">
             <Title level={4}>
-              {t('Top Risk Hosts')} ({data?.length || 0})
+              {t('Top Risk Hosts')}
             </Title>
             <Table
               rowKey={'id'}
