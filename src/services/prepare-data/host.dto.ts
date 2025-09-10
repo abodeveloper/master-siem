@@ -4,7 +4,7 @@ import { get, isArray, isEmpty } from 'lodash';
 export function prepareHostDto(item: HostFormInterface) {
   const macros = get(item, 'macros', []).map((item) => ({
     macro: item.macro,
-    value: item.macro,
+    value: item.value,
     description: item.description,
     type: item.type
   }));
