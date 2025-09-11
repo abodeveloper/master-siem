@@ -100,6 +100,7 @@ const CriticalIncidentsPage = lazy(() => import('pages/reports/critical-incident
 const TopRiskHostsPage = lazy(() => import('pages/reports/top-risk-hosts/TopRiskHostsPage'));
 const RiskHeatPage = lazy(() => import('pages/reports/risk-heat/RiskHeatPage'));
 const CapacityAndPerformanceForecast = lazy(() => import('pages/reports/capacity-and-performance-forecast/CapacityAndPerformanceForecastPage'));
+const ExecutiveSummaryPage = lazy(() => import('pages/reports/executive-summary/ExecutiveSummaryPage'));
 
 // CONFIGURATION pages
 
@@ -399,6 +400,7 @@ const Router = () => {
                 <Route path={'top-risk-hosts'} index element={<TopRiskHostsPage />} />
                 <Route path={'risk-heat'} index element={<RiskHeatPage />} />
                 <Route path={'capacity-and-performance-forecast'} index element={<CapacityAndPerformanceForecast />} />
+                <Route path={'executive-summary'} index element={<ExecutiveSummaryPage />} />
               </Route>
 
               <Route path={'configuration'}>
