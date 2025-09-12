@@ -6,10 +6,11 @@ import CustomPasswordInput from 'components/form-elements/custom-password-input/
 import CustomRadioButtons from 'components/form-elements/custom-radio-buttons/CustomRadioButtons';
 import CustomSelect from 'components/form-elements/custom-select/CustomSelect';
 import useOptions from 'hooks/api/useOptions';
+import { get } from 'lodash';
 import React from 'react';
 import { Controller, useFieldArray, useFormContext } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useParams } from 'react-router-dom';
 import { getValidationStatus, getValidationStatusForArray } from 'utils/helper';
 
 // Define props interface
@@ -20,13 +21,29 @@ interface Props {
 const MacrosForm: React.FC<Props> = ({ readOnly }) => {
   const { t } = useTranslation();
 
-  const { data: userMacrosData } = useOptions({
-    method: UserMacrosMethods.userMacroGet,
+  const { id } = useParams();
+
+  const { data: resultForUpdate } = useOptions({
+    method: 'usermacro.get_inherited_and_host_macros',
+    params: {
+      output: 'extend',
+      globalmacro: true,
+      inherited: true,
+      ...(id ? { hostids: id } : {}) // agar id bo‘lsa hostids qo‘shiladi
+    },
+    enabled: id !== undefined // faqat id mavjud bo‘lsa so‘rov yuboriladi
+  });
+
+  const { data: resultForCreate } = useOptions({
+    method: 'usermacro.get',
     params: {
       output: 'extend',
       globalmacro: true
-    }
+    },
+    enabled: id === undefined // faqat id mavjud bo‘lmasa so‘rov yuboriladi
   });
+
+  const userMacrosData = id ? get(resultForUpdate, '[0].macros', []) : resultForCreate;
 
   const {
     control,
