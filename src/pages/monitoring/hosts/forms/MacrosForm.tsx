@@ -1,5 +1,4 @@
 import { Col, Flex, Form, Row, Space, Typography } from 'antd';
-import { UserMacrosMethods } from 'api/Methods';
 import CustomButton from 'components/atoms/custom-button/CustomButton';
 import CustomInput from 'components/form-elements/custom-input/CustomInput';
 import CustomPasswordInput from 'components/form-elements/custom-password-input/CustomPasswordInput';
@@ -10,7 +9,7 @@ import { get } from 'lodash';
 import React from 'react';
 import { Controller, useFieldArray, useFormContext } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { NavLink, useParams } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 import { getValidationStatus, getValidationStatusForArray } from 'utils/helper';
 
 // Define props interface
@@ -21,30 +20,6 @@ interface Props {
 const MacrosForm: React.FC<Props> = ({ readOnly }) => {
   const { t } = useTranslation();
 
-  const { id } = useParams();
-
-  const { data: resultForUpdate } = useOptions({
-    method: 'usermacro.get_inherited_and_host_macros',
-    params: {
-      output: 'extend',
-      globalmacro: true,
-      inherited: true,
-      ...(id ? { hostids: id } : {}) // agar id bo‘lsa hostids qo‘shiladi
-    },
-    enabled: id !== undefined // faqat id mavjud bo‘lsa so‘rov yuboriladi
-  });
-
-  const { data: resultForCreate } = useOptions({
-    method: 'usermacro.get',
-    params: {
-      output: 'extend',
-      globalmacro: true
-    },
-    enabled: id === undefined // faqat id mavjud bo‘lmasa so‘rov yuboriladi
-  });
-
-  const userMacrosData = id ? get(resultForUpdate, '[0].macros', []) : resultForCreate;
-
   const {
     control,
     setValue,
@@ -52,6 +27,21 @@ const MacrosForm: React.FC<Props> = ({ readOnly }) => {
     watch,
     formState: { errors }
   } = useFormContext();
+
+  const templates = watch('templates');
+
+  const { data: result } = useOptions({
+    method: 'usermacro.get_inherited_and_host_macros',
+    params: {
+      output: 'extend',
+      globalmacro: true,
+      inherited: true,
+      ...(templates ? { templateids: templates } : {}) // agar id bo‘lsa hostids qo‘shiladi
+    },
+    enabled: templates?.length > 0 // faqat id mavjud bo‘lsa so‘rov yuboriladi
+  });
+
+  const userMacrosData = (result || []).flatMap((item) => get(item, 'macros', []));
 
   const {
     fields: macroFields,
