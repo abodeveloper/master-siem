@@ -17,6 +17,7 @@ export function prepareSettingsForEditDto(item: SettingsFormInterface) {
   return {
     default_lang: get(item, 'default_lang', 'en'),
     default_theme: get(item, 'default_theme', ''),
+    default_timezone: get(item, 'default_timezone', ''),
     work_period: get(item, 'work_period', ''),
     history_period: get(item, 'history_period', ''),
     period_default: get(item, 'period_default', ''),
