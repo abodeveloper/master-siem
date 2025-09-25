@@ -100,7 +100,9 @@ const NavMenu: React.FC<SidebarProps> = () => {
             { key: '/configuration/actions/3', label: t('Internal actions') }
           ]
         },
-        { key: '/configuration/discovery', label: t('Discovery') }
+        { key: '/configuration/discovery', label: t('Discovery') },
+        { key: '/configuration/usb-devices', label: t('USB devices') },
+        { key: '/configuration/usb-device-groups', label: t('USB device groups') },
       ]
     },
     {

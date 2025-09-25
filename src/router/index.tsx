@@ -99,8 +99,12 @@ const TopologyDetailPage = lazy(() => import('pages/reports/topology/detail/Topo
 const CriticalIncidentsPage = lazy(() => import('pages/reports/critical-incident/ProblemsPage'));
 const TopRiskHostsPage = lazy(() => import('pages/reports/top-risk-hosts/TopRiskHostsPage'));
 const RiskHeatPage = lazy(() => import('pages/reports/risk-heat/RiskHeatPage'));
-const CapacityAndPerformanceForecast = lazy(() => import('pages/reports/capacity-and-performance-forecast/CapacityAndPerformanceForecastPage'));
-const ExecutiveSummaryPage = lazy(() => import('pages/reports/executive-summary/ExecutiveSummaryPage'));
+const CapacityAndPerformanceForecast = lazy(
+  () => import('pages/reports/capacity-and-performance-forecast/CapacityAndPerformanceForecastPage')
+);
+const ExecutiveSummaryPage = lazy(
+  () => import('pages/reports/executive-summary/ExecutiveSummaryPage')
+);
 
 // CONFIGURATION pages
 
@@ -187,6 +191,20 @@ const UpdateDiscoveryRulePage = lazy(
   () => import('pages/configuration/discovery/update/UpdateDiscoveryRulePage')
 );
 
+// USB devices pages
+const UsbDevicesPage = lazy(() => import('pages/configuration/usb-devices/UsbDevicesPage'));
+
+// USB device group pages
+const UsbDeviceGrousPage = lazy(
+  () => import('pages/configuration/usb-device-groups/UsbDeviceGroupsPage')
+);
+const CreateUsbDeviceGroupPage = lazy(
+  () => import('pages/configuration/usb-device-groups/create/CreateUsbDeviceGroupPage')
+);
+const UpdateUsbDeviceGroupPage = lazy(
+  () => import('pages/configuration/usb-device-groups/update/UpdateUsbDeviceGroupPage')
+);
+
 // Event correlation pages
 const EventCorrelationPage = lazy(
   () => import('pages/configuration/event-correlation/EventCorrelationPage')
@@ -209,12 +227,8 @@ const UpdateMaintenancePage = lazy(
 
 // ACTIONS pages
 const ActionsPage = lazy(() => import('pages/configuration/actions/ActionsPage'));
-const CreateActionPage = lazy(
-  () => import('pages/configuration/actions/create/CreateActionPage')
-);
-const UpdateActionPage = lazy(
-  () => import('pages/configuration/actions/update/UpdateActionPage')
-);
+const CreateActionPage = lazy(() => import('pages/configuration/actions/create/CreateActionPage'));
+const UpdateActionPage = lazy(() => import('pages/configuration/actions/update/UpdateActionPage'));
 
 // Administration pages
 const GuiPage = lazy(() => import('pages/administration/general/gui/GuiPage'));
@@ -399,7 +413,11 @@ const Router = () => {
                 <Route path={'critical-incident'} index element={<CriticalIncidentsPage />} />
                 <Route path={'top-risk-hosts'} index element={<TopRiskHostsPage />} />
                 <Route path={'risk-heat'} index element={<RiskHeatPage />} />
-                <Route path={'capacity-and-performance-forecast'} index element={<CapacityAndPerformanceForecast />} />
+                <Route
+                  path={'capacity-and-performance-forecast'}
+                  index
+                  element={<CapacityAndPerformanceForecast />}
+                />
                 <Route path={'executive-summary'} index element={<ExecutiveSummaryPage />} />
               </Route>
 
@@ -476,6 +494,16 @@ const Router = () => {
                   <Route index element={<EventCorrelationPage />} />
                   <Route path={`create`} element={<CreateEventCorrelationPage />} />
                   <Route path={`update/:id/`} element={<UpdateEventCorrelationPage />} />
+                </Route>
+
+                <Route path="usb-devices">
+                  <Route index element={<UsbDevicesPage />} />
+                </Route>
+
+                <Route path="usb-device-groups">
+                  <Route index element={<UsbDeviceGrousPage />} />
+                  <Route path={`create`} element={<CreateUsbDeviceGroupPage />} />
+                  <Route path={`update/:id/`} element={<UpdateUsbDeviceGroupPage />} />
                 </Route>
               </Route>
 
