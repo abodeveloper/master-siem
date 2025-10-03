@@ -113,16 +113,16 @@ const ItemHistoryPage = () => {
         output: 'extend',
         itemids: get(itemData[0], 'itemid'),
         history: get(itemData[0], 'value_type'),
-        // ...(get(storedFilters, 'time_from') && {
-        //   timestamp_from: isEmpty(get(storedFilters, 'time_from'))
-        //     ? null
-        //     : Number(get(storedFilters, 'time_from'))
-        // }),
-        // ...(get(storedFilters, 'time_till') && {
-        //   timestamp_till: isEmpty(get(storedFilters, 'time_till'))
-        //     ? null
-        //     : Number(get(storedFilters, 'time_till'))
-        // }),
+        ...(get(storedFilters, 'time_from') && {
+          timestamp_from: isEmpty(get(storedFilters, 'time_from'))
+            ? null
+            : Number(get(storedFilters, 'time_from'))
+        }),
+        ...(get(storedFilters, 'time_till') && {
+          timestamp_till: isEmpty(get(storedFilters, 'time_till'))
+            ? null
+            : Number(get(storedFilters, 'time_till'))
+        }),
         search: {
           ...(get(FILTER_FIELDS, 'value') && {
             value: get(storedFilters, 'value')
