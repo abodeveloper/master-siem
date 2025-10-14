@@ -88,7 +88,7 @@ const UpdateUsbDeviceGroupPage = () => {
     }
   });
 
-  const handleSubmit = async (values: DiscoveryRuleFormInterface, handleReset: () => void) => {
+  const handleSubmit = async (values: any, handleReset: () => void) => {
     setFormReset(() => handleReset);
     const { uuid, ...rest } = values;
     if (!isClone) {

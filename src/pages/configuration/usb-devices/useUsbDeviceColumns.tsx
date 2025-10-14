@@ -1,8 +1,6 @@
 import { type TableProps } from 'antd';
-import { get } from 'lodash';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
 
 type ColumnsType = TableProps['columns'];
 
@@ -12,24 +10,23 @@ export const useUsbDeviceColumns = ({ defaultFilters }: Record<string, any>): Co
   return useMemo(
     () => [
       {
-        title: t('Vendor name'),
-        dataIndex: 'vendor_name',
-        render: (name, item) => {
-          return (
-            <>
-              <Link
-                to={{
-                  pathname: `/configuration/usb-devices/update/${get(item, 'id', '')}`
-                }}>
-                {name}
-              </Link>
-            </>
-          );
-        }
+        title: t('Device ID'),
+        dataIndex: 'device_id',
+        render: (value) => <>{value}</>
       },
       {
-        title: t('Serial number'),
-        dataIndex: 'serial_number',
+        title: t('Device type'),
+        dataIndex: 'device_type',
+        render: (value) => <>{value}</>
+      },
+      {
+        title: t('Manufacturer'),
+        dataIndex: 'manufacturer',
+        render: (value) => <>{value}</>
+      },
+      {
+        title: t('Description'),
+        dataIndex: 'description',
         render: (value) => <>{value}</>
       }
     ],

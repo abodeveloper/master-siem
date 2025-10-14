@@ -2,7 +2,6 @@ import { Col, Row } from 'antd';
 import ApiService from 'api/ApiService';
 import CustomTitle from 'components/molecules/custom-title/CustomTitle';
 import FormWrapper from 'components/molecules/form-wrapper/FormWrapper';
-import { DiscoveryRuleFormInterface } from 'interfaces/api/discovery-rule.interface';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useMutation } from 'react-query';
@@ -34,7 +33,7 @@ const CreateUsbDeviceGroupPage = () => {
     }
   });
 
-  const handleSubmit = async (values: DiscoveryRuleFormInterface, handleReset: () => void) => {
+  const handleSubmit = async (values: any, handleReset: () => void) => {
     setFormReset(() => handleReset);
     await mutationCreate.mutateAsync(values);
   };

@@ -30,12 +30,19 @@ const MainForm: React.FC<MainFormInterface<DiscoveryRuleFormInterface>> = ({
   const { options: UsbDeviceOptions } = useOptions({
     method: 'usbdevice.get',
     params: {},
-    options: { label: 'vendor_name', value: 'id' }
+    options: { label: 'description', value: 'id' }
+  });
+
+  const { options: CompDeviceOptions } = useOptions({
+    method: 'comp_device.get',
+    params: {},
+    options: { label: 'pc_name', value: 'id' }
   });
 
   const mainDefaultValues = {
     name: '',
-    usbdevice_ids: []
+    usbdevice_ids: [],
+    compdevice_ids: []
   };
 
   const methods = useForm<DiscoveryRuleFormInterface>({
@@ -65,7 +72,7 @@ const MainForm: React.FC<MainFormInterface<DiscoveryRuleFormInterface>> = ({
     if (updateButtons) {
       reset(defaultValues);
     }
-  }, [defaultValues]);
+  }, [JSON.stringify(defaultValues)]);
 
   return (
     <Form
@@ -103,6 +110,24 @@ const MainForm: React.FC<MainFormInterface<DiscoveryRuleFormInterface>> = ({
                       control={control}
                       render={({ field }) => (
                         <CustomSelect {...field} options={UsbDeviceOptions} mode="multiple" />
+                      )}
+                    />
+                  </Form.Item>
+                </Col>
+              </Row>
+            </Col>
+            <Col span={24}>
+              <Row gutter={[20, 20]}>
+                <Col span={6}>
+                  <Form.Item
+                    label={t('Computer devices')}
+                    {...getValidationStatus(errors, 'compdevice_ids')}
+                    required={false}>
+                    <Controller
+                      name="compdevice_ids"
+                      control={control}
+                      render={({ field }) => (
+                        <CustomSelect {...field} options={CompDeviceOptions} mode="multiple" />
                       )}
                     />
                   </Form.Item>
