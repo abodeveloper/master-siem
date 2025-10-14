@@ -1463,6 +1463,23 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
 
         <Col span={24}>
           <Row gutter={[20, 20]}>
+            <Col span={12}>
+              <Form.Item
+                label={t('Log time format')}
+                {...getValidationStatus(errors, 'logtimefmt')}
+                required={false}>
+                <Controller
+                  name="logtimefmt"
+                  control={control}
+                  render={({ field }) => <CustomInput {...field} disabled={readOnly} />}
+                />
+              </Form.Item>
+            </Col>
+          </Row>
+        </Col>
+
+        <Col span={24}>
+          <Row gutter={[20, 20]}>
             <Col span={24}>
               <Row gutter={[20, 20]}>
                 <Col span={12}>

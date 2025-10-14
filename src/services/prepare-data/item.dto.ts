@@ -15,6 +15,7 @@ export function prepareItemDto(item: ItemFormInterface) {
 
   const inventory_link = get(item, 'inventory_link');
 
+  const logtimefmt = get(item, 'logtimefmt');
   const description = get(item, 'description');
 
   const status = get(item, 'status') === true ? '0' : '1';
@@ -248,6 +249,7 @@ export function prepareItemDto(item: ItemFormInterface) {
     ...(history && { history }),
     ...(trends && { trends }),
     ...(inventory_link && { inventory_link }),
+    ...(logtimefmt && { logtimefmt }),
     ...(description && { description }),
     ...(status && { status }),
     ...(!isEmpty(tags) && { tags }),
