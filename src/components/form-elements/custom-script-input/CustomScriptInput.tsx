@@ -77,6 +77,7 @@ const CustomScriptInput = React.forwardRef<InputRef, CustomInputProps>(
             <Flex align="center" justify="space-between">
               <Typography.Text>
                 {maxLength - get(inputValue, 'length', 0)} {t('characters remaining')}
+                {/* {inputValue} */}
               </Typography.Text>
               <Flex align="center" gap={'5px'}>
                 <CustomButton type="default" size={size} onClick={() => handleCancel()}>

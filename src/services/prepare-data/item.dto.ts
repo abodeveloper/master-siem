@@ -80,7 +80,7 @@ export function prepareItemDto(item: ItemFormInterface) {
 
       const param1 = get(item, 'param1');
       const param2 = get(item, 'param2');
-      const param3 = get(item, 'param2');
+      const param3 = get(item, 'param3');
       switch (type) {
         // Regular expression
         case '5':
@@ -368,15 +368,20 @@ export function prepareItemForEditDto(item: ItemInterface) {
   const preprocessing = get(item, 'preprocessing', []).map(
     (item: { name: string; value: string }) => {
       const type = String(get(item, 'type'));
-      const params = String(get(item, 'params')).split('\n');
+      const params = get(item, 'params');
 
       const on_fail = get(item, 'error_handler') != '0' ? true : false;
       const error_handler = get(item, 'error_handler', '0');
       const error_handler_params = get(item, 'error_handler_params', '');
 
-      const param1 = params[0];
-      const param2 = params[1];
-      const param3 = type == '24' ? (params[2] == '1' ? true : false) : params[2];
+      const param1 = params;
+      const param2 = params;
+      let param3;
+
+      if (type == '24') {
+        let params = String(get(item, 'params')).split('\n');
+        param3 = type == '24' ? (params[2] == '1' ? true : false) : params[2];
+      }
 
       return {
         type,
