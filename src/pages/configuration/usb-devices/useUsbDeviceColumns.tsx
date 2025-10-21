@@ -10,13 +10,23 @@ export const useUsbDeviceColumns = ({ defaultFilters }: Record<string, any>): Co
   return useMemo(
     () => [
       {
+        title: t('Name'),
+        dataIndex: 'gname',
+        render: (value) => <>{value}</>
+      },
+      {
         title: t('Device ID'),
         dataIndex: 'device_id',
         render: (value) => <>{value}</>
       },
+      // {
+      //   title: t('Device type'),
+      //   dataIndex: 'device_type',
+      //   render: (value) => <>{value}</>
+      // },
       {
-        title: t('Device type'),
-        dataIndex: 'device_type',
+        title: t('Media type'),
+        dataIndex: 'media_type',
         render: (value) => <>{value}</>
       },
       {

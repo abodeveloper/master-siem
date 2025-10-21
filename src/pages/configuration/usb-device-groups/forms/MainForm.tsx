@@ -30,7 +30,7 @@ const MainForm: React.FC<MainFormInterface<DiscoveryRuleFormInterface>> = ({
   const { options: UsbDeviceOptions } = useOptions({
     method: 'usbdevice.get',
     params: {},
-    options: { label: 'description', value: 'id' }
+    options: { label: 'gname', value: 'id' }
   });
 
   const { options: CompDeviceOptions } = useOptions({
