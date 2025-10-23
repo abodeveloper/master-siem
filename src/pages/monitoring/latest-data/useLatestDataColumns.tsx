@@ -4,6 +4,7 @@ import { get } from 'lodash';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
+import { formatValueWithUnits } from 'utils/format-value-with-units';
 import { findSortOrderIndex } from 'utils/helper';
 import { formatString } from 'utils/helper-return-tsx';
 import { durationCounter } from 'utils/time-formatter';
@@ -52,11 +53,7 @@ export const useLatestDataColumns = ({ defaultFilters }: Record<string, any>): C
         render: (value, row) => {
           const value_type = get(row, 'value_type');
           if (value_type === '0' || value_type === '3') {
-            return (
-              <>
-                {value} {row.units}
-              </>
-            );
+            return <>{formatValueWithUnits(value, row.units)}</>;
           } else {
             const displayText = String(value).slice(0, 30);
             const isTruncated = String(value).length > 30;
@@ -82,16 +79,11 @@ export const useLatestDataColumns = ({ defaultFilters }: Record<string, any>): C
         dataIndex: 'prevvalue',
         render: (value, row) => {
           const value_type = get(row, 'value_type');
-
           if (value_type === '0' || value_type === '3') {
-            return (
-              <>
-                {get(row, 'lastvalue') - value} {row.units}
-              </>
-            );
-          } else {
-            return null;
+            const diff = Number(get(row, 'lastvalue')) - Number(value);
+            return <>{formatValueWithUnits(diff, row.units)}</>;
           }
+          return null;
         }
       },
       {
