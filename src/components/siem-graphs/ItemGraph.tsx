@@ -3,98 +3,35 @@ import dayjs from 'dayjs';
 import { get } from 'lodash';
 import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { formatValueWithUnits } from 'utils/format-value-with-units';
 
 interface GraphProps {
-  data: {
-    itemid: string;
-    type: string;
-    snmp_oid: string;
-    hostid: string;
-    name: string;
-    key_: string;
-    delay: string;
-    history: string;
-    trends: string;
-    status: string;
-    value_type: string;
-    trapper_hosts: string;
-    units: string;
-    formula: string;
-    logtimefmt: string;
-    templateid: string;
-    valuemapid: string;
-    params: string;
-    ipmi_sensor: string;
-    authtype: string;
-    username: string;
-    password: string;
-    publickey: string;
-    privatekey: string;
-    flags: string;
-    interfaceid: string;
-    description: string;
-    inventory_link: string;
-    lifetime: string;
-    evaltype: string;
-    jmx_endpoint: string;
-    master_itemid: string;
-    timeout: string;
-    url: string;
-    query_fields: string;
-    posts: string;
-    status_codes: string;
-    follow_redirects: string;
-    post_type: string;
-    http_proxy: string;
-    headers: string;
-    retrieve_mode: string;
-    request_method: string;
-    output_format: string;
-    ssl_cert_file: string;
-    ssl_key_file: string;
-    ssl_key_password: string;
-    verify_peer: string;
-    verify_host: string;
-    allow_traps: string;
-    discover: string;
-    uuid: string;
-    name_upper: string;
-    historyData: Array<{
-      itemid: string;
-      clock: string;
-      value: string;
-      ns: string;
-    }>;
-  };
+  data: any;
   gridHeight?: number;
   isLoading?: boolean;
 }
 
 const ItemGraph: React.FC<GraphProps> = ({ data, gridHeight = 300, isLoading = false }) => {
   const { t } = useTranslation();
-
-  const count_gitems = 1;
-
   const unitLeft = data.units || '';
 
-  const grid_height = gridHeight;
-  const legent_item = 15;
-  const legent_item_gap = 10;
-  const legend_height = count_gitems * legent_item + (count_gitems - 1) * legent_item_gap + 50;
-
-  const chart_height = legend_height + grid_height;
-
   const itemData = get(data, 'historyData', []).map((i) => Number(get(i, 'value')));
-  const lastValue = itemData.length > 0 ? itemData[itemData.length - 1] : null;
+  const lastValue = itemData.at(-1) ?? null;
   const maxValue = itemData.length > 0 ? Math.max(...itemData) : null;
   const minValue = itemData.length > 0 ? Math.min(...itemData) : null;
   const avgValue =
     itemData.length > 0
-      ? (itemData.reduce((acc, val) => acc + val, 0) / itemData.length).toFixed(2)
+      ? Number((itemData.reduce((acc, val) => acc + val, 0) / itemData.length).toFixed(2))
       : null;
 
-  const series = useMemo(() => {
-    return [
+  /** 🔹 Y o‘qi diapazoni (min va max ga yaqin qilib olish) */
+  const yMin = minValue !== null ? minValue - Math.abs(minValue * 0.1) : 0;
+  const yMax = maxValue !== null ? maxValue + Math.abs(maxValue * 0.1) : undefined;
+
+  const legendName = useMemo(() => [get(data, 'name', '')], [data]);
+
+  const series = useMemo(
+    () => [
       {
         name: get(data, 'name', ''),
         data: itemData,
@@ -108,67 +45,33 @@ const ItemGraph: React.FC<GraphProps> = ({ data, gridHeight = 300, isLoading = f
         maxValue,
         minValue,
         avgValue
-        // markLine: {
-        //   data: [
-        //     {
-        //       yAxis: 30, // Tekis chiziqning y qiymati (siz xohlagan qiymat)
-        //       label: {
-        //         show: false
-        //       },
-        //       name: get(trigger, 'event_name'),
-        //       lineStyle: {
-        //         type: 'dashed',
-        //         color: 'red' // Chiziq rangi
-        //       }
-        //     }
-        //   ]
-        // }
       }
-    ];
-  }, [data]);
+    ],
+    [data]
+  );
 
-  const legendName = useMemo(() => {
-    return [get(data, 'name', '')];
-  }, [data]);
-
-  const timeData = get(data, 'historyData', []).map((item, index, array) => {
-    const clock = get(item, 'clock', '');
-    const formattedTime =
-      index === 0 || index === array.length - 1 // Boshlanish va tugash vaqtini ajratish
-        ? dayjs.unix(Number(clock)).format('YYYY-MM-DD HH:mm') // Boshi va oxiri uchun DD-MM HH:mm format
-        : dayjs.unix(Number(clock)).format('YYYY-MM-DD HH:mm'); // O'rtadagi vaqtlar uchun HH:mm format
-
-    return formattedTime;
-  });
+  const timeData = get(data, 'historyData', []).map((item) =>
+    dayjs.unix(Number(item.clock)).format('YYYY-MM-DD HH:mm')
+  );
 
   const chartOption = {
     tooltip: {
-      trigger: 'item'
+      trigger: 'axis',
+      formatter: (params: any) => {
+        const p = params[0];
+        return `${p.name}<br/>${p.seriesName}: <b>${formatValueWithUnits(p.value, unitLeft)}</b>`;
+      }
     },
     legend: {
       data: legendName,
       bottom: '0',
       left: 'left',
       orient: 'vertical',
-      itemGap: legent_item_gap,
       type: 'scroll',
-      height: legend_height,
-      itemHeight: legent_item,
       formatter: (name: string) => {
-        const seriesItem = series.find((s) => s.name === name);
-        if (!seriesItem) return name;
-
-        const formatValue = (value: number | null) => {
-          if (value === null) return 'N/A';
-          return Number.isInteger(value) ? value : value.toFixed(2);
-        };
-
-        const lastValue = formatValue(seriesItem.lastValue);
-        const maxValue = formatValue(seriesItem.maxValue);
-        const minValue = formatValue(seriesItem.minValue);
-        const avgValue = formatValue(Number(seriesItem.avgValue));
-
-        return `${name} -  ${t('last')}: ${lastValue} | ${t('min')}: ${minValue} | ${t('max')}: ${maxValue} | ${t('avg')}: ${avgValue}`;
+        const s = series.find((x) => x.name === name);
+        if (!s) return name;
+        return `${name} - ${t('last')}: ${formatValueWithUnits(s.lastValue, unitLeft)} | ${t('min')}: ${formatValueWithUnits(s.minValue, unitLeft)} | ${t('max')}: ${formatValueWithUnits(s.maxValue, unitLeft)} | ${t('avg')}: ${formatValueWithUnits(s.avgValue, unitLeft)}`;
       }
     },
     grid: {
@@ -176,7 +79,7 @@ const ItemGraph: React.FC<GraphProps> = ({ data, gridHeight = 300, isLoading = f
       left: '10px',
       right: '10px',
       containLabel: true,
-      height: grid_height
+      height: gridHeight
     },
     xAxis: {
       type: 'category',
@@ -189,38 +92,29 @@ const ItemGraph: React.FC<GraphProps> = ({ data, gridHeight = 300, isLoading = f
       },
       axisLabel: {
         rotate: 90,
-        formatter: (value: string) => {
-          const minutes = dayjs(value, 'HH:mm').minute();
-          return minutes % 30 === 0 ? `{red|${value}}` : value;
-        },
-        rich: {
-          red: {
-            color: 'green'
-          }
-        },
         interval: (index: number) => index % Math.ceil(timeData.length / 13) === 0
       }
     },
     yAxis: {
       type: 'value',
+      min: yMin,
+      max: yMax,
       axisLine: {
         show: true,
         symbol: ['none', 'arrow'],
         symbolSize: [8, 10]
       },
       axisLabel: {
-        formatter: (value: number) => {
-          return `${value} ${unitLeft}`;
-        }
+        formatter: (value: number) => formatValueWithUnits(value, unitLeft)
       }
     },
-    series: series
+    series
   };
 
   return (
     <CustomReactEchart
       option={chartOption}
-      style={{ height: `${chart_height}px` }}
+      style={{ height: `${gridHeight + 80}px` }}
       showLoading={isLoading}
     />
   );
