@@ -45,9 +45,25 @@ export function prepareItemDto(item: ItemFormInterface) {
   const request_method = get(item, 'request_method');
   const post_type = get(item, 'post_type');
   const posts = get(item, 'posts');
-  const headers = get(item, 'headers', []).filter(
-    (item: { name: string; value: string }) => item.name !== '' && item.value
+  // const headers = get(item, 'headers', []).filter(
+  //   (item: { name: string; value: string }) => item.name !== '' && item.value
+  // );
+
+  const headersArray = get(item, 'headers', []).filter(
+    (h: { name: string; value: string }) => h.name && h.value
   );
+
+  const headers =
+    headersArray.length > 0
+      ? headersArray.reduce(
+          (acc: Record<string, string>, curr) => ({
+            ...acc,
+            [curr.name]: curr.value
+          }),
+          {}
+        )
+      : {};
+
   const status_codes = get(item, 'status_codes');
   const follow_redirects = get(item, 'follow_redirects') === true ? '1' : '0';
   const retrieve_mode = get(item, 'retrieve_mode');

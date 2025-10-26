@@ -333,3 +333,42 @@ const FilterForm = ({ value_type }: { value_type: string }) => {
     </Row>
   );
 };
+
+
+const a = {
+  jsonrpc: '2.0',
+  method: 'item.create',
+  params: {
+    hostid: '10598',
+    name: 'Loghuawei',
+    key_: 'es.huawei.drop.count',
+    value_type: '3',
+    history: '90d',
+    trends: '365d',
+    inventory_link: '0',
+    status: '0',
+    preprocessing: [
+      { type: '12', params: '$.hits.total.value', error_handler: '0', error_handler_params: '' }
+    ],
+    delay: '1s',
+    type: '19',
+    url: 'http://10.10.200.145:9200/huawei1/_search',
+    query_fields: [],
+    request_method: '1',
+    post_type: '2',
+    posts:
+      '{\n  "size": 0,\n  "query": {\n    "bool": {\n      "filter": [\n        {"range": {"@timestamp": {"gte": "now-2s"}}},\n        {"term": {"event.action": "dropped"}}\n      ]\n    }\n  }\n}\n',
+    timeout: '3s',
+    headers: [{ name: 'Content-Type', value: 'application/json' }],
+    status_codes: '200',
+    follow_redirects: '1',
+    retrieve_mode: '0',
+    output_format: '0',
+    authtype: '0',
+    verify_peer: '0',
+    verify_host: '0',
+    allow_traps: '0'
+  },
+  auth: '2701e2f06a931ce2f51a819e2473a615',
+  id: 1
+};
