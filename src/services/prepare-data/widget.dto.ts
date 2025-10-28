@@ -346,6 +346,7 @@ export function prepareWidgetDto(item: any) {
       }));
 
       const show_lines = get(item, 'show_lines');
+      const style = get(item, 'style');
 
       return {
         name: name,
@@ -357,9 +358,14 @@ export function prepareWidgetDto(item: any) {
             value: rf_rate
           },
           show_lines && {
-            type: '1',
+            type: '0',
             name: 'show_lines',
             value: show_lines
+          },
+          style && {
+            type: '0',
+            name: 'style',
+            value: style
           },
           ...itemids
         ].filter(Boolean)
@@ -664,12 +670,14 @@ export function prepareWidgetForEditDto(item: any) {
         .map((item: any) => item.value);
 
       const show_lines = fields.find((item: any) => item.name === 'show_lines')?.value;
+      const style = fields.find((item: any) => item.name === 'style')?.value;
 
       return {
         ...(name && { name }),
         ...(type && { type }),
         ...(rf_rate && { rf_rate }),
         ...(show_lines && { show_lines }),
+        ...(style && { style }),
         ...(!isEmpty(itemids) && { itemids })
       };
     }

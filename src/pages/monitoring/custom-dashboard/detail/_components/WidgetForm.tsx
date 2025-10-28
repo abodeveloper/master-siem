@@ -56,6 +56,9 @@ const WidgetForm: React.FC<PropsInterface> = ({
     //graph classic
     source_type: '0',
 
+    //plain text
+    style: '0',
+
     // action log
     show_lines: 25,
     sort_triggers: '4'
@@ -738,6 +741,29 @@ const WidgetForm: React.FC<PropsInterface> = ({
                       control={control}
                       render={({ field }) => (
                         <CustomSelect {...field} options={ITEM_OPTIONS} mode="multiple" />
+                      )}
+                    />
+                  </Form.Item>
+                </Col>
+                <Col span={12}>
+                  <Form.Item label={t('Items location')} required={false}>
+                    <Controller
+                      name="style"
+                      control={control}
+                      render={({ field }) => (
+                        <CustomRadioButtons
+                          {...field}
+                          options={[
+                            {
+                              label: t('Left'),
+                              value: '0'
+                            },
+                            {
+                              label: t('Top'),
+                              value: '1'
+                            }
+                          ]}
+                        />
                       )}
                     />
                   </Form.Item>
