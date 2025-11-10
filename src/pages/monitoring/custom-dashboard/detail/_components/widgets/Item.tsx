@@ -49,6 +49,8 @@ const Item: React.FC<PropsInterface> = ({ widgetData }) => {
   const units = get(itemData, 'units') || '';
   const clock = get(valueData, 'clock');
 
+  console.log(clock);
+
   return (
     <div
       style={{

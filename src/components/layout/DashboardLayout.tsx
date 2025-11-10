@@ -4,6 +4,7 @@ import * as S from './DashboardLayout.styles';
 import HeaderSide from './components/HeaderSide';
 import ChatBot from 'components/molecules/chat-bot/ChatBot';
 import ProblemNotifications from 'components/molecules/problems-notifications/ProblemNotifications';
+import UnifiedNotifications from 'components/molecules/unifed-notifications/UnifiedNotifications';
 
 const DashboardLayout: React.FC = () => {
   // const notifications = [
@@ -30,7 +31,8 @@ const DashboardLayout: React.FC = () => {
         Master SIEM - Developed by LLC "Master", Uzbekistan V 1.5.3 ©{new Date().getFullYear()}
       </S.Footer>
       <ChatBot />
-      <ProblemNotifications/>
+      {/* <ProblemNotifications/> */}
+      <UnifiedNotifications/>
     </S.Layout>
   );
 };
