@@ -28,7 +28,7 @@ export const useHostItemsColumns = ({ defaultFilters }: Record<string, any>): Co
             <>
               <Link
                 to={{
-                  pathname: `/configuration/hosts/update/${get(item, 'hostid', '')}`
+                  pathname: `/configuration/hosts/items/${get(item, 'hosts[0].hostid', '')}/update/${get(item, 'itemid', '')}`
                 }}>
                 {name}
               </Link>

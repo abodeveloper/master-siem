@@ -14,7 +14,7 @@ export const useFullDetailBreadcrumbItems = ({
   page
 }: {
   id?: string | number | null;
-  page: string;
+  page?: string;
 }) => {
   const { t } = useTranslation();
 

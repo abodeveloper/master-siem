@@ -169,6 +169,12 @@ const HostsConfiguratonPage = lazy(() => import('pages/configuration/hosts/Hosts
 const HostItemsPage = lazy(
   () => import('pages/configuration/hosts/host-detail/items/HostItemsPage')
 );
+const CreateHostItemPage = lazy(
+  () => import('pages/configuration/hosts/host-detail/items/create/CreateHostItemPage')
+);
+const UpdateHostItemPage = lazy(
+  () => import('pages/configuration/hosts/host-detail/items/update/UpdateHostItemPage')
+);
 const HostTriggersPage = lazy(
   () => import('pages/configuration/hosts/host-detail/triggers/HostTriggersPage')
 );
@@ -465,7 +471,13 @@ const Router = () => {
                   <Route index element={<HostsConfiguratonPage />} />
                   <Route path={`create`} element={<CreateHostPage />} />
                   <Route path={`update/:id/`} element={<UpdateHostPage />} />
-                  <Route path={`items`} element={<HostItemsPage />} />
+
+                  <Route path="items">
+                    <Route index element={<HostItemsPage />} />
+                    <Route path={`:hostid/create`} element={<CreateHostItemPage />} />
+                    <Route path={`:hostid/update/:itemid`} element={<UpdateHostItemPage />} />
+                  </Route>
+
                   <Route path={`triggers`} element={<HostTriggersPage />} />
                   <Route path={`graphs`} element={<HostGraphsConfigurationPage />} />
                   <Route path={`discovery-rules`} element={<HostDiscoveryRulesPage />} />

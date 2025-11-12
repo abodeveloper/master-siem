@@ -3,7 +3,6 @@ import { Flex, Form, Tabs } from 'antd';
 import CustomButton from 'components/atoms/custom-button/CustomButton';
 import CustomTabs from 'components/atoms/custom-tabs/CustomTabs';
 import { ItemFormInterface } from 'interfaces/api/item.interface';
-import { ProxyFormInterface } from 'interfaces/api/proxy.interface';
 import { MainFormInterface } from 'interfaces/common/main-form.interface';
 import React, { useEffect } from 'react';
 import { FormProvider, SubmitHandler, useForm } from 'react-hook-form';
@@ -15,7 +14,7 @@ import ItemForm from './ItemForm';
 import PreprocessingForm from './PreprocessingForm';
 import TagsForm from './TagsForm';
 
-const MainForm: React.FC<MainFormInterface<ProxyFormInterface>> = ({
+const MainForm: React.FC<MainFormInterface<ItemFormInterface>> = ({
   defaultValues = {},
   handleSubmit,
   actionLoading = false,
@@ -73,7 +72,7 @@ const MainForm: React.FC<MainFormInterface<ProxyFormInterface>> = ({
   };
 
   const onSubmit: SubmitHandler<ItemFormInterface> = (values) => {
-    handleSubmit(prepareItemDto({ ...values, templateid: templateid }), handleReset);
+    handleSubmit(prepareItemDto({ ...values, hostid: templateid }), handleReset);
   };
 
   useEffect(() => {

@@ -20,6 +20,7 @@ import { useFullDetailBreadcrumbItems } from '../../breadcrumbs/useFullDetailBre
 import FilterForm from './_components/FilterForm';
 import useFooterElements from './useFooterElements';
 import { useHostItemsColumns } from './useHostItemsColumns';
+import CreateButton from 'components/molecules/create-button/CreateButton';
 
 const StyledPage = styled.div``;
 
@@ -205,17 +206,14 @@ const HostItemsPage = () => {
       <Row gutter={[14, 14]}>
         <Col span={24}>
           <Flex align="center" justify="space-between" style={{ height: '100%' }}>
-            <CustomTitle>{t('Items' )}</CustomTitle>
+            <CustomTitle>{t('Items')}</CustomTitle>
             <Flex gap="middle">
               <FilterButton onClick={() => setFilterOpen(true)} />
-              {/* <CreateButton
+              <CreateButton
                 disabled={!hostid}
-                label={
-                  hostid
-                    ? t('Create item' )
-                    : t('Create item (select host first)' )
-                }
-              /> */}
+                path={`/configuration/hosts/items/${hostid}/create`}
+                label={hostid ? t('Create item') : t('Create item (select host first)')}
+              />
             </Flex>
           </Flex>
         </Col>

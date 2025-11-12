@@ -179,10 +179,10 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
                     <CustomSelect
                       {...field}
                       options={[
+                        { label: t('Numeric unsigned'), value: '3' },
                         { label: t('Numberic float'), value: '0' },
                         { label: t('Character'), value: '1' },
                         { label: t('Log'), value: '2' },
-                        { label: t('Numeric unsigned'), value: '3' },
                         { label: t('Text'), value: '4' }
                       ]}
                     />
@@ -1188,18 +1188,21 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
 
         <Col span={24}>
           <Row gutter={[20, 20]}>
-            <Col span={6}>
-              <Form.Item
-                label={t('Units')}
-                {...getValidationStatus(errors, 'units')}
-                required={false}>
-                <Controller
-                  name="units"
-                  control={control}
-                  render={({ field }) => <CustomInput {...field} disabled={readOnly} />}
-                />
-              </Form.Item>
-            </Col>
+            {(watch('value_type') === '3' || watch('value_type') === '0') && (
+              <Col span={6}>
+                <Form.Item
+                  label={t('Units')}
+                  {...getValidationStatus(errors, 'units')}
+                  required={false}>
+                  <Controller
+                    name="units"
+                    control={control}
+                    render={({ field }) => <CustomInput {...field} disabled={readOnly} />}
+                  />
+                </Form.Item>
+              </Col>
+            )}
+
             {watch('type') !== '18' && watch('type') !== '17' && watch('type') !== '2' && (
               <Col span={6}>
                 <Form.Item
@@ -1262,50 +1265,52 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
           </Row>
         </Col>
 
-        <Col span={24}>
-          <Row gutter={[20, 20]}>
-            <Col span={12}>
-              <Form.Item
-                label={t('Trend storage period')}
-                {...getValidationStatus(errors, 'trends')}
-                required={true}>
-                <Flex align="center" justify="center" gap={'middle'}>
-                  <div style={{ width: '45%' }}>
-                    <Controller
-                      name="trends_type"
-                      control={control}
-                      render={({ field }) => (
-                        <CustomRadioButtons
-                          {...field}
-                          options={[
-                            {
-                              label: t('Do not keep trends'),
-                              value: '0'
-                            },
-                            {
-                              label: t('Storage period'),
-                              value: '1'
-                            }
-                          ]}
+        {(watch('value_type') === '3' || watch('value_type') === '0') && (
+          <Col span={24}>
+            <Row gutter={[20, 20]}>
+              <Col span={12}>
+                <Form.Item
+                  label={t('Trend storage period')}
+                  {...getValidationStatus(errors, 'trends')}
+                  required={true}>
+                  <Flex align="center" justify="center" gap={'middle'}>
+                    <div style={{ width: '45%' }}>
+                      <Controller
+                        name="trends_type"
+                        control={control}
+                        render={({ field }) => (
+                          <CustomRadioButtons
+                            {...field}
+                            options={[
+                              {
+                                label: t('Do not keep trends'),
+                                value: '0'
+                              },
+                              {
+                                label: t('Storage period'),
+                                value: '1'
+                              }
+                            ]}
+                          />
+                        )}
+                      />
+                    </div>
+
+                    <div style={{ width: '55%' }}>
+                      {watch('trends_type') == '1' && (
+                        <Controller
+                          name="trends"
+                          control={control}
+                          render={({ field }) => <CustomInput {...field} disabled={readOnly} />}
                         />
                       )}
-                    />
-                  </div>
-
-                  <div style={{ width: '55%' }}>
-                    {watch('trends_type') == '1' && (
-                      <Controller
-                        name="trends"
-                        control={control}
-                        render={({ field }) => <CustomInput {...field} disabled={readOnly} />}
-                      />
-                    )}
-                  </div>
-                </Flex>
-              </Form.Item>
-            </Col>
-          </Row>
-        </Col>
+                    </div>
+                  </Flex>
+                </Form.Item>
+              </Col>
+            </Row>
+          </Col>
+        )}
 
         {watch('type') === '2' && (
           <>
@@ -1367,116 +1372,123 @@ const ItemForm: React.FC<Props> = ({ readOnly }) => {
           </>
         )}
 
-        <Col span={24}>
-          <Row gutter={[20, 20]}>
-            <Col span={6}>
-              <Form.Item
-                label={t('Populates host inventory field')}
-                {...getValidationStatus(errors, 'inventory_link')}
-                required={false}>
-                <Controller
-                  name="inventory_link"
-                  control={control}
-                  render={({ field }) => (
-                    <CustomSelect
-                      {...field}
-                      options={[
-                        { label: t('None'), value: '0' },
-                        { label: t('Alias'), value: '4' },
-                        { label: t('Asset tag'), value: '11' },
-                        { label: t('Chassis'), value: '28' },
-                        { label: t('Contact'), value: '23' },
-                        { label: t('Contract number'), value: '32' },
-                        { label: t('HW decommissioning date'), value: '47' },
-                        { label: t('HW maintenance expiry date'), value: '46' },
-                        { label: t('HW installation date'), value: '45' },
-                        { label: t('HW purchase date'), value: '44' },
-                        { label: t('Deployment status'), value: '34' },
-                        { label: t('Hardware'), value: '14' },
-                        { label: t('Detailed hardware'), value: '15' },
-                        { label: t('Host subnet mask'), value: '39' },
-                        { label: t('Host networks'), value: '38' },
-                        { label: t('Host router'), value: '40' },
-                        { label: t('HW architecture'), value: '30' },
-                        { label: t('Installer name'), value: '33' },
-                        { label: t('Location'), value: '24' },
-                        { label: t('Location latitude'), value: '25' },
-                        { label: t('Location longitude'), value: '26' },
-                        { label: t('MAC address A'), value: '12' },
-                        { label: t('MAC address B'), value: '13' },
-                        { label: t('Model'), value: '29' },
-                        { label: t('Name'), value: '3' },
-                        { label: t('Notes'), value: '27' },
-                        { label: t('OOB IP address'), value: '41' },
-                        { label: t('OOB host subnet mask'), value: '42' },
-                        { label: t('OOB router'), value: '43' },
-                        { label: t('OS name'), value: '5' },
-                        { label: t('Detailed OS name'), value: '6' },
-                        { label: t('Short OS name'), value: '7' },
-                        { label: t('Primary POC mobile number'), value: '61' },
-                        { label: t('Primary email'), value: '58' },
-                        { label: t('Primary POC name'), value: '57' },
-                        { label: t('Primary POC notes'), value: '63' },
-                        { label: t('Primary POC phone A'), value: '59' },
-                        { label: t('Primary POC phone B'), value: '60' },
-                        { label: t('Primary POC screen name'), value: '62' },
-                        { label: t('Secondary POC mobile number'), value: '68' },
-                        { label: t('Secondary POC email'), value: '65' },
-                        { label: t('Secondary POC name'), value: '64' },
-                        { label: t('Secondary POC notes'), value: '70' },
-                        { label: t('Secondary POC phone A'), value: '66' },
-                        { label: t('Secondary POC phone B'), value: '67' },
-                        { label: t('Secondary POC screen name'), value: '69' },
-                        { label: t('Serial number A'), value: '8' },
-                        { label: t('Serial number B'), value: '9' },
-                        { label: t('Site address A'), value: '48' },
-                        { label: t('Site address B'), value: '49' },
-                        { label: t('Site address C'), value: '50' },
-                        { label: t('Site city'), value: '51' },
-                        { label: t('Site country'), value: '53' },
-                        { label: t('Site notes'), value: '56' },
-                        { label: t('Site rack location'), value: '55' },
-                        { label: t('Site state'), value: '52' },
-                        { label: t('Site ZIP/postal code'), value: '54' },
-                        { label: t('Software'), value: '16' },
-                        { label: t('Software application A'), value: '18' },
-                        { label: t('Software application B'), value: '19' },
-                        { label: t('Software application C'), value: '20' },
-                        { label: t('Software application D'), value: '21' },
-                        { label: t('Software application E'), value: '22' },
-                        { label: t('Software details'), value: '17' },
-                        { label: t('Tag'), value: '10' },
-                        { label: t('Type'), value: '1' },
-                        { label: t('Type details'), value: '2' },
-                        { label: t('URL A'), value: '35' },
-                        { label: t('URL B'), value: '36' },
-                        { label: t('URL C'), value: '37' },
-                        { label: t('Vendor'), value: '31' }
-                      ]}
-                    />
-                  )}
-                />
-              </Form.Item>
-            </Col>
-          </Row>
-        </Col>
+        {(watch('value_type') === '0' ||
+          watch('value_type') === '1' ||
+          watch('value_type') === '3' ||
+          watch('value_type') === '4') && (
+          <Col span={24}>
+            <Row gutter={[20, 20]}>
+              <Col span={6}>
+                <Form.Item
+                  label={t('Populates host inventory field')}
+                  {...getValidationStatus(errors, 'inventory_link')}
+                  required={false}>
+                  <Controller
+                    name="inventory_link"
+                    control={control}
+                    render={({ field }) => (
+                      <CustomSelect
+                        {...field}
+                        options={[
+                          { label: t('None'), value: '0' },
+                          { label: t('Alias'), value: '4' },
+                          { label: t('Asset tag'), value: '11' },
+                          { label: t('Chassis'), value: '28' },
+                          { label: t('Contact'), value: '23' },
+                          { label: t('Contract number'), value: '32' },
+                          { label: t('HW decommissioning date'), value: '47' },
+                          { label: t('HW maintenance expiry date'), value: '46' },
+                          { label: t('HW installation date'), value: '45' },
+                          { label: t('HW purchase date'), value: '44' },
+                          { label: t('Deployment status'), value: '34' },
+                          { label: t('Hardware'), value: '14' },
+                          { label: t('Detailed hardware'), value: '15' },
+                          { label: t('Host subnet mask'), value: '39' },
+                          { label: t('Host networks'), value: '38' },
+                          { label: t('Host router'), value: '40' },
+                          { label: t('HW architecture'), value: '30' },
+                          { label: t('Installer name'), value: '33' },
+                          { label: t('Location'), value: '24' },
+                          { label: t('Location latitude'), value: '25' },
+                          { label: t('Location longitude'), value: '26' },
+                          { label: t('MAC address A'), value: '12' },
+                          { label: t('MAC address B'), value: '13' },
+                          { label: t('Model'), value: '29' },
+                          { label: t('Name'), value: '3' },
+                          { label: t('Notes'), value: '27' },
+                          { label: t('OOB IP address'), value: '41' },
+                          { label: t('OOB host subnet mask'), value: '42' },
+                          { label: t('OOB router'), value: '43' },
+                          { label: t('OS name'), value: '5' },
+                          { label: t('Detailed OS name'), value: '6' },
+                          { label: t('Short OS name'), value: '7' },
+                          { label: t('Primary POC mobile number'), value: '61' },
+                          { label: t('Primary email'), value: '58' },
+                          { label: t('Primary POC name'), value: '57' },
+                          { label: t('Primary POC notes'), value: '63' },
+                          { label: t('Primary POC phone A'), value: '59' },
+                          { label: t('Primary POC phone B'), value: '60' },
+                          { label: t('Primary POC screen name'), value: '62' },
+                          { label: t('Secondary POC mobile number'), value: '68' },
+                          { label: t('Secondary POC email'), value: '65' },
+                          { label: t('Secondary POC name'), value: '64' },
+                          { label: t('Secondary POC notes'), value: '70' },
+                          { label: t('Secondary POC phone A'), value: '66' },
+                          { label: t('Secondary POC phone B'), value: '67' },
+                          { label: t('Secondary POC screen name'), value: '69' },
+                          { label: t('Serial number A'), value: '8' },
+                          { label: t('Serial number B'), value: '9' },
+                          { label: t('Site address A'), value: '48' },
+                          { label: t('Site address B'), value: '49' },
+                          { label: t('Site address C'), value: '50' },
+                          { label: t('Site city'), value: '51' },
+                          { label: t('Site country'), value: '53' },
+                          { label: t('Site notes'), value: '56' },
+                          { label: t('Site rack location'), value: '55' },
+                          { label: t('Site state'), value: '52' },
+                          { label: t('Site ZIP/postal code'), value: '54' },
+                          { label: t('Software'), value: '16' },
+                          { label: t('Software application A'), value: '18' },
+                          { label: t('Software application B'), value: '19' },
+                          { label: t('Software application C'), value: '20' },
+                          { label: t('Software application D'), value: '21' },
+                          { label: t('Software application E'), value: '22' },
+                          { label: t('Software details'), value: '17' },
+                          { label: t('Tag'), value: '10' },
+                          { label: t('Type'), value: '1' },
+                          { label: t('Type details'), value: '2' },
+                          { label: t('URL A'), value: '35' },
+                          { label: t('URL B'), value: '36' },
+                          { label: t('URL C'), value: '37' },
+                          { label: t('Vendor'), value: '31' }
+                        ]}
+                      />
+                    )}
+                  />
+                </Form.Item>
+              </Col>
+            </Row>
+          </Col>
+        )}
 
-        <Col span={24}>
-          <Row gutter={[20, 20]}>
-            <Col span={12}>
-              <Form.Item
-                label={t('Log time format')}
-                {...getValidationStatus(errors, 'logtimefmt')}
-                required={false}>
-                <Controller
-                  name="logtimefmt"
-                  control={control}
-                  render={({ field }) => <CustomInput {...field} disabled={readOnly} />}
-                />
-              </Form.Item>
-            </Col>
-          </Row>
-        </Col>
+        {watch('value_type') === '2' && (
+          <Col span={24}>
+            <Row gutter={[20, 20]}>
+              <Col span={12}>
+                <Form.Item
+                  label={t('Log time format')}
+                  {...getValidationStatus(errors, 'logtimefmt')}
+                  required={false}>
+                  <Controller
+                    name="logtimefmt"
+                    control={control}
+                    render={({ field }) => <CustomInput {...field} disabled={readOnly} />}
+                  />
+                </Form.Item>
+              </Col>
+            </Row>
+          </Col>
+        )}
 
         <Col span={24}>
           <Row gutter={[20, 20]}>

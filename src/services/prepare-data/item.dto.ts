@@ -2,10 +2,11 @@ import { ItemFormInterface, ItemInterface } from 'interfaces/api/item.interface'
 import { get, isEmpty } from 'lodash';
 
 export function prepareItemDto(item: ItemFormInterface) {
-  const templateid = get(item, 'templateid');
+  const hostid = get(item, 'hostid');
   const name = get(item, 'name');
   const key_ = get(item, 'key_');
   const type = get(item, 'type');
+  const interfaceid = get(item, 'interfaceid');
   const value_type = get(item, 'value_type');
   const units = get(item, 'units');
   const delay = get(item, 'delay');
@@ -257,14 +258,13 @@ export function prepareItemDto(item: ItemFormInterface) {
   );
 
   return {
-    ...(templateid && { hostid: templateid }),
+    ...(hostid && { hostid: hostid }),
     ...(name && { name }),
     ...(key_ && { key_ }),
-    ...(value_type && { value_type }),
-    ...(units && { units }),
+    ...(interfaceid && { interfaceid }),
+
     ...(history && { history }),
     ...(trends && { trends }),
-    ...(inventory_link && { inventory_link }),
     ...(logtimefmt && { logtimefmt }),
     ...(description && { description }),
     ...(status && { status }),
@@ -359,6 +359,28 @@ export function prepareItemDto(item: ItemFormInterface) {
       }),
       ...(type === '18' && {
         ...(master_itemid && { master_itemid })
+      })
+    }),
+
+    ...(value_type && {
+      value_type,
+      ...((value_type === '3' || value_type === '0') && {
+        ...(units && { units }),
+        ...(history && { history }),
+        ...(trends && { trends }),
+        ...(inventory_link && { inventory_link })
+      }),
+      ...(value_type === '1' && {
+        ...(history && { history }),
+        ...(inventory_link && { inventory_link })
+      }),
+      ...(value_type === '2' && {
+        ...(history && { history }),
+        ...(logtimefmt && { logtimefmt })
+      }),
+      ...(value_type === '4' && {
+        ...(history && { history }),
+        ...(inventory_link && { inventory_link })
       })
     })
   };
