@@ -1,4 +1,4 @@
-import { Typography, type TableProps } from 'antd';
+import { Button, Typography, type TableProps } from 'antd';
 import ApiService from 'api/ApiService';
 import { MediaTypeMethods } from 'api/Methods';
 import { get } from 'lodash';
@@ -6,6 +6,7 @@ import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useMutation } from 'react-query';
 import { Link } from 'react-router-dom';
+import MediaTypeTest from './_components/MediaTypeTest';
 
 type ColumnsType = TableProps['columns'];
 
@@ -173,8 +174,12 @@ export const useMediaTypeColumns = ({
       {
         title: t('Action'),
         dataIndex: 'status',
-        render: (status) => {
-          return <>{status === '0' ? 'Test active' : 'Test'}</>;
+        render: (status, item) => {
+          return (
+            <>
+              <MediaTypeTest mediatypeid={get(item, 'mediatypeid', '')} disabled={status !== '0'} />
+            </>
+          );
         }
       }
     ],

@@ -41,7 +41,7 @@ const MainForm: React.FC<MainFormInterface<UserGroupFormInterface>> = ({
   const { reset, handleSubmit: handleFormSubmit } = methods;
 
   const handleReset = () => {
-    reset({ interfaces: [] });
+    reset({});
   };
 
   const onSubmit: SubmitHandler<UserGroupFormInterface> = (values) => {

@@ -91,6 +91,7 @@ const TemplateTriggersPage = () => {
 
   const defaultFilters = {
     output: 'extend',
+    selectTemplates: 'extend',
     selectHosts: 'extend',
     selectTags: 'extend',
 

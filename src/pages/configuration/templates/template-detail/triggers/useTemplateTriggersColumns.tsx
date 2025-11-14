@@ -35,7 +35,7 @@ export const useTemplateTriggersColumns = ({
           return (
             <Link
               to={{
-                pathname: `/configuration/hosts/triggers/update/${get(item, 'triggerid', '')}`
+                pathname: `/configuration/templates/triggers/${get(item, 'hosts[0].hostid', '')}/update/${get(item, 'triggerid', '')}`
               }}>
               {`${get(item, 'hosts[0].host')}:  ${name}`}
             </Link>
