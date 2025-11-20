@@ -72,7 +72,7 @@ const SystemInformation: React.FC<PropsInterface> = ({ widgetData }) => {
             {get(data, 'status.items_count_disabled', 0)}
           </Typography.Text>
           <span>{` / `}</span>
-          <Typography.Text type="success">
+          <Typography.Text type="secondary">
             {get(data, 'status.items_count_not_supported', 0)}
           </Typography.Text>
         </>
