@@ -20,6 +20,7 @@ import { useFullDetailBreadcrumbItems } from '../../breadcrumbs/useFullDetailBre
 import FilterForm from './_components/FilterForm';
 import useFooterElements from './useFooterElements';
 import { useHostTriggersColumns } from './useHostTriggersColumns';
+import CreateButton from 'components/molecules/create-button/CreateButton';
 
 const StyledPage = styled.div``;
 
@@ -187,17 +188,14 @@ const HostTriggersPage = () => {
       <Row gutter={[14, 14]}>
         <Col span={24}>
           <Flex align="center" justify="space-between" style={{ height: '100%' }}>
-            <CustomTitle>{t('Triggers' )}</CustomTitle>
+            <CustomTitle>{t('Triggers')}</CustomTitle>
             <Flex gap="middle">
               <FilterButton onClick={() => setFilterOpen(true)} />
-              {/* <CreateButton
+              <CreateButton
                 disabled={!hostid}
-                label={
-                  hostid
-                    ? t('Create trigger' )
-                    : t('Create trigger (select host first)' )
-                }
-              /> */}
+                path={`/configuration/hosts/triggers/${hostid}/create`}
+                label={hostid ? t('Create trigger') : t('Create trigger (select host first)')}
+              />
             </Flex>
           </Flex>
         </Col>

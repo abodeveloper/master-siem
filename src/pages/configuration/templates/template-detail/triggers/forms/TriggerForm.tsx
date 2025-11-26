@@ -3,12 +3,12 @@ import CustomInput from 'components/form-elements/custom-input/CustomInput';
 import CustomRadioButtons from 'components/form-elements/custom-radio-buttons/CustomRadioButtons';
 import CustomSwitch from 'components/form-elements/custom-switch/CustomSwitch';
 import CustomTextarea from 'components/form-elements/custom-textarea/CustomTextarea';
-import useOptions from 'hooks/api/useOptions';
 import React from 'react';
-import { Controller, useFieldArray, useFormContext } from 'react-hook-form';
+import { Controller, useFormContext } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
 import { getValidationStatus } from 'utils/helper';
+import ExpressionForm from './ExpressionForm';
 
 // Define props interface
 interface Props {
@@ -26,49 +26,6 @@ const TriggerForm: React.FC<Props> = ({ readOnly }) => {
     watch,
     formState: { errors }
   } = useFormContext();
-
-  const {
-    fields: parameterFields,
-    append: appendParameter,
-    remove: removeParameter
-  } = useFieldArray({
-    control,
-    name: 'parameters'
-  });
-
-  const {
-    fields: queryFields,
-    append: appendQuery,
-    remove: removeQuery
-  } = useFieldArray({
-    control,
-    name: 'query_fields'
-  });
-
-  const {
-    fields: headerFields,
-    append: appendHeader,
-    remove: removeHeader
-  } = useFieldArray({
-    control,
-    name: 'headers'
-  });
-
-  const { data: keysData } = useOptions({
-    method: 'item.get_data',
-    params: { type: 0 }
-  });
-
-  const keysOptions = Object.entries(keysData).map(([key, value]) => ({
-    label: `${key} - ${value.description}`,
-    value: key
-  }));
-
-  const { options: itemOptions } = useOptions({
-    method: 'item.get',
-    params: { templateids: templateid },
-    options: { label: 'name', value: 'itemid' }
-  });
 
   return (
     <>
@@ -152,25 +109,23 @@ const TriggerForm: React.FC<Props> = ({ readOnly }) => {
           </Row>
         </Col>
 
+        {/* <Col span={24}>
+          <ExpressionForm />
+        </Col> */}
+
         <Col span={24}>
           <Row gutter={[20, 20]}>
-            <Col span={24}>
-              <Row gutter={[20, 20]}>
-                <Col span={12}>
-                  <Form.Item
-                    label={
-                      watch('recovery_mode') == '1' ? t('Problem expression') : t('Expression')
-                    }
-                    {...getValidationStatus(errors, 'expression')}
-                    required={true}>
-                    <Controller
-                      name="expression"
-                      control={control}
-                      render={({ field }) => <CustomTextarea {...field} disabled={readOnly} />}
-                    />
-                  </Form.Item>
-                </Col>
-              </Row>
+            <Col span={12}>
+              <Form.Item
+                label={t('Expression')}
+                {...getValidationStatus(errors, 'expression')}
+                required={true}>
+                <Controller
+                  name="expression"
+                  control={control}
+                  render={({ field }) => <CustomTextarea {...field} disabled={readOnly} />}
+                />
+              </Form.Item>
             </Col>
           </Row>
         </Col>

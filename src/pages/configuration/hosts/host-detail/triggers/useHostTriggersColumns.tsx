@@ -45,7 +45,7 @@ export const useHostTriggersColumns = ({ defaultFilters }: Record<string, any>):
           return (
             <Link
               to={{
-                pathname: `/configuration/hosts/triggers/update/${get(item, 'triggerid', '')}`
+                pathname: `/configuration/hosts/triggers/${get(item, 'hosts[0].hostid', '')}/update/${get(item, 'triggerid', '')}`
               }}>
               {`${get(item, 'hosts[0].host')}:  ${name}`}
             </Link>
